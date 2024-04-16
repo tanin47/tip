@@ -24,6 +24,7 @@ static NSRunningApplication* currentApplication = nil;
 @property NSStatusItem* statusItem;
 @property ExternalTipper* tipper;
 @property Receiver* receiver;
+@property NSWindow* settingsWindow;
 
 + (NSRunningApplication*) getCurrentApplication;
 

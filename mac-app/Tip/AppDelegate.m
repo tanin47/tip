@@ -7,12 +7,8 @@
 //
 
 #import "AppDelegate.h"
+#import "Tip-Swift.h"
 #import <Cocoa/Cocoa.h>
-
-#ifdef DEBUG
-#import "ForTest.h"
-#endif
-
 
 @implementation AppDelegate
 
@@ -59,6 +55,8 @@
     [_statusItem.menu addItem:NSMenuItem.separatorItem];
     [_statusItem.menu addItemWithTitle:@"Hide this menu" action:@selector(hideStatusItem) keyEquivalent:@""];
     [_statusItem.menu addItem:NSMenuItem.separatorItem];
+    [_statusItem.menu addItemWithTitle:@"Settings..." action:@selector(openSettingsItem) keyEquivalent:@","];
+    [_statusItem.menu addItem:NSMenuItem.separatorItem];
     [_statusItem.menu addItemWithTitle:@"Quit" action:@selector(terminate) keyEquivalent:@""];
     
     NSUserDefaults *args = [NSUserDefaults standardUserDefaults];
@@ -85,6 +83,18 @@
 
 - (void)terminate {
     [NSApp terminate:nil];
+}
+
+- (void)openSettingsItem {
+    NSViewController* settingViewController = [SettingsViewBridging createSettingsViewController];
+    if (!_settingsWindow) {
+        NSWindow* window = [NSWindow windowWithContentViewController:settingViewController];
+        _settingsWindow = window;
+        [_settingsWindow makeKeyAndOrderFront:self];
+    } else {
+        [_settingsWindow orderFront:self];
+    }
+    [[NSApplication sharedApplication] activateIgnoringOtherApps:YES];
 }
 
 + (void) hide {

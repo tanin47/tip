@@ -35,6 +35,8 @@
 		F3EA2538246A528000B21837 /* auto_execute_url_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F3EA2537246A528000B21837 /* auto_execute_url_provider.rb */; };
 		F3EC9020248416A10050F3DE /* NoticeController.m in Sources */ = {isa = PBXBuildFile; fileRef = F3EC901F248416A10050F3DE /* NoticeController.m */; };
 		FA0E180D23E6AD86006B4DD6 /* TipUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */; };
+		FA936DEF2BCB9518006D7329 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DEE2BCB9518006D7329 /* SettingsViewController.swift */; };
+		FA936DF12BCB988A006D7329 /* SettingsViewBridging.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DF02BCB988A006D7329 /* SettingsViewBridging.swift */; };
 		FE22B0F2246678C3008657DA /* auto_execute_text_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = FE22B0F1246678C3008657DA /* auto_execute_text_provider.rb */; };
 /* End PBXBuildFile section */
 
@@ -95,6 +97,9 @@
 		F3EC901F248416A10050F3DE /* NoticeController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NoticeController.m; sourceTree = "<group>"; };
 		FA0E180723E6A7D3006B4DD6 /* TipUITests-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "TipUITests-Bridging-Header.h"; sourceTree = "<group>"; };
 		FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipUITests.swift; sourceTree = "<group>"; };
+		FA936DED2BCB9518006D7329 /* Tip-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Tip-Bridging-Header.h"; sourceTree = "<group>"; };
+		FA936DEE2BCB9518006D7329 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
+		FA936DF02BCB988A006D7329 /* SettingsViewBridging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewBridging.swift; sourceTree = "<group>"; };
 		FE22B0F1246678C3008657DA /* auto_execute_text_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = auto_execute_text_provider.rb; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -169,6 +174,9 @@
 				F3C248212470A6D3003EA099 /* WrappedTextView.m */,
 				F3EC901E248416A10050F3DE /* NoticeController.h */,
 				F3EC901F248416A10050F3DE /* NoticeController.m */,
+				FA936DED2BCB9518006D7329 /* Tip-Bridging-Header.h */,
+				FA936DF02BCB988A006D7329 /* SettingsViewBridging.swift */,
+				FA936DEE2BCB9518006D7329 /* SettingsViewController.swift */,
 			);
 			path = Tip;
 			sourceTree = "<group>";
@@ -250,6 +258,7 @@
 				TargetAttributes = {
 					F300997323B8159D0000B9E3 = {
 						CreatedOnToolsVersion = 11.2.1;
+						LastSwiftMigration = 1530;
 					};
 					F300999123B8159E0000B9E3 = {
 						CreatedOnToolsVersion = 11.2.1;
@@ -319,6 +328,8 @@
 				F30CBFEE23B98977008D6B47 /* TipTableController.m in Sources */,
 				F30CBFEB23B963F4008D6B47 /* ExternalTipper.m in Sources */,
 				F30CBFF423B9B91F008D6B47 /* TipItemTextField.m in Sources */,
+				FA936DEF2BCB9518006D7329 /* SettingsViewController.swift in Sources */,
+				FA936DF12BCB988A006D7329 /* SettingsViewBridging.swift in Sources */,
 				F300998123B8159D0000B9E3 /* main.m in Sources */,
 				F39D98BB2482D7E700BE2191 /* BaseTipper.m in Sources */,
 				F30CBFF123B9A154008D6B47 /* TipTableView.m in Sources */,
@@ -401,7 +412,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = Tip/Info.plist;
-				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MACOSX_DEPLOYMENT_TARGET = 14.4;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -455,7 +466,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = Tip/Info.plist;
-				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MACOSX_DEPLOYMENT_TARGET = 14.4;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -469,10 +480,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				BUNDLE_DISPLAY_NAME = "Tip debug";
 				BUNDLE_URL_SCHEME = tanintip;
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "";
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = S6482XAL5E;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = tip/Info.plist;
@@ -480,8 +493,12 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = tanin.tip;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "Tip/Tip-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
@@ -491,10 +508,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				BUNDLE_DISPLAY_NAME = Tip;
 				BUNDLE_URL_SCHEME = "";
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = tip/tip.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = S6482XAL5E;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = tip/Info.plist;
@@ -502,14 +521,18 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = tanin.tip;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "Tip/Tip-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
 		F30099A223B8159E0000B9E3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
@@ -535,6 +558,7 @@
 		F30099A323B8159E0000B9E3 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
