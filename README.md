@@ -1,4 +1,4 @@
-![Universal Tip icon](./readme/app-icon.png) Universal Tip
+![Tiptool icon](./readme/app-icon.png) Tiptool
 ==============
 
 [![Download from Mac App Store](./readme/download-button.svg)](https://apps.apple.com/us/app/universal-tip/id1495732622)
