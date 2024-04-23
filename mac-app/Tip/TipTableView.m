@@ -8,7 +8,6 @@
 
 #import "TipTableView.h"
 #import "TipItemTextField.h"
-#import "AppDelegate.h"
 #import "VeritcallyAlignNSTextFieldCell.h"
 #import <QuartzCore/QuartzCore.h>
 
@@ -131,7 +130,7 @@ NSTextField *textFieldForSizing;
 }
 
 - (void) hide {
-    [AppDelegate hide];
+    [NSApp hide:nil];
 }
 
 - (void)keyUp:(NSEvent *)event {

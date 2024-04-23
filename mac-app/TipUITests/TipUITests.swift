@@ -9,7 +9,7 @@ final class TipUITests : XCTestCase {
         pasteBoard.clearContents()
         pasteBoard.setString("", forType: .string)
     }
-    
+
     override func tearDown() {
         app.terminate()
     }

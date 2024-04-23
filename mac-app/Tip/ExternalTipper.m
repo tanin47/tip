@@ -8,7 +8,6 @@
 
 #import "ExternalTipper.h"
 #import "TipItem.h"
-#import "AppDelegate.h"
 #include <unistd.h>
 #include <sys/types.h>
 #include <pwd.h>
@@ -21,6 +20,7 @@
     self = [super init];
     if (self) {
         self.provider = provider_;
+        self.logger = os_log_create("tanin.tip", "ExternalTipper");
     }
     return self;
 }
@@ -47,19 +47,22 @@
                               ];
     
     if (error) {
-        NSLog(@"Malformed JSON: %@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
+        [self logMessageForType:OS_LOG_TYPE_ERROR
+                        message:[NSString stringWithFormat:@"Malformed JSON: %@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]]];
         @throw exception;
     }
     
     if (![json isKindOfClass:[NSArray class]]) {
-        NSLog(@"Malformed JSON: %@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
+        [self logMessageForType:OS_LOG_TYPE_ERROR 
+                        message:[NSString stringWithFormat:@"Malformed JSON: %@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]]];
         @throw exception;
     }
     
     NSMutableArray<TipItem*>* items = [NSMutableArray new];
     for (id maybeDict in (NSArray *)json) {
         if (![maybeDict isKindOfClass:[NSDictionary class]]) {
-            NSLog(@"Malformed JSON: %@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
+            [self logMessageForType:OS_LOG_TYPE_ERROR 
+                            message:[NSString stringWithFormat:@"Malformed JSON: %@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]]];
             @throw exception;
         }
         
@@ -71,7 +74,8 @@
         BOOL autoExecuteIfFirst = [[dict objectForKey:@"autoExecuteIfFirst"] boolValue];
         
         if (type == nil) {
-            NSLog(@"Malformed JSON: `type` doesn't exist: %@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
+            [self logMessageForType:OS_LOG_TYPE_ERROR 
+                            message:[NSString stringWithFormat:@"Malformed JSON: `type` doesn't exist: %@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]]];
             @throw exception;
         }
         
@@ -84,17 +88,20 @@
         } else if ([type isEqualToString:@"execute"]) {
             item.type = TipItemTypeExecute;
         } else {
-            NSLog(@"Malformed JSON: `type` cannot be '%@': %@", type, [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
+            [self logMessageForType:OS_LOG_TYPE_ERROR
+                            message:[NSString stringWithFormat:@"Malformed JSON: `type` cannot be '%@': %@", type, [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]]];
             @throw exception;
         }
         if (item.type == TipItemTypeExecute) {
             if (value != nil) {
-                NSLog(@"Malformed JSON: `value` must not exist when `type` is 'execute': %@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
+                [self logMessageForType:OS_LOG_TYPE_ERROR
+                                message:[NSString stringWithFormat:@"Malformed JSON: `value` must not exist when `type` is 'execute': %@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]]];
                 @throw exception;
             }
             
             if (label == nil) {
-                NSLog(@"Malformed JSON: `label` is required when `type` is 'execute': %@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
+                [self logMessageForType:OS_LOG_TYPE_ERROR
+                                message:[NSString stringWithFormat:@"Malformed JSON: `label` is required when `type` is 'execute': %@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]]];
                 @throw exception;
             }
             
@@ -102,7 +109,8 @@
             item.args = [dict mutableArrayValueForKey:@"args"];
         } else {
             if (value == nil) {
-                NSLog(@"Malformed JSON: `value` is required when `type` is 'url' or 'text': %@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
+                [self logMessageForType:OS_LOG_TYPE_ERROR
+                                message:[NSString stringWithFormat:@"Malformed JSON: `value` is required when `type` is 'url' or 'text': %@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]]];
                 @throw exception;
             }
             item.value = value;
@@ -152,8 +160,9 @@
                                                forKey:@"provider"]];
     }
     
-    NSLog(@"Run: %@ with args: %@", task.scriptURL.path, args);
-    
+    [self logMessageForType:OS_LOG_TYPE_INFO
+                    message:[NSString stringWithFormat:@"Run: %@ with args: %@", task.scriptURL.path, args]];
+
     __block BOOL completed = NO;
     __block NSError* error = nil;
     __block NSData *stdout = nil;
@@ -166,12 +175,15 @@
         
         stdout = [outputPipe.fileHandleForReading readDataToEndOfFile];
         [outputPipe.fileHandleForReading closeFile];
-        NSLog(@"Stdout: %@", [[NSString alloc] initWithData:stdout encoding:NSUTF8StringEncoding]);
-        
+
+        NSString* message = [[NSString alloc] initWithData:stdout encoding:NSUTF8StringEncoding];
+        [self logMessageForType:OS_LOG_TYPE_INFO message:message];
+
         stderr = [errorPipe.fileHandleForReading readDataToEndOfFile];
         [errorPipe.fileHandleForReading closeFile];
-        NSLog(@"StdErr: %@", [[NSString alloc] initWithData:stderr encoding:NSUTF8StringEncoding]);
-        
+
+        NSString* errorMessage = [[NSString alloc] initWithData:stderr encoding:NSUTF8StringEncoding];
+        [self logMessageForType:OS_LOG_TYPE_ERROR message:errorMessage];
         completed = YES;
     }];
     
@@ -200,6 +212,12 @@
     NSUInteger permissions = [[[NSFileManager defaultManager] attributesOfItemAtPath:path error:nil] filePosixPermissions];
     
     return (permissions & 0111) > 0;
-    
 }
+
+- (void) logMessageForType: (os_log_type_t) type message:(NSString*) msg {
+    if (msg != nil && [msg length] != 0) {
+        os_log_with_type(self->_logger, type, "%@", msg);
+    }
+}
+
 @end

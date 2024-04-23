@@ -6,7 +6,6 @@
 //  Copyright © 2019 Tanin Na Nakorn. All rights reserved.
 //
 
-#import "AppDelegate.h"
 #import "Receiver.h"
 #import <AppKit/NSPasteboard.h>
 #import <Cocoa/Cocoa.h>
@@ -16,11 +15,22 @@
 @implementation Receiver
 
 - (id)initWithTipper:(ExternalTipper *)tipper_ {
-    self = [super init];
-    if (self) {
+    if (self = [super init]) {
         self.tipper = tipper_;
+
+        [NSWorkspace.sharedWorkspace.notificationCenter 
+            addObserver:self
+            selector:@selector(setCurrentApplication:)
+            name:NSWorkspaceDidActivateApplicationNotification 
+            object:nil
+        ];
+        _currentApplication = [[NSWorkspace sharedWorkspace] frontmostApplication];
     }
     return self;
+}
+
+- (void)setCurrentApplication:(NSNotification*)notif {
+    _currentApplication = [notif.userInfo objectForKey:NSWorkspaceApplicationKey];
 }
 
 - (NSString*) readInput:(NSPasteboard*)pboard
@@ -47,11 +57,10 @@
     }
 
     NSMutableArray<NSString*>* args = [NSMutableArray arrayWithObject:input];
-    NSRunningApplication* currentApplication = [AppDelegate getCurrentApplication];
-    
-    if (currentApplication != nil) {
+
+    if (_currentApplication != nil) {
         [args addObject:@"--bundle-identifier"];
-        [args addObject:currentApplication.bundleIdentifier];
+        [args addObject:_currentApplication.bundleIdentifier];
     }
     [self.tipper activateTip:args];
 }

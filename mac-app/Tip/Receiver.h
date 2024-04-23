@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <Cocoa/Cocoa.h>
 #import "ExternalTipper.h"
 
 NS_ASSUME_NONNULL_BEGIN
@@ -14,6 +15,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface Receiver : NSObject
 
 @property ExternalTipper* tipper;
+@property (nonatomic) NSRunningApplication* currentApplication;
 
 - (id)initWithTipper:(ExternalTipper *)tipper_;
 - (void)openTips:(nonnull NSPasteboard *)pboard

@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		F300998123B8159D0000B9E3 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = F300998023B8159D0000B9E3 /* main.m */; };
 		F30099A623B816AF0000B9E3 /* Receiver.m in Sources */ = {isa = PBXBuildFile; fileRef = F30099A523B816AF0000B9E3 /* Receiver.m */; };
 		F30099B323B870780000B9E3 /* RobotoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */; };
 		F30099B523B8707B0000B9E3 /* RobotoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */; };
@@ -21,7 +20,6 @@
 		F33EDCFB23DE262600114AFB /* unexecutable_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F33EDCFA23DE262600114AFB /* unexecutable_provider.rb */; };
 		F33EDCFD23DE287200114AFB /* error_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F33EDCFC23DE287200114AFB /* error_provider.rb */; };
 		F33EDD0223DE99C600114AFB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F33EDD0123DE99C600114AFB /* Assets.xcassets */; };
-		F357936423E66CD600031E09 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = F357936323E66CD600031E09 /* AppDelegate.m */; };
 		F37DB94123D428C0002D799E /* FontAwesome-Solid.otf in Resources */ = {isa = PBXBuildFile; fileRef = F3E5B64A23BA846A002BEDD6 /* FontAwesome-Solid.otf */; };
 		F37DB94723D548E7002D799E /* ForTest.m in Sources */ = {isa = PBXBuildFile; fileRef = F37DB94623D548E7002D799E /* ForTest.m */; };
 		F39D98B92481FF8A00BE2191 /* bundle_id_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F39D98B82481FF8A00BE2191 /* bundle_id_provider.rb */; };
@@ -35,8 +33,11 @@
 		F3EA2538246A528000B21837 /* auto_execute_url_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F3EA2537246A528000B21837 /* auto_execute_url_provider.rb */; };
 		F3EC9020248416A10050F3DE /* NoticeController.m in Sources */ = {isa = PBXBuildFile; fileRef = F3EC901F248416A10050F3DE /* NoticeController.m */; };
 		FA0E180D23E6AD86006B4DD6 /* TipUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */; };
-		FA936DEF2BCB9518006D7329 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DEE2BCB9518006D7329 /* SettingsViewController.swift */; };
-		FA936DF12BCB988A006D7329 /* SettingsViewBridging.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DF02BCB988A006D7329 /* SettingsViewBridging.swift */; };
+		FA936DEF2BCB9518006D7329 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DEE2BCB9518006D7329 /* SettingsView.swift */; };
+		FAEFB1802BD54F55001EF7A1 /* TipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB17F2BD54F55001EF7A1 /* TipApp.swift */; };
+		FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB1822BD5684C001EF7A1 /* TipAppDelegate.swift */; };
+		FAEFB1872BD75DC9001EF7A1 /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB1862BD75DC9001EF7A1 /* LogView.swift */; };
+		FAEFB1892BD7A3A7001EF7A1 /* LogViewPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB1882BD7A3A7001EF7A1 /* LogViewPresenter.swift */; };
 		FE22B0F2246678C3008657DA /* auto_execute_text_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = FE22B0F1246678C3008657DA /* auto_execute_text_provider.rb */; };
 /* End PBXBuildFile section */
 
@@ -53,7 +54,6 @@
 /* Begin PBXFileReference section */
 		F300997423B8159D0000B9E3 /* Tip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tip.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F300997F23B8159D0000B9E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		F300998023B8159D0000B9E3 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		F300998223B8159D0000B9E3 /* tip.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = tip.entitlements; sourceTree = "<group>"; };
 		F300999223B8159E0000B9E3 /* TipUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TipUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F30099A423B816AF0000B9E3 /* Receiver.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Receiver.h; sourceTree = "<group>"; };
@@ -76,8 +76,6 @@
 		F33EDCFA23DE262600114AFB /* unexecutable_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = unexecutable_provider.rb; sourceTree = "<group>"; };
 		F33EDCFC23DE287200114AFB /* error_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = error_provider.rb; sourceTree = "<group>"; };
 		F33EDD0123DE99C600114AFB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		F357936223E66CD600031E09 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
-		F357936323E66CD600031E09 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
 		F37DB94523D548E7002D799E /* ForTest.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ForTest.h; sourceTree = "<group>"; };
 		F37DB94623D548E7002D799E /* ForTest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ForTest.m; sourceTree = "<group>"; };
 		F37DB94823D54CA9002D799E /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -98,8 +96,11 @@
 		FA0E180723E6A7D3006B4DD6 /* TipUITests-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "TipUITests-Bridging-Header.h"; sourceTree = "<group>"; };
 		FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipUITests.swift; sourceTree = "<group>"; };
 		FA936DED2BCB9518006D7329 /* Tip-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Tip-Bridging-Header.h"; sourceTree = "<group>"; };
-		FA936DEE2BCB9518006D7329 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
-		FA936DF02BCB988A006D7329 /* SettingsViewBridging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewBridging.swift; sourceTree = "<group>"; };
+		FA936DEE2BCB9518006D7329 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		FAEFB17F2BD54F55001EF7A1 /* TipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipApp.swift; sourceTree = "<group>"; };
+		FAEFB1822BD5684C001EF7A1 /* TipAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipAppDelegate.swift; sourceTree = "<group>"; };
+		FAEFB1862BD75DC9001EF7A1 /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
+		FAEFB1882BD7A3A7001EF7A1 /* LogViewPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewPresenter.swift; sourceTree = "<group>"; };
 		FE22B0F1246678C3008657DA /* auto_execute_text_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = auto_execute_text_provider.rb; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -142,41 +143,39 @@
 		F300997623B8159D0000B9E3 /* Tip */ = {
 			isa = PBXGroup;
 			children = (
+				FAEFB1812BD54F5C001EF7A1 /* App */,
 				F33EDD0123DE99C600114AFB /* Assets.xcassets */,
-				F30099B023B86DBD0000B9E3 /* fonts */,
-				F300997F23B8159D0000B9E3 /* Info.plist */,
-				F30CBFEC23B98977008D6B47 /* TipTableController.h */,
-				F30CBFED23B98977008D6B47 /* TipTableController.m */,
-				F300998023B8159D0000B9E3 /* main.m */,
-				F300998223B8159D0000B9E3 /* tip.entitlements */,
-				F30099A423B816AF0000B9E3 /* Receiver.h */,
-				F30099A523B816AF0000B9E3 /* Receiver.m */,
-				F30099B623B872E50000B9E3 /* TipItem.h */,
-				F30099B723B872E50000B9E3 /* TipItem.m */,
-				F39D98BC2482DAC800BE2191 /* Tipper.h */,
 				F30CBFD723B92F84008D6B47 /* BaseTipper.h */,
 				F39D98BA2482D7E700BE2191 /* BaseTipper.m */,
 				F30CBFE923B963F4008D6B47 /* ExternalTipper.h */,
 				F30CBFEA23B963F4008D6B47 /* ExternalTipper.m */,
-				F30CBFEF23B9A154008D6B47 /* TipTableView.h */,
-				F30CBFF023B9A154008D6B47 /* TipTableView.m */,
-				F30CBFF223B9B91F008D6B47 /* TipItemTextField.h */,
-				F30CBFF323B9B91F008D6B47 /* TipItemTextField.m */,
-				F30CBFFB23B9E71E008D6B47 /* VeritcallyAlignNSTextFieldCell.h */,
-				F30CBFFC23B9E71E008D6B47 /* VeritcallyAlignNSTextFieldCell.m */,
+				F30099B023B86DBD0000B9E3 /* fonts */,
 				F37DB94523D548E7002D799E /* ForTest.h */,
 				F37DB94623D548E7002D799E /* ForTest.m */,
-				F3A35D2E23D6344000982791 /* TipNoticeView.h */,
-				F3A35D2F23D6344000982791 /* TipNoticeView.m */,
-				F357936223E66CD600031E09 /* AppDelegate.h */,
-				F357936323E66CD600031E09 /* AppDelegate.m */,
-				F3C248202470A6D3003EA099 /* WrappedTextView.h */,
-				F3C248212470A6D3003EA099 /* WrappedTextView.m */,
+				F300997F23B8159D0000B9E3 /* Info.plist */,
+				FAEFB1852BD75DB3001EF7A1 /* Log */,
 				F3EC901E248416A10050F3DE /* NoticeController.h */,
 				F3EC901F248416A10050F3DE /* NoticeController.m */,
+				F30099A423B816AF0000B9E3 /* Receiver.h */,
+				F30099A523B816AF0000B9E3 /* Receiver.m */,
+				FAEFB1842BD75DA8001EF7A1 /* Settings */,
 				FA936DED2BCB9518006D7329 /* Tip-Bridging-Header.h */,
-				FA936DF02BCB988A006D7329 /* SettingsViewBridging.swift */,
-				FA936DEE2BCB9518006D7329 /* SettingsViewController.swift */,
+				F300998223B8159D0000B9E3 /* tip.entitlements */,
+				F30099B623B872E50000B9E3 /* TipItem.h */,
+				F30099B723B872E50000B9E3 /* TipItem.m */,
+				F30CBFF223B9B91F008D6B47 /* TipItemTextField.h */,
+				F30CBFF323B9B91F008D6B47 /* TipItemTextField.m */,
+				F3A35D2E23D6344000982791 /* TipNoticeView.h */,
+				F3A35D2F23D6344000982791 /* TipNoticeView.m */,
+				F39D98BC2482DAC800BE2191 /* Tipper.h */,
+				F30CBFEC23B98977008D6B47 /* TipTableController.h */,
+				F30CBFED23B98977008D6B47 /* TipTableController.m */,
+				F30CBFEF23B9A154008D6B47 /* TipTableView.h */,
+				F30CBFF023B9A154008D6B47 /* TipTableView.m */,
+				F30CBFFB23B9E71E008D6B47 /* VeritcallyAlignNSTextFieldCell.h */,
+				F30CBFFC23B9E71E008D6B47 /* VeritcallyAlignNSTextFieldCell.m */,
+				F3C248202470A6D3003EA099 /* WrappedTextView.h */,
+				F3C248212470A6D3003EA099 /* WrappedTextView.m */,
 			);
 			path = Tip;
 			sourceTree = "<group>";
@@ -207,6 +206,32 @@
 				F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */,
 			);
 			path = fonts;
+			sourceTree = "<group>";
+		};
+		FAEFB1812BD54F5C001EF7A1 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				FAEFB17F2BD54F55001EF7A1 /* TipApp.swift */,
+				FAEFB1822BD5684C001EF7A1 /* TipAppDelegate.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		FAEFB1842BD75DA8001EF7A1 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				FA936DEE2BCB9518006D7329 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		FAEFB1852BD75DB3001EF7A1 /* Log */ = {
+			isa = PBXGroup;
+			children = (
+				FAEFB1862BD75DC9001EF7A1 /* LogView.swift */,
+				FAEFB1882BD7A3A7001EF7A1 /* LogViewPresenter.swift */,
+			);
+			path = Log;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -322,17 +347,18 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F357936423E66CD600031E09 /* AppDelegate.m in Sources */,
+				FAEFB1892BD7A3A7001EF7A1 /* LogViewPresenter.swift in Sources */,
 				F30099B823B872E50000B9E3 /* TipItem.m in Sources */,
 				F30CBFFD23B9E71E008D6B47 /* VeritcallyAlignNSTextFieldCell.m in Sources */,
 				F30CBFEE23B98977008D6B47 /* TipTableController.m in Sources */,
+				FAEFB1802BD54F55001EF7A1 /* TipApp.swift in Sources */,
 				F30CBFEB23B963F4008D6B47 /* ExternalTipper.m in Sources */,
 				F30CBFF423B9B91F008D6B47 /* TipItemTextField.m in Sources */,
-				FA936DEF2BCB9518006D7329 /* SettingsViewController.swift in Sources */,
-				FA936DF12BCB988A006D7329 /* SettingsViewBridging.swift in Sources */,
-				F300998123B8159D0000B9E3 /* main.m in Sources */,
+				FAEFB1872BD75DC9001EF7A1 /* LogView.swift in Sources */,
+				FA936DEF2BCB9518006D7329 /* SettingsView.swift in Sources */,
 				F39D98BB2482D7E700BE2191 /* BaseTipper.m in Sources */,
 				F30CBFF123B9A154008D6B47 /* TipTableView.m in Sources */,
+				FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */,
 				F3A35D3023D6344000982791 /* TipNoticeView.m in Sources */,
 				F3C248222470A6D3003EA099 /* WrappedTextView.m in Sources */,
 				F30099A623B816AF0000B9E3 /* Receiver.m in Sources */,
@@ -507,7 +533,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				BUNDLE_DISPLAY_NAME = Tip;
-				BUNDLE_URL_SCHEME = "";
+				BUNDLE_URL_SCHEME = tanintip;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = tip/tip.entitlements;
 				CODE_SIGN_IDENTITY = "-";

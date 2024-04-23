@@ -8,7 +8,6 @@
 
 #import <Foundation/Foundation.h>
 #import "BaseTipper.h"
-#import "AppDelegate.h"
 
 @implementation BaseTipper
 
@@ -26,7 +25,7 @@
 
 - (void) popoverWillClose:(NSNotification *)notification {
     if (_continuous == false) {
-        [AppDelegate hide];
+        [NSApp hide:nil];
         [self.window close];
     }
     _continuous = false;
@@ -53,7 +52,7 @@
             
             if (items.count == 0 && self.continuous == true) {
                 self.continuous = false;
-                [AppDelegate hide];
+                [NSApp hide:nil];
                 return;
             }
 

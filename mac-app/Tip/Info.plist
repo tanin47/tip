@@ -29,7 +29,7 @@
 			<string>tanin.tip</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>${BUNDLE_URL_SCHEME}</string>
+				<string>$(BUNDLE_URL_SCHEME)</string>
 			</array>
 		</dict>
 	</array>
