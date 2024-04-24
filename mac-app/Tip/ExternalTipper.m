@@ -20,7 +20,6 @@
     self = [super init];
     if (self) {
         self.provider = provider_;
-        self.logger = os_log_create("tanin.tip", "ExternalTipper");
     }
     return self;
 }
@@ -214,10 +213,9 @@
     return (permissions & 0111) > 0;
 }
 
-- (void) logMessageForType: (os_log_type_t) type message:(NSString*) msg {
-    if (msg != nil && [msg length] != 0) {
-        os_log_with_type(self->_logger, type, "%@", msg);
-    }
+- (os_log_t)logger {
+    os_log_t logger = os_log_create("tanin.tip", "ExternalTipper");
+    return logger;
 }
 
 @end

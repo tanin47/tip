@@ -25,12 +25,14 @@ struct LogView: View {
                                 .font(.title3)
                                 .fixedSize(horizontal: false, vertical: true)
                                 .multilineTextAlignment(.leading)
-                                .id(item.date)
+                                .textSelection(.enabled)
+                                .id(index)
+                                .padding([.all], 4)
                         }
                     }
-                    .onReceive(presenter.$logMessages, perform: { items in
-                        reader.scrollTo(items.last?.date)
-                    })
+                    .onReceive(presenter.$logMessages) { items in
+                        reader.scrollTo(items.count - 1)
+                    }
                 }
             }
             .padding()

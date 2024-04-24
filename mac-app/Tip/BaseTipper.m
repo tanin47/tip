@@ -38,7 +38,8 @@
         items = [self makeTip:args];
     } @catch (NSException* error) {
         dispatch_async(dispatch_get_main_queue(), ^{
-            NSLog(@"Error: %@ %@", error, [error userInfo]);
+            NSString* message = [NSString stringWithFormat:@"Error: %@ %@", error, [error userInfo]];
+            [self logMessageForType:OS_LOG_TYPE_ERROR message:message];
             [self.noticeController updateWithItems:nil andError:error];
             [self showPopover];
         });
@@ -70,7 +71,8 @@
             
             [self showPopover];
         } @catch (NSException* error) {
-            NSLog(@"Error: %@ %@", error, [error userInfo]);
+            NSString* message = [NSString stringWithFormat:@"Error: %@ %@", error, [error userInfo]];
+            [self logMessageForType:OS_LOG_TYPE_ERROR message:message];
             [self.noticeController updateWithItems:nil andError:error];
             [self showPopover];
         }
@@ -114,6 +116,17 @@
     [self.popover showRelativeToRect:self.window.contentView.bounds
                               ofView:self.window.contentView
                        preferredEdge:NSMinYEdge];
+}
+
+- (void) logMessageForType: (os_log_type_t) type message:(NSString*) msg {
+    if (msg != nil && [msg length] != 0) {
+        os_log_with_type(self.logger, type, "%@", msg);
+    }
+}
+
+- (os_log_t)logger {
+    os_log_t logger = os_log_create("tanin.tip", "BaseTipper");
+    return logger;
 }
 
 @end

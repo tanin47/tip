@@ -8,8 +8,35 @@ class TipAppDelegate: NSObject {
     private let statusItem: NSStatusItem
     private let logger = Logger(subsystem: "tanin.tip", category: "TipAppDelegate")
 
-    private var settingsWindow: NSWindow?
-    private var logWindow: NSWindow?
+    private lazy var settingsWindow: NSWindow = {
+        let window = NSWindow(
+            contentRect: NSRect.zero,
+            styleMask: [.titled, .closable, .fullSizeContentView],
+            backing: .buffered,
+            defer: false
+        )
+        window.title = "Settings"
+        window.isReleasedWhenClosed = false;
+        let contentView = SettingsView()
+        window.contentView = NSHostingView(rootView: contentView)
+        return window
+    }()
+
+    private lazy var logWindow: NSWindow = {
+        let window = NSWindow(
+            contentRect: NSRect.zero,
+            styleMask: [.titled, .closable, .fullSizeContentView],
+            backing: .buffered,
+            defer: false
+        )
+        window.title = "Log - Tip"
+        window.isReleasedWhenClosed = false;
+        let contentView = LogView(onHideButtonTapped: {
+            window.close()
+        })
+        window.contentView = NSHostingView(rootView: contentView)
+        return window
+    }()
 
     override init() {
         func createProviderPath() -> String {
@@ -39,32 +66,7 @@ class TipAppDelegate: NSObject {
 
     @objc
     func openLog() {
-        if logWindow == nil {
-            
-            let window = NSWindow(
-                contentRect: NSRect.zero,
-                styleMask: [.titled, .closable, .fullSizeContentView],
-                backing: .buffered,
-                defer: false
-            )
-            window.center()
-            window.isReleasedWhenClosed = false
-            window.title = "Log - Tip"
-            
-            let contentView =  LogView(onHideButtonTapped: {
-                window.close()
-            })
-
-            window.contentView = NSHostingView(rootView: contentView)
-            window.makeKeyAndOrderFront(nil)
-            logWindow = window
-        } else {
-            if logWindow?.canBecomeKey ?? false {
-                logWindow?.makeKeyAndOrderFront(nil)
-            } else {
-                logWindow?.orderFront(nil)
-            }
-        }
+        showWindow(logWindow)
     }
 
     @objc
@@ -74,36 +76,24 @@ class TipAppDelegate: NSObject {
 
     @objc
     func openSettingsItem() {
-        if settingsWindow == nil {
-            let window = NSWindow(
-                contentRect: NSRect(x: 0, y: 0, width: 300, height: 400),
-                styleMask: [.titled, .closable, .fullSizeContentView],
-                backing: .buffered,
-                defer: false
-            )
-            window.center()
-            window.isReleasedWhenClosed = false
-            window.title = "Settings"
-            window.contentView = NSHostingView(rootView: SettingsView())
-            window.makeKeyAndOrderFront(nil)
-            settingsWindow = window
-        } else {
-            if settingsWindow?.canBecomeKey ?? false {
-                settingsWindow?.makeKeyAndOrderFront(nil)
-            } else {
-                settingsWindow?.orderFront(nil)
-            }
-        }
-        if #available(macOS 14.0, *) {
-            NSApp.activate()
-        } else {
-            NSApp.activate(ignoringOtherApps: true)
-        }
+        showWindow(settingsWindow)
     }
 
     @objc
     func terminate() {
         NSApp.terminate(nil)
+    }
+
+    func showWindow(_ window: NSWindow) {
+        NSApp.setActivationPolicy(.regular)
+        NSApp.activate(ignoringOtherApps: true)
+        window.center()
+        if window.canBecomeKey {
+            window.makeKeyAndOrderFront(self)
+        } else {
+            window.orderFront(self)
+        }
+        window.setIsVisible(true)
     }
 }
 

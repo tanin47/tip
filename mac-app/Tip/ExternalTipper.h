@@ -15,7 +15,6 @@ NS_ASSUME_NONNULL_BEGIN
 @interface ExternalTipper : BaseTipper
 
 @property NSString* provider;
-@property(nonatomic) os_log_t logger;
 
 -(instancetype)initWithProvider:(NSString *)provider_;
 

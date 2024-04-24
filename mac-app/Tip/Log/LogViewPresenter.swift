@@ -8,7 +8,6 @@ class LogViewPresenter : ObservableObject {
     var logMessages: [OSLogEntryLog] = []
 
     private var cancellable: Set<AnyCancellable> = []
-
     private var timer: Timer?
 
     init() {
@@ -55,8 +54,8 @@ class LogViewPresenter : ObservableObject {
 
     func getLogEntries() throws -> [OSLogEntryLog] {
         let logStore = try OSLogStore(scope: .currentProcessIdentifier)
-        let oneHourAgo = logStore.position(date: Date().addingTimeInterval(-300))
-        let allEntries = try logStore.getEntries(at: oneHourAgo)
+        let timeAgo = logStore.position(date: Date().addingTimeInterval(-300))
+        let allEntries = try logStore.getEntries(at: timeAgo)
 
         // FB8518539: Using NSPredicate to filter the subsystem doesn't seem to work.
         return allEntries
