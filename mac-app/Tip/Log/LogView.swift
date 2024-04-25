@@ -3,6 +3,9 @@ import OSLog
 import Combine
 
 struct LogView: View {
+    @Namespace
+    private var bottomId
+
     @StateObject
     private var presenter: LogViewPresenter = LogViewPresenter()
 
@@ -20,20 +23,25 @@ struct LogView: View {
             ScrollViewReader { reader in
                 ScrollView {
                     LazyVStack {
-                        ForEach(Array(presenter.logMessages.enumerated()), id: \.element.date) { index, item in
+                        ForEach(presenter.filteredLogMessages, id: \.date.timeIntervalSince1970) { item in
                             Text("[\(formatter.string(from: item.date))] \(item.category) [\(item.level.string)] : \(item.composedMessage)")
                                 .font(.title3)
                                 .fixedSize(horizontal: false, vertical: true)
-                                .multilineTextAlignment(.leading)
+                                .frame(maxWidth: .infinity, alignment: .leading)
                                 .textSelection(.enabled)
-                                .id(index)
+                                .foregroundColor(Color.black)
                                 .padding([.all], 4)
                         }
                     }
-                    .onReceive(presenter.$logMessages) { items in
-                        reader.scrollTo(items.count - 1)
-                    }
+                    Divider()
+                        .overlay(.clear)
+                        .id(bottomId)
                 }
+                .onReceive(presenter.$filteredLogMessages) { items in
+                    reader.scrollTo(bottomId)
+                }
+                .background(.white)
+                .border(.gray)
             }
             .padding()
 
@@ -41,6 +49,16 @@ struct LogView: View {
 
             HStack {
                 Spacer()
+
+                Picker(selection: presenter.filteredLevel, label: Text("Log Type: ")) {
+                        Text("All").tag(OSLogEntryLog.Level.undefined)
+                        Text("Debug").tag(OSLogEntryLog.Level.debug)
+                        Text("Info").tag(OSLogEntryLog.Level.info)
+                        Text("Error").tag(OSLogEntryLog.Level.error)
+                }
+                .pickerStyle(.radioGroup)
+                .horizontalRadioGroupLayout()
+                .padding()
 
                 Button("Update") {
                     presenter.updateLog()

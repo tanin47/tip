@@ -21,7 +21,6 @@
 		F33EDCFD23DE287200114AFB /* error_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F33EDCFC23DE287200114AFB /* error_provider.rb */; };
 		F33EDD0223DE99C600114AFB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F33EDD0123DE99C600114AFB /* Assets.xcassets */; };
 		F37DB94123D428C0002D799E /* FontAwesome-Solid.otf in Resources */ = {isa = PBXBuildFile; fileRef = F3E5B64A23BA846A002BEDD6 /* FontAwesome-Solid.otf */; };
-		F37DB94723D548E7002D799E /* ForTest.m in Sources */ = {isa = PBXBuildFile; fileRef = F37DB94623D548E7002D799E /* ForTest.m */; };
 		F39D98B92481FF8A00BE2191 /* bundle_id_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F39D98B82481FF8A00BE2191 /* bundle_id_provider.rb */; };
 		F39D98BB2482D7E700BE2191 /* BaseTipper.m in Sources */ = {isa = PBXBuildFile; fileRef = F39D98BA2482D7E700BE2191 /* BaseTipper.m */; };
 		F39D98BE248332E500BE2191 /* execute_empty_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F39D98BD248332E500BE2191 /* execute_empty_provider.rb */; };
@@ -76,8 +75,6 @@
 		F33EDCFA23DE262600114AFB /* unexecutable_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = unexecutable_provider.rb; sourceTree = "<group>"; };
 		F33EDCFC23DE287200114AFB /* error_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = error_provider.rb; sourceTree = "<group>"; };
 		F33EDD0123DE99C600114AFB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		F37DB94523D548E7002D799E /* ForTest.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ForTest.h; sourceTree = "<group>"; };
-		F37DB94623D548E7002D799E /* ForTest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ForTest.m; sourceTree = "<group>"; };
 		F37DB94823D54CA9002D799E /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F39D98B82481FF8A00BE2191 /* bundle_id_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = bundle_id_provider.rb; sourceTree = "<group>"; };
 		F39D98BA2482D7E700BE2191 /* BaseTipper.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BaseTipper.m; sourceTree = "<group>"; };
@@ -150,8 +147,6 @@
 				F30CBFE923B963F4008D6B47 /* ExternalTipper.h */,
 				F30CBFEA23B963F4008D6B47 /* ExternalTipper.m */,
 				F30099B023B86DBD0000B9E3 /* fonts */,
-				F37DB94523D548E7002D799E /* ForTest.h */,
-				F37DB94623D548E7002D799E /* ForTest.m */,
 				F300997F23B8159D0000B9E3 /* Info.plist */,
 				FAEFB1852BD75DB3001EF7A1 /* Log */,
 				F3EC901E248416A10050F3DE /* NoticeController.h */,
@@ -362,7 +357,6 @@
 				F3A35D3023D6344000982791 /* TipNoticeView.m in Sources */,
 				F3C248222470A6D3003EA099 /* WrappedTextView.m in Sources */,
 				F30099A623B816AF0000B9E3 /* Receiver.m in Sources */,
-				F37DB94723D548E7002D799E /* ForTest.m in Sources */,
 				F3EC9020248416A10050F3DE /* NoticeController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

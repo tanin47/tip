@@ -112,6 +112,18 @@ extension TipAppDelegate: NSApplicationDelegate {
             button.isEnabled = true
         }
 
+        if ProcessInfo.processInfo.isUITesting {
+            customForTest()
+        }
+    }
+
+    func applicationDidBecomeActive(_ notification: Notification) {
+        if NSApp.orderedWindows.isEmpty {
+            statusItem.isVisible = true
+        }
+    }
+
+    private func customForTest() {
         let userDefaults = UserDefaults.standard
         let testInput = userDefaults.string(forKey: "test")
         if let testInput {
@@ -120,12 +132,15 @@ extension TipAppDelegate: NSApplicationDelegate {
             var error: NSString?
             self.tipReceiver.openTips(pboard, userData: "", error: &error)
         }
+
+        NSAppleEventManager.shared().setEventHandler(self, andSelector: #selector(handleAppleEvent(_: withReplyEvent:)), forEventClass: AEEventClass(kInternetEventClass), andEventID: AEEventID(kAEGetURL))
     }
 
-    func applicationDidBecomeActive(_ notification: Notification) {
-        if NSApp.orderedWindows.isEmpty {
-            statusItem.isVisible = true
-        }
+    @objc
+    private func handleAppleEvent(_ event: NSAppleEventDescriptor?, withReplyEvent replyEvent: NSAppleEventDescriptor?) {
+        let pboard = NSPasteboard.general
+        pboard.declareTypes([.string], owner: self)
+        pboard.setString(event?.paramDescriptor(forKeyword: AEKeyword(keyDirectObject))?.stringValue ?? "", forType: .string)
     }
 
     private func createMenuItems() {
