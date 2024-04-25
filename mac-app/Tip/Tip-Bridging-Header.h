@@ -3,5 +3,5 @@
 //
 
 #import "ExternalTipper.h"
-#import "TipTableController.h"
 #import "Receiver.h"
+#import "TipTableController.h"

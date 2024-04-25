@@ -1,6 +1,6 @@
-import SwiftUI
-import OSLog
 import Combine
+import OSLog
+import SwiftUI
 
 struct LogView: View {
     @Namespace
@@ -24,13 +24,15 @@ struct LogView: View {
                 ScrollView {
                     LazyVStack {
                         ForEach(presenter.filteredLogMessages, id: \.date.timeIntervalSince1970) { item in
-                            Text("[\(formatter.string(from: item.date))] \(item.category) [\(item.level.string)] : \(item.composedMessage)")
-                                .font(.title3)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .textSelection(.enabled)
-                                .foregroundColor(Color.black)
-                                .padding([.all], 4)
+                            Text(
+                                "[\(formatter.string(from: item.date))] \(item.category) [\(item.level.string)] : \(item.composedMessage)"
+                            )
+                            .font(.title3)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .textSelection(.enabled)
+                            .foregroundColor(Color.black)
+                            .padding([.all], 4)
                         }
                     }
                     Divider()
@@ -51,10 +53,10 @@ struct LogView: View {
                 Spacer()
 
                 Picker(selection: presenter.filteredLevel, label: Text("Log Type: ")) {
-                        Text("All").tag(OSLogEntryLog.Level.undefined)
-                        Text("Debug").tag(OSLogEntryLog.Level.debug)
-                        Text("Info").tag(OSLogEntryLog.Level.info)
-                        Text("Error").tag(OSLogEntryLog.Level.error)
+                    Text("All").tag(OSLogEntryLog.Level.undefined)
+                    Text("Debug").tag(OSLogEntryLog.Level.debug)
+                    Text("Info").tag(OSLogEntryLog.Level.info)
+                    Text("Error").tag(OSLogEntryLog.Level.error)
                 }
                 .pickerStyle(.radioGroup)
                 .horizontalRadioGroupLayout()
@@ -78,15 +80,15 @@ struct LogView: View {
     }
 }
 
-private extension OSLogEntryLog.Level {
-    var string: String {
+extension OSLogEntryLog.Level {
+    fileprivate var string: String {
         switch self {
-            case .debug: return "Debug"
-            case .error: return "Error"
-            case .info: return "Info"
-            case .notice: return "Notice"
-            default:
-                return ""
+        case .debug: return "Debug"
+        case .error: return "Error"
+        case .info: return "Info"
+        case .notice: return "Notice"
+        default:
+            return ""
         }
     }
 }

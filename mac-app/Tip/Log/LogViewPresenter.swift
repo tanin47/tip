@@ -1,9 +1,9 @@
-import Foundation
 import Combine
+import Foundation
 import OSLog
 import SwiftUI
 
-class LogViewPresenter : ObservableObject {
+class LogViewPresenter: ObservableObject {
 
     @Published
     var filteredLogMessages: [OSLogEntryLog] = []
@@ -11,14 +11,17 @@ class LogViewPresenter : ObservableObject {
 
     private var _filteredLevel: OSLogEntryLog.Level = .undefined
     var filteredLevel: Binding<OSLogEntryLog.Level> {
-        Binding(get: {
-            self._filteredLevel
-        }, set: { value in
-            if (value.rawValue != self._filteredLevel.rawValue) {
-                self.filterLog(for: value)
+        Binding(
+            get: {
+                self._filteredLevel
+            },
+            set: { value in
+                if value.rawValue != self._filteredLevel.rawValue {
+                    self.filterLog(for: value)
+                }
+                self._filteredLevel = value
             }
-            self._filteredLevel = value
-        })
+        )
     }
 
     private var cancellable: Set<AnyCancellable> = []
@@ -34,7 +37,7 @@ class LogViewPresenter : ObservableObject {
     }
 
     func filterLog(for level: OSLogEntryLog.Level) {
-        if (level == .undefined) {
+        if level == .undefined {
             filteredLogMessages = logMessages
         } else {
             filteredLogMessages = logMessages.filter { $0.level == level }
@@ -99,7 +102,8 @@ class LogViewPresenter : ObservableObject {
         let timeAgo = logStore.position(date: date)
         let allEntries = try logStore.getEntries(at: timeAgo)
         // FB8518539: Using NSPredicate to filter the subsystem doesn't seem to work.
-        return allEntries
+        return
+            allEntries
             .compactMap { $0 as? OSLogEntryLog }
             .filter { $0.subsystem == "tanin.tip" }
     }

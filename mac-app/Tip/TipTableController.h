@@ -6,23 +6,23 @@
 //  Copyright © 2019 Tanin Na Nakorn. All rights reserved.
 //
 
-#import <Cocoa/Cocoa.h>
 #import "TipItem.h"
-#import "TipTableView.h"
 #import "TipNoticeView.h"
+#import "TipTableView.h"
 #import "Tipper.h"
+#import <Cocoa/Cocoa.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface TipTableController : NSViewController<NSTableViewDataSource, NSTableViewDelegate>
+@interface TipTableController : NSViewController <NSTableViewDataSource, NSTableViewDelegate>
 
-@property TipTableView* table;
+@property TipTableView *table;
 
-@property (nonatomic) NSArray<TipItem*>* items;
+@property(nonatomic) NSArray<TipItem *> *items;
 
-- (instancetype) initWithReceiver:(id<Tipper>) tipper;
+- (instancetype)initWithReceiver:(id<Tipper>)tipper;
 
-- (void) performAction:(NSUInteger)row;
+- (void)performAction:(NSUInteger)row;
 
 - (void)updateItems:(nonnull NSArray<TipItem *> *)items;
 

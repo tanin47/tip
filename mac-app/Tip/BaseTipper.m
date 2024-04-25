@@ -6,8 +6,8 @@
 //  Copyright © 2020 Tanin Na Nakorn. All rights reserved.
 //
 
-#import <Foundation/Foundation.h>
 #import "BaseTipper.h"
+#import <Foundation/Foundation.h>
 
 @implementation BaseTipper
 
@@ -23,7 +23,7 @@
     return self;
 }
 
-- (void) popoverWillClose:(NSNotification *)notification {
+- (void)popoverWillClose:(NSNotification *)notification {
     if (_continuous == false) {
         [NSApp hide:nil];
         [self.window close];
@@ -31,60 +31,57 @@
     _continuous = false;
 }
 
-- (void) activateTip:(NSArray<NSString*>*) args {
-    NSArray<TipItem*>* items;
-    
+- (void)activateTip:(NSArray<NSString *> *)args {
+    NSArray<TipItem *> *items;
+
     @try {
         items = [self makeTip:args];
-    } @catch (NSException* error) {
+    } @catch (NSException *error) {
         dispatch_async(dispatch_get_main_queue(), ^{
-            NSString* message = [NSString stringWithFormat:@"Error: %@ %@", error, [error userInfo]];
-            [self logMessageForType:OS_LOG_TYPE_ERROR message:message];
-            [self.noticeController updateWithItems:nil andError:error];
-            [self showPopover];
+          NSString *message = [NSString stringWithFormat:@"Error: %@ %@", error, [error userInfo]];
+          [self logMessageForType:OS_LOG_TYPE_ERROR message:message];
+          [self.noticeController updateWithItems:nil andError:error];
+          [self showPopover];
         });
         return;
     }
-    
+
     dispatch_async(dispatch_get_main_queue(), ^{
-        @try {
-            [self.tipTableController updateItems:items];
-            [self.noticeController updateWithItems:items andError:nil];
-            
-            if (items.count == 0 && self.continuous == true) {
-                self.continuous = false;
-                [NSApp hide:nil];
-                return;
-            }
+      @try {
+          [self.tipTableController updateItems:items];
+          [self.noticeController updateWithItems:items andError:nil];
 
-            if (self.tipTableController.items.count > 0 && self.tipTableController.items[0].autoExecuteIfFirst) {
-                if (self.tipTableController.items[0].type == TipItemTypeUrl) {
-                    [self executeFirst];
-                    return;
-                } else {
-                    [self performSelector:@selector(executeFirst)
-                        withObject:nil
-                        afterDelay:0.5];
-                }
-            }
+          if (items.count == 0 && self.continuous == true) {
+              self.continuous = false;
+              [NSApp hide:nil];
+              return;
+          }
 
-            
-            [self showPopover];
-        } @catch (NSException* error) {
-            NSString* message = [NSString stringWithFormat:@"Error: %@ %@", error, [error userInfo]];
-            [self logMessageForType:OS_LOG_TYPE_ERROR message:message];
-            [self.noticeController updateWithItems:nil andError:error];
-            [self showPopover];
-        }
+          if (self.tipTableController.items.count > 0 && self.tipTableController.items[0].autoExecuteIfFirst) {
+              if (self.tipTableController.items[0].type == TipItemTypeUrl) {
+                  [self executeFirst];
+                  return;
+              } else {
+                  [self performSelector:@selector(executeFirst) withObject:nil afterDelay:0.5];
+              }
+          }
+
+          [self showPopover];
+      } @catch (NSException *error) {
+          NSString *message = [NSString stringWithFormat:@"Error: %@ %@", error, [error userInfo]];
+          [self logMessageForType:OS_LOG_TYPE_ERROR message:message];
+          [self.noticeController updateWithItems:nil andError:error];
+          [self showPopover];
+      }
     });
 }
 
-- (NSArray<TipItem *> *) makeTip: (NSArray<NSString*>*) args {
+- (NSArray<TipItem *> *)makeTip:(NSArray<NSString *> *)args {
     [NSException raise:@"NotImplementedException" format:@"makeTip is not implemented"];
     return nil;
 }
 
-- (void) executeFirst {
+- (void)executeFirst {
     [_tipTableController performAction:0];
 }
 
@@ -98,9 +95,9 @@
     }
 
     self.window = [[NSWindow alloc] initWithContentRect:NSMakeRect(loc.x, loc.y, 1, 1)
-                                                    styleMask:NSWindowStyleMaskBorderless
-                                                      backing:NSBackingStoreBuffered
-                                                        defer:NO];
+                                              styleMask:NSWindowStyleMaskBorderless
+                                                backing:NSBackingStoreBuffered
+                                                  defer:NO];
     [self.window setReleasedWhenClosed:false];
     [self.window setBackgroundColor:[NSColor colorWithRed:0 green:0 blue:0 alpha:0]];
     [self.window makeKeyAndOrderFront:NSApp];
@@ -118,7 +115,7 @@
                        preferredEdge:NSMinYEdge];
 }
 
-- (void) logMessageForType: (os_log_type_t) type message:(NSString*) msg {
+- (void)logMessageForType:(os_log_type_t)type message:(NSString *)msg {
     if (msg != nil && [msg length] != 0) {
         os_log_with_type(self.logger, type, "%@", msg);
     }

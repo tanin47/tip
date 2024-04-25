@@ -10,18 +10,14 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-typedef enum TipItemType : NSUInteger {
-    TipItemTypeText,
-    TipItemTypeUrl,
-    TipItemTypeExecute
-} TipItemType;
+typedef enum TipItemType : NSUInteger { TipItemTypeText, TipItemTypeUrl, TipItemTypeExecute } TipItemType;
 
 @interface TipItem : NSObject
 
 @property TipItemType type;
 @property NSString *label;
 @property NSString *value;
-@property NSArray<NSString*>* args;
+@property NSArray<NSString *> *args;
 @property BOOL autoExecuteIfFirst;
 
 @end

@@ -11,10 +11,10 @@ NS_ASSUME_NONNULL_BEGIN
 @protocol Tipper
 
 @required
-- (void) activateTip:(NSArray<NSString*>*) args;
+- (void)activateTip:(NSArray<NSString *> *)args;
 
 @required
-- (void) setContinuous:(BOOL) continuous;
+- (void)setContinuous:(BOOL)continuous;
 
 @end
 

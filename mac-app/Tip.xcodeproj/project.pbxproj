@@ -239,6 +239,7 @@
 				F300997023B8159D0000B9E3 /* Sources */,
 				F300997123B8159D0000B9E3 /* Frameworks */,
 				F300997223B8159D0000B9E3 /* Resources */,
+				FA936DF82BDA7DEB006D7329 /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -336,6 +337,26 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		FA936DF82BDA7DEB006D7329 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/bin/bash\nCPU=$(uname -p)\nif [[ \"$CPU\" == \"arm\" ]]; then\n    BREW_PATH=\"/opt/homebrew\"\nelse\n    BREW_PATH=\"/usr/local\"\nfi\n    \nBREW=\"$BREW_PATH/bin/brew\"\n\nbrew_install() {\n    echo \"\\nInstalling $1\"\n    if $BREW list $1 &>/dev/null; then\n        echo \"${1} is already installed\"\n    else\n        $BREW install $1 && echo \"$1 is installed\"\n    fi\n}\n\n# Install clang-format and format all objc files\nbrew_install clang-format\n\nFILE_LIST=\"$(find \"$SRCROOT\" | grep -E \".*(\\.cpp|\\.c|\\.h|\\.hpp|\\.hh|\\.m$)$\")\"\necho -e \"Files found to format = \\n\\\"\\\"\\\"\\n$FILE_LIST\\n\\\"\\\"\\\"\"\n\"$BREW_PATH/bin/clang-format\" --verbose -i --style=file $FILE_LIST\n\n# Install swift-format and format all swift files\nbrew_install swift-format\n\nFILE_LIST=\"$(find \"$SRCROOT\" | grep -E \".*(\\.swift)$\")\"\necho -e \"Files found to format = \\n\\\"\\\"\\\"\\n$FILE_LIST\\n\\\"\\\"\\\"\"\n\"$BREW_PATH/bin/swift-format\" --configuration \"$PROJECT_DIR/../.swiftformat\" -i $FILE_LIST\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		F300997023B8159D0000B9E3 /* Sources */ = {

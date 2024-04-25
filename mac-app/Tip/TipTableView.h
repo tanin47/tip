@@ -6,27 +6,27 @@
 //  Copyright © 2019 Tanin Na Nakorn. All rights reserved.
 //
 
-#import <Cocoa/Cocoa.h>
 #import "TipItem.h"
 #import "Tipper.h"
+#import <Cocoa/Cocoa.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface TipTableView : NSTableView<NSTableViewDataSource, NSTableViewDelegate>
+@interface TipTableView : NSTableView <NSTableViewDataSource, NSTableViewDelegate>
 
-@property (nonatomic) NSArray<TipItem*>* items;
+@property(nonatomic) NSArray<TipItem *> *items;
 
-@property NSTableColumn* iconColumn;
-@property NSTableColumn* textColumn;
+@property NSTableColumn *iconColumn;
+@property NSTableColumn *textColumn;
 @property id<Tipper> tipper;
 
 @property CGSize preferredSize;
 
-- (void) selectFirstRow;
+- (void)selectFirstRow;
 
-- (void) performAction:(NSUInteger)row;
+- (void)performAction:(NSUInteger)row;
 
-- (void) recomputePreferredSize;
+- (void)recomputePreferredSize;
 
 @end
 

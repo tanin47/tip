@@ -10,8 +10,7 @@
 
 @implementation VeritcallyAlignNSTextFieldCell
 
-- (NSRect)drawingRectForBounds:(NSRect)rect
-{
+- (NSRect)drawingRectForBounds:(NSRect)rect {
     NSRect newRect = [super drawingRectForBounds:rect];
     NSSize size = [self cellSizeForBounds:rect];
 
@@ -20,7 +19,7 @@
         newRect.size.height -= delta;
         newRect.origin.y += (delta / 2);
     }
-    
+
     return newRect;
 }
 

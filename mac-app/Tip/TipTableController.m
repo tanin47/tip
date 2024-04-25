@@ -8,37 +8,43 @@
 
 #include <stdlib.h>
 
+#import "TipNoticeView.h"
 #import "TipTableController.h"
 #import "TipTableView.h"
-#import "TipNoticeView.h"
 
 @implementation TipTableController
 
-- (instancetype) initWithReceiver:(id<Tipper>)tipper {
+- (instancetype)initWithReceiver:(id<Tipper>)tipper {
     if (self = [super init]) {
         self.view = [[NSView alloc] init];
-        
+
         _table = [[TipTableView alloc] init];
         _table.tipper = tipper;
         [self.view addSubview:_table];
-        
+
         NSDictionary *tableDict = NSDictionaryOfVariableBindings(_table);
-        [self.view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|-0-[_table]-0-|" options:0 metrics:nil views:tableDict]];
-        [self.view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-0-[_table]-0-|" options:0 metrics:nil views:tableDict]];
+        [self.view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|-0-[_table]-0-|"
+                                                                          options:0
+                                                                          metrics:nil
+                                                                            views:tableDict]];
+        [self.view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-0-[_table]-0-|"
+                                                                          options:0
+                                                                          metrics:nil
+                                                                            views:tableDict]];
     }
     return self;
 }
 
-- (void) viewDidAppear {
+- (void)viewDidAppear {
     [super viewDidAppear];
     [_table selectFirstRow];
 }
 
-- (void) performAction:(NSUInteger)row {
+- (void)performAction:(NSUInteger)row {
     [_table performAction:row];
 }
 
-- (NSArray<TipItem*>*)items {
+- (NSArray<TipItem *> *)items {
     return _table.items;
 }
 

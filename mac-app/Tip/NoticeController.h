@@ -6,18 +6,18 @@
 //  Copyright © 2020 Tanin Na Nakorn. All rights reserved.
 //
 
-#import <Cocoa/Cocoa.h>
 #import "TipNoticeView.h"
+#import <Cocoa/Cocoa.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface NoticeController : NSViewController
 
-@property TipNoticeView* noticeView;
-@property (nonatomic) NSException* error;
+@property TipNoticeView *noticeView;
+@property(nonatomic) NSException *error;
 
 - (BOOL)shouldShowNotice;
-- (void)updateWithItems:(nullable NSArray<TipItem *> *)items andError:(nullable NSException*)error;
+- (void)updateWithItems:(nullable NSArray<TipItem *> *)items andError:(nullable NSException *)error;
 
 @end
 

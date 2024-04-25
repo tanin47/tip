@@ -16,7 +16,7 @@ class TipAppDelegate: NSObject {
             defer: false
         )
         window.title = "Settings"
-        window.isReleasedWhenClosed = false;
+        window.isReleasedWhenClosed = false
         let contentView = SettingsView()
         window.contentView = NSHostingView(rootView: contentView)
         return window
@@ -30,7 +30,7 @@ class TipAppDelegate: NSObject {
             defer: false
         )
         window.title = "Log - Tip"
-        window.isReleasedWhenClosed = false;
+        window.isReleasedWhenClosed = false
         let contentView = LogView(onHideButtonTapped: {
             window.close()
         })
@@ -40,7 +40,12 @@ class TipAppDelegate: NSObject {
 
     override init() {
         func createProviderPath() -> String {
-            let scriptDirectory = try! FileManager.default.url(for: .applicationScriptsDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+            let scriptDirectory = try! FileManager.default.url(
+                for: .applicationScriptsDirectory,
+                in: .userDomainMask,
+                appropriateFor: nil,
+                create: true
+            )
             return "\(scriptDirectory.path)/provider.script"
         }
 
@@ -133,28 +138,37 @@ extension TipAppDelegate: NSApplicationDelegate {
             self.tipReceiver.openTips(pboard, userData: "", error: &error)
         }
 
-        NSAppleEventManager.shared().setEventHandler(self, andSelector: #selector(handleAppleEvent(_: withReplyEvent:)), forEventClass: AEEventClass(kInternetEventClass), andEventID: AEEventID(kAEGetURL))
+        NSAppleEventManager.shared().setEventHandler(
+            self,
+            andSelector: #selector(handleAppleEvent(_:withReplyEvent:)),
+            forEventClass: AEEventClass(kInternetEventClass),
+            andEventID: AEEventID(kAEGetURL)
+        )
     }
 
     @objc
-    private func handleAppleEvent(_ event: NSAppleEventDescriptor?, withReplyEvent replyEvent: NSAppleEventDescriptor?) {
+    private func handleAppleEvent(_ event: NSAppleEventDescriptor?, withReplyEvent replyEvent: NSAppleEventDescriptor?)
+    {
         let pboard = NSPasteboard.general
         pboard.declareTypes([.string], owner: self)
-        pboard.setString(event?.paramDescriptor(forKeyword: AEKeyword(keyDirectObject))?.stringValue ?? "", forType: .string)
+        pboard.setString(
+            event?.paramDescriptor(forKeyword: AEKeyword(keyDirectObject))?.stringValue ?? "",
+            forType: .string
+        )
     }
 
     private func createMenuItems() {
         let menu = NSMenu(title: "Tip")
         menu.delegate = self
         menu.addItem(withTitle: "How to setup Tip", action: #selector(howToSetupTip), keyEquivalent: "")
-        menu.addItem(withTitle: "Help & Documentation", action:#selector(openGithubProject), keyEquivalent:"")
+        menu.addItem(withTitle: "Help & Documentation", action: #selector(openGithubProject), keyEquivalent: "")
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(withTitle: "Hide this menu", action:#selector(hideStatusItem), keyEquivalent:"")
+        menu.addItem(withTitle: "Hide this menu", action: #selector(hideStatusItem), keyEquivalent: "")
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(withTitle: "Settings...", action:#selector(openSettingsItem), keyEquivalent:",")
+        menu.addItem(withTitle: "Settings...", action: #selector(openSettingsItem), keyEquivalent: ",")
         menu.addItem(withTitle: "Show log", action: #selector(openLog), keyEquivalent: "l")
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(withTitle:"Quit", action:#selector(terminate), keyEquivalent:"q")
+        menu.addItem(withTitle: "Quit", action: #selector(terminate), keyEquivalent: "q")
         statusItem.menu = menu
     }
 }
