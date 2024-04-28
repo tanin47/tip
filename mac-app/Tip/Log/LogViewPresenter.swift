@@ -3,11 +3,29 @@ import Foundation
 import OSLog
 import SwiftUI
 
+struct LogEntry: Identifiable {
+    let id: UUID = UUID()
+
+    let entry: OSLogEntryLog
+
+    var level: OSLogEntryLog.Level {
+        return entry.level
+    }
+
+    var message: String {
+        return entry.composedMessage
+    }
+}
+
 class LogViewPresenter: ObservableObject {
 
     @Published
-    var filteredLogMessages: [OSLogEntryLog] = []
-    private var logMessages: [OSLogEntryLog] = []
+    var filteredLogMessages: [LogEntry] = []
+    private var logMessages: [LogEntry] = [] {
+        didSet {
+            self.filterLog(for: _filteredLevel)
+        }
+    }
 
     private var _filteredLevel: OSLogEntryLog.Level = .undefined
     var filteredLevel: Binding<OSLogEntryLog.Level> {
@@ -29,7 +47,7 @@ class LogViewPresenter: ObservableObject {
     private var timeMarker = Date()
 
     init() {
-        self.timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { timer in
+        self.timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in
             self.updateLog()
         }
         self.timer?.fire()
@@ -51,30 +69,15 @@ class LogViewPresenter: ObservableObject {
 
     func updateLog() {
         loadLogEntries(for: timeMarker)
-            .receive(on: DispatchQueue.main)
+            .receive(on: RunLoop.main)
             .sink { completion in
                 // Do nothing on completion
-            } receiveValue: { newEntries in
+            } receiveValue: { [weak self] newEntries in
                 guard !newEntries.isEmpty else { return }
+                guard let self else { return }
 
-                if self.logMessages.isEmpty {
-                    self.logMessages = newEntries
-                    self.filterLog(for: self._filteredLevel)
-                    self.timeMarker = Date()
-                } else {
-                    guard let lastShownDate = self.logMessages.last?.date else { return }
-                    var updated = false
-                    for entry in newEntries {
-                        if lastShownDate < entry.date {
-                            self.logMessages.append(entry)
-                            self.timeMarker = Date()
-                            updated = true
-                        }
-                    }
-
-                    if updated {
-                        self.filterLog(for: self._filteredLevel)
-                    }
+                if !newEntries.isEmpty && newEntries.count != logMessages.count {
+                    logMessages = newEntries.map { LogEntry(entry: $0) }
                 }
             }
             .store(in: &cancellable)
@@ -101,10 +104,9 @@ class LogViewPresenter: ObservableObject {
         let logStore = try OSLogStore(scope: .currentProcessIdentifier)
         let timeAgo = logStore.position(date: date)
         let allEntries = try logStore.getEntries(at: timeAgo)
-        // FB8518539: Using NSPredicate to filter the subsystem doesn't seem to work.
         return
             allEntries
             .compactMap { $0 as? OSLogEntryLog }
-            .filter { $0.subsystem == "tanin.tip" }
+            .filter { $0.subsystem == Bundle.main.bundleIdentifier! }
     }
 }

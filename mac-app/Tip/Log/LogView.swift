@@ -23,20 +23,21 @@ struct LogView: View {
             ScrollViewReader { reader in
                 ScrollView {
                     LazyVStack {
-                        ForEach(presenter.filteredLogMessages, id: \.date.timeIntervalSince1970) { item in
+                        ForEach(presenter.filteredLogMessages) { item in
+                            let log = item.entry
                             Text(
-                                "[\(formatter.string(from: item.date))] \(item.category) [\(item.level.string)] : \(item.composedMessage)"
+                                "[\(formatter.string(from: log.date))] \(log.category) [\(log.level.string)] : \(log.composedMessage)"
                             )
                             .font(.title3)
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .textSelection(.enabled)
-                            .foregroundColor(Color.black)
+                            .foregroundColor(.black)
                             .padding([.all], 4)
                         }
                     }
                     Divider()
-                        .overlay(.clear)
+                        .foregroundColor(.clear)
                         .id(bottomId)
                 }
                 .onReceive(presenter.$filteredLogMessages) { items in
