@@ -10,7 +10,11 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-typedef enum TipItemType : NSUInteger { TipItemTypeText, TipItemTypeUrl, TipItemTypeExecute } TipItemType;
+typedef NS_ENUM(NSUInteger, TipItemType) {
+    TipItemTypeText,
+    TipItemTypeUrl,
+    TipItemTypeExecute
+} NS_SWIFT_NAME(TipItemType);
 
 @interface TipItem : NSObject
 

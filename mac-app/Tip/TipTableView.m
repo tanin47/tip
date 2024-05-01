@@ -7,6 +7,7 @@
 //
 
 #import "TipTableView.h"
+#import "Tip-Swift.h"
 #import "TipItemTextField.h"
 #import "VeritcallyAlignNSTextFieldCell.h"
 #import <QuartzCore/QuartzCore.h>

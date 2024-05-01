@@ -15,13 +15,15 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+@class TipTableViewController;
+
 @interface BaseTipper : NSObject <Tipper>
 
-@property(nonatomic) TipTableController *tipTableController;
 @property(nonatomic) NoticeController *noticeController;
 @property(nonatomic, strong, nullable) NSWindow *window;
 @property(nonatomic, strong, nullable) NSPopover *popover;
-@property(nonatomic, strong, nonnull) os_log_t logger;
+@property(nonatomic, strong) os_log_t logger;
+@property(nonatomic) TipTableViewController *contentViewController;
 
 @property BOOL continuous;
 

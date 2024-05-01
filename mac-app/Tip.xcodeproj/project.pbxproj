@@ -32,7 +32,12 @@
 		F3EA2538246A528000B21837 /* auto_execute_url_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F3EA2537246A528000B21837 /* auto_execute_url_provider.rb */; };
 		F3EC9020248416A10050F3DE /* NoticeController.m in Sources */ = {isa = PBXBuildFile; fileRef = F3EC901F248416A10050F3DE /* NoticeController.m */; };
 		FA0E180D23E6AD86006B4DD6 /* TipUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */; };
+		FA8877DD2BDE759D004AAF38 /* UIColor+ColorScheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */; };
+		FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */; };
 		FA936DEF2BCB9518006D7329 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DEE2BCB9518006D7329 /* SettingsView.swift */; };
+		FA936DFA2BDBE0E3006D7329 /* TipRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DF92BDBE0E3006D7329 /* TipRow.swift */; };
+		FA936DFD2BDCC25B006D7329 /* TipTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DFC2BDCC25B006D7329 /* TipTableView.swift */; };
+		FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DFE2BDCC268006D7329 /* TipTablePresenter.swift */; };
 		FAEFB1802BD54F55001EF7A1 /* TipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB17F2BD54F55001EF7A1 /* TipApp.swift */; };
 		FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB1822BD5684C001EF7A1 /* TipAppDelegate.swift */; };
 		FAEFB1872BD75DC9001EF7A1 /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB1862BD75DC9001EF7A1 /* LogView.swift */; };
@@ -92,8 +97,13 @@
 		F3EC901F248416A10050F3DE /* NoticeController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NoticeController.m; sourceTree = "<group>"; };
 		FA0E180723E6A7D3006B4DD6 /* TipUITests-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "TipUITests-Bridging-Header.h"; sourceTree = "<group>"; };
 		FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipUITests.swift; sourceTree = "<group>"; };
+		FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+ColorScheme.swift"; sourceTree = "<group>"; };
+		FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTableViewController.swift; sourceTree = "<group>"; };
 		FA936DED2BCB9518006D7329 /* Tip-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Tip-Bridging-Header.h"; sourceTree = "<group>"; };
 		FA936DEE2BCB9518006D7329 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		FA936DF92BDBE0E3006D7329 /* TipRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipRow.swift; sourceTree = "<group>"; };
+		FA936DFC2BDCC25B006D7329 /* TipTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTableView.swift; sourceTree = "<group>"; };
+		FA936DFE2BDCC268006D7329 /* TipTablePresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTablePresenter.swift; sourceTree = "<group>"; };
 		FAEFB17F2BD54F55001EF7A1 /* TipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipApp.swift; sourceTree = "<group>"; };
 		FAEFB1822BD5684C001EF7A1 /* TipAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipAppDelegate.swift; sourceTree = "<group>"; };
 		FAEFB1862BD75DC9001EF7A1 /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
@@ -171,6 +181,8 @@
 				F30CBFFC23B9E71E008D6B47 /* VeritcallyAlignNSTextFieldCell.m */,
 				F3C248202470A6D3003EA099 /* WrappedTextView.h */,
 				F3C248212470A6D3003EA099 /* WrappedTextView.m */,
+				FA936DFB2BDBE0E8006D7329 /* Tip */,
+				FA8877DE2BDE785B004AAF38 /* Extension */,
 			);
 			path = Tip;
 			sourceTree = "<group>";
@@ -201,6 +213,25 @@
 				F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */,
 			);
 			path = fonts;
+			sourceTree = "<group>";
+		};
+		FA8877DE2BDE785B004AAF38 /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+		FA936DFB2BDBE0E8006D7329 /* Tip */ = {
+			isa = PBXGroup;
+			children = (
+				FA936DF92BDBE0E3006D7329 /* TipRow.swift */,
+				FA936DFC2BDCC25B006D7329 /* TipTableView.swift */,
+				FA936DFE2BDCC268006D7329 /* TipTablePresenter.swift */,
+				FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */,
+			);
+			path = Tip;
 			sourceTree = "<group>";
 		};
 		FAEFB1812BD54F5C001EF7A1 /* App */ = {
@@ -363,6 +394,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FA8877DD2BDE759D004AAF38 /* UIColor+ColorScheme.swift in Sources */,
 				FAEFB1892BD7A3A7001EF7A1 /* LogViewPresenter.swift in Sources */,
 				F30099B823B872E50000B9E3 /* TipItem.m in Sources */,
 				F30CBFFD23B9E71E008D6B47 /* VeritcallyAlignNSTextFieldCell.m in Sources */,
@@ -375,10 +407,14 @@
 				F39D98BB2482D7E700BE2191 /* BaseTipper.m in Sources */,
 				F30CBFF123B9A154008D6B47 /* TipTableView.m in Sources */,
 				FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */,
+				FA936DFA2BDBE0E3006D7329 /* TipRow.swift in Sources */,
+				FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */,
 				F3A35D3023D6344000982791 /* TipNoticeView.m in Sources */,
+				FA936DFD2BDCC25B006D7329 /* TipTableView.swift in Sources */,
 				F3C248222470A6D3003EA099 /* WrappedTextView.m in Sources */,
 				F30099A623B816AF0000B9E3 /* Receiver.m in Sources */,
 				F3EC9020248416A10050F3DE /* NoticeController.m in Sources */,
+				FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

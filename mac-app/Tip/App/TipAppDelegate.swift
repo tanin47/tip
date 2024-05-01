@@ -52,7 +52,7 @@ class TipAppDelegate: NSObject {
         let path = UserDefaults.standard.string(forKey: "provider") ?? createProviderPath()
 
         self.tipper = ExternalTipper(provider: path)
-        self.tipper.tipTableController = TipTableController(receiver: self.tipper)
+        self.tipper.contentViewController = TipTableViewController(tipper: self.tipper)
         self.tipReceiver = Receiver(tipper: self.tipper)
 
         // Setup menu

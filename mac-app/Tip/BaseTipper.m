@@ -7,6 +7,7 @@
 //
 
 #import "BaseTipper.h"
+#import "Tip-Swift.h"
 #import <Foundation/Foundation.h>
 
 @implementation BaseTipper
@@ -48,8 +49,9 @@
 
     dispatch_async(dispatch_get_main_queue(), ^{
       @try {
-          [self.tipTableController updateItems:items];
+          //          [self.tipTableController updateItems:items];
           [self.noticeController updateWithItems:items andError:nil];
+          [self.contentViewController updateWith:items];
 
           if (items.count == 0 && self.continuous == true) {
               self.continuous = false;
@@ -57,14 +59,15 @@
               return;
           }
 
-          if (self.tipTableController.items.count > 0 && self.tipTableController.items[0].autoExecuteIfFirst) {
-              if (self.tipTableController.items[0].type == TipItemTypeUrl) {
-                  [self executeFirst];
-                  return;
-              } else {
-                  [self performSelector:@selector(executeFirst) withObject:nil afterDelay:0.5];
-              }
-          }
+          //          if (self.tipTableController.items.count > 0 &&
+          //          self.tipTableController.items[0].autoExecuteIfFirst) {
+          //              if (self.tipTableController.items[0].type == TipItemTypeUrl) {
+          //                  [self executeFirst];
+          //                  return;
+          //              } else {
+          //                  [self performSelector:@selector(executeFirst) withObject:nil afterDelay:0.5];
+          //              }
+          //          }
 
           [self showPopover];
       } @catch (NSException *error) {
@@ -82,7 +85,7 @@
 }
 
 - (void)executeFirst {
-    [_tipTableController performAction:0];
+    //    [_tipTableController performAction:0];
 }
 
 - (void)showPopover {
@@ -108,7 +111,8 @@
     if (self.noticeController.shouldShowNotice) {
         self.popover.contentViewController = self.noticeController;
     } else {
-        self.popover.contentViewController = self.tipTableController;
+        //        self.popover.contentViewController = self.tipTableController;
+        self.popover.contentViewController = self.contentViewController;
     }
     [self.popover showRelativeToRect:self.window.contentView.bounds
                               ofView:self.window.contentView

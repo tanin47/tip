@@ -6,7 +6,7 @@ struct LogView: View {
     @Namespace
     private var bottomId
 
-    @StateObject
+    @ObservedObject
     private var presenter: LogViewPresenter = LogViewPresenter()
 
     private let onHideButtonTapped: (() -> Void)
