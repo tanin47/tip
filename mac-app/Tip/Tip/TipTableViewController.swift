@@ -9,27 +9,7 @@ class TipTableViewController: NSViewController {
     @objc
     init(tipper: Tipper) {
         presenter = TipTableViewPresenter(
-            onCommittedListener: { idx, tipItem in
-                switch tipItem.type {
-                case .url:
-                    guard let url = URL(string: tipItem.value) else { return false }
-                    NSWorkspace.shared.open(url)
-                    return true
-                case .text:
-                    let pb = NSPasteboard.general
-                    pb.clearContents()
-                    pb.setString(tipItem.value, forType: .string)
-                    return true
-                case .execute:
-                    DispatchQueue.global().async {
-                        tipper.activateTip(tipItem.args)
-                    }
-                    return true
-                @unknown default:
-                    fatalError("Item Type \(tipItem.type) is not supported")
-                }
-                return false
-            },
+            services: [URLTipService(), TextTipService(), ExecuteTipService(tipper: tipper)],
             onDismissListener: {
                 NSApp.hide(nil)
             }

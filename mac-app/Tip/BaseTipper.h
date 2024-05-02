@@ -8,7 +8,6 @@
 
 #import "NoticeController.h"
 #import "TipItem.h"
-#import "TipTableController.h"
 #import "Tipper.h"
 #import <Foundation/Foundation.h>
 #import <OSLog/OSLog.h>
@@ -19,11 +18,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface BaseTipper : NSObject <Tipper>
 
-@property(nonatomic) NoticeController *noticeController;
 @property(nonatomic, strong, nullable) NSWindow *window;
 @property(nonatomic, strong, nullable) NSPopover *popover;
 @property(nonatomic, strong) os_log_t logger;
 @property(nonatomic) TipTableViewController *contentViewController;
+@property(nonatomic) NoticeController *noticeController;
 
 @property BOOL continuous;
 

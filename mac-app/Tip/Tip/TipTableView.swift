@@ -16,16 +16,14 @@ struct TipTableView: View {
                     TipRow(
                         focus: idx == presenter.selectedIndex,
                         actionState: (idx == presenter.selectedIndex) ? presenter.actionState : .idle,
-                        tip: tip
+                        tip: tip,
+                        onTapListener: {
+                            presenter.selectedIndex = idx
+                            presenter.committedIndex = idx
+                        }
                     )
                     .padding([.horizontal], 4)
                     .background(presenter.selectedIndex == idx ? Color.blue : Color.clear)
-                    .onTapGesture(count: 2) {
-                        presenter.committedIndex = idx
-                    }
-                    .onTapGesture {
-                        presenter.selectedIndex = idx
-                    }
                 }
             }
         }

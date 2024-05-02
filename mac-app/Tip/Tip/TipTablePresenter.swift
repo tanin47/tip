@@ -1,4 +1,5 @@
 import Carbon.HIToolbox
+import Combine
 import Foundation
 import SwiftUI
 
@@ -11,9 +12,9 @@ enum ActionState {
 class TipTableViewPresenter: ObservableObject {
 
     private enum Constants {
-        static let horizontalMarginAroundIcon: CGFloat = 4
+        static let horizontalMarginAroundIcon: CGFloat = 6
         static let iconSize: CGFloat = 16
-        static let verticalMarginBetweenRows: CGFloat = 1
+        static let verticalMarginBetweenRows: CGFloat = 2
     }
 
     @Published
@@ -21,6 +22,7 @@ class TipTableViewPresenter: ObservableObject {
         didSet {
             actionState = .idle
             calculateSizeThatFits()
+            updateHandlers()
             selectedIndex = 0
             committedIndex = -1
         }
@@ -39,18 +41,19 @@ class TipTableViewPresenter: ObservableObject {
             }
         }
     }
-
-    private var onCommittedListener: (Int, TipItem) -> Bool
+    private var handlers: [TipItem: any TipService] = [:]
+    private let services: [any TipService]
     private var onDismissListener: () -> Void
     private var eventMonitoring: Any?
+    private var cancellable: Set<AnyCancellable> = []
 
     init(
         tips: [TipItem] = [],
-        onCommittedListener: @escaping ((Int, TipItem) -> Bool),
+        services: [TipService],
         onDismissListener: @escaping () -> Void
     ) {
         self.tips = tips
-        self.onCommittedListener = onCommittedListener
+        self.services = services
         self.onDismissListener = onDismissListener
         self.eventMonitoring = NSEvent.addLocalMonitorForEvents(matching: .keyDown) {
             if self.keyDown(with: $0) {
@@ -59,10 +62,27 @@ class TipTableViewPresenter: ObservableObject {
                 return $0
             }
         }
+        updateHandlers()
     }
 
     func update(with tipItems: [TipItem]) {
         tips = tipItems
+    }
+
+    private func updateHandlers() {
+        handlers = tips.reduce(
+            into: [:],
+            { partialResult, item in
+                partialResult[item] = services.first(where: { service in
+                    service.shouldHandle(item)
+                })
+            }
+        )
+
+        // auto execute if it is command from the data
+        if !tips.isEmpty && tips.first?.autoExecuteIfFirst ?? false {
+            dispatchCommitAction(with: 0)
+        }
     }
 
     private func calculateSizeThatFits() {
@@ -115,28 +135,25 @@ class TipTableViewPresenter: ObservableObject {
 
     private func dispatchCommitAction(with index: Int) {
         let tip = tips[index]
+        let service = handlers[tip] ?? EmptyTipService()
 
-        switch tip.type {
-        case .url:
-            onDismissListener()
-            _ = onCommittedListener(index, tip)
-        case .text:
-            actionState = .loading
-            let handled = onCommittedListener(index, tip)
-            if handled {
-                self.actionState = .done(imageSystemName: "checkmark.rectangle.portrait")
-            }
-            // Dismissed after handled
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
-                self.onDismissListener()
-            }
-        case .execute:
-            actionState = .loading
-            _ = onCommittedListener(index, tip)
-            actionState = .done(imageSystemName: "checkmark.circle.fill")
-        @unknown default:
-            fatalError("Cannot handle this tip type : \(tip.type)")
-        }
+        actionState = .loading
+        let publisher = service.handle(for: tip)
+        publisher.receive(on: DispatchQueue.main)
+            .sink(
+                receiveCompletion: { completion in },
+                receiveValue: { value in
+                    if let icon = value.iconName {
+                        self.actionState = .done(imageSystemName: icon)
+                    }
+                    if value.handled {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                            self.onDismissListener()
+                        }
+                    }
+                }
+            )
+            .store(in: &cancellable)
     }
 
     deinit {

@@ -176,25 +176,14 @@ final class TipUITests: XCTestCase {
     }
 
     private func click(rowIndex: Int) {
-        let button = app.popovers.element.tableRows.element(boundBy: rowIndex).cells.element(boundBy: 0).firstMatch
-        XCTAssertEqual(
-            XCTWaiter.wait(
-                for: [XCTKVOExpectation(keyPath: "isHittable", object: button, expectedValue: true)],
-                timeout: 3
-            ),
-            .completed
-        )
-        button.click()
+        let button = app.popovers.buttons.element(boundBy: rowIndex)
+        XCTAssertTrue(button.waitForExistence(timeout: 3))
+        button.tap()
     }
 
     private func getLabel(rowIndex: Int) -> String {
-        let text = app.popovers.element.tableRows.element(boundBy: rowIndex).cells.element(boundBy: 1).staticTexts
-            .element(boundBy: 0)
-        XCTAssertEqual(
-            XCTWaiter.wait(for: [XCTKVOExpectation(keyPath: "exists", object: text, expectedValue: true)], timeout: 3),
-            .completed
-        )
-        return text.value as! String
+        let text = app.popovers.buttons.element(boundBy: rowIndex)
+        XCTAssertTrue(text.waitForExistence(timeout: 3))
+        return text.label
     }
-
 }
