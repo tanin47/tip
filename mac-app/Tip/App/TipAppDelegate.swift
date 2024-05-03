@@ -5,7 +5,9 @@ class TipAppDelegate: NSObject {
 
     private let tipper: ExternalTipper
     private let tipReceiver: Receiver
-    private let statusItem: NSStatusItem
+    private lazy var statusItem: NSStatusItem = {
+        return NSStatusBar.system.statusItem(withLength: CGFloat(NSStatusItem.variableLength))
+    }()
     private let logger = Logger(subsystem: "tanin.tip", category: "TipAppDelegate")
 
     private lazy var settingsWindow: NSWindow = {
@@ -54,9 +56,6 @@ class TipAppDelegate: NSObject {
         self.tipper = ExternalTipper(provider: path)
         self.tipper.contentViewController = TipTableViewController(tipper: self.tipper)
         self.tipReceiver = Receiver(tipper: self.tipper)
-
-        // Setup menu
-        self.statusItem = NSStatusBar.system.statusItem(withLength: CGFloat(NSStatusItem.variableLength))
     }
 
     @objc
