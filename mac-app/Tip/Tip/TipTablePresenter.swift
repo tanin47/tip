@@ -18,7 +18,7 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     @Published
-    var tips: [TipItem] = [] {
+    var tips: [TipItem]? = nil {
         didSet {
             actionState = .idle
             calculateSizeThatFits()
@@ -28,9 +28,11 @@ class TipTableViewPresenter: ObservableObject {
         }
     }
     @Published
+    var isLoading: Bool = false
+    @Published
     var selectedIndex = 0
     @Published
-    var sizeThatFits: CGSize = .zero
+    var sizeThatFits: CGSize = CGSize(width: 200, height: 100)
     @Published
     var actionState: ActionState = .idle
 
@@ -48,7 +50,7 @@ class TipTableViewPresenter: ObservableObject {
     private var cancellable: Set<AnyCancellable> = []
 
     init(
-        tips: [TipItem] = [],
+        tips: [TipItem]? = nil,
         services: [TipService],
         onDismissListener: @escaping () -> Void
     ) {
@@ -63,13 +65,24 @@ class TipTableViewPresenter: ObservableObject {
             }
         }
         updateHandlers()
+        
+        if tips == nil {
+            self.isLoading = true
+        }
+    }
+    
+    func startLoading() {
+        isLoading = true
     }
 
     func update(with tipItems: [TipItem]) {
-        tips = tipItems
+        self.isLoading = false
+        self.tips = tipItems
     }
 
     private func updateHandlers() {
+        guard let tips else { return }
+
         handlers = tips.reduce(
             into: [:],
             { partialResult, item in
@@ -86,6 +99,8 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     private func calculateSizeThatFits() {
+        guard let tips else { return }
+
         let heightThatFits = tips.reduce(0) { accum, item in
             let height =
                 (item.label as NSString).size(withAttributes: [.font: NSFont.systemFont(ofSize: 18)]).height
@@ -105,6 +120,8 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     private func keyDown(with keyEvent: NSEvent) -> Bool {
+        guard let tips else { return false }
+
         var handled = false
         switch Int(keyEvent.keyCode) {
         case kVK_Return, kVK_ANSI_KeypadEnter:
@@ -134,6 +151,8 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     private func dispatchCommitAction(with index: Int) {
+        guard let tips else { return }
+
         let tip = tips[index]
         let service = handlers[tip] ?? EmptyTipService()
 
