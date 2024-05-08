@@ -12,8 +12,6 @@
 		F30099B523B8707B0000B9E3 /* RobotoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */; };
 		F30099B823B872E50000B9E3 /* TipItem.m in Sources */ = {isa = PBXBuildFile; fileRef = F30099B723B872E50000B9E3 /* TipItem.m */; };
 		F30CBFEB23B963F4008D6B47 /* ExternalTipper.m in Sources */ = {isa = PBXBuildFile; fileRef = F30CBFEA23B963F4008D6B47 /* ExternalTipper.m */; };
-		F30CBFF423B9B91F008D6B47 /* TipItemTextField.m in Sources */ = {isa = PBXBuildFile; fileRef = F30CBFF323B9B91F008D6B47 /* TipItemTextField.m */; };
-		F30CBFFD23B9E71E008D6B47 /* VeritcallyAlignNSTextFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = F30CBFFC23B9E71E008D6B47 /* VeritcallyAlignNSTextFieldCell.m */; };
 		F318018423D417F7000E17A5 /* good_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F318018223D415A4000E17A5 /* good_provider.rb */; };
 		F33EDCFB23DE262600114AFB /* unexecutable_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F33EDCFA23DE262600114AFB /* unexecutable_provider.rb */; };
 		F33EDCFD23DE287200114AFB /* error_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F33EDCFC23DE287200114AFB /* error_provider.rb */; };
@@ -23,12 +21,10 @@
 		F39D98BB2482D7E700BE2191 /* BaseTipper.m in Sources */ = {isa = PBXBuildFile; fileRef = F39D98BA2482D7E700BE2191 /* BaseTipper.m */; };
 		F39D98BE248332E500BE2191 /* execute_empty_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F39D98BD248332E500BE2191 /* execute_empty_provider.rb */; };
 		F3A35D2D23D6301200982791 /* malformed_json_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F3A35D2C23D6301200982791 /* malformed_json_provider.rb */; };
-		F3A35D3023D6344000982791 /* TipNoticeView.m in Sources */ = {isa = PBXBuildFile; fileRef = F3A35D2F23D6344000982791 /* TipNoticeView.m */; };
 		F3A35D3223D636ED00982791 /* empty_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F3A35D3123D636EC00982791 /* empty_provider.rb */; };
-		F3C248222470A6D3003EA099 /* WrappedTextView.m in Sources */ = {isa = PBXBuildFile; fileRef = F3C248212470A6D3003EA099 /* WrappedTextView.m */; };
 		F3E5B64B23BA846A002BEDD6 /* FontAwesome-Solid.otf in Resources */ = {isa = PBXBuildFile; fileRef = F3E5B64A23BA846A002BEDD6 /* FontAwesome-Solid.otf */; };
 		F3EA2538246A528000B21837 /* auto_execute_url_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F3EA2537246A528000B21837 /* auto_execute_url_provider.rb */; };
-		F3EC9020248416A10050F3DE /* NoticeController.m in Sources */ = {isa = PBXBuildFile; fileRef = F3EC901F248416A10050F3DE /* NoticeController.m */; };
+		FA09B63D2BEB51A800291988 /* Text+CustomFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA09B63C2BEB51A800291988 /* Text+CustomFont.swift */; };
 		FA0E180D23E6AD86006B4DD6 /* TipUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */; };
 		FA8877DD2BDE759D004AAF38 /* UIColor+ColorScheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */; };
 		FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */; };
@@ -67,10 +63,6 @@
 		F30CBFD723B92F84008D6B47 /* BaseTipper.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BaseTipper.h; sourceTree = "<group>"; };
 		F30CBFE923B963F4008D6B47 /* ExternalTipper.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ExternalTipper.h; sourceTree = "<group>"; };
 		F30CBFEA23B963F4008D6B47 /* ExternalTipper.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ExternalTipper.m; sourceTree = "<group>"; };
-		F30CBFF223B9B91F008D6B47 /* TipItemTextField.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TipItemTextField.h; sourceTree = "<group>"; };
-		F30CBFF323B9B91F008D6B47 /* TipItemTextField.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TipItemTextField.m; sourceTree = "<group>"; };
-		F30CBFFB23B9E71E008D6B47 /* VeritcallyAlignNSTextFieldCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VeritcallyAlignNSTextFieldCell.h; sourceTree = "<group>"; };
-		F30CBFFC23B9E71E008D6B47 /* VeritcallyAlignNSTextFieldCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VeritcallyAlignNSTextFieldCell.m; sourceTree = "<group>"; };
 		F318018223D415A4000E17A5 /* good_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = good_provider.rb; sourceTree = "<group>"; };
 		F33EDCFA23DE262600114AFB /* unexecutable_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = unexecutable_provider.rb; sourceTree = "<group>"; };
 		F33EDCFC23DE287200114AFB /* error_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = error_provider.rb; sourceTree = "<group>"; };
@@ -81,15 +73,10 @@
 		F39D98BC2482DAC800BE2191 /* Tipper.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Tipper.h; sourceTree = "<group>"; };
 		F39D98BD248332E500BE2191 /* execute_empty_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = execute_empty_provider.rb; sourceTree = "<group>"; };
 		F3A35D2C23D6301200982791 /* malformed_json_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = malformed_json_provider.rb; sourceTree = "<group>"; };
-		F3A35D2E23D6344000982791 /* TipNoticeView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TipNoticeView.h; sourceTree = "<group>"; };
-		F3A35D2F23D6344000982791 /* TipNoticeView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TipNoticeView.m; sourceTree = "<group>"; };
 		F3A35D3123D636EC00982791 /* empty_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = empty_provider.rb; sourceTree = "<group>"; };
-		F3C248202470A6D3003EA099 /* WrappedTextView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WrappedTextView.h; sourceTree = "<group>"; };
-		F3C248212470A6D3003EA099 /* WrappedTextView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WrappedTextView.m; sourceTree = "<group>"; };
 		F3E5B64A23BA846A002BEDD6 /* FontAwesome-Solid.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "FontAwesome-Solid.otf"; sourceTree = "<group>"; };
 		F3EA2537246A528000B21837 /* auto_execute_url_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = auto_execute_url_provider.rb; sourceTree = "<group>"; };
-		F3EC901E248416A10050F3DE /* NoticeController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NoticeController.h; sourceTree = "<group>"; };
-		F3EC901F248416A10050F3DE /* NoticeController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NoticeController.m; sourceTree = "<group>"; };
+		FA09B63C2BEB51A800291988 /* Text+CustomFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Text+CustomFont.swift"; sourceTree = "<group>"; };
 		FA0E180723E6A7D3006B4DD6 /* TipUITests-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "TipUITests-Bridging-Header.h"; sourceTree = "<group>"; };
 		FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipUITests.swift; sourceTree = "<group>"; };
 		FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+ColorScheme.swift"; sourceTree = "<group>"; };
@@ -155,8 +142,6 @@
 				F30099B023B86DBD0000B9E3 /* fonts */,
 				F300997F23B8159D0000B9E3 /* Info.plist */,
 				FAEFB1852BD75DB3001EF7A1 /* Log */,
-				F3EC901E248416A10050F3DE /* NoticeController.h */,
-				F3EC901F248416A10050F3DE /* NoticeController.m */,
 				F30099A423B816AF0000B9E3 /* Receiver.h */,
 				F30099A523B816AF0000B9E3 /* Receiver.m */,
 				FAEFB1842BD75DA8001EF7A1 /* Settings */,
@@ -164,15 +149,7 @@
 				F300998223B8159D0000B9E3 /* tip.entitlements */,
 				F30099B623B872E50000B9E3 /* TipItem.h */,
 				F30099B723B872E50000B9E3 /* TipItem.m */,
-				F30CBFF223B9B91F008D6B47 /* TipItemTextField.h */,
-				F30CBFF323B9B91F008D6B47 /* TipItemTextField.m */,
-				F3A35D2E23D6344000982791 /* TipNoticeView.h */,
-				F3A35D2F23D6344000982791 /* TipNoticeView.m */,
 				F39D98BC2482DAC800BE2191 /* Tipper.h */,
-				F30CBFFB23B9E71E008D6B47 /* VeritcallyAlignNSTextFieldCell.h */,
-				F30CBFFC23B9E71E008D6B47 /* VeritcallyAlignNSTextFieldCell.m */,
-				F3C248202470A6D3003EA099 /* WrappedTextView.h */,
-				F3C248212470A6D3003EA099 /* WrappedTextView.m */,
 				FA936DFB2BDBE0E8006D7329 /* Tip */,
 				FA8877DE2BDE785B004AAF38 /* Extension */,
 			);
@@ -211,6 +188,7 @@
 			isa = PBXGroup;
 			children = (
 				FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */,
+				FA09B63C2BEB51A800291988 /* Text+CustomFont.swift */,
 			);
 			path = Extension;
 			sourceTree = "<group>";
@@ -390,22 +368,18 @@
 				FA8877DD2BDE759D004AAF38 /* UIColor+ColorScheme.swift in Sources */,
 				FAEFB1892BD7A3A7001EF7A1 /* LogViewPresenter.swift in Sources */,
 				F30099B823B872E50000B9E3 /* TipItem.m in Sources */,
-				F30CBFFD23B9E71E008D6B47 /* VeritcallyAlignNSTextFieldCell.m in Sources */,
+				FA09B63D2BEB51A800291988 /* Text+CustomFont.swift in Sources */,
 				FAEFB1802BD54F55001EF7A1 /* TipApp.swift in Sources */,
 				F30CBFEB23B963F4008D6B47 /* ExternalTipper.m in Sources */,
-				F30CBFF423B9B91F008D6B47 /* TipItemTextField.m in Sources */,
 				FAEFB1872BD75DC9001EF7A1 /* LogView.swift in Sources */,
 				FA936DEF2BCB9518006D7329 /* SettingsView.swift in Sources */,
 				F39D98BB2482D7E700BE2191 /* BaseTipper.m in Sources */,
 				FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */,
 				FA936DFA2BDBE0E3006D7329 /* TipRow.swift in Sources */,
 				FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */,
-				F3A35D3023D6344000982791 /* TipNoticeView.m in Sources */,
 				FA936DFD2BDCC25B006D7329 /* TipTableView.swift in Sources */,
 				FA8877E82BE35391004AAF38 /* TipService.swift in Sources */,
-				F3C248222470A6D3003EA099 /* WrappedTextView.m in Sources */,
 				F30099A623B816AF0000B9E3 /* Receiver.m in Sources */,
-				F3EC9020248416A10050F3DE /* NoticeController.m in Sources */,
 				FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

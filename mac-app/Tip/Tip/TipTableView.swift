@@ -29,6 +29,7 @@ struct TipTableView: View {
                         }
                     }
                 }
+                .padding([.top], 8)
             }
 
             if presenter.isLoading {

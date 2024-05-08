@@ -29,7 +29,7 @@ class EmptyTipService: TipService {
 
 class URLTipService: TipService {
     func shouldHandle(_ tip: TipItem) -> Bool {
-        return tip.type == .url
+        return tip.type == .url || (tip.type == .info && tip.infoAction == .openConsole)
     }
 
     func handle(for tip: TipItem) -> AnyPublisher<TipResult, Error> {

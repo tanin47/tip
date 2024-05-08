@@ -6,9 +6,9 @@
 //  Copyright © 2019 Tanin Na Nakorn. All rights reserved.
 //
 
-#import "NoticeController.h"
 #import "TipItem.h"
 #import "Tipper.h"
+#import <AppKit/AppKit.h>
 #import <Foundation/Foundation.h>
 #import <OSLog/OSLog.h>
 
@@ -22,8 +22,6 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nonatomic, strong, nullable) NSPopover *popover;
 @property(nonatomic, strong) os_log_t logger;
 @property(nonatomic) TipTableViewController *contentViewController;
-@property(nonatomic) NoticeController *noticeController;
-
 @property BOOL continuous;
 
 - (NSArray<TipItem *> *)makeTip:(NSArray<NSString *> *)args;

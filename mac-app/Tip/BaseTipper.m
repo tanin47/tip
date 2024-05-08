@@ -19,7 +19,6 @@
                                                  selector:@selector(popoverWillClose:)
                                                      name:NSPopoverWillCloseNotification
                                                    object:nil];
-        self.noticeController = [[NoticeController alloc] init];
     }
     return self;
 }
@@ -41,7 +40,8 @@
         dispatch_async(dispatch_get_main_queue(), ^{
           NSString *message = [NSString stringWithFormat:@"Error: %@ %@", error, [error userInfo]];
           [self logMessageForType:OS_LOG_TYPE_ERROR message:message];
-          [self.noticeController updateWithItems:nil andError:error];
+          NSError *nsError = [self convertExceptionToError:error];
+          [self.contentViewController updateError:nsError];
           [self showPopover];
         });
         return;
@@ -49,8 +49,6 @@
 
     dispatch_async(dispatch_get_main_queue(), ^{
       @try {
-          //          [self.tipTableController updateItems:items];
-          [self.noticeController updateWithItems:items andError:nil];
           [self.contentViewController updateWith:items];
 
           if (items.count == 0 && self.continuous == true) {
@@ -59,21 +57,12 @@
               return;
           }
 
-          //          if (self.tipTableController.items.count > 0 &&
-          //          self.tipTableController.items[0].autoExecuteIfFirst) {
-          //              if (self.tipTableController.items[0].type == TipItemTypeUrl) {
-          //                  [self executeFirst];
-          //                  return;
-          //              } else {
-          //                  [self performSelector:@selector(executeFirst) withObject:nil afterDelay:0.5];
-          //              }
-          //          }
-
           [self showPopover];
       } @catch (NSException *error) {
           NSString *message = [NSString stringWithFormat:@"Error: %@ %@", error, [error userInfo]];
           [self logMessageForType:OS_LOG_TYPE_ERROR message:message];
-          [self.noticeController updateWithItems:nil andError:error];
+          NSError *nsError = [self convertExceptionToError:error];
+          [self.contentViewController updateError:nsError];
           [self showPopover];
       }
     });
@@ -82,10 +71,6 @@
 - (NSArray<TipItem *> *)makeTip:(NSArray<NSString *> *)args {
     [NSException raise:@"NotImplementedException" format:@"makeTip is not implemented"];
     return nil;
-}
-
-- (void)executeFirst {
-    //    [_tipTableController performAction:0];
 }
 
 - (void)showPopover {
@@ -108,12 +93,7 @@
     self.popover = [[NSPopover alloc] init];
     self.popover.behavior = NSPopoverBehaviorTransient;
     self.popover.animates = YES;
-    if (self.noticeController.shouldShowNotice) {
-        self.popover.contentViewController = self.noticeController;
-    } else {
-        //        self.popover.contentViewController = self.tipTableController;
-        self.popover.contentViewController = self.contentViewController;
-    }
+    self.popover.contentViewController = self.contentViewController;
     [self.popover showRelativeToRect:self.window.contentView.bounds
                               ofView:self.window.contentView
                        preferredEdge:NSMinYEdge];
@@ -123,6 +103,16 @@
     if (msg != nil && [msg length] != 0) {
         os_log_with_type(self.logger, type, "%@", msg);
     }
+}
+
+- (NSError *)convertExceptionToError:(NSException *)exception {
+    return [NSError errorWithDomain:exception.name
+                               code:0
+                           userInfo:@{
+                               NSUnderlyingErrorKey : exception,
+                               NSDebugDescriptionErrorKey : exception.userInfo != nil ? exception.userInfo : @{},
+                               NSLocalizedFailureReasonErrorKey : exception.reason != nil ? exception.reason : @""
+                           }];
 }
 
 - (os_log_t)logger {

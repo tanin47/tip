@@ -5,6 +5,10 @@ final class TipUITests: XCTestCase {
     let pasteBoard = NSPasteboard.general
     let app = XCUIApplication()
 
+    lazy var popovers: XCUIElementQuery = {
+        return app.popovers
+    }()
+
     override func setUp() {
         pasteBoard.clearContents()
         pasteBoard.setString("", forType: .string)
@@ -17,7 +21,7 @@ final class TipUITests: XCTestCase {
     func testBundleId() {
         launch(withName: "bundle_id_provider")
 
-        let components = getLabel(rowIndex: 0).split(separator: " ")
+        let components = popovers.getLabel(rowIndex: 0).split(separator: " ")
         XCTAssertEqual("Return", components[0])
         XCTAssertEqual("TestInput", components[1])
         XCTAssertEqual("--bundle-identifier", components[2])
@@ -26,54 +30,54 @@ final class TipUITests: XCTestCase {
 
     func testGoodProviderClickingOnText() {
         launch(withName: "good_provider")
-        XCTAssertEqual("Return TestInput", getLabel(rowIndex: 0))
-        click(rowIndex: 0)
+        XCTAssertEqual("Return TestInput", popovers.getLabel(rowIndex: 0))
+        popovers.click(rowIndex: 0)
         XCTAssertEqual("Return TestInput", pasteBoard.string(forType: .string))
     }
 
     func testFirstRowIsSelectedAsDefault() {
         launch(withName: "good_provider")
-        XCTAssertEqual("Return TestInput", getLabel(rowIndex: 0))
+        XCTAssertEqual("Return TestInput", popovers.getLabel(rowIndex: 0))
         app.typeKey(XCUIKeyboardKey.`return`, modifierFlags: XCUIElement.KeyModifierFlags.init())
         XCTAssertEqual("Return TestInput", pasteBoard.string(forType: .string))
     }
 
     func testGoodProviderClickingOnTextWithLabel() {
         launch(withName: "good_provider")
-        XCTAssertEqual("{\n  \"input\": \"TestInput\",\n  \"other\": true\n}", getLabel(rowIndex: 1))
-        click(rowIndex: 1)
+        XCTAssertEqual("{\n  \"input\": \"TestInput\",\n  \"other\": true\n}", popovers.getLabel(rowIndex: 1))
+        popovers.click(rowIndex: 1)
         XCTAssertEqual("Value TestInput", pasteBoard.string(forType: .string))
     }
 
     func testGoodProviderClickingOnURL() {
         launch(withName: "good_provider")
-        XCTAssertEqual("Go to TestInput", getLabel(rowIndex: 2))
-        click(rowIndex: 2)
+        XCTAssertEqual("Go to TestInput", popovers.getLabel(rowIndex: 2))
+        popovers.click(rowIndex: 2)
         XCTAssertEqual("tanintip://TestInput", pasteBoard.string(forType: .string))
     }
 
     func testGoodProviderClickingOnExecute() {
         launch(withName: "good_provider")
 
-        XCTAssertEqual("Execute TestInput", getLabel(rowIndex: 3))
-        click(rowIndex: 3)
+        XCTAssertEqual("Execute TestInput", popovers.getLabel(rowIndex: 3))
+        popovers.click(rowIndex: 3)
 
         Thread.sleep(forTimeInterval: 1)
-        XCTAssertEqual("Reexecute --execute test test2", getLabel(rowIndex: 1))
-        click(rowIndex: 1)
+        XCTAssertEqual("Reexecute --execute test test2", popovers.getLabel(rowIndex: 1))
+        popovers.click(rowIndex: 1)
 
         Thread.sleep(forTimeInterval: 1)
 
-        XCTAssertEqual("Result --execute reexecute", getLabel(rowIndex: 0))
-        click(rowIndex: 0)
+        XCTAssertEqual("Result --execute reexecute", popovers.getLabel(rowIndex: 0))
+        popovers.click(rowIndex: 0)
         XCTAssertEqual("Result --execute reexecute", pasteBoard.string(forType: .string))
     }
 
     func testGoodProviderClickingOnExecuteEmpty() {
         launch(withName: "execute_empty_provider")
 
-        XCTAssertEqual("Execute TestInput", getLabel(rowIndex: 0))
-        click(rowIndex: 0)
+        XCTAssertEqual("Execute TestInput", popovers.getLabel(rowIndex: 0))
+        popovers.click(rowIndex: 0)
 
         Thread.sleep(forTimeInterval: 1)
         XCTAssertEqual("from_execute:--execute_testempty", pasteBoard.string(forType: .string))
@@ -104,10 +108,10 @@ final class TipUITests: XCTestCase {
         app.launch()
         XCTAssertEqual(
             "/tmp/something-doesn-exist.rb doesn't exist. Please make a provider script. Click to see instruction.",
-            app.popovers.children(matching: .any).element(boundBy: 1).firstMatch.value as! String
+            popovers.getLabel(rowIndex: 0)
         )
 
-        app.popovers.element.click()
+        popovers.click(rowIndex: 0)
         usleep(useconds_t(200 * 1000))
         XCTAssertEqual("OpenProviderInstruction", pasteBoard.string(forType: .string))
     }
@@ -116,21 +120,28 @@ final class TipUITests: XCTestCase {
         launch(withName: "empty_provider")
         XCTAssertEqual(
             "No tips. You can add tips through your provider script. Click to see the instruction.",
-            app.popovers.children(matching: .any).element(boundBy: 1).firstMatch.value as! String
+            popovers.getLabel(rowIndex: 0)
         )
 
-        app.popovers.element.click()
+        popovers.click(rowIndex: 0)
         usleep(useconds_t(200 * 1000))
         XCTAssertEqual("OpenProviderInstruction", pasteBoard.string(forType: .string))
     }
 
     func testProviderUnexecutable() {
         launch(withName: "unexecutable_provider")
-        let value = app.popovers.children(matching: .any).element(boundBy: 1).firstMatch.value as! String
-        let firstSlash = value.firstIndex(of: "/") ?? value.endIndex
-        XCTAssertEqual("Provider isn't executable. Please chmod 755 ", value[..<firstSlash])
+        let value = popovers.getLabel()
+        var message: String = ""
+        if let range = value.range(of: "/", options: .backwards) {
+            message = String(value[range.lowerBound...])
+        }
 
-        app.popovers.element.click()
+        XCTAssertEqual(
+            "/unexecutable_provider.rb isn't executable. Please chmod 755.",
+            message
+        )
+
+        popovers.click()
         usleep(useconds_t(200 * 1000))
         XCTAssertEqual("None", pasteBoard.string(forType: .string))
     }
@@ -139,10 +150,9 @@ final class TipUITests: XCTestCase {
         launch(withName: "malformed_json_provider")
         XCTAssertEqual(
             "Malformed JSON returned from provider. Click to see logs in Console. You'll need to set the filter Process=Tip.",
-            app.popovers.children(matching: .any).element(boundBy: 1).firstMatch.value as! String
+            popovers.getLabel()
         )
-
-        app.popovers.element.click()
+        popovers.click()
         usleep(useconds_t(200 * 1000))
         XCTAssertEqual("OpenConsole", pasteBoard.string(forType: .string))
     }
@@ -151,10 +161,10 @@ final class TipUITests: XCTestCase {
         launch(withName: "error_provider")
         XCTAssertEqual(
             "Error occurred. Click to see logs in Console. You'll need to set the filter Process=Tip.",
-            app.popovers.children(matching: .any).element(boundBy: 1).firstMatch.value as! String
+            popovers.getLabel()
         )
 
-        app.popovers.element.click()
+        popovers.click()
         usleep(useconds_t(200 * 1000))
         XCTAssertEqual("OpenConsole", pasteBoard.string(forType: .string))
     }
@@ -175,15 +185,18 @@ final class TipUITests: XCTestCase {
         }
     }
 
-    private func click(rowIndex: Int) {
-        let button = app.popovers.buttons.element(boundBy: rowIndex)
-        XCTAssertTrue(button.waitForExistence(timeout: 3))
-        button.tap()
+}
+
+extension XCUIElementQuery {
+    func click(rowIndex: Int = 0) {
+        let row = staticTexts.element(boundBy: rowIndex)
+        XCTAssertTrue(row.waitForExistence(timeout: 3))
+        row.tap()
     }
 
-    private func getLabel(rowIndex: Int) -> String {
-        let text = app.popovers.buttons.element(boundBy: rowIndex)
-        XCTAssertTrue(text.waitForExistence(timeout: 3))
-        return text.label
+    func getLabel(rowIndex: Int = 0) -> String {
+        let row = staticTexts.element(boundBy: rowIndex)
+        XCTAssertTrue(row.waitForExistence(timeout: 3))
+        return row.value as! String
     }
 }

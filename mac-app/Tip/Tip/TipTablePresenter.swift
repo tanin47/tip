@@ -14,7 +14,7 @@ class TipTableViewPresenter: ObservableObject {
     private enum Constants {
         static let horizontalMarginAroundIcon: CGFloat = 6
         static let iconSize: CGFloat = 16
-        static let verticalMarginBetweenRows: CGFloat = 2
+        static let maxAllowWidth: CGFloat = 300
     }
 
     @Published
@@ -65,12 +65,12 @@ class TipTableViewPresenter: ObservableObject {
             }
         }
         updateHandlers()
-        
+
         if tips == nil {
             self.isLoading = true
         }
     }
-    
+
     func startLoading() {
         isLoading = true
     }
@@ -100,23 +100,31 @@ class TipTableViewPresenter: ObservableObject {
 
     private func calculateSizeThatFits() {
         guard let tips else { return }
+        let textAttributes: [NSAttributedString.Key: Any] = [
+            .font: NSFont(name: "RobotoMono-Regular", size: 18)!
+        ]
 
         let heightThatFits = tips.reduce(0) { accum, item in
-            let height =
-                (item.label as NSString).size(withAttributes: [.font: NSFont.systemFont(ofSize: 18)]).height
-                + Constants.verticalMarginBetweenRows
+            let textSize = (item.label as NSString).boundingRect(
+                with: CGSize(width: Constants.maxAllowWidth, height: .greatestFiniteMagnitude),
+                options: [.usesLineFragmentOrigin, .usesFontLeading, .truncatesLastVisibleLine],
+                attributes: textAttributes,
+                context: nil
+            ).size
+            let height = textSize.height
             return accum + height
         }
 
         let widthThatFits = tips.reduce(0) { accum, item in
             let width =
-                (item.label as NSString).size(withAttributes: [.font: NSFont.systemFont(ofSize: 18)]).width
+                (item.label as NSString).size(withAttributes: textAttributes)
+                .width
                 + Constants.horizontalMarginAroundIcon
                 + Constants.iconSize
-            return max(accum, width)
+            return max(accum, min(width, Constants.maxAllowWidth))
         }
 
-        sizeThatFits = CGSize(width: widthThatFits, height: heightThatFits)
+        sizeThatFits = CGSize(width: widthThatFits, height: heightThatFits + 8)
     }
 
     private func keyDown(with keyEvent: NSEvent) -> Bool {
@@ -126,6 +134,7 @@ class TipTableViewPresenter: ObservableObject {
         switch Int(keyEvent.keyCode) {
         case kVK_Return, kVK_ANSI_KeypadEnter:
             committedIndex = selectedIndex
+            onDismissListener()
             handled = true
         case kVK_Escape:
             onDismissListener()
@@ -164,7 +173,10 @@ class TipTableViewPresenter: ObservableObject {
                 receiveValue: { value in
                     if let icon = value.iconName {
                         self.actionState = .done(imageSystemName: icon)
+                    } else {
+                        self.actionState = .done(imageSystemName: tip.type.imageSystemName)
                     }
+
                     if value.handled {
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
                             self.onDismissListener()
@@ -173,11 +185,36 @@ class TipTableViewPresenter: ObservableObject {
                 }
             )
             .store(in: &cancellable)
+
+        if ProcessInfo.processInfo.isUITesting {
+            dispatchForTest(with: index)
+        }
+    }
+
+    private func dispatchForTest(with index: Int) {
+        guard let tip = tips?[index], tip.type == .info else { return }
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(tip.infoAction.string, forType: .string)
     }
 
     deinit {
         if let eventMonitoring {
             NSEvent.removeMonitor(eventMonitoring)
+        }
+    }
+}
+
+extension TipItemInfoViewAction {
+    var string: String {
+        switch self {
+        case .none:
+            return "None"
+        case .openConsole:
+            return "OpenConsole"
+        case .openProviderInstruction:
+            return "OpenProviderInstruction"
+        @unknown default:
+            return ""
         }
     }
 }

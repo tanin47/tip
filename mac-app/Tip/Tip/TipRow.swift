@@ -20,33 +20,31 @@ struct TipRow: View {
 
     var body: some View {
         HStack(alignment: .center) {
-            Button(action: {
-                onTapListener()
-            }) {
-                Label(
-                    title: {
-                        Text(tip.label)
-                            .font(.body)
+            Label(
+                title: {
+                    Text(tip.label)
+                        .tipItemFont()
+                        .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
+                        .lineLimit(nil)
+                },
+                icon: {
+                    switch actionState {
+                    case .idle:
+                        Image(systemName: tip.type.imageSystemName)
                             .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
-                            .lineLimit(nil)
-                    },
-                    icon: {
-                        switch actionState {
-                        case .idle:
-                            Image(systemName: tip.type.imageSystemName)
-                                .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
-                        case .loading:
-                            ProgressView()
-                                .scaleEffect(0.2)
-                                .tint(.white)
-                        case let .done(imageSystemName):
-                            Image(systemName: imageSystemName)
-                                .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
-                        }
+                    case .loading:
+                        ProgressView()
+                            .scaleEffect(0.4)
+                            .tint(.white)
+                    case let .done(imageSystemName):
+                        Image(systemName: imageSystemName)
+                            .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
                     }
-                )
+                }
+            )
+            .onTapGesture {
+                onTapListener()
             }
-            .buttonStyle(.plain)
 
             Spacer()
         }
@@ -67,6 +65,8 @@ extension TipItemType {
             imageName = "rectangle.portrait.and.arrow.forward"
         case .execute:
             imageName = "play.circle"
+        case .info:
+            imageName = "exclamationmark.triangle"
         @unknown default:
             imageName = "play.circle"
         }

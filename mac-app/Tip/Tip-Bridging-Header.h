@@ -4,3 +4,4 @@
 
 #import "ExternalTipper.h"
 #import "Receiver.h"
+#import "TipItem.h"
