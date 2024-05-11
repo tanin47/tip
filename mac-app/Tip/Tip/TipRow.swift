@@ -19,13 +19,13 @@ struct TipRow: View {
     }
 
     var body: some View {
-        HStack(alignment: .center) {
+        HStack {
             Label(
                 title: {
                     Text(tip.label)
                         .tipItemFont()
                         .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
-                        .lineLimit(nil)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 },
                 icon: {
                     switch actionState {
@@ -42,11 +42,9 @@ struct TipRow: View {
                     }
                 }
             )
-            .onTapGesture {
-                onTapListener()
-            }
-
-            Spacer()
+        }
+        .onTapGesture {
+            onTapListener()
         }
         .focused($isFocused)
         .onReceive(Just(focus)) { focus in
@@ -68,7 +66,7 @@ extension TipItemType {
         case .info:
             imageName = "exclamationmark.triangle"
         @unknown default:
-            imageName = "play.circle"
+            imageName = ""
         }
         return imageName
     }

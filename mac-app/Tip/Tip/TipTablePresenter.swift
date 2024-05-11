@@ -14,6 +14,7 @@ class TipTableViewPresenter: ObservableObject {
     private enum Constants {
         static let horizontalMarginAroundIcon: CGFloat = 6
         static let iconSize: CGFloat = 16
+        static let verticalMarginBetweenRows: CGFloat = 2
         static let maxAllowWidth: CGFloat = 300
     }
 
@@ -100,31 +101,25 @@ class TipTableViewPresenter: ObservableObject {
 
     private func calculateSizeThatFits() {
         guard let tips else { return }
-        let textAttributes: [NSAttributedString.Key: Any] = [
-            .font: NSFont(name: "RobotoMono-Regular", size: 18)!
-        ]
 
         let heightThatFits = tips.reduce(0) { accum, item in
-            let textSize = (item.label as NSString).boundingRect(
-                with: CGSize(width: Constants.maxAllowWidth, height: .greatestFiniteMagnitude),
-                options: [.usesLineFragmentOrigin, .usesFontLeading, .truncatesLastVisibleLine],
-                attributes: textAttributes,
-                context: nil
-            ).size
+            let textSize = calculateSize(
+                for: item.label as NSString,
+                font: NSFont(name: "RobotoMono-Regular", size: 16)!
+            )
             let height = textSize.height
             return accum + height
         }
 
         let widthThatFits = tips.reduce(0) { accum, item in
             let width =
-                (item.label as NSString).size(withAttributes: textAttributes)
-                .width
+                calculateSize(for: item.label as NSString, font: NSFont(name: "RobotoMono-Regular", size: 16)!).width
                 + Constants.horizontalMarginAroundIcon
                 + Constants.iconSize
             return max(accum, min(width, Constants.maxAllowWidth))
         }
 
-        sizeThatFits = CGSize(width: widthThatFits, height: heightThatFits + 8)
+        sizeThatFits = CGSize(width: widthThatFits, height: heightThatFits + 16)
     }
 
     private func keyDown(with keyEvent: NSEvent) -> Bool {
@@ -201,6 +196,26 @@ class TipTableViewPresenter: ObservableObject {
         if let eventMonitoring {
             NSEvent.removeMonitor(eventMonitoring)
         }
+    }
+
+    private func calculateSize(for string: NSString, font: NSFont) -> CGSize {
+        let paragraphStyle = NSMutableParagraphStyle()
+        let textAttributes: [NSAttributedString.Key: Any] = [
+            .font: font,
+            .paragraphStyle: paragraphStyle,
+        ]
+        let drawingOptions: NSString.DrawingOptions = [
+            .usesLineFragmentOrigin, .usesFontLeading,
+        ]
+        paragraphStyle.alignment = .left
+        paragraphStyle.lineHeightMultiple = 1.0
+        paragraphStyle.lineBreakMode = .byWordWrapping
+
+        return string.boundingRect(
+            with: CGSize(width: Constants.maxAllowWidth, height: .infinity),
+            options: drawingOptions,
+            attributes: textAttributes
+        ).size
     }
 }
 

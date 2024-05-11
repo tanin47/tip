@@ -184,7 +184,6 @@ final class TipUITests: XCTestCase {
             )
         }
     }
-
 }
 
 extension XCUIElementQuery {
