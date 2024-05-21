@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 protocol ConfigurationItem {
     associatedtype T
@@ -6,35 +7,44 @@ protocol ConfigurationItem {
     var type: TipItemType { get }
     var name: String { get }
     var description: String { get }
-    var value: T { get }
+    var configValue: T { get }
+}
+
+struct ConfigurationItemValue {
+    let label: String
+    let value: String
+    let args: [String]
 }
 
 struct TextTipConfigurationItem: ConfigurationItem {
     let type: TipItemType = .text
     let name: String
     let description: String
-    let value: String
+    let configValue: ConfigurationItemValue
 }
 
 struct URLTipConfigurationItem: ConfigurationItem {
     let type: TipItemType = .url
     let name: String
     let description: String
-    let value: String
+    let configValue: [ConfigurationItemValue]
 }
 
 struct ExecuteTipConfigurationItem: ConfigurationItem {
     let type: TipItemType = .execute
     let name: String
     let description: String
-    let value: String
+    let configValue: ConfigurationItemValue
 }
 
 struct Configuration: Equatable, Identifiable {
-    let name: String
     let icon: String
     let item: any ConfigurationItem
     let isEnabled: Bool
+
+    var name: String {
+        return item.name
+    }
 
     var id: String {
         return name
@@ -42,6 +52,10 @@ struct Configuration: Equatable, Identifiable {
 
     var type: TipItemType {
         return item.type
+    }
+
+    var description: String {
+        return item.description
     }
 
     static func == (lhs: Configuration, rhs: Configuration) -> Bool {
@@ -54,80 +68,108 @@ class SettingsPresenter: ObservableObject {
     @Published
     var configurations: [Configuration]
 
+    @Published
+    private(set) var selectedConfiguration: Configuration?
+
+    var selection: Binding<Configuration.ID?> {
+        Binding(
+            get: { self.selectedConfiguration?.id },
+            set: { value in
+                self.selectedConfiguration = self.configurations.first(where: { $0.id == value })
+            }
+        )
+    }
+
     init() {
         self.configurations = [
             Configuration(
-                name: "Text configuration",
                 icon: "doc.on.doc",
                 item: TextTipConfigurationItem(
                     name: "Text Tip configuration",
-                    description: "Description of the configuration",
-                    value: ""
+                    description: "Description of the Text Tip configuration",
+                    configValue: ConfigurationItemValue(label: "Matching", value: "*", args: ["{input}.length"])
                 ),
                 isEnabled: false
             ),
             Configuration(
-                name: "URL configuration",
                 icon: "rectangle.portrait.and.arrow.forward",
                 item: URLTipConfigurationItem(
                     name: "URL Tip configuration",
-                    description: "Description of the configuration",
-                    value: ""
+                    description: "Description of the URL Tip configuration",
+                    configValue: [
+                        ConfigurationItemValue(label: "Matching", value: "*", args: [""]),
+                        ConfigurationItemValue(label: "Open URL", value: "https://foo.com/browse={input}", args: [""]),
+                    ]
                 ),
                 isEnabled: false
             ),
             Configuration(
-                name: "Execute configuration",
                 icon: "play.circle",
                 item: ExecuteTipConfigurationItem(
                     name: "Execute Tip configuration",
-                    description: "Description of the configuration",
-                    value: ""
-                ),
-                isEnabled: false
-            ),
-            Configuration(
-                name: "Text configuration1",
-                icon: "doc.on.doc",
-                item: TextTipConfigurationItem(
-                    name: "NameText configuration",
-                    description: "Description of the configuration",
-                    value: ""
-                ),
-                isEnabled: false
-            ),
-            Configuration(
-                name: "URL configuration1",
-                icon: "rectangle.portrait.and.arrow.forward",
-                item: URLTipConfigurationItem(
-                    name: "Name of the URL configuration",
-                    description: "Description of the configuration1",
-                    value: ""
-                ),
-                isEnabled: false
-            ),
-            Configuration(
-                name: "Execute configuration1",
-                icon: "play.circle",
-                item: ExecuteTipConfigurationItem(
-                    name: "Name of the Execute configuration1",
-                    description: "Description of the configuration1",
-                    value: ""
+                    description: "Description of the Execute Tip configuration",
+                    configValue: ConfigurationItemValue(
+                        label: "Execute something",
+                        value: "*",
+                        args: ["exec ./foo {input}"]
+                    )
                 ),
                 isEnabled: false
             ),
         ]
     }
 
-    func update(configuration: Configuration, isEnabled: Bool) {
+    func update(configuration: Configuration, with isEnabled: Bool) {
         if let idx = configurations.firstIndex(where: { $0 == configuration }) {
             let newConfiguration = Configuration(
-                name: configuration.name,
                 icon: configuration.icon,
                 item: configuration.item,
                 isEnabled: isEnabled
             )
             configurations[idx] = newConfiguration
+        }
+    }
+
+    func update(configuration: Configuration, with configurationItemValue: ConfigurationItemValue) {
+        if let idx = configurations.firstIndex(where: { $0 == configuration }) {
+            var newConfigurationItem: (any ConfigurationItem)? = nil
+            switch configuration.type {
+            case .text:
+                newConfigurationItem = TextTipConfigurationItem(
+                    name: configuration.item.name,
+                    description: configuration.item.description,
+                    configValue: configurationItemValue
+                )
+            case .url:
+                var values = configuration.item.configValue as! [ConfigurationItemValue]
+                if let configValueIdx = values.firstIndex(where: { $0.label == configurationItemValue.label }) {
+                    values[configValueIdx] = configurationItemValue
+                    newConfigurationItem = URLTipConfigurationItem(
+                        name: configuration.item.name,
+                        description: configuration.item.description,
+                        configValue: values
+                    )
+                }
+            case .execute:
+                newConfigurationItem = ExecuteTipConfigurationItem(
+                    name: configuration.item.name,
+                    description: configuration.item.description,
+                    configValue: configurationItemValue
+                )
+            case .info:
+                fatalError("Should not reach here")
+            @unknown default:
+                fatalError("Should not reach here")
+            }
+
+            if let newConfigurationItem = newConfigurationItem {
+                let newConfiguration = Configuration(
+                    icon: configuration.icon,
+                    item: newConfigurationItem,
+                    isEnabled: configuration.isEnabled
+                )
+                configurations[idx] = newConfiguration
+            }
         }
     }
 }

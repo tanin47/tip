@@ -3,17 +3,30 @@ import SwiftUI
 
 struct ConfigurationTableView: View {
 
-    let configurations: [Configuration]
-    let onCheckChangedListener: (Configuration, Bool) -> Void
+    private let configurations: [Configuration]
+    private let selection: Binding<Configuration.ID?>
+    private let onCheckChangedListener: (Configuration, Bool) -> Void
+    private let rowBuilder: (Configuration) -> TableRow<Configuration>
 
     @State private var sortOrders = [KeyPathComparator(\Configuration.name)]
-    @State private var selection: Configuration.ID?
+
+    init(
+        configurations: [Configuration],
+        selection: Binding<Configuration.ID?>,
+        onCheckChangedListener: @escaping (Configuration, Bool) -> Void,
+        rowBuilder: @escaping (Configuration) -> TableRow<Configuration>
+    ) {
+        self.configurations = configurations
+        self.selection = selection
+        self.onCheckChangedListener = onCheckChangedListener
+        self.rowBuilder = rowBuilder
+        self.sortOrders = sortOrders
+    }
 
     var body: some View {
         Table(
-            configurations,
-            selection: $selection,
-            sortOrder: $sortOrders,
+            of: Configuration.self,
+            selection: selection,
             columns: {
                 TableColumn("Name") { configuration in
                     HStack(alignment: .center) {
@@ -22,14 +35,13 @@ struct ConfigurationTableView: View {
                             .padding([.horizontal], 4)
 
                         Text(configuration.name)
-                            .bold()
+                            .font(.body)
                     }
                 }
                 .width(200)
 
-                TableColumn("Type") { configuration in
-                    Text(configuration.type.name)
-                }
+                TableColumn("Type", value: \.type.name)
+                    .width(50)
 
                 TableColumn("Enabled") { configuration in
                     let idx = configurations.firstIndex { $0 == configuration }!
@@ -45,10 +57,15 @@ struct ConfigurationTableView: View {
                     )
                     .toggleStyle(.checkbox)
                 }
+                .width(50)
+            },
+            rows: {
+                ForEach(configurations) { configuration in
+                    rowBuilder(configuration)
+                }
             }
         )
     }
-
 }
 
 extension TipItemType {

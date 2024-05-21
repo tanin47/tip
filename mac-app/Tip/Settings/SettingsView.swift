@@ -15,7 +15,7 @@ struct SettingsView: View {
                     self.tabbarItem(text: "About", image: "info.circle.fill")
                 }
         }
-        .frame(width: 450, height: 300)
+        .frame(width: 800, height: 600)
     }
 
     func tabbarItem(text: String, image: String) -> some View {

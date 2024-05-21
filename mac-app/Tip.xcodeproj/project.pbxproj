@@ -28,6 +28,7 @@
 		FA09B63F2BED12F500291988 /* GeneralSettingsItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA09B63E2BED12F500291988 /* GeneralSettingsItemView.swift */; };
 		FA09B6452BEDEF7C00291988 /* ConfigurationTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */; };
 		FA0E180D23E6AD86006B4DD6 /* TipUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */; };
+		FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */; };
 		FA8877DD2BDE759D004AAF38 /* UIColor+ColorScheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */; };
 		FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */; };
 		FA8877E82BE35391004AAF38 /* TipService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877E72BE35391004AAF38 /* TipService.swift */; };
@@ -85,6 +86,7 @@
 		FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationTableView.swift; sourceTree = "<group>"; };
 		FA0E180723E6A7D3006B4DD6 /* TipUITests-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "TipUITests-Bridging-Header.h"; sourceTree = "<group>"; };
 		FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipUITests.swift; sourceTree = "<group>"; };
+		FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationTableDetailView.swift; sourceTree = "<group>"; };
 		FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+ColorScheme.swift"; sourceTree = "<group>"; };
 		FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTableViewController.swift; sourceTree = "<group>"; };
 		FA8877E72BE35391004AAF38 /* TipService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipService.swift; sourceTree = "<group>"; };
@@ -230,6 +232,7 @@
 				FA8877E92BE3EA6A004AAF38 /* SettingsPresenter.swift */,
 				FA936DEE2BCB9518006D7329 /* SettingsView.swift */,
 				FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */,
+				FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -389,6 +392,7 @@
 				FA09B63F2BED12F500291988 /* GeneralSettingsItemView.swift in Sources */,
 				F39D98BB2482D7E700BE2191 /* BaseTipper.m in Sources */,
 				FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */,
+				FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */,
 				FA936DFA2BDBE0E3006D7329 /* TipRow.swift in Sources */,
 				FA8877EC2BE3EAA1004AAF38 /* AboutSettingsItemView.swift in Sources */,
 				FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */,
