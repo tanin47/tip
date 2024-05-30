@@ -66,14 +66,11 @@ class TipTableViewPresenter: ObservableObject {
             }
         }
         updateHandlers()
-
-        if tips == nil {
-            self.isLoading = true
-        }
     }
 
     func startLoading() {
-        isLoading = true
+        self.isLoading = true
+        self.tips = nil
     }
 
     func update(with tipItems: [TipItem]) {
@@ -100,7 +97,10 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     private func calculateSizeThatFits() {
-        guard let tips else { return }
+        guard let tips else {
+            sizeThatFits = CGSize(width: 200, height: 100)
+            return
+        }
 
         let heightThatFits = tips.reduce(0) { accum, item in
             let textSize = calculateSize(

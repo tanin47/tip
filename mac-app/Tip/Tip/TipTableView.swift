@@ -10,7 +10,7 @@ struct TipTableView: View {
     }
 
     var body: some View {
-        ZStack(alignment: .center) {
+        ZStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 4) {
                     if let tips = presenter.tips {
@@ -32,11 +32,27 @@ struct TipTableView: View {
                 .padding([.top], 8)
             }
 
-            if presenter.isLoading {
-                ProgressView()
-                    .controlSize(.regular)
-            }
+            TipTableProgressIndicator(isShown: presenter.isLoading)
+                .padding([.all], 8)
         }
         .frame(width: presenter.sizeThatFits.width, height: presenter.sizeThatFits.height, alignment: .topLeading)
+    }
+}
+
+struct TipTableProgressIndicator: View {
+    let isShown: Bool
+
+    var body: some View {
+        if isShown {
+            HStack {
+                ProgressView()
+                    .progressViewStyle(CircularProgressViewStyle(tint: Color.gray))
+                    .controlSize(.large)
+                    .frame(width: 48, height: 48)
+
+                Text("Loading...")
+                    .font(.title3)
+            }
+        }
     }
 }

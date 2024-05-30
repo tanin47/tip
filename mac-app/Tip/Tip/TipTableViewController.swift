@@ -26,6 +26,11 @@ class TipTableViewController: NSViewController {
     }
 
     @objc
+    func setLoading() {
+        presenter.startLoading()
+    }
+
+    @objc
     func update(with tipItems: [TipItem]) {
         if tipItems.isEmpty {
             let noticeTip = TipItem()

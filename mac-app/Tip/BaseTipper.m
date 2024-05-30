@@ -32,39 +32,34 @@
 }
 
 - (void)activateTip:(NSArray<NSString *> *)args {
-    NSArray<TipItem *> *items;
+    __block NSArray<TipItem *> *items;
+    __block NSError *nsError;
 
-    @try {
-        items = [self makeTip:args];
-    } @catch (NSException *error) {
-        dispatch_async(dispatch_get_main_queue(), ^{
-          NSString *message = [NSString stringWithFormat:@"Error: %@ %@", error, [error userInfo]];
-          [self logMessageForType:OS_LOG_TYPE_ERROR message:message];
-          NSError *nsError = [self convertExceptionToError:error];
-          [self.contentViewController updateError:nsError];
-          [self showPopover];
-        });
-        return;
-    }
-
-    dispatch_async(dispatch_get_main_queue(), ^{
+    [self.contentViewController setLoading];
+    [self showPopover];
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
       @try {
-          [self.contentViewController updateWith:items];
-
-          if (items.count == 0 && self.continuous == true) {
-              self.continuous = false;
-              [NSApp hide:nil];
-              return;
-          }
-
-          [self showPopover];
+//          [NSThread sleepForTimeInterval:3];
+          items = [self makeTip:args];
       } @catch (NSException *error) {
           NSString *message = [NSString stringWithFormat:@"Error: %@ %@", error, [error userInfo]];
           [self logMessageForType:OS_LOG_TYPE_ERROR message:message];
-          NSError *nsError = [self convertExceptionToError:error];
-          [self.contentViewController updateError:nsError];
-          [self showPopover];
+          nsError = [self convertExceptionToError:error];
       }
+
+      dispatch_async(dispatch_get_main_queue(), ^{
+        if (nsError) {
+            [self.contentViewController updateError:nsError];
+        } else {
+            [self.contentViewController updateWith:items];
+
+            if (items.count == 0 && self.continuous == true) {
+                self.continuous = false;
+                [NSApp hide:nil];
+                return;
+            }
+        }
+      });
     });
 }
 
@@ -74,6 +69,10 @@
 }
 
 - (void)showPopover {
+    if ([self.popover isShown]) {
+        [self.popover performClose:nil];
+    }
+
     NSPoint loc;
     if (self.continuous && self.window != nil) {
         loc = self.window.frame.origin;
