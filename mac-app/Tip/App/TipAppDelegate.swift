@@ -4,7 +4,7 @@ import os
 class TipAppDelegate: NSObject {
 
     private let tipper: ExternalTipper
-    private let tipReceiver: Receiver
+    private let tipReceiver: TipReceiver
     private lazy var statusItem: NSStatusItem = {
         return NSStatusBar.system.statusItem(withLength: CGFloat(NSStatusItem.variableLength))
     }()
@@ -55,7 +55,8 @@ class TipAppDelegate: NSObject {
 
         self.tipper = ExternalTipper(provider: path)
         self.tipper.contentViewController = TipTableViewController(tipper: self.tipper)
-        self.tipReceiver = Receiver(tipper: self.tipper)
+        //        self.tipReceiver = Receiver(tipper: self.tipper)
+        self.tipReceiver = TipReceiver(tipper: self.tipper)
     }
 
     @objc
@@ -133,8 +134,7 @@ extension TipAppDelegate: NSApplicationDelegate {
         if let testInput {
             let pboard = NSPasteboard.withUniqueName()
             pboard.setString(testInput, forType: .string)
-            var error: NSString?
-            self.tipReceiver.openTips(pboard, userData: "", error: &error)
+            tipReceiver.openTips(pboard, userData: "", error: nil)
         }
 
         NSAppleEventManager.shared().setEventHandler(

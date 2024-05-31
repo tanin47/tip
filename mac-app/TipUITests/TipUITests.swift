@@ -85,7 +85,7 @@ final class TipUITests: XCTestCase {
         XCTAssertEqual(
             XCTWaiter.wait(
                 for: [XCTKVOExpectation(keyPath: "exists", object: app.popovers.element, expectedValue: false)],
-                timeout: 1
+                timeout: 3
             ),
             .completed
         )

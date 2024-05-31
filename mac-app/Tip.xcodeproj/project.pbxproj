@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		F30099A623B816AF0000B9E3 /* Receiver.m in Sources */ = {isa = PBXBuildFile; fileRef = F30099A523B816AF0000B9E3 /* Receiver.m */; };
 		F30099B323B870780000B9E3 /* RobotoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */; };
 		F30099B523B8707B0000B9E3 /* RobotoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */; };
 		F30099B823B872E50000B9E3 /* TipItem.m in Sources */ = {isa = PBXBuildFile; fileRef = F30099B723B872E50000B9E3 /* TipItem.m */; };
@@ -29,6 +28,7 @@
 		FA09B6452BEDEF7C00291988 /* ConfigurationTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */; };
 		FA0E180D23E6AD86006B4DD6 /* TipUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */; };
 		FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */; };
+		FA1760552C086803004F526E /* TipReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760542C086803004F526E /* TipReceiver.swift */; };
 		FA8877DD2BDE759D004AAF38 /* UIColor+ColorScheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */; };
 		FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */; };
 		FA8877E82BE35391004AAF38 /* TipService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877E72BE35391004AAF38 /* TipService.swift */; };
@@ -60,8 +60,6 @@
 		F300997F23B8159D0000B9E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F300998223B8159D0000B9E3 /* tip.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = tip.entitlements; sourceTree = "<group>"; };
 		F300999223B8159E0000B9E3 /* TipUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TipUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		F30099A423B816AF0000B9E3 /* Receiver.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Receiver.h; sourceTree = "<group>"; };
-		F30099A523B816AF0000B9E3 /* Receiver.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Receiver.m; sourceTree = "<group>"; };
 		F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "RobotoMono-Regular.ttf"; sourceTree = "<group>"; };
 		F30099B623B872E50000B9E3 /* TipItem.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TipItem.h; sourceTree = "<group>"; };
 		F30099B723B872E50000B9E3 /* TipItem.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TipItem.m; sourceTree = "<group>"; };
@@ -87,6 +85,7 @@
 		FA0E180723E6A7D3006B4DD6 /* TipUITests-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "TipUITests-Bridging-Header.h"; sourceTree = "<group>"; };
 		FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipUITests.swift; sourceTree = "<group>"; };
 		FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationTableDetailView.swift; sourceTree = "<group>"; };
+		FA1760542C086803004F526E /* TipReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipReceiver.swift; sourceTree = "<group>"; };
 		FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+ColorScheme.swift"; sourceTree = "<group>"; };
 		FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTableViewController.swift; sourceTree = "<group>"; };
 		FA8877E72BE35391004AAF38 /* TipService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipService.swift; sourceTree = "<group>"; };
@@ -152,8 +151,7 @@
 				F30099B023B86DBD0000B9E3 /* fonts */,
 				F300997F23B8159D0000B9E3 /* Info.plist */,
 				FAEFB1852BD75DB3001EF7A1 /* Log */,
-				F30099A423B816AF0000B9E3 /* Receiver.h */,
-				F30099A523B816AF0000B9E3 /* Receiver.m */,
+				FA1760532C084DDA004F526E /* Service */,
 				FAEFB1842BD75DA8001EF7A1 /* Settings */,
 				FA936DED2BCB9518006D7329 /* Tip-Bridging-Header.h */,
 				F300998223B8159D0000B9E3 /* tip.entitlements */,
@@ -192,6 +190,14 @@
 				F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */,
 			);
 			path = fonts;
+			sourceTree = "<group>";
+		};
+		FA1760532C084DDA004F526E /* Service */ = {
+			isa = PBXGroup;
+			children = (
+				FA1760542C086803004F526E /* TipReceiver.swift */,
+			);
+			path = Service;
 			sourceTree = "<group>";
 		};
 		FA8877DE2BDE785B004AAF38 /* Extension */ = {
@@ -396,9 +402,9 @@
 				FA936DFA2BDBE0E3006D7329 /* TipRow.swift in Sources */,
 				FA8877EC2BE3EAA1004AAF38 /* AboutSettingsItemView.swift in Sources */,
 				FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */,
+				FA1760552C086803004F526E /* TipReceiver.swift in Sources */,
 				FA936DFD2BDCC25B006D7329 /* TipTableView.swift in Sources */,
 				FA8877E82BE35391004AAF38 /* TipService.swift in Sources */,
-				F30099A623B816AF0000B9E3 /* Receiver.m in Sources */,
 				FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */,
 				FA8877EA2BE3EA6A004AAF38 /* SettingsPresenter.swift in Sources */,
 			);
