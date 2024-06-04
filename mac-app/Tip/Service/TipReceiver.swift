@@ -2,12 +2,12 @@ import Foundation
 
 class TipReceiver {
 
-    private let tipper: BaseTipper
+    private let tipper: Tipper
     private var currentApplication: NSRunningApplication?
 
     private let logger = Logger(subsystem: "tanin.tip", category: "TipReceiver")
 
-    init(tipper: BaseTipper) {
+    init(tipper: Tipper) {
         self.tipper = tipper
 
         NSWorkspace.shared.notificationCenter

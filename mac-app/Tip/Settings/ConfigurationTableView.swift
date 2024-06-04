@@ -68,7 +68,7 @@ struct ConfigurationTableView: View {
     }
 }
 
-extension TipItemType {
+extension Tip.ItemType {
     var name: String {
         switch self {
         case .text:

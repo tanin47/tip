@@ -6,7 +6,7 @@
 //  Copyright © 2020 Tanin Na Nakorn. All rights reserved.
 //
 
-NS_ASSUME_NONNULL_BEGIN
+#import <Foundation/Foundation.h>
 
 @protocol Tipper
 
@@ -17,5 +17,3 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)setContinuous:(BOOL)continuous;
 
 @end
-
-NS_ASSUME_NONNULL_END

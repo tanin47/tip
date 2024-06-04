@@ -43,7 +43,7 @@ def main(args)
        type: 'text',
        label: "Label Auto #{input}",
        value: "Return Auto #{input}",
-       executeIfOnlyOne: true
+       autoExecuteIfFirst: true
     }
   ].to_json
 end

@@ -19,7 +19,7 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     @Published
-    var tips: [TipItem]? = nil {
+    var tips: [Tip]? = nil {
         didSet {
             actionState = .idle
             calculateSizeThatFits()
@@ -44,14 +44,14 @@ class TipTableViewPresenter: ObservableObject {
             }
         }
     }
-    private var handlers: [TipItem: any TipService] = [:]
+    private var handlers: [Tip: any TipService] = [:]
     private let services: [any TipService]
     private var onDismissListener: () -> Void
     private var eventMonitoring: Any?
     private var cancellable: Set<AnyCancellable> = []
 
     init(
-        tips: [TipItem]? = nil,
+        tips: [Tip]? = nil,
         services: [TipService],
         onDismissListener: @escaping () -> Void
     ) {
@@ -73,7 +73,7 @@ class TipTableViewPresenter: ObservableObject {
         self.tips = nil
     }
 
-    func update(with tipItems: [TipItem]) {
+    func update(with tipItems: [Tip]) {
         self.isLoading = false
         self.tips = tipItems
     }
@@ -219,8 +219,8 @@ class TipTableViewPresenter: ObservableObject {
     }
 }
 
-extension TipItemInfoViewAction {
-    var string: String {
+extension Tip.InfoAction {
+    fileprivate var string: String {
         switch self {
         case .none:
             return "None"
@@ -228,8 +228,6 @@ extension TipItemInfoViewAction {
             return "OpenConsole"
         case .openProviderInstruction:
             return "OpenProviderInstruction"
-        @unknown default:
-            return ""
         }
     }
 }

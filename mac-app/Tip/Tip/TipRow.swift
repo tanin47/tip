@@ -7,11 +7,11 @@ struct TipRow: View {
     private var isFocused: Bool
 
     private let focus: Bool
-    private let tip: TipItem
+    private let tip: Tip
     private let actionState: ActionState
     private let onTapListener: () -> Void
 
-    init(focus: Bool = false, actionState: ActionState, tip: TipItem, onTapListener: @escaping () -> Void) {
+    init(focus: Bool = false, actionState: ActionState, tip: Tip, onTapListener: @escaping () -> Void) {
         self.focus = focus
         self.actionState = actionState
         self.tip = tip
@@ -53,7 +53,7 @@ struct TipRow: View {
     }
 }
 
-extension TipItemType {
+extension Tip.ItemType {
     var imageSystemName: String {
         let imageName: String
         switch self {

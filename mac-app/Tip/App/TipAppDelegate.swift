@@ -1,9 +1,9 @@
+import OSLog
 import SwiftUI
-import os
 
 class TipAppDelegate: NSObject {
 
-    private let tipper: ExternalTipper
+    private let tipper: BaseTipper
     private let tipReceiver: TipReceiver
     private lazy var statusItem: NSStatusItem = {
         return NSStatusBar.system.statusItem(withLength: CGFloat(NSStatusItem.variableLength))
@@ -53,9 +53,8 @@ class TipAppDelegate: NSObject {
 
         let path = UserDefaults.standard.string(forKey: "provider") ?? createProviderPath()
 
-        self.tipper = ExternalTipper(provider: path)
+        self.tipper = ExternalTipper(providerPath: path)
         self.tipper.contentViewController = TipTableViewController(tipper: self.tipper)
-        //        self.tipReceiver = Receiver(tipper: self.tipper)
         self.tipReceiver = TipReceiver(tipper: self.tipper)
     }
 

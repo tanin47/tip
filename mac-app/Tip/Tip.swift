@@ -1,0 +1,55 @@
+import Foundation
+
+@objc
+class Tip: NSObject, Codable {
+    enum ItemType: String, Codable {
+        case info
+        case text
+        case url
+        case execute
+    }
+
+    enum InfoAction: String, Codable {
+        case none
+        case openConsole
+        case openProviderInstruction
+    }
+
+    let type: ItemType
+    private let _label: String?
+    var label: String {
+        if let _label {
+            return _label
+        } else {
+            return value ?? ""
+        }
+    }
+    let value: String?
+    let args: [String]?
+    let autoExecuteIfFirst: Bool?
+    var infoAction: InfoAction = .none
+
+    private enum CodingKeys: String, CodingKey {
+        case type
+        case _label = "label"
+        case value
+        case args
+        case autoExecuteIfFirst
+    }
+
+    init(
+        type: ItemType,
+        label: String,
+        value: String = "",
+        args: [String]? = nil,
+        autoExecuteIfFirst: Bool? = false,
+        infoAction: InfoAction = .none
+    ) {
+        self.type = type
+        self._label = label
+        self.value = value
+        self.args = args
+        self.autoExecuteIfFirst = autoExecuteIfFirst
+        self.infoAction = infoAction
+    }
+}

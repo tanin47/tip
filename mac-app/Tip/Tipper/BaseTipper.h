@@ -6,7 +6,6 @@
 //  Copyright © 2019 Tanin Na Nakorn. All rights reserved.
 //
 
-#import "TipItem.h"
 #import "Tipper.h"
 #import <AppKit/AppKit.h>
 #import <Foundation/Foundation.h>
@@ -15,6 +14,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @class TipTableViewController;
+@class Tip;
 
 @interface BaseTipper : NSObject <Tipper>
 
@@ -24,7 +24,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nonatomic) TipTableViewController *contentViewController;
 @property BOOL continuous;
 
-- (NSArray<TipItem *> *)makeTip:(NSArray<NSString *> *)args;
+- (NSArray<Tip *> *)makeTip:(NSArray<NSString *> *)args;
 
 - (void)activateTip:(NSArray<NSString *> *)args;
 

@@ -31,42 +31,12 @@ class TipTableViewController: NSViewController {
     }
 
     @objc
-    func update(with tipItems: [TipItem]) {
-        if tipItems.isEmpty {
-            let noticeTip = TipItem()
-            noticeTip.type = .info
-            noticeTip.label = "No tips. You can add tips through your provider script. Click to see the instruction."
-            noticeTip.infoAction = .openProviderInstruction
-            presenter.update(with: [noticeTip])
-        } else {
-            presenter.update(with: tipItems)
-        }
+    func update(with tipItems: [Tip]) {
+        presenter.update(with: tipItems)
     }
 
     @objc
     func updateError(_ error: NSError) {
-        let noticeTip = TipItem()
-        noticeTip.type = .info
-        let userInfo = error.userInfo[NSDebugDescriptionErrorKey] as! [String: Any]
-        if error.domain == "MalformedJsonException" {
-            noticeTip.label =
-                "Malformed JSON returned from provider. Click to see logs in Console. You'll need to set the filter Process=Tip."
-            noticeTip.infoAction = .openConsole
-        } else if error.domain == "ProviderNotExistException" {
-            let message =
-                "\(userInfo["provider"]!) doesn't exist. Please make a provider script. Click to see instruction."
-            noticeTip.label = message
-            noticeTip.infoAction = .openProviderInstruction
-        } else if error.domain == "ProviderNotExecutableException" {
-            let message =
-                "\(userInfo["provider"]!) isn't executable. Please chmod 755."
-            noticeTip.label = message
-            noticeTip.infoAction = .none
-        } else {
-            let message = "Error occurred. Click to see logs in Console. You'll need to set the filter Process=Tip."
-            noticeTip.label = message
-            noticeTip.infoAction = .openConsole
-        }
-        presenter.update(with: [noticeTip])
+        // don't need this anymore
     }
 }

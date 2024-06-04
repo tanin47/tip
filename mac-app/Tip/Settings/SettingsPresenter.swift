@@ -4,7 +4,7 @@ import SwiftUI
 protocol ConfigurationItem {
     associatedtype T
 
-    var type: TipItemType { get }
+    var type: Tip.ItemType { get }
     var name: String { get }
     var description: String { get }
     var configValue: T { get }
@@ -17,21 +17,21 @@ struct ConfigurationItemValue {
 }
 
 struct TextTipConfigurationItem: ConfigurationItem {
-    let type: TipItemType = .text
+    let type: Tip.ItemType = .text
     let name: String
     let description: String
     let configValue: ConfigurationItemValue
 }
 
 struct URLTipConfigurationItem: ConfigurationItem {
-    let type: TipItemType = .url
+    let type: Tip.ItemType = .url
     let name: String
     let description: String
     let configValue: [ConfigurationItemValue]
 }
 
 struct ExecuteTipConfigurationItem: ConfigurationItem {
-    let type: TipItemType = .execute
+    let type: Tip.ItemType = .execute
     let name: String
     let description: String
     let configValue: ConfigurationItemValue
@@ -50,7 +50,7 @@ struct Configuration: Equatable, Identifiable {
         return name
     }
 
-    var type: TipItemType {
+    var type: Tip.ItemType {
         return item.type
     }
 

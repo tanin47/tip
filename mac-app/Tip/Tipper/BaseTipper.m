@@ -32,7 +32,7 @@
 }
 
 - (void)activateTip:(NSArray<NSString *> *)args {
-    __block NSArray<TipItem *> *items;
+    __block NSArray<Tip *> *items;
     __block NSError *nsError;
 
     [self.contentViewController setLoading];
@@ -52,7 +52,7 @@
         } else {
             [self.contentViewController updateWith:items];
 
-            if (items.count == 0 && self.continuous == true) {
+            if (items.count == 0 && self.continuous) {
                 self.continuous = false;
                 [NSApp hide:nil];
                 return;
@@ -62,7 +62,7 @@
     });
 }
 
-- (NSArray<TipItem *> *)makeTip:(NSArray<NSString *> *)args {
+- (NSArray<Tip *> *)makeTip:(NSArray<NSString *> *)args {
     [NSException raise:@"NotImplementedException" format:@"makeTip is not implemented"];
     return nil;
 }
