@@ -17,6 +17,7 @@ struct TipTableView: View {
                         ForEach(Array(tips.enumerated()), id: \.element.label) { idx, tip in
                             TipRow(
                                 focus: idx == presenter.selectedIndex,
+                                locked: presenter.checkLockState(for: idx),
                                 actionState: (idx == presenter.selectedIndex) ? presenter.actionState : .idle,
                                 tip: tip,
                                 onTapListener: {

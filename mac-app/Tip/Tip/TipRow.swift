@@ -7,12 +7,20 @@ struct TipRow: View {
     private var isFocused: Bool
 
     private let focus: Bool
+    private let locked: Bool
     private let tip: Tip
     private let actionState: ActionState
     private let onTapListener: () -> Void
 
-    init(focus: Bool = false, actionState: ActionState, tip: Tip, onTapListener: @escaping () -> Void) {
+    init(
+        focus: Bool = false,
+        locked: Bool = false,
+        actionState: ActionState,
+        tip: Tip,
+        onTapListener: @escaping () -> Void
+    ) {
         self.focus = focus
+        self.locked = locked
         self.actionState = actionState
         self.tip = tip
         self.onTapListener = onTapListener
@@ -26,19 +34,25 @@ struct TipRow: View {
                         .tipItemFont()
                         .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
                         .frame(maxWidth: .infinity, alignment: .leading)
+                        .blur(radius: locked ? 2 : 0)
                 },
                 icon: {
-                    switch actionState {
-                    case .idle:
-                        Image(systemName: tip.type.imageSystemName)
+                    if locked {
+                        Image(systemName: "lock")
                             .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
-                    case .loading:
-                        ProgressView()
-                            .scaleEffect(0.4)
-                            .tint(.white)
-                    case let .done(imageSystemName):
-                        Image(systemName: imageSystemName)
-                            .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
+                    } else {
+                        switch actionState {
+                        case .idle:
+                            Image(systemName: tip.type.imageSystemName)
+                                .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
+                        case .loading:
+                            ProgressView()
+                                .scaleEffect(0.4)
+                                .tint(.white)
+                        case let .done(imageSystemName):
+                            Image(systemName: imageSystemName)
+                                .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
+                        }
                     }
                 }
             )
@@ -65,8 +79,6 @@ extension Tip.ItemType {
             imageName = "play.circle"
         case .info:
             imageName = "exclamationmark.triangle"
-        @unknown default:
-            imageName = ""
         }
         return imageName
     }

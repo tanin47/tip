@@ -39,7 +39,6 @@ class ExternalTipper: BaseTipper {
             } else if self.continuous && tips.isEmpty {
                 return []
             } else {
-                print(self)
                 return [
                     Tip(
                         type: .info,
@@ -100,7 +99,7 @@ class ExternalTipper: BaseTipper {
                 )
             ]
         } catch {
-            log.error("Error")
+            log.error("Error - Generic Error: \(error.localizedDescription)")
             return [
                 Tip(
                     type: .info,

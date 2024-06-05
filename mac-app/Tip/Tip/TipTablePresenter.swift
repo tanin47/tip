@@ -78,6 +78,11 @@ class TipTableViewPresenter: ObservableObject {
         self.tips = tipItems
     }
 
+    func checkLockState(for idx: Int) -> Bool {
+        // hardcoded to always return false
+        return idx > 1
+    }
+
     private func updateHandlers() {
         guard let tips else { return }
 
@@ -129,10 +134,8 @@ class TipTableViewPresenter: ObservableObject {
         switch Int(keyEvent.keyCode) {
         case kVK_Return, kVK_ANSI_KeypadEnter:
             committedIndex = selectedIndex
-            onDismissListener()
             handled = true
         case kVK_Escape:
-            onDismissListener()
             handled = true
         case kVK_UpArrow:
             guard selectedIndex != 0 else {
@@ -155,7 +158,7 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     private func dispatchCommitAction(with index: Int) {
-        guard let tips else { return }
+        guard let tips, !checkLockState(for: index) else { return }
 
         let tip = tips[index]
         let service = handlers[tip] ?? EmptyTipService()
@@ -164,7 +167,7 @@ class TipTableViewPresenter: ObservableObject {
         let publisher = service.handle(for: tip)
         publisher.receive(on: DispatchQueue.main)
             .sink(
-                receiveCompletion: { completion in },
+                receiveCompletion: { _ in },
                 receiveValue: { value in
                     if let icon = value.iconName {
                         self.actionState = .done(imageSystemName: icon)
@@ -173,7 +176,7 @@ class TipTableViewPresenter: ObservableObject {
                     }
 
                     if value.handled {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
                             self.onDismissListener()
                         }
                     }
@@ -190,12 +193,6 @@ class TipTableViewPresenter: ObservableObject {
         guard let tip = tips?[index], tip.type == .info else { return }
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(tip.infoAction.string, forType: .string)
-    }
-
-    deinit {
-        if let eventMonitoring {
-            NSEvent.removeMonitor(eventMonitoring)
-        }
     }
 
     private func calculateSize(for string: NSString, font: NSFont) -> CGSize {
@@ -216,6 +213,12 @@ class TipTableViewPresenter: ObservableObject {
             options: drawingOptions,
             attributes: textAttributes
         ).size
+    }
+
+    deinit {
+        if let eventMonitoring {
+            NSEvent.removeMonitor(eventMonitoring)
+        }
     }
 }
 
