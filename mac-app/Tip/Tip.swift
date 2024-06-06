@@ -1,7 +1,6 @@
 import Foundation
 
-@objc
-class Tip: NSObject, Codable {
+struct Tip: Codable, Hashable {
     enum ItemType: String, Codable {
         case info
         case text
@@ -52,4 +51,8 @@ class Tip: NSObject, Codable {
         self.autoExecuteIfFirst = autoExecuteIfFirst
         self.infoAction = infoAction
     }
+}
+
+func == (lhs: Tip, rhs: Tip) -> Bool {
+    return lhs.type == rhs.type && lhs.label == rhs.label
 }

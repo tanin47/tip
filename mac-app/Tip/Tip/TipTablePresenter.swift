@@ -1,6 +1,7 @@
 import Carbon.HIToolbox
 import Combine
 import Foundation
+import OSLog
 import SwiftUI
 
 enum ActionState {
@@ -44,21 +45,24 @@ class TipTableViewPresenter: ObservableObject {
             }
         }
     }
-    private var handlers: [Tip: any TipService] = [:]
-    private let services: [any TipService]
+    private var handlers: [Tip: any TipHandler] = [:]
+    private let handlerList: [any TipHandler]
     private var onDismissListener: () -> Void
     private var eventMonitoring: Any?
     private var cancellable: Set<AnyCancellable> = []
 
+    private let logger = Logger(subsystem: "tanin.tip", category: "TipTableViewPresenter")
+
     init(
         tips: [Tip]? = nil,
-        services: [TipService],
+        handlers: [TipHandler],
         onDismissListener: @escaping () -> Void
     ) {
         self.tips = tips
-        self.services = services
+        self.handlerList = handlers
         self.onDismissListener = onDismissListener
-        self.eventMonitoring = NSEvent.addLocalMonitorForEvents(matching: .keyDown) {
+        self.eventMonitoring = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] in
+            guard let self else { return $0 }
             if self.keyDown(with: $0) {
                 return nil
             } else {
@@ -80,7 +84,7 @@ class TipTableViewPresenter: ObservableObject {
 
     func checkLockState(for idx: Int) -> Bool {
         // hardcoded to always return false
-        return idx > 1
+        return false
     }
 
     private func updateHandlers() {
@@ -89,7 +93,7 @@ class TipTableViewPresenter: ObservableObject {
         handlers = tips.reduce(
             into: [:],
             { partialResult, item in
-                partialResult[item] = services.first(where: { service in
+                partialResult[item] = handlerList.first(where: { service in
                     service.shouldHandle(item)
                 })
             }
@@ -135,8 +139,10 @@ class TipTableViewPresenter: ObservableObject {
         case kVK_Return, kVK_ANSI_KeypadEnter:
             committedIndex = selectedIndex
             handled = true
+            onDismissListener()
         case kVK_Escape:
             handled = true
+            onDismissListener()
         case kVK_UpArrow:
             guard selectedIndex != 0 else {
                 selectedIndex = 0
@@ -161,10 +167,13 @@ class TipTableViewPresenter: ObservableObject {
         guard let tips, !checkLockState(for: index) else { return }
 
         let tip = tips[index]
-        let service = handlers[tip] ?? EmptyTipService()
+        guard let handler = handlers[tip] else {
+            logger.error("Cannot find handler for this tip: \([tip])")
+            return
+        }
 
         actionState = .loading
-        let publisher = service.handle(for: tip)
+        let publisher = handler.handle(for: tip)
         publisher.receive(on: DispatchQueue.main)
             .sink(
                 receiveCompletion: { _ in },

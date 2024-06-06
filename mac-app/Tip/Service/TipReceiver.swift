@@ -1,14 +1,25 @@
-import Foundation
+import AppKit
+import Combine
+import OSLog
+
+protocol TipReceiverListener {
+    func onTipProcessStarted()
+    func onTipProcessEndedWithSuccess(from: TipReceiver, tips: [Tip])
+    func onTipProcessEndedWithFailure(error: Error)
+}
 
 class TipReceiver {
 
-    private let tipper: Tipper
+    private var tipper: Tipper
     private var currentApplication: NSRunningApplication?
+    private let listener: TipReceiverListener
 
     private let logger = Logger(subsystem: "tanin.tip", category: "TipReceiver")
+    private var cancellable: AnyCancellable?
 
-    init(tipper: Tipper) {
+    init(tipper: Tipper, listener: TipReceiverListener) {
         self.tipper = tipper
+        self.listener = listener
 
         NSWorkspace.shared.notificationCenter
             .addObserver(
@@ -39,10 +50,44 @@ class TipReceiver {
             args.append(currentApplication?.bundleIdentifier ?? "")
         }
 
-        tipper.activateTip(args)
+        activateTip(with: args)
     }
 
-    @objc private func didActivateApplicationNotification(_ notification: NSNotification) {
+    func activateTip(with args: [String], continuous: Bool = false) {
+        if let cancellable {
+            cancellable.cancel()
+        }
+
+        tipper.continuous = continuous
+        if continuous {
+            NSApp.hide(self)
+        }
+
+        let activateTipPublisher = tipper.activateTip(with: args)
+        listener.onTipProcessStarted()
+        cancellable =
+            activateTipPublisher
+            .eraseToAnyPublisher()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] completion in
+                guard let self else { return }
+
+                switch completion {
+                case .finished:
+                    break
+                case let .failure(error):
+                    self.logger.error("Error: \(error)")
+                    self.listener.onTipProcessEndedWithFailure(error: error)
+                }
+            } receiveValue: { [weak self] tips in
+                guard let self else { return }
+                self.logger.info("Tips: \(tips)")
+                self.listener.onTipProcessEndedWithSuccess(from: self, tips: tips)
+            }
+    }
+
+    @objc
+    private func didActivateApplicationNotification(_ notification: NSNotification) {
         let activeApplication = notification.userInfo!["NSWorkspaceApplicationKey"] as? NSRunningApplication
         currentApplication = activeApplication
     }
@@ -50,5 +95,6 @@ class TipReceiver {
     deinit {
         NSWorkspace.shared.notificationCenter
             .removeObserver(self, name: NSWorkspace.didActivateApplicationNotification, object: nil)
+        cancellable?.cancel()
     }
 }

@@ -1,15 +1,13 @@
 import AppKit
 import SwiftUI
 
-@objc
 class TipTableViewController: NSViewController {
 
     private let presenter: TipTableViewPresenter
 
-    @objc
-    init(tipper: Tipper) {
+    init(receiver: TipReceiver) {
         presenter = TipTableViewPresenter(
-            services: [URLTipService(), TextTipService(), ExecuteTipService(tipper: tipper)],
+            handlers: [URLTipHandler(), TextTipHandler(), ExecuteTipHandler(tipReceiver: receiver)],
             onDismissListener: {
                 NSApp.hide(nil)
             }
@@ -25,18 +23,11 @@ class TipTableViewController: NSViewController {
         fatalError("init(coder:) has not been implemented")
     }
 
-    @objc
     func setLoading() {
         presenter.startLoading()
     }
 
-    @objc
     func update(with tipItems: [Tip]) {
         presenter.update(with: tipItems)
-    }
-
-    @objc
-    func updateError(_ error: NSError) {
-        // don't need this anymore
     }
 }

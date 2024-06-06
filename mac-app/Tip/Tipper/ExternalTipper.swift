@@ -11,13 +11,13 @@ class ExternalTipper: BaseTipper {
     }
 
     private let providerPath: String
-    private let log = Logger(subsystem: "tanin.tip", category: "ExternalTipper")
+    private let logger = Logger(subsystem: "tanin.tip", category: "ExternalTipper")
 
     init(providerPath: String) {
         self.providerPath = providerPath
     }
 
-    override func makeTip(_ args: [String]) -> [Tip] {
+    override func makeTip(with args: [String]) -> [Tip] {
         do {
             if !FileManager.default.fileExists(atPath: providerPath) {
                 throw ExternalTipperError.fileDoesntExist
@@ -48,7 +48,7 @@ class ExternalTipper: BaseTipper {
                 ]
             }
         } catch ExternalTipperError.fileDoesntExist {
-            log.error("Error - ProviderNotExistException: \(self.providerPath) doesn't exist.")
+            logger.error("Error - ProviderNotExistException: \(self.providerPath) doesn't exist.")
             return [
                 Tip(
                     type: .info,
@@ -58,7 +58,7 @@ class ExternalTipper: BaseTipper {
                 )
             ]
         } catch ExternalTipperError.permissionDenied {
-            log.error("Error - ProviderPermissionDenied: \(self.providerPath) isn't executable.")
+            logger.error("Error - ProviderPermissionDenied: \(self.providerPath) isn't executable.")
             return [
                 Tip(
                     type: .info,
@@ -67,11 +67,12 @@ class ExternalTipper: BaseTipper {
                 )
             ]
         } catch let ExternalTipperError.unixExecutionError(message) {
-            log.error("Error - ProviderInvalid: \(message)")
+            logger.error("Error - ProviderInvalid: \(message)")
             return [
                 Tip(
                     type: .info,
-                    label: "Error occurred. Click to see logs in Console. You'll need to set the filter Process=Tip.",
+                    label:
+                        "Error occurred. Click to see logs in Console. You'll need to set the filter Process=Tip.",
                     infoAction: .openConsole
                 )
             ]
@@ -80,7 +81,7 @@ class ExternalTipper: BaseTipper {
             DecodingError.typeMismatch,
             DecodingError.keyNotFound
         {
-            log.error("Malformed JSON")
+            logger.error("Malformed JSON")
             return [
                 Tip(
                     type: .info,
@@ -90,20 +91,22 @@ class ExternalTipper: BaseTipper {
                 )
             ]
         } catch ExternalTipperError.unixExecutionTimedout {
-            log.error("Error - ProviderExecutionTimedout")
+            logger.error("Error - ProviderExecutionTimedout")
             return [
                 Tip(
                     type: .info,
-                    label: "Error occurred. Click to see logs in Console. You'll need to set the filter Process=Tip.",
+                    label:
+                        "Error occurred. Click to see logs in Console. You'll need to set the filter Process=Tip.",
                     infoAction: .openConsole
                 )
             ]
         } catch {
-            log.error("Error - Generic Error: \(error.localizedDescription)")
+            logger.error("Error - Generic Error: \(error.localizedDescription)")
             return [
                 Tip(
                     type: .info,
-                    label: "Error occurred. Click to see logs in Console. You'll need to set the filter Process=Tip.",
+                    label:
+                        "Error occurred. Click to see loggers in Console. You'll need to set the filter Process=Tip.",
                     infoAction: .openConsole
                 )
             ]
@@ -118,7 +121,7 @@ class ExternalTipper: BaseTipper {
             task.standardOutput = outputPipe.fileHandleForWriting
             task.standardError = errorPipe.fileHandleForWriting
 
-            log.info("Run: \(task.scriptURL.path) with args: \(args)")
+            logger.info("Run: \(task.scriptURL.path) with args: \(args)")
             let dispatcher = DispatchGroup()
 
             var outputData = Data()
@@ -127,16 +130,16 @@ class ExternalTipper: BaseTipper {
             dispatcher.enter()
             task.execute(withArguments: args) { error in
                 if let error {
-                    self.log.error("Error: unixExecutionError \(error)")
+                    self.logger.error("Error: unixExecutionError \(error)")
                 }
 
                 errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
                 outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
                 #if DEBUG
-                    self.logOutAndError(output: outputData, error: errorData)
+                    self.logOutputAndError(output: outputData, error: errorData)
                 #endif
                 if ProcessInfo.processInfo.isUITesting {
-                    self.logOutAndError(output: outputData, error: errorData)
+                    self.logOutputAndError(output: outputData, error: errorData)
                 }
                 dispatcher.leave()
             }
@@ -158,8 +161,8 @@ class ExternalTipper: BaseTipper {
         }
     }
 
-    func logOutAndError(output: Data, error: Data) {
-        log.error("Error: \(String(data: error, encoding: .utf8) ?? "")")
-        log.info("Info: \(String(data: output, encoding: .utf8) ?? "")")
+    func logOutputAndError(output: Data, error: Data) {
+        logger.error("Error: \(String(data: error, encoding: .utf8) ?? "")")
+        logger.info("Info: \(String(data: output, encoding: .utf8) ?? "")")
     }
 }

@@ -67,7 +67,6 @@ final class TipUITests: XCTestCase {
         popovers.click(rowIndex: 1)
 
         Thread.sleep(forTimeInterval: 1)
-
         XCTAssertEqual("Result --execute reexecute", popovers.getLabel(rowIndex: 0))
         popovers.click(rowIndex: 0)
         XCTAssertEqual("Result --execute reexecute", pasteBoard.string(forType: .string))

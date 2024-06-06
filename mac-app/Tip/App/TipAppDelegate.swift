@@ -3,8 +3,10 @@ import SwiftUI
 
 class TipAppDelegate: NSObject {
 
-    private let tipper: BaseTipper
-    private let tipReceiver: TipReceiver
+    private var tipper: Tipper
+    private lazy var tipReceiver: TipReceiver = {
+        TipReceiver(tipper: self.tipper, listener: self)
+    }()
     private lazy var statusItem: NSStatusItem = {
         return NSStatusBar.system.statusItem(withLength: CGFloat(NSStatusItem.variableLength))
     }()
@@ -31,7 +33,7 @@ class TipAppDelegate: NSObject {
             backing: .buffered,
             defer: false
         )
-        window.title = "Log - Tip"
+        window.title = "Log"
         window.isReleasedWhenClosed = false
         let contentView = LogView(onHideButtonTapped: {
             window.close()
@@ -39,6 +41,22 @@ class TipAppDelegate: NSObject {
         window.contentView = NSHostingView(rootView: contentView)
         return window
     }()
+
+    private var tipWindow: NSWindow {
+        let loc = NSEvent.mouseLocation
+        let window = NSWindow(
+            contentRect: NSMakeRect(loc.x, loc.y, 1, 1),
+            styleMask: .borderless,
+            backing: .buffered,
+            defer: false
+        )
+        window.isReleasedWhenClosed = true
+        window.backgroundColor = NSColor.clear
+        window.makeKeyAndOrderFront(self)
+        return window
+    }
+
+    private var tipPopover: NSPopover?
 
     override init() {
         func createProviderPath() -> String {
@@ -52,10 +70,7 @@ class TipAppDelegate: NSObject {
         }
 
         let path = UserDefaults.standard.string(forKey: "provider") ?? createProviderPath()
-
         self.tipper = ExternalTipper(providerPath: path)
-        self.tipper.contentViewController = TipTableViewController(tipper: self.tipper)
-        self.tipReceiver = TipReceiver(tipper: self.tipper)
     }
 
     @objc
@@ -98,6 +113,20 @@ class TipAppDelegate: NSObject {
             window.orderFront(self)
         }
         window.setIsVisible(true)
+    }
+
+    func showPopover(_ popover: NSPopover) {
+        if popover.isShown {
+            popover.close()
+        }
+
+        if let contentView = tipWindow.contentView {
+            popover.show(
+                relativeTo: contentView.bounds,
+                of: contentView,
+                preferredEdge: .minY
+            )
+        }
     }
 }
 
@@ -168,6 +197,40 @@ extension TipAppDelegate: NSApplicationDelegate {
         menu.addItem(NSMenuItem.separator())
         menu.addItem(withTitle: "Quit", action: #selector(terminate), keyEquivalent: "q")
         statusItem.menu = menu
+    }
+}
+
+extension TipAppDelegate: NSPopoverDelegate {
+    func popoverWillClose(_ notification: Notification) {
+    }
+}
+
+extension TipAppDelegate: TipReceiverListener {
+    func onTipProcessStarted() {
+        let vc = TipTableViewController(receiver: self.tipReceiver)
+        let popover = NSPopover()
+        popover.behavior = .transient
+        popover.animates = true
+        popover.delegate = self
+        popover.contentViewController = vc
+        vc.setLoading()
+
+        tipPopover = popover
+        showPopover(popover)
+    }
+
+    func onTipProcessEndedWithSuccess(from: TipReceiver, tips: [Tip]) {
+        let vc = self.tipPopover?.contentViewController as? TipTableViewController
+
+        if tips.isEmpty && tipper.continuous {
+            tipper.continuous = false
+            tipPopover?.close()
+        } else {
+            vc?.update(with: tips)
+        }
+    }
+
+    func onTipProcessEndedWithFailure(error: any Error) {
     }
 }
 
