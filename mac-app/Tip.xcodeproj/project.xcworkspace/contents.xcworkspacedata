@@ -2,6 +2,6 @@
 <Workspace
    version = "1.0">
    <FileRef
-      location = "self:/Users/tanin/projects/tip/mac-app/Tip.xcodeproj">
+      location = "self:">
    </FileRef>
 </Workspace>

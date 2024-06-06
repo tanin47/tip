@@ -140,7 +140,7 @@ extension TipAppDelegate: NSApplicationDelegate {
         createMenuItems()
 
         if let button = statusItem.button {
-            button.cell?.font = NSFont(name: "Font Awesome 5 Free", size: 14)
+            button.cell?.font = R.font.fontAwesome5FreeSolid(14)
             button.title = "\u{f05a}"
             button.isEnabled = true
         }

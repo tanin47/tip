@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 50;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -32,6 +32,7 @@
 		FA7D73EB2C10A23600D92D49 /* URLTipHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7D73EA2C10A23600D92D49 /* URLTipHandler.swift */; };
 		FA7D73ED2C10A25600D92D49 /* TextTipHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7D73EC2C10A25600D92D49 /* TextTipHandler.swift */; };
 		FA7D73EF2C10A27400D92D49 /* ExecuteTipHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7D73EE2C10A27400D92D49 /* ExecuteTipHandler.swift */; };
+		FA7D74022C116EDE00D92D49 /* RswiftLibrary in Frameworks */ = {isa = PBXBuildFile; productRef = FA7D74012C116EDE00D92D49 /* RswiftLibrary */; };
 		FA8877DD2BDE759D004AAF38 /* UIColor+ColorScheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */; };
 		FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */; };
 		FA8877E82BE35391004AAF38 /* TipHandlers.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877E72BE35391004AAF38 /* TipHandlers.swift */; };
@@ -109,6 +110,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FA7D74022C116EDE00D92D49 /* RswiftLibrary in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -274,8 +276,12 @@
 			buildRules = (
 			);
 			dependencies = (
+				FA7D74042C116EF800D92D49 /* PBXTargetDependency */,
 			);
 			name = Tip;
+			packageProductDependencies = (
+				FA7D74012C116EDE00D92D49 /* RswiftLibrary */,
+			);
 			productName = test2;
 			productReference = F300997423B8159D0000B9E3 /* Tip.app */;
 			productType = "com.apple.product-type.application";
@@ -327,6 +333,9 @@
 				Base,
 			);
 			mainGroup = F300996B23B8159D0000B9E3;
+			packageReferences = (
+				FA7D74002C116EDE00D92D49 /* XCRemoteSwiftPackageReference "R" */,
+			);
 			productRefGroup = F300997523B8159D0000B9E3 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -435,6 +444,10 @@
 			isa = PBXTargetDependency;
 			target = F300997323B8159D0000B9E3 /* Tip */;
 			targetProxy = F300999323B8159E0000B9E3 /* PBXContainerItemProxy */;
+		};
+		FA7D74042C116EF800D92D49 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = FA7D74032C116EF800D92D49 /* RswiftGenerateInternalResources */;
 		};
 /* End PBXTargetDependency section */
 
@@ -687,6 +700,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		FA7D74002C116EDE00D92D49 /* XCRemoteSwiftPackageReference "R" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mac-cain13/R.swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.5.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		FA7D74012C116EDE00D92D49 /* RswiftLibrary */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FA7D74002C116EDE00D92D49 /* XCRemoteSwiftPackageReference "R" */;
+			productName = RswiftLibrary;
+		};
+		FA7D74032C116EF800D92D49 /* RswiftGenerateInternalResources */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FA7D74002C116EDE00D92D49 /* XCRemoteSwiftPackageReference "R" */;
+			productName = "plugin:RswiftGenerateInternalResources";
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F300996C23B8159D0000B9E3 /* Project object */;
 }

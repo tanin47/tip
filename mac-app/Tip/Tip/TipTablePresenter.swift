@@ -111,10 +111,12 @@ class TipTableViewPresenter: ObservableObject {
             return
         }
 
+        let font: NSFont = R.font.robotoMonoRegular(15)
+
         let heightThatFits = tips.reduce(0) { accum, item in
             let textSize = calculateSize(
                 for: item.label as NSString,
-                font: NSFont(name: "RobotoMono-Regular", size: 16)!
+                font: font
             )
             let height = textSize.height
             return accum + height
@@ -122,13 +124,13 @@ class TipTableViewPresenter: ObservableObject {
 
         let widthThatFits = tips.reduce(0) { accum, item in
             let width =
-                calculateSize(for: item.label as NSString, font: NSFont(name: "RobotoMono-Regular", size: 16)!).width
+                calculateSize(for: item.label as NSString, font: font).width
                 + Constants.horizontalMarginAroundIcon
                 + Constants.iconSize
             return max(accum, min(width, Constants.maxAllowWidth))
         }
 
-        sizeThatFits = CGSize(width: widthThatFits, height: heightThatFits + 16)
+        sizeThatFits = CGSize(width: widthThatFits, height: heightThatFits + 32)
     }
 
     private func keyDown(with keyEvent: NSEvent) -> Bool {
