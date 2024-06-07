@@ -7,12 +7,12 @@ struct SettingsView: View {
         TabView(selection: $selectedTab) {
             GeneralSettingsItemView()
                 .tabItem {
-                    self.tabbarItem(text: "General", image: "gearshape")
+                    self.tabbarItem(text: R.string.localizable.settingsGeneralHeading(), image: "gearshape")
                 }
 
             AboutSettingsItemView()
                 .tabItem {
-                    self.tabbarItem(text: "About", image: "info.circle.fill")
+                    self.tabbarItem(text: R.string.localizable.settingsAboutHeading(), image: "info.circle.fill")
                 }
         }
         .frame(width: 800, height: 600)

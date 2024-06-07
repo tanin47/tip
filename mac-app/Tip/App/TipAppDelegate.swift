@@ -1,4 +1,5 @@
 import OSLog
+import RswiftResources
 import SwiftUI
 
 class TipAppDelegate: NSObject {
@@ -19,7 +20,7 @@ class TipAppDelegate: NSObject {
             backing: .buffered,
             defer: false
         )
-        window.title = "Settings"
+        window.title = R.string.localizable.settingsTitle()
         window.isReleasedWhenClosed = false
         let contentView = SettingsView()
         window.contentView = NSHostingView(rootView: contentView)
@@ -33,7 +34,7 @@ class TipAppDelegate: NSObject {
             backing: .buffered,
             defer: false
         )
-        window.title = "Log"
+        window.title = R.string.localizable.logTitle()
         window.isReleasedWhenClosed = false
         let contentView = LogView(onHideButtonTapped: {
             window.close()
