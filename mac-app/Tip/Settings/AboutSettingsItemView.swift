@@ -42,7 +42,7 @@ struct AboutSettingsItemView: View {
                         }
                     }
 
-                    Button("Become Tip Pro") {
+                    Button(R.string.localizable.settingsAboutTippro()) {
                         // Go to landing page and payment info
                         NSWorkspace.shared.open(URL(string: "")!)
                     }
@@ -56,20 +56,20 @@ struct AboutSettingsItemView: View {
             Divider()
 
             VStack(alignment: .leading) {
-                Text("Feedback & Issues")
+                Text(R.string.localizable.settingsAboutIssueFeedback())
                     .font(.headline)
 
-                Text("Got an idea to improve? Or something doesn't work as expected? Please let us know")
+                Text(R.string.localizable.settingsAboutIdeaForImprovement())
                     .font(.body)
 
                 HStack {
                     Spacer()
 
-                    Button("Report a bug") {
+                    Button(R.string.localizable.settingsAboutReport()) {
                         // Go to email?
                     }
 
-                    Button("Help & Documentation") {
+                    Button(R.string.localizable.settingsAboutHelp()) {
                         // Go to help and documentation
                         NSWorkspace.shared.open(URL(string: "")!)
                     }

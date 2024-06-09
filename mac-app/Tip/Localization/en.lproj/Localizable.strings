@@ -1,7 +1,33 @@
+/* Common */
+"Common.loading" = "Loading";
+
 /* Settings */
 "Settings.title" = "Settings";
 "Settings.general.heading" = "General";
 "Settings.about.heading" = "About";
+"Settings.about.tippro" = "Become Tip Pro";
+"Settings.about.issueFeedback" = "Feedback & Issues";
+"Settings.about.ideaForImprovement" = "Got an idea to improve? Or something doesn't work as expected? Please let us know";
+"Settings.about.report" = "Report a bug";
+"Settings.about.help" = "Help & Documentation";
 
 /* Log */
 "Log.title" = "Log";
+
+/* Menu */
+"Menu.item.howto" = "How to setup Tip";
+"Menu.item.help" = "Help & Documentation";
+"Menu.item.hide" = "Hide this menu";
+"Menu.item.settings" = "Settings...";
+"Menu.item.log" = "Show log";
+"Menu.item.quit" = "Quit";
+ 
+/* Log */
+"Log.type" = "Log type: ";
+"Log.type.all" = "All";
+"Log.type.debug" = "Debug";
+"Log.type.info" = "Info";
+"Log.type.error" = "Error";
+"Log.action.update" = "Update";
+"Log.action.clear" = "Clear";
+"Log.action.hide" = "Hide";

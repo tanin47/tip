@@ -53,25 +53,25 @@ struct LogView: View {
             HStack {
                 Spacer()
 
-                Picker(selection: presenter.filteredLevel, label: Text("Log Type: ")) {
-                    Text("All").tag(OSLogEntryLog.Level.undefined)
-                    Text("Debug").tag(OSLogEntryLog.Level.debug)
-                    Text("Info").tag(OSLogEntryLog.Level.info)
-                    Text("Error").tag(OSLogEntryLog.Level.error)
+                Picker(selection: presenter.filteredLevel, label: Text(R.string.localizable.logType())) {
+                    Text(R.string.localizable.logTypeAll()).tag(OSLogEntryLog.Level.undefined)
+                    Text(R.string.localizable.logTypeDebug()).tag(OSLogEntryLog.Level.debug)
+                    Text(R.string.localizable.logTypeInfo()).tag(OSLogEntryLog.Level.info)
+                    Text(R.string.localizable.logTypeError()).tag(OSLogEntryLog.Level.error)
                 }
                 .pickerStyle(.radioGroup)
                 .horizontalRadioGroupLayout()
                 .padding()
 
-                Button("Update") {
+                Button(R.string.localizable.logActionUpdate()) {
                     presenter.updateLog()
                 }
 
-                Button("Clear") {
+                Button(R.string.localizable.logActionClear()) {
                     presenter.clearLog()
                 }
 
-                Button("Hide") {
+                Button(R.string.localizable.logActionHide()) {
                     onHideButtonTapped()
                 }
             }

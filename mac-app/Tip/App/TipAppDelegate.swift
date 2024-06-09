@@ -188,15 +188,31 @@ extension TipAppDelegate: NSApplicationDelegate {
     private func createMenuItems() {
         let menu = NSMenu(title: "Tip")
         menu.delegate = self
-        menu.addItem(withTitle: "How to setup Tip", action: #selector(howToSetupTip), keyEquivalent: "")
-        menu.addItem(withTitle: "Help & Documentation", action: #selector(openGithubProject), keyEquivalent: "")
+        menu.addItem(
+            withTitle: R.string.localizable.menuItemHowto(),
+            action: #selector(howToSetupTip),
+            keyEquivalent: ""
+        )
+        menu.addItem(
+            withTitle: R.string.localizable.menuItemHelp(),
+            action: #selector(openGithubProject),
+            keyEquivalent: ""
+        )
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(withTitle: "Hide this menu", action: #selector(hideStatusItem), keyEquivalent: "")
+        menu.addItem(
+            withTitle: R.string.localizable.menuItemHide(),
+            action: #selector(hideStatusItem),
+            keyEquivalent: "h"
+        )
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(withTitle: "Settings...", action: #selector(openSettingsItem), keyEquivalent: ",")
-        menu.addItem(withTitle: "Show log", action: #selector(openLog), keyEquivalent: "l")
+        menu.addItem(
+            withTitle: R.string.localizable.menuItemSettings(),
+            action: #selector(openSettingsItem),
+            keyEquivalent: ","
+        )
+        menu.addItem(withTitle: R.string.localizable.menuItemLog(), action: #selector(openLog), keyEquivalent: "l")
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(withTitle: "Quit", action: #selector(terminate), keyEquivalent: "q")
+        menu.addItem(withTitle: R.string.localizable.menuItemHelp(), action: #selector(terminate), keyEquivalent: "q")
         statusItem.menu = menu
     }
 }

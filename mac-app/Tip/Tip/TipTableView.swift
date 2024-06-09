@@ -51,7 +51,7 @@ struct TipTableProgressIndicator: View {
                     .controlSize(.large)
                     .frame(width: 48, height: 48)
 
-                Text("Loading...")
+                Text(R.string.localizable.commonLoading())
                     .font(.title3)
             }
         }
