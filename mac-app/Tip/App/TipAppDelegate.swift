@@ -212,7 +212,7 @@ extension TipAppDelegate: NSApplicationDelegate {
         )
         menu.addItem(withTitle: R.string.localizable.menuItemLog(), action: #selector(openLog), keyEquivalent: "l")
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(withTitle: R.string.localizable.menuItemHelp(), action: #selector(terminate), keyEquivalent: "q")
+        menu.addItem(withTitle: R.string.localizable.menuItemQuit(), action: #selector(terminate), keyEquivalent: "q")
         statusItem.menu = menu
     }
 }

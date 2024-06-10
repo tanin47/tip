@@ -3,7 +3,6 @@ import SwiftUI
 struct ConfigurationTableDetailView: View {
     let configuration: Configuration
     private let onConfigurationItemChanged: (ConfigurationItemValue) -> Void
-    @State var string: String = ""
 
     init(configuration: Configuration, onConfigurationItemChanged: @escaping (ConfigurationItemValue) -> Void) {
         self.configuration = configuration

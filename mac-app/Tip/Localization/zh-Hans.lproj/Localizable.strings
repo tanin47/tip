@@ -10,6 +10,11 @@
 "Settings.about.ideaForImprovement" = "Got an idea to improve? Or something doesn't work as expected? Please let us know";
 "Settings.about.report" = "Report a bug";
 "Settings.about.help" = "Help & Documentation";
+"Settings.about.help" = "Quit";
+"Settings.configuration.create.title" = "Create %1$@ configuration";
+"Settings.configuration.legend.name" = "Name";
+"Settings.configuration.legend.type" = "Type";
+"Settings.configuration.legend.enabled" = "Enabled";
 
 /* Log */
 "Log.title" = "Log";

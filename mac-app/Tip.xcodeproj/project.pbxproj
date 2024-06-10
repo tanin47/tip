@@ -23,6 +23,11 @@
 		FA09B63D2BEB51A800291988 /* Text+CustomFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA09B63C2BEB51A800291988 /* Text+CustomFont.swift */; };
 		FA09B63F2BED12F500291988 /* GeneralSettingsItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA09B63E2BED12F500291988 /* GeneralSettingsItemView.swift */; };
 		FA09B6452BEDEF7C00291988 /* ConfigurationTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */; };
+		FA0A2FF12C16C5070090447C /* ConfigurationPopoverRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A2FF02C16C5070090447C /* ConfigurationPopoverRow.swift */; };
+		FA0A2FF42C16C6E90090447C /* ConfigurationItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A2FF32C16C6E90090447C /* ConfigurationItem.swift */; };
+		FA0A2FF82C16D0140090447C /* TextConfigurationItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A2FF72C16D0140090447C /* TextConfigurationItem.swift */; };
+		FA0A2FFB2C16D0220090447C /* URLConfigurationItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A2FFA2C16D0220090447C /* URLConfigurationItem.swift */; };
+		FA0A2FFD2C16D02C0090447C /* ExecuteConfigurationItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A2FFC2C16D02C0090447C /* ExecuteConfigurationItem.swift */; };
 		FA0E180D23E6AD86006B4DD6 /* TipUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */; };
 		FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */; };
 		FA1760552C086803004F526E /* TipReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760542C086803004F526E /* TipReceiver.swift */; };
@@ -37,7 +42,7 @@
 		FA8877DD2BDE759D004AAF38 /* UIColor+ColorScheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */; };
 		FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */; };
 		FA8877E82BE35391004AAF38 /* TipHandlers.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877E72BE35391004AAF38 /* TipHandlers.swift */; };
-		FA8877EA2BE3EA6A004AAF38 /* SettingsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877E92BE3EA6A004AAF38 /* SettingsPresenter.swift */; };
+		FA8877EA2BE3EA6A004AAF38 /* GeneralSettingsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877E92BE3EA6A004AAF38 /* GeneralSettingsPresenter.swift */; };
 		FA8877EC2BE3EAA1004AAF38 /* AboutSettingsItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877EB2BE3EAA1004AAF38 /* AboutSettingsItemView.swift */; };
 		FA936DEF2BCB9518006D7329 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DEE2BCB9518006D7329 /* SettingsView.swift */; };
 		FA936DFA2BDBE0E3006D7329 /* TipRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DF92BDBE0E3006D7329 /* TipRow.swift */; };
@@ -84,6 +89,11 @@
 		FA0A2FE72C12ACFB0090447C /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
 		FA0A2FE82C12AD1E0090447C /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		FA0A2FE92C12AD230090447C /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		FA0A2FF02C16C5070090447C /* ConfigurationPopoverRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationPopoverRow.swift; sourceTree = "<group>"; };
+		FA0A2FF32C16C6E90090447C /* ConfigurationItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationItem.swift; sourceTree = "<group>"; };
+		FA0A2FF72C16D0140090447C /* TextConfigurationItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextConfigurationItem.swift; sourceTree = "<group>"; };
+		FA0A2FFA2C16D0220090447C /* URLConfigurationItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLConfigurationItem.swift; sourceTree = "<group>"; };
+		FA0A2FFC2C16D02C0090447C /* ExecuteConfigurationItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExecuteConfigurationItem.swift; sourceTree = "<group>"; };
 		FA0E180723E6A7D3006B4DD6 /* TipUITests-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "TipUITests-Bridging-Header.h"; sourceTree = "<group>"; };
 		FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipUITests.swift; sourceTree = "<group>"; };
 		FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationTableDetailView.swift; sourceTree = "<group>"; };
@@ -99,7 +109,7 @@
 		FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+ColorScheme.swift"; sourceTree = "<group>"; };
 		FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTableViewController.swift; sourceTree = "<group>"; };
 		FA8877E72BE35391004AAF38 /* TipHandlers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipHandlers.swift; sourceTree = "<group>"; };
-		FA8877E92BE3EA6A004AAF38 /* SettingsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPresenter.swift; sourceTree = "<group>"; };
+		FA8877E92BE3EA6A004AAF38 /* GeneralSettingsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsPresenter.swift; sourceTree = "<group>"; };
 		FA8877EB2BE3EAA1004AAF38 /* AboutSettingsItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutSettingsItemView.swift; sourceTree = "<group>"; };
 		FA936DEE2BCB9518006D7329 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		FA936DF92BDBE0E3006D7329 /* TipRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipRow.swift; sourceTree = "<group>"; };
@@ -197,6 +207,20 @@
 			path = fonts;
 			sourceTree = "<group>";
 		};
+		FA0A2FEE2C16A8420090447C /* Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				FA0A2FF32C16C6E90090447C /* ConfigurationItem.swift */,
+				FA0A2FF02C16C5070090447C /* ConfigurationPopoverRow.swift */,
+				FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */,
+				FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */,
+				FA0A2FF72C16D0140090447C /* TextConfigurationItem.swift */,
+				FA0A2FFA2C16D0220090447C /* URLConfigurationItem.swift */,
+				FA0A2FFC2C16D02C0090447C /* ExecuteConfigurationItem.swift */,
+			);
+			path = Configuration;
+			sourceTree = "<group>";
+		};
 		FA1760532C084DDA004F526E /* Service */ = {
 			isa = PBXGroup;
 			children = (
@@ -258,12 +282,11 @@
 		FAEFB1842BD75DA8001EF7A1 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
-				FA8877EB2BE3EAA1004AAF38 /* AboutSettingsItemView.swift */,
-				FA09B63E2BED12F500291988 /* GeneralSettingsItemView.swift */,
-				FA8877E92BE3EA6A004AAF38 /* SettingsPresenter.swift */,
 				FA936DEE2BCB9518006D7329 /* SettingsView.swift */,
-				FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */,
-				FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */,
+				FA8877EB2BE3EAA1004AAF38 /* AboutSettingsItemView.swift */,
+				FA0A2FEE2C16A8420090447C /* Configuration */,
+				FA09B63E2BED12F500291988 /* GeneralSettingsItemView.swift */,
+				FA8877E92BE3EA6A004AAF38 /* GeneralSettingsPresenter.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -436,10 +459,13 @@
 				FA09B63F2BED12F500291988 /* GeneralSettingsItemView.swift in Sources */,
 				FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */,
 				FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */,
+				FA0A2FF12C16C5070090447C /* ConfigurationPopoverRow.swift in Sources */,
 				FA936DFA2BDBE0E3006D7329 /* TipRow.swift in Sources */,
 				FA8877EC2BE3EAA1004AAF38 /* AboutSettingsItemView.swift in Sources */,
 				FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */,
 				FA7D73E72C0FFF0A00D92D49 /* Tipper.swift in Sources */,
+				FA0A2FF42C16C6E90090447C /* ConfigurationItem.swift in Sources */,
+				FA0A2FF82C16D0140090447C /* TextConfigurationItem.swift in Sources */,
 				FA7D73EF2C10A27400D92D49 /* ExecuteTipHandler.swift in Sources */,
 				FA17605A2C0DC7A8004F526E /* Tip.swift in Sources */,
 				FA1760552C086803004F526E /* TipReceiver.swift in Sources */,
@@ -447,7 +473,9 @@
 				FA7D73ED2C10A25600D92D49 /* TextTipHandler.swift in Sources */,
 				FA8877E82BE35391004AAF38 /* TipHandlers.swift in Sources */,
 				FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */,
-				FA8877EA2BE3EA6A004AAF38 /* SettingsPresenter.swift in Sources */,
+				FA0A2FFD2C16D02C0090447C /* ExecuteConfigurationItem.swift in Sources */,
+				FA8877EA2BE3EA6A004AAF38 /* GeneralSettingsPresenter.swift in Sources */,
+				FA0A2FFB2C16D0220090447C /* URLConfigurationItem.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
