@@ -1,6 +1,11 @@
+import Combine
+import StoreHelper
 import SwiftUI
 
 struct AboutSettingsItemView: View {
+    @Environment(\.storeHelper) var storeHelper
+
+    @State private var purchaseState: PurchaseState = .unknown
 
     var body: some View {
         VStack(alignment: .leading) {
@@ -43,8 +48,35 @@ struct AboutSettingsItemView: View {
                     }
 
                     Button(R.string.localizable.settingsAboutTippro()) {
-                        // Go to landing page and payment info
-                        NSWorkspace.shared.open(URL(string: "")!)
+                        let product = storeHelper.product(from: "professional2")!
+                        Task.init {
+                            try await product.purchase()
+                        }
+
+                    }
+
+                    switch purchaseState {
+                    case .purchased:
+                        Text("You have purchased this product and have full access.")
+                            .font(.title)
+                            .multilineTextAlignment(.center)
+                            .foregroundColor(.green)
+                            .padding()
+
+                    case .notPurchased:
+                        Text("Sorry, you have not purchased this product and do not have access.")
+                            .font(.title)
+                            .multilineTextAlignment(.center)
+                            .foregroundColor(.red)
+                            .padding()
+
+                    default:
+                        ProgressView().padding()
+                        Text("The purchase state for this product is \(purchaseState.shortDescription().lowercased())")
+                            .font(.title)
+                            .multilineTextAlignment(.center)
+                            .foregroundColor(.orange)
+                            .padding()
                     }
 
                     Text("© Tanin Na Nakorn. All Rights Reserved.")
@@ -78,5 +110,17 @@ struct AboutSettingsItemView: View {
             .padding([.vertical], 8)
         }
         .padding([.horizontal], 32)
+        .task {
+            print("YOYO \(storeHelper.purchasedProducts)")
+            let isPurchased = (try? await storeHelper.isPurchased(productId: "professional")) ?? false
+            purchaseState = isPurchased ? .purchased : .notPurchased
+        }
+        .onReceive(storeHelper.$purchasedProducts) { newProducts in
+            print("Hello \(newProducts)")
+            Task {
+                let isPurchased = (try? await storeHelper.isPurchased(productId: "professional")) ?? false
+                purchaseState = isPurchased ? .purchased : .notPurchased
+            }
+        }
     }
 }

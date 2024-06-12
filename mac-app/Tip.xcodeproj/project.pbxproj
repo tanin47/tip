@@ -14,6 +14,8 @@
 		F33EDCFD23DE287200114AFB /* error_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F33EDCFC23DE287200114AFB /* error_provider.rb */; };
 		F33EDD0223DE99C600114AFB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F33EDD0123DE99C600114AFB /* Assets.xcassets */; };
 		F37DB94123D428C0002D799E /* FontAwesome-Solid.otf in Resources */ = {isa = PBXBuildFile; fileRef = F3E5B64A23BA846A002BEDD6 /* FontAwesome-Solid.otf */; };
+		F39CD5E42C16F730004321CB /* StoreHelper in Frameworks */ = {isa = PBXBuildFile; productRef = F39CD5E32C16F730004321CB /* StoreHelper */; };
+		F39CD5E62C16F847004321CB /* Products.plist in Resources */ = {isa = PBXBuildFile; fileRef = F39CD5E52C16F847004321CB /* Products.plist */; };
 		F39D98B92481FF8A00BE2191 /* bundle_id_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F39D98B82481FF8A00BE2191 /* bundle_id_provider.rb */; };
 		F39D98BE248332E500BE2191 /* execute_empty_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F39D98BD248332E500BE2191 /* execute_empty_provider.rb */; };
 		F3A35D2D23D6301200982791 /* malformed_json_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F3A35D2C23D6301200982791 /* malformed_json_provider.rb */; };
@@ -76,6 +78,8 @@
 		F33EDCFC23DE287200114AFB /* error_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = error_provider.rb; sourceTree = "<group>"; };
 		F33EDD0123DE99C600114AFB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F37DB94823D54CA9002D799E /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F39CD5E02C16F4D5004321CB /* Tip.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Tip.storekit; sourceTree = "<group>"; };
+		F39CD5E52C16F847004321CB /* Products.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Products.plist; sourceTree = "<group>"; };
 		F39D98B82481FF8A00BE2191 /* bundle_id_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = bundle_id_provider.rb; sourceTree = "<group>"; };
 		F39D98BD248332E500BE2191 /* execute_empty_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = execute_empty_provider.rb; sourceTree = "<group>"; };
 		F3A35D2C23D6301200982791 /* malformed_json_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = malformed_json_provider.rb; sourceTree = "<group>"; };
@@ -127,6 +131,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F39CD5E42C16F730004321CB /* StoreHelper in Frameworks */,
 				FA7D74022C116EDE00D92D49 /* RswiftLibrary in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -175,6 +180,8 @@
 				FA1760562C0CAAC1004F526E /* Tipper */,
 				FA1760592C0DC7A8004F526E /* Tip.swift */,
 				FA7D74092C119B8300D92D49 /* Localization */,
+				F39CD5E02C16F4D5004321CB /* Tip.storekit */,
+				F39CD5E52C16F847004321CB /* Products.plist */,
 			);
 			path = Tip;
 			sourceTree = "<group>";
@@ -320,6 +327,7 @@
 			name = Tip;
 			packageProductDependencies = (
 				FA7D74012C116EDE00D92D49 /* RswiftLibrary */,
+				F39CD5E32C16F730004321CB /* StoreHelper */,
 			);
 			productName = test2;
 			productReference = F300997423B8159D0000B9E3 /* Tip.app */;
@@ -379,6 +387,7 @@
 			mainGroup = F300996B23B8159D0000B9E3;
 			packageReferences = (
 				FA7D74002C116EDE00D92D49 /* XCRemoteSwiftPackageReference "R" */,
+				F39CD5E22C16F730004321CB /* XCRemoteSwiftPackageReference "StoreHelper" */,
 			);
 			productRefGroup = F300997523B8159D0000B9E3 /* Products */;
 			projectDirPath = "";
@@ -397,6 +406,7 @@
 			files = (
 				F3E5B64B23BA846A002BEDD6 /* FontAwesome-Solid.otf in Resources */,
 				FA7D74102C11F56B00D92D49 /* Localizable.strings in Resources */,
+				F39CD5E62C16F847004321CB /* Products.plist in Resources */,
 				F33EDD0223DE99C600114AFB /* Assets.xcassets in Resources */,
 				F30099B323B870780000B9E3 /* RobotoMono-Regular.ttf in Resources */,
 			);
@@ -770,6 +780,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		F39CD5E22C16F730004321CB /* XCRemoteSwiftPackageReference "StoreHelper" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/russell-archer/StoreHelper";
+			requirement = {
+				kind = exactVersion;
+				version = 2.6.7;
+			};
+		};
 		FA7D74002C116EDE00D92D49 /* XCRemoteSwiftPackageReference "R" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/mac-cain13/R.swift";
@@ -781,6 +799,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		F39CD5E32C16F730004321CB /* StoreHelper */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F39CD5E22C16F730004321CB /* XCRemoteSwiftPackageReference "StoreHelper" */;
+			productName = StoreHelper;
+		};
 		FA7D74012C116EDE00D92D49 /* RswiftLibrary */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = FA7D74002C116EDE00D92D49 /* XCRemoteSwiftPackageReference "R" */;
