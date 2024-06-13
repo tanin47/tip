@@ -18,6 +18,21 @@
       "productID" : "professional",
       "referenceName" : "professional",
       "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0",
+      "familyShareable" : false,
+      "internalID" : "A98A9CFE",
+      "localizations" : [
+        {
+          "description" : "",
+          "displayName" : "",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "trial",
+      "referenceName" : "trial",
+      "type" : "NonConsumable"
     }
   ],
   "settings" : {

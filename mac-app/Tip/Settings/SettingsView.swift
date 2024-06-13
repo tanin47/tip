@@ -11,15 +11,16 @@ struct SettingsView: View {
 
     var body: some View {
         TabView(selection: $selectedTab) {
+
             GeneralSettingsItemView()
                 .tabItem {
                     self.tabbarItem(text: R.string.localizable.settingsGeneralHeading(), image: "gearshape")
                 }
                 .tag(0)
 
-            AboutSettingsItemView()
+            BuySettingsItemView()
                 .tabItem {
-                    self.tabbarItem(text: R.string.localizable.settingsAboutHeading(), image: "info.circle.fill")
+                    self.tabbarItem(text: "Buy", image: "gearshape")
                 }
                 .tag(1)
         }

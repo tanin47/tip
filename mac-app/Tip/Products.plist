@@ -4,6 +4,7 @@
 <dict>
 	<key>Products</key>
 	<array>
+		<string>trial</string>
 		<string>professional</string>
 	</array>
 </dict>

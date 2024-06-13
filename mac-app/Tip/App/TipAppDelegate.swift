@@ -149,6 +149,9 @@ extension TipAppDelegate: NSApplicationDelegate {
         if ProcessInfo.processInfo.isUITesting {
             customForTest()
         }
+
+        // TODO: Remove. This is only for faster testing
+        self.openSettingsItem()
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
