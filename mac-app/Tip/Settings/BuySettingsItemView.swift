@@ -2,11 +2,17 @@ import Combine
 import StoreHelper
 import SwiftUI
 
+enum InAppPurchaseDate {
+    case PurchasedAt(Date)
+    case NotPurchased
+    case Unknown
+}
+
 struct BuySettingsItemView: View {
     @Environment(\.storeHelper) var storeHelper
 
-    @State private var purchaseDate: Date? = nil
-    @State private var trialStartDate: Date? = nil
+    @State private var purchaseDate: InAppPurchaseDate = .Unknown
+    @State private var trialStartDate: InAppPurchaseDate = .Unknown
 
     var body: some View {
         VStack(alignment: .leading) {
@@ -46,11 +52,11 @@ struct BuySettingsItemView: View {
                 Text("All tips are enabled for 30 days after you start the free trial.")
                 Text("If you would like to extend your trial, please email support@programmabletooltip.com.")
 
-                if purchaseDate != nil {
+                if case .PurchasedAt(_) = purchaseDate {
                     Text("The free trial is not applicable since you've purchased the product.")
                         .foregroundStyle(.gray)
-                } else if trialStartDate != nil {
-                    let trialEndDate = Calendar.current.date(byAdding: .day, value: 30, to: trialStartDate!)!
+                } else if case let .PurchasedAt(date) = trialStartDate {
+                    let trialEndDate = Calendar.current.date(byAdding: .day, value: 30, to: date)!
                     let currentDate = Date()
 
                     if currentDate < trialEndDate {
@@ -60,7 +66,7 @@ struct BuySettingsItemView: View {
                         Text("The 30-day free trial has previously ended on \(trialEndDate.formatted())")
                             .foregroundStyle(.red)
                     }
-                } else {
+                } else if case .NotPurchased = trialStartDate {
                     Button("Click here to start the 30-day free trial") {
                         let product = storeHelper.product(from: "trial")!
                         Task.init {
@@ -69,7 +75,9 @@ struct BuySettingsItemView: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
-                    .disabled(purchaseDate != nil)
+                } else {
+                    Text("Loading...")
+                        .foregroundStyle(.gray)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -86,11 +94,11 @@ struct BuySettingsItemView: View {
 
                 Text("The purchase is applicable for all your machines under the same Apple account.")
 
-                if purchaseDate != nil {
-                    Text("Purchased on \(purchaseDate!.formatted()). Thank you for your support!")
+                if case let .PurchasedAt(date) = purchaseDate {
+                    Text("Purchased on \(date.formatted()). Thank you for your support!")
                         .bold()
                         .foregroundStyle(.green)
-                } else {
+                } else if case .NotPurchased = purchaseDate {
                     Button("Click here to buy") {
                         let product = storeHelper.product(from: "professional")!
                         Task.init {
@@ -99,6 +107,9 @@ struct BuySettingsItemView: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
+                } else {
+                    Text("Loading...")
+                        .foregroundStyle(.gray)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -111,31 +122,40 @@ struct BuySettingsItemView: View {
                 "If you encounter an issue, have a question, or have an idea for improvement, please don't hesitate to email us at support@programmabletooltip.com"
             )
             .lineSpacing(5.0)
+            .multilineTextAlignment( /*@START_MENU_TOKEN@*/.leading /*@END_MENU_TOKEN@*/)
 
             Spacer()
         }
         .padding()
         .task {
-            let purchaseInfo = await storeHelper.purchaseInfo(for: "professional")
-
-            purchaseDate = purchaseInfo?.latestVerifiedTransaction?.purchaseDate
-
-            let trialInfo = await storeHelper.purchaseInfo(for: "trial")
-
-            trialStartDate = trialInfo?.latestVerifiedTransaction?.purchaseDate
-
+            print("Loaded")
+            await updateDates()
         }
         .onReceive(storeHelper.$purchasedProducts) { newProducts in
-            print("Hello \(newProducts)")
+            print("Received")
             Task {
-                let purchaseInfo = await storeHelper.purchaseInfo(for: "professional")
-
-                purchaseDate = purchaseInfo?.latestVerifiedTransaction?.purchaseDate
-
-                let trialInfo = await storeHelper.purchaseInfo(for: "trial")
-
-                trialStartDate = trialInfo?.latestVerifiedTransaction?.purchaseDate
+                await updateDates()
             }
+        }
+    }
+
+    func updateDates() async {
+        let purchaseInfo = await storeHelper.purchaseInfo(for: "professional")
+
+        let professionalPurchaseDate = purchaseInfo?.latestVerifiedTransaction?.purchaseDate
+        if professionalPurchaseDate != nil {
+            purchaseDate = .PurchasedAt(professionalPurchaseDate!)
+        } else {
+            purchaseDate = .NotPurchased
+        }
+
+        let trialInfo = await storeHelper.purchaseInfo(for: "trial")
+
+        let trialPurchaseDate = trialInfo?.latestVerifiedTransaction?.purchaseDate
+        if trialPurchaseDate != nil {
+            trialStartDate = .PurchasedAt(trialPurchaseDate!)
+        } else {
+            trialStartDate = .NotPurchased
         }
     }
 }
