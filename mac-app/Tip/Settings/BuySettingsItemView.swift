@@ -31,7 +31,7 @@ struct BuySettingsItemView: View {
                 Spacer()
             }
 
-            VStack(alignment: .leading, spacing: 15.0) {
+            VStack(alignment: .leading, spacing: 12.0) {
                 Text("Free Forever")
                     .font(.title)
                     .bold()
@@ -44,7 +44,7 @@ struct BuySettingsItemView: View {
             .padding()
             .border(.gray)
 
-            VStack(alignment: .leading, spacing: 15.0) {
+            VStack(alignment: .leading, spacing: 12.0) {
                 Text("30-day free trial")
                     .font(.title)
                     .bold()
@@ -55,15 +55,12 @@ struct BuySettingsItemView: View {
                 if let product = trial.product {
                     HStack(spacing: 4) {
                         switch trial.purchaseState {
-                        case .notPurchased:
-                            PurchaseButton(
-                                purchaseState: $trial.purchaseState,
-                                productId: product.id,
-                                price: "Click button to start the 30-day free trial"
-                            )
-                            .buttonStyle(.borderedProminent)
-                            .environmentObject(storeHelper)
-                        case .pending:
+                        case .notPurchased, .failed, .cancelled, .failedVerification, .unknown, .notStarted:
+                            Button("Click here to start the 30-day free trial") {
+                                Task { try! await storeHelper.purchase(product) }
+                            }
+                            .controlSize(.large)
+                        case .pending, .inProgress:
                             ProgressView()
                                 .progressViewStyle(CircularProgressViewStyle(tint: Color.gray))
                         case .purchased:
@@ -85,16 +82,9 @@ struct BuySettingsItemView: View {
                                         .foregroundStyle(.red)
                                 }
                             }
-                        default:
-                            Text("Trial version's \(trial.purchaseState.shortDescription())")
-                            
-                            PurchaseButton(
-                                purchaseState: $professional.purchaseState,
-                                productId: product.id,
-                                price: "Retry"
-                            )
-                            .buttonStyle(.borderedProminent)
-                            .environmentObject(storeHelper)
+                        case .userCannotMakePayments:
+                            Text("Your Apple account isn't allowed to start the trial.")
+                                .foregroundStyle(.gray)
                         }
                     }
                 }
@@ -103,11 +93,12 @@ struct BuySettingsItemView: View {
             .padding()
             .border(.gray)
 
-            VStack(alignment: .leading, spacing: 15.0) {
-                // TODO: Localize the price
-                Text("$39.99 Professional One-Time Purchase")
-                    .font(.title)
-                    .bold()
+            VStack(alignment: .leading, spacing: 12.0) {
+                Text(
+                    "\(professional.product != nil ? "\(professional.product!.displayPrice) " : "")Professional One-Time Purchase"
+                )
+                .font(.title)
+                .bold()
 
                 Text("All tips are enabled.")
                 Text("The purchase is applicable for all your machines under the same Apple account.")
@@ -115,15 +106,13 @@ struct BuySettingsItemView: View {
                 if let product = professional.product {
                     HStack(spacing: 4) {
                         switch professional.purchaseState {
-                        case .notPurchased:
-                            PurchaseButton(
-                                purchaseState: $professional.purchaseState,
-                                productId: product.id,
-                                price: "Click here to buy"
-                            )
+                        case .notPurchased, .failed, .cancelled, .failedVerification, .unknown, .notStarted:
+                            Button("Click here to buy") {
+                                Task { try! await storeHelper.purchase(product) }
+                            }
                             .buttonStyle(.borderedProminent)
-                            .environmentObject(storeHelper)
-                        case .pending:
+                            .controlSize(.large)
+                        case .pending, .inProgress:
                             ProgressView()
                                 .progressViewStyle(CircularProgressViewStyle(tint: Color.gray))
                         case .purchased:
@@ -134,16 +123,9 @@ struct BuySettingsItemView: View {
                                     .bold()
                                     .foregroundStyle(.green)
                             }
-                        default:
-                            Text("Professional version's \(professional.purchaseState.shortDescription())")
-                            
-                            PurchaseButton(
-                                purchaseState: $professional.purchaseState,
-                                productId: product.id,
-                                price: "Retry"
-                            )
-                            .buttonStyle(.borderedProminent)
-                            .environmentObject(storeHelper)
+                        case .userCannotMakePayments:
+                            Text("Your Apple account isn't allowed to make a purchase.")
+                                .foregroundStyle(.gray)
                         }
                     }
                 }
@@ -158,6 +140,7 @@ struct BuySettingsItemView: View {
                 "If you encounter an issue, have a question, or have an idea for improvement, please don't hesitate to email us at support@programmabletooltip.com"
             )
             .lineSpacing(5.0)
+            .multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)
 
             Spacer()
