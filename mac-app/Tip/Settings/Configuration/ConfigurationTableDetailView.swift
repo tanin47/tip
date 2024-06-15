@@ -2,9 +2,9 @@ import SwiftUI
 
 struct ConfigurationTableDetailView: View {
     let configuration: Configuration
-    private let onConfigurationItemChanged: (ConfigurationItemValue) -> Void
+    private let onConfigurationItemChanged: (ConfigurationDetail) -> Void
 
-    init(configuration: Configuration, onConfigurationItemChanged: @escaping (ConfigurationItemValue) -> Void) {
+    init(configuration: Configuration, onConfigurationItemChanged: @escaping (ConfigurationDetail) -> Void) {
         self.configuration = configuration
         self.onConfigurationItemChanged = onConfigurationItemChanged
     }
@@ -34,47 +34,23 @@ struct ConfigurationTableDetailView: View {
                 Divider()
 
                 LazyVStack(alignment: .leading) {
-                    if let configValues = configuration.item.configValue as? [ConfigurationItemValue] {
-                        ForEach(configValues, id: \.label) { configValue in
-                            Text(configValue.label)
-                                .font(.body)
-                                .bold()
-
-                            TextField(
-                                "",
-                                text: Binding(
-                                    get: { configValue.value },
-                                    set: { newValue in
-                                        if newValue != configValue.value {
-                                            let newItem = ConfigurationItemValue(
-                                                label: configValue.label,
-                                                value: newValue,
-                                                args: configValue.args
-                                            )
-                                            onConfigurationItemChanged(newItem)
-                                        }
-                                    }
-                                )
-                            )
-                            .border(.gray)
-                        }
-                    } else if let configValue = configuration.item.configValue as? ConfigurationItemValue {
-                        Text(configValue.label)
+                    ForEach(configuration.details) { detail in
+                        Text(detail.label)
                             .font(.body)
                             .bold()
 
                         TextField(
                             "",
                             text: Binding(
-                                get: { configValue.value },
+                                get: { detail.value },
                                 set: { newValue in
-                                    if newValue != configValue.value {
-                                        let newItem = ConfigurationItemValue(
-                                            label: configValue.label,
-                                            value: newValue,
-                                            args: configValue.args
-                                        )
-                                        onConfigurationItemChanged(newItem)
+                                    if newValue != detail.value {
+                                        //                                            let newItem = ConfigurationItemValue(
+                                        //                                                label: configValue.label,
+                                        //                                                value: newValue,
+                                        //                                                args: configValue.args
+                                        //                                            )
+                                        //                                        onConfigurationItemChanged(newValue)
                                     }
                                 }
                             )

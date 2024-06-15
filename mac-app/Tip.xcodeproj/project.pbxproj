@@ -27,10 +27,9 @@
 		FA09B63F2BED12F500291988 /* GeneralSettingsItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA09B63E2BED12F500291988 /* GeneralSettingsItemView.swift */; };
 		FA09B6452BEDEF7C00291988 /* ConfigurationTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */; };
 		FA0A2FF12C16C5070090447C /* ConfigurationPopoverRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A2FF02C16C5070090447C /* ConfigurationPopoverRow.swift */; };
-		FA0A2FF42C16C6E90090447C /* ConfigurationItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A2FF32C16C6E90090447C /* ConfigurationItem.swift */; };
-		FA0A2FF82C16D0140090447C /* TextConfigurationItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A2FF72C16D0140090447C /* TextConfigurationItem.swift */; };
-		FA0A2FFB2C16D0220090447C /* URLConfigurationItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A2FFA2C16D0220090447C /* URLConfigurationItem.swift */; };
-		FA0A2FFD2C16D02C0090447C /* ExecuteConfigurationItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A2FFC2C16D02C0090447C /* ExecuteConfigurationItem.swift */; };
+		FA0A2FF42C16C6E90090447C /* Configuration.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A2FF32C16C6E90090447C /* Configuration.swift */; };
+		FA0A30052C19816A0090447C /* SQLite in Frameworks */ = {isa = PBXBuildFile; productRef = FA0A30042C19816A0090447C /* SQLite */; };
+		FA0A30082C1981B80090447C /* TipDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A30072C1981B80090447C /* TipDatabase.swift */; };
 		FA0E180D23E6AD86006B4DD6 /* TipUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */; };
 		FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */; };
 		FA1760552C086803004F526E /* TipReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760542C086803004F526E /* TipReceiver.swift */; };
@@ -95,10 +94,8 @@
 		FA0A2FE82C12AD1E0090447C /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		FA0A2FE92C12AD230090447C /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		FA0A2FF02C16C5070090447C /* ConfigurationPopoverRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationPopoverRow.swift; sourceTree = "<group>"; };
-		FA0A2FF32C16C6E90090447C /* ConfigurationItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationItem.swift; sourceTree = "<group>"; };
-		FA0A2FF72C16D0140090447C /* TextConfigurationItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextConfigurationItem.swift; sourceTree = "<group>"; };
-		FA0A2FFA2C16D0220090447C /* URLConfigurationItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLConfigurationItem.swift; sourceTree = "<group>"; };
-		FA0A2FFC2C16D02C0090447C /* ExecuteConfigurationItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExecuteConfigurationItem.swift; sourceTree = "<group>"; };
+		FA0A2FF32C16C6E90090447C /* Configuration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Configuration.swift; sourceTree = "<group>"; };
+		FA0A30072C1981B80090447C /* TipDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipDatabase.swift; sourceTree = "<group>"; };
 		FA0E180723E6A7D3006B4DD6 /* TipUITests-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "TipUITests-Bridging-Header.h"; sourceTree = "<group>"; };
 		FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipUITests.swift; sourceTree = "<group>"; };
 		FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationTableDetailView.swift; sourceTree = "<group>"; };
@@ -131,6 +128,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FA0A30052C19816A0090447C /* SQLite in Frameworks */,
 				F39CD5E42C16F730004321CB /* StoreHelper in Frameworks */,
 				FA7D74022C116EDE00D92D49 /* RswiftLibrary in Frameworks */,
 			);
@@ -217,13 +215,10 @@
 		FA0A2FEE2C16A8420090447C /* Configuration */ = {
 			isa = PBXGroup;
 			children = (
-				FA0A2FF32C16C6E90090447C /* ConfigurationItem.swift */,
+				FA0A2FF32C16C6E90090447C /* Configuration.swift */,
 				FA0A2FF02C16C5070090447C /* ConfigurationPopoverRow.swift */,
 				FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */,
 				FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */,
-				FA0A2FF72C16D0140090447C /* TextConfigurationItem.swift */,
-				FA0A2FFA2C16D0220090447C /* URLConfigurationItem.swift */,
-				FA0A2FFC2C16D02C0090447C /* ExecuteConfigurationItem.swift */,
 			);
 			path = Configuration;
 			sourceTree = "<group>";
@@ -282,6 +277,7 @@
 			children = (
 				FAEFB17F2BD54F55001EF7A1 /* TipApp.swift */,
 				FAEFB1822BD5684C001EF7A1 /* TipAppDelegate.swift */,
+				FA0A30072C1981B80090447C /* TipDatabase.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -328,6 +324,7 @@
 			packageProductDependencies = (
 				FA7D74012C116EDE00D92D49 /* RswiftLibrary */,
 				F39CD5E32C16F730004321CB /* StoreHelper */,
+				FA0A30042C19816A0090447C /* SQLite */,
 			);
 			productName = test2;
 			productReference = F300997423B8159D0000B9E3 /* Tip.app */;
@@ -388,6 +385,7 @@
 			packageReferences = (
 				FA7D74002C116EDE00D92D49 /* XCRemoteSwiftPackageReference "R" */,
 				F39CD5E22C16F730004321CB /* XCRemoteSwiftPackageReference "StoreHelper" */,
+				FA0A30032C19816A0090447C /* XCRemoteSwiftPackageReference "SQLite" */,
 			);
 			productRefGroup = F300997523B8159D0000B9E3 /* Products */;
 			projectDirPath = "";
@@ -474,8 +472,8 @@
 				FA936DFA2BDBE0E3006D7329 /* TipRow.swift in Sources */,
 				FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */,
 				FA7D73E72C0FFF0A00D92D49 /* Tipper.swift in Sources */,
-				FA0A2FF42C16C6E90090447C /* ConfigurationItem.swift in Sources */,
-				FA0A2FF82C16D0140090447C /* TextConfigurationItem.swift in Sources */,
+				FA0A2FF42C16C6E90090447C /* Configuration.swift in Sources */,
+				FA0A30082C1981B80090447C /* TipDatabase.swift in Sources */,
 				FA7D73EF2C10A27400D92D49 /* ExecuteTipHandler.swift in Sources */,
 				FA17605A2C0DC7A8004F526E /* Tip.swift in Sources */,
 				FA1760552C086803004F526E /* TipReceiver.swift in Sources */,
@@ -483,9 +481,7 @@
 				FA7D73ED2C10A25600D92D49 /* TextTipHandler.swift in Sources */,
 				FA8877E82BE35391004AAF38 /* TipHandlers.swift in Sources */,
 				FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */,
-				FA0A2FFD2C16D02C0090447C /* ExecuteConfigurationItem.swift in Sources */,
 				FA8877EA2BE3EA6A004AAF38 /* GeneralSettingsPresenter.swift in Sources */,
-				FA0A2FFB2C16D0220090447C /* URLConfigurationItem.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -788,6 +784,14 @@
 				version = 2.6.7;
 			};
 		};
+		FA0A30032C19816A0090447C /* XCRemoteSwiftPackageReference "SQLite" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stephencelis/SQLite.swift/";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.15.3;
+			};
+		};
 		FA7D74002C116EDE00D92D49 /* XCRemoteSwiftPackageReference "R" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/mac-cain13/R.swift";
@@ -803,6 +807,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = F39CD5E22C16F730004321CB /* XCRemoteSwiftPackageReference "StoreHelper" */;
 			productName = StoreHelper;
+		};
+		FA0A30042C19816A0090447C /* SQLite */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FA0A30032C19816A0090447C /* XCRemoteSwiftPackageReference "SQLite" */;
+			productName = SQLite;
 		};
 		FA7D74012C116EDE00D92D49 /* RswiftLibrary */ = {
 			isa = XCSwiftPackageProductDependency;

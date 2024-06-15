@@ -8,10 +8,12 @@ struct ConfigurationTableView: View {
     private let selectedType: Binding<ConfigurationSelectedType>
     private let onCheckChangedListener: (Configuration, Bool) -> Void
     private let rowBuilder: (Configuration) -> TableRow<Configuration>
-    private let onNewConfigurationCreatedListener: (Tip.ItemType) -> Void
+    private let onNewConfigurationCreatedListener: (ConfigurationSelectedType) -> Void
+    private let onEditConfigurationListener: (Configuration.ID) -> Void
+    private let onRemoveConfigurationListener: (Configuration.ID) -> Void
 
-    @State private var sortOrders = [KeyPathComparator(\Configuration.name)]
-    @State private var shouldShowCreatedNewConfigurationPopup = false
+    @State
+    private var shouldShowCreatedNewConfigurationPopup = false
 
     init(
         configurations: [Configuration],
@@ -19,7 +21,9 @@ struct ConfigurationTableView: View {
         selectedType: Binding<ConfigurationSelectedType>,
         onCheckChangedListener: @escaping (Configuration, Bool) -> Void,
         rowBuilder: @escaping (Configuration) -> TableRow<Configuration>,
-        onNewConfigurationCreatedListener: @escaping (Tip.ItemType) -> Void
+        onNewConfigurationCreatedListener: @escaping (ConfigurationSelectedType) -> Void,
+        onEditConfigurationListener: @escaping (Configuration.ID) -> Void,
+        onRemoveConfigurationListener: @escaping (Configuration.ID) -> Void
     ) {
         self.configurations = configurations
         self.selection = selection
@@ -27,7 +31,8 @@ struct ConfigurationTableView: View {
         self.onCheckChangedListener = onCheckChangedListener
         self.rowBuilder = rowBuilder
         self.onNewConfigurationCreatedListener = onNewConfigurationCreatedListener
-        self.sortOrders = sortOrders
+        self.onEditConfigurationListener = onEditConfigurationListener
+        self.onRemoveConfigurationListener = onRemoveConfigurationListener
     }
 
     var body: some View {
@@ -35,7 +40,7 @@ struct ConfigurationTableView: View {
             HStack(spacing: 4) {
                 Picker("", selection: selectedType) {
                     ForEach(ConfigurationSelectedType.allCases) { selectedType in
-                        Text(selectedType.rawValue.capitalized)
+                        Text(selectedType.name)
                             .font(.callout)
                     }
                 }
@@ -52,12 +57,15 @@ struct ConfigurationTableView: View {
                     attachmentAnchor: .point(.bottom),
                     arrowEdge: .bottom,
                     content: {
-                        ForEach([Tip.ItemType.text, Tip.ItemType.url, Tip.ItemType.execute], id: \.rawValue) {
-                            itemType in
+                        ForEach([
+                            ConfigurationSelectedType.text,
+                            ConfigurationSelectedType.url,
+                            ConfigurationSelectedType.execute,
+                        ]) { type in
                             ConfigurationPopoverRow(
-                                tipType: itemType,
+                                type: type,
                                 onTapListener: {
-                                    onNewConfigurationCreatedListener(itemType)
+                                    onNewConfigurationCreatedListener(type)
                                     shouldShowCreatedNewConfigurationPopup = false
                                 }
                             )
@@ -84,7 +92,7 @@ struct ConfigurationTableView: View {
 
                     TableColumn(
                         R.string.localizable.settingsConfigurationLegendType(),
-                        value: \.type.rawValue.capitalized
+                        value: \.typeName
                     )
                     .width(50)
 
@@ -110,17 +118,51 @@ struct ConfigurationTableView: View {
                     }
                 }
             )
+            .contextMenu {
+                Button(action: {
+                    if let selectedId = selection.wrappedValue {
+                        onEditConfigurationListener(selectedId)
+                    }
+                }) {
+                    Text("Edit")
+                    Image(systemName: "pencil")
+                }
+
+                Button(action: {
+                    if let selectedId = selection.wrappedValue {
+                        onRemoveConfigurationListener(selectedId)
+                    }
+                }) {
+                    Text("Delete")
+                    Image(systemName: "trash")
+                }
+            }
         }
     }
 }
 
-enum ConfigurationSelectedType: String, CaseIterable, Identifiable {
-    case all
-    case text
-    case url
-    case execute
+enum ConfigurationSelectedType: Int, CaseIterable, Identifiable {
+    case all = 7  // 111
+
+    case text = 1  // 1 << 0
+    case url = 2  // 1 << 1
+    case execute = 4  // 1 << 2
 
     var id: ConfigurationSelectedType {
         return self
     }
+
+    var name: String {
+        switch self {
+        case .all:
+            return "All"
+        case .execute:
+            return "Execute"
+        case .text:
+            return "Text"
+        case .url:
+            return "URL"
+        }
+    }
+
 }

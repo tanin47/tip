@@ -158,7 +158,7 @@ struct BuySettingsItemView: View {
                 "If you encounter an issue, have a question, or have an idea for improvement, please don't hesitate to email us at support@programmabletooltip.com"
             )
             .lineSpacing(5.0)
-            .multilineTextAlignment( /*@START_MENU_TOKEN@*/.leading /*@END_MENU_TOKEN@*/)
+            .fixedSize(horizontal: false, vertical: true)
 
             Spacer()
         }

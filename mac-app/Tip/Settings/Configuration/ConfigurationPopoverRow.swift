@@ -4,20 +4,20 @@ import SwiftUI
 
 struct ConfigurationPopoverRow: View {
 
-    private let tipType: Tip.ItemType
+    private let type: ConfigurationSelectedType
     private let onTapListener: () -> Void
 
     @State
     private var focus: Bool = false
 
-    init(tipType: Tip.ItemType, onTapListener: @escaping () -> Void) {
-        self.tipType = tipType
+    init(type: ConfigurationSelectedType, onTapListener: @escaping () -> Void) {
+        self.type = type
         self.onTapListener = onTapListener
     }
 
     var body: some View {
         HStack {
-            Text(R.string.localizable.settingsConfigurationCreateTitle(tipType.rawValue.capitalized))
+            Text(R.string.localizable.settingsConfigurationCreateTitle(type.name))
                 .font(.body)
                 .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
                 .onHover { hovering in

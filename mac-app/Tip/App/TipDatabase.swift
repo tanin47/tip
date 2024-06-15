@@ -1,0 +1,160 @@
+import Foundation
+import OSLog
+import SQLite
+import SwiftUI
+
+final class TipDatabase {
+
+    private let logger = Logger(subsystem: "tanin.tip", category: "TipDatabase")
+    private let db: Connection
+
+    init() {
+        let path =
+            NSSearchPathForDirectoriesInDomains(
+                .applicationSupportDirectory,
+                .userDomainMask,
+                true
+            ).first! + "/" + Bundle.main.bundleIdentifier!
+
+        do {
+            try FileManager.default.createDirectory(
+                atPath: path,
+                withIntermediateDirectories: true,
+                attributes: nil
+            )
+        } catch {
+            logger.error("Cannot create directory for Database: \(error)")
+        }
+
+        do {
+            db = try Connection("\(path)/tip.db")
+        } catch {
+            logger.error("Cannot create connection for Database: \(path)")
+            fatalError("Cannot create connection for Database ")
+        }
+
+        #if DEBUG
+            db.trace { logger.info($0) }
+        #endif
+
+        initialize()
+    }
+
+    private func initialize() {
+        // Create table for Configuration
+        let config = Configuration.table
+        do {
+            try db.run(
+                config.create(ifNotExists: true) { table in
+                    table.column(Configuration.Row.id, primaryKey: true)
+                    table.column(Configuration.Row.name)
+                    table.column(Configuration.Row.description)
+                    table.column(Configuration.Row.type)
+                    table.column(Configuration.Row.enabled, defaultValue: false)
+                    table.column(Configuration.Row.details, defaultValue: "[]")
+
+                    table.unique(Configuration.Row.id)
+                }
+            )
+
+            // insert pre-defined value if not exist
+            if try db.scalar(config.count) == 0 {
+                // TODO: Add basic configuration into DB as a starter, maybe Text Length, Unix Timestamp, and open Google
+                try db.run(
+                    config.insertMany([
+                        Configuration(
+                            name: "Calculate Text Length",
+                            description: "Tip to calculate highlighted text length",
+                            type: 1,
+                            isEnabled: true
+                        ),
+                        Configuration(
+                            name: "Open with Google",
+                            description: "Tip to open the input with Google.com",
+                            type: 2,
+                            isEnabled: true,
+                            detailsInJson: """
+                                    [
+                                      {
+                                        "label": "matching",
+                                        "value": "*",
+                                        "execute": "https://www.google.com/search?q={input}"
+                                      }
+                                    ]
+                                """.trimmingCharacters(in: .whitespacesAndNewlines)
+                        ),
+                    ]
+                    )
+                )
+            }
+        } catch {
+            logger.error("Cannot create Configuration Table: \(error)")
+        }
+    }
+
+    func insert<T: Encodable>(_ table: SQLite.Table, with value: T) {
+        do {
+            try db.run(table.insert(or: .replace, encodable: value))
+        } catch {
+            logger.error("Cannot create: \(error)")
+        }
+    }
+
+    func query<T: Decodable>(_ table: SQLite.Table, configure: ((SQLite.Table) -> SQLite.Table)? = nil) -> [T]? {
+        do {
+            var _table = table
+            if let configure {
+                _table = configure(table)
+            }
+            return try db.prepare(_table).map { row in
+                return try row.decode()
+            }
+        } catch {
+            logger.error("Cannot query: \(error)")
+        }
+        return nil
+    }
+
+    func update<T: Encodable & Identifiable>(
+        _ table: SQLite.Table,
+        value: T,
+        configure: ((SQLite.Table) -> SQLite.Table)
+    ) -> Int? {
+        do {
+            let _table = configure(table)
+            return try db.run(
+                _table.update(value)
+            )
+        } catch {
+            logger.error("Cannot update: \(error)")
+        }
+        return nil
+    }
+
+    @discardableResult
+    func delete(_ table: SQLite.Table, configure: ((SQLite.Table) -> SQLite.Table)? = nil) -> Int? {
+        do {
+            var _table = table
+            if let configure {
+                _table = configure(table)
+            }
+            return try db.run(
+                _table.delete()
+            )
+        } catch {
+            logger.error("Cannot delete: \(error)")
+        }
+        return nil
+    }
+}
+
+struct DbKey: EnvironmentKey {
+    static var defaultValue: TipDatabase = TipDatabase()
+}
+
+extension EnvironmentValues {
+    var db: TipDatabase {
+        get { self[DbKey.self] }
+        set { self[DbKey.self] = newValue }
+    }
+}

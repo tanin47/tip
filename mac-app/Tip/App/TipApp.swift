@@ -12,6 +12,7 @@ struct TipApp: App {
             EmptyView()
         }
         .environment(\.storeHelper, StoreHelper())
+        .environment(\.db, TipDatabase())
     }
 }
 

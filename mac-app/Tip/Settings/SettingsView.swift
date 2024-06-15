@@ -1,18 +1,21 @@
+import RswiftResources
 import StoreHelper
 import SwiftUI
 
 struct SettingsView: View {
 
+    @Environment(\.storeHelper)
+    private var storeHelper: StoreHelper
+
+    @Environment(\.db)
+    private var database: TipDatabase
+
     @State
     private var selectedTab: Int = 0
 
-    @Environment(\.storeHelper)
-    var storeHelper
-
     var body: some View {
         TabView(selection: $selectedTab) {
-
-            GeneralSettingsItemView()
+            GeneralSettingsItemView(GeneralSettingsPresenter(database: database))
                 .tabItem {
                     self.tabbarItem(text: R.string.localizable.settingsGeneralHeading(), image: "gearshape")
                 }

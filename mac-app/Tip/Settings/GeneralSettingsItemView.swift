@@ -3,7 +3,11 @@ import SwiftUI
 struct GeneralSettingsItemView: View {
 
     @ObservedObject
-    private var presenter: GeneralSettingsPresenter = GeneralSettingsPresenter()
+    private var presenter: GeneralSettingsPresenter
+
+    init(_ persenter: GeneralSettingsPresenter) {
+        self.presenter = persenter
+    }
 
     var body: some View {
         NavigationView {
@@ -19,6 +23,12 @@ struct GeneralSettingsItemView: View {
                 },
                 onNewConfigurationCreatedListener: { itemType in
                     presenter.addDefaultConfiguration(for: itemType)
+                },
+                onEditConfigurationListener: { id in
+                    //Show edit view
+                },
+                onRemoveConfigurationListener: { id in
+                    presenter.deleteConfiguration(for: id)
                 }
             )
             .frame(minWidth: 350)
@@ -28,8 +38,7 @@ struct GeneralSettingsItemView: View {
                     configuration: selectedConfiguration,
                     onConfigurationItemChanged: { newValue in
                         presenter.update(
-                            configuration: selectedConfiguration,
-                            with: newValue
+                            configuration: selectedConfiguration
                         )
                     }
                 )
