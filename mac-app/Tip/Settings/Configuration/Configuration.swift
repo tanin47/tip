@@ -13,7 +13,7 @@ struct ConfigurationDetail: Codable, Identifiable {
 
 struct Configuration: Codable, Equatable, Identifiable {
 
-    var id: String = UUID().uuidString
+    let id: String
     let name: String
     let description: String
     let type: Int
@@ -61,7 +61,15 @@ struct Configuration: Codable, Equatable, Identifiable {
         case detailsInJson = "details"
     }
 
-    init(name: String, description: String, type: Int, isEnabled: Bool, detailsInJson: String = "[]") {
+    init(
+        id: String = UUID().uuidString,
+        name: String,
+        description: String,
+        type: Int,
+        isEnabled: Bool,
+        detailsInJson: String = "[]"
+    ) {
+        self.id = id
         self.name = name
         self.description = description
         self.type = type
@@ -76,6 +84,7 @@ struct Configuration: Codable, Equatable, Identifiable {
         detailsInJson: String? = nil
     ) -> Configuration {
         return Configuration(
+            id: self.id,
             name: name ?? self.name,
             description: description ?? self.description,
             type: self.type,

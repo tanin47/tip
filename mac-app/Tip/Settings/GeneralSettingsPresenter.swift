@@ -47,54 +47,27 @@ class GeneralSettingsPresenter: ObservableObject {
     func update(configuration: Configuration, with isEnabled: Bool) {
         let id = configuration.id
         let newConfiguration = configuration.copy(isEnabled: isEnabled)
-        if database.update(
+        if let row = database.update(
             Configuration.table,
             value: newConfiguration,
             configure: { _ in Configuration.filter(id: id) }
-        ) != nil {
+        ) {
+            print("\(row) has updated: \(newConfiguration)")
             reload()
         }
     }
 
-    func update(configuration: Configuration) {
-        //        if let idx = configurations.firstIndex(where: { $0 == configuration }) {
-        //            var newConfigurationItem: (any ConfigurationItem)? = nil
-        //            switch configuration.type {
-        //            case .text:
-        //                newConfigurationItem = TextTipConfigurationItem(
-        //                    name: configuration.item.name,
-        //                    description: configuration.item.description,
-        //                    configValue: configurationItemValue
-        //                )
-        //            case .url:
-        //                var values = configuration.item.configValue as! [ConfigurationItemValue]
-        //                if let configValueIdx = values.firstIndex(where: { $0.label == configurationItemValue.label }) {
-        //                    values[configValueIdx] = configurationItemValue
-        //                    newConfigurationItem = URLTipConfigurationItem(
-        //                        name: configuration.item.name,
-        //                        description: configuration.item.description,
-        //                        configValue: values
-        //                    )
-        //                }
-        //            case .execute:
-        //                newConfigurationItem = ExecuteTipConfigurationItem(
-        //                    name: configuration.item.name,
-        //                    description: configuration.item.description,
-        //                    configValue: configurationItemValue
-        //                )
-        //            case .info:
-        //                fatalError("Should not reach here")
-        //            }
-        //
-        //            if let newConfigurationItem = newConfigurationItem {
-        //                let newConfiguration = Configuration(
-        //                    icon: configuration.icon,
-        //                    item: newConfigurationItem,
-        //                    isEnabled: configuration.isEnabled
-        //                )
-        //                configurations[idx] = newConfiguration
-        //            }
-        //        }
+    func update(configuration: Configuration, with name: String) {
+        let id = configuration.id
+        let newConfiguration = configuration.copy(name: name)
+        if let row = database.update(
+            Configuration.table,
+            value: newConfiguration,
+            configure: { _ in Configuration.filter(id: id) }
+        ) {
+            print("\(row) has updated: \(newConfiguration)")
+            reload()
+        }
     }
 
     func addDefaultConfiguration(for type: ConfigurationSelectedType) {
@@ -105,6 +78,7 @@ class GeneralSettingsPresenter: ObservableObject {
             isEnabled: false
         )
         database.insert(Configuration.table, with: defaultConfiguration)
+        selectedConfiguration = defaultConfiguration
         reload()
     }
 

@@ -1,5 +1,7 @@
 /* Common */
-"Common.loading" = "Loading";
+"Common.loading" = "お待ちください";
+"Common.edit" = "調整";
+"Common.delete" = "消す";
 
 /* Setting */
 "Settings.title" = "設定";

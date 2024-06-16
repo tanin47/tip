@@ -1,5 +1,7 @@
 /* Common */
-"Common.loading" = "Loading";
+"Common.loading" = "กำลังโหลด";
+"Common.edit" = "แก้ไข";
+"Common.delete" = "ลบ";
 
 /* Settings */
 "Settings.title" = "ตั้งค่า";

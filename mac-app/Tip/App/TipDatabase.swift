@@ -106,7 +106,7 @@ final class TipDatabase {
             if let configure {
                 _table = configure(table)
             }
-            return try db.prepare(_table).map { row in
+            return try db.prepareRowIterator(_table).map { row in
                 return try row.decode()
             }
         } catch {
@@ -115,6 +115,7 @@ final class TipDatabase {
         return nil
     }
 
+    @discardableResult
     func update<T: Encodable & Identifiable>(
         _ table: SQLite.Table,
         value: T,

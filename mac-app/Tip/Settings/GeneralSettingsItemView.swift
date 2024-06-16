@@ -18,28 +18,25 @@ struct GeneralSettingsItemView: View {
                 onCheckChangedListener: { configuration, isEnabled in
                     presenter.update(configuration: configuration, with: isEnabled)
                 },
-                rowBuilder: { configuration in
-                    TableRow(configuration)
-                },
                 onNewConfigurationCreatedListener: { itemType in
                     presenter.addDefaultConfiguration(for: itemType)
                 },
-                onEditConfigurationListener: { id in
-                    //Show edit view
+                onUpdateConfigurationListener: { configuration in
+                    presenter.update(configuration: configuration, with: configuration.name)
                 },
                 onRemoveConfigurationListener: { id in
                     presenter.deleteConfiguration(for: id)
                 }
             )
-            .frame(minWidth: 350)
+            .frame(minWidth: 370)
 
             if let selectedConfiguration = presenter.selectedConfiguration {
                 ConfigurationTableDetailView(
                     configuration: selectedConfiguration,
                     onConfigurationItemChanged: { newValue in
-                        presenter.update(
-                            configuration: selectedConfiguration
-                        )
+                        //                        presenter.update(
+                        //                            configuration: selectedConfiguration
+                        //                        )
                     }
                 )
             }

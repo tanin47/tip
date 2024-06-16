@@ -1,4 +1,5 @@
 import Combine
+import RswiftResources
 import SwiftUI
 
 struct ConfigurationTableView: View {
@@ -7,31 +8,34 @@ struct ConfigurationTableView: View {
     private let selection: Binding<Configuration.ID?>
     private let selectedType: Binding<ConfigurationSelectedType>
     private let onCheckChangedListener: (Configuration, Bool) -> Void
-    private let rowBuilder: (Configuration) -> TableRow<Configuration>
     private let onNewConfigurationCreatedListener: (ConfigurationSelectedType) -> Void
-    private let onEditConfigurationListener: (Configuration.ID) -> Void
+    private let onUpdateConfigurationListener: (Configuration) -> Void
     private let onRemoveConfigurationListener: (Configuration.ID) -> Void
 
     @State
     private var shouldShowCreatedNewConfigurationPopup = false
+    @State
+    private var editing: Configuration.ID?
+    @State
+    private var editingValue: String = ""
+    @FocusState
+    private var shouldNameTextFieldFocused: Bool
 
     init(
         configurations: [Configuration],
         selection: Binding<Configuration.ID?>,
         selectedType: Binding<ConfigurationSelectedType>,
         onCheckChangedListener: @escaping (Configuration, Bool) -> Void,
-        rowBuilder: @escaping (Configuration) -> TableRow<Configuration>,
         onNewConfigurationCreatedListener: @escaping (ConfigurationSelectedType) -> Void,
-        onEditConfigurationListener: @escaping (Configuration.ID) -> Void,
+        onUpdateConfigurationListener: @escaping (Configuration) -> Void,
         onRemoveConfigurationListener: @escaping (Configuration.ID) -> Void
     ) {
         self.configurations = configurations
         self.selection = selection
         self.selectedType = selectedType
         self.onCheckChangedListener = onCheckChangedListener
-        self.rowBuilder = rowBuilder
         self.onNewConfigurationCreatedListener = onNewConfigurationCreatedListener
-        self.onEditConfigurationListener = onEditConfigurationListener
+        self.onUpdateConfigurationListener = onUpdateConfigurationListener
         self.onRemoveConfigurationListener = onRemoveConfigurationListener
     }
 
@@ -52,6 +56,7 @@ struct ConfigurationTableView: View {
                     Image(systemName: "plus")
                         .font(.caption2)
                 }
+                .padding([.horizontal], 8)
                 .popover(
                     isPresented: $shouldShowCreatedNewConfigurationPopup,
                     attachmentAnchor: .point(.bottom),
@@ -79,16 +84,30 @@ struct ConfigurationTableView: View {
                 selection: selection,
                 columns: {
                     TableColumn(R.string.localizable.settingsConfigurationLegendName()) { configuration in
+                        let idx = configurations.firstIndex { $0 == configuration }!
+                        let configuration = configurations[idx]
                         HStack(alignment: .center) {
                             Image(systemName: configuration.icon)
                                 .frame(width: 20, height: 20)
                                 .padding([.horizontal], 4)
 
-                            Text(configuration.name)
-                                .font(.body)
+                            if let editing, editing == configuration.id {
+                                TextField(
+                                    "",
+                                    text: $editingValue,
+                                    onCommit: {
+                                        self.editing = nil
+                                        onUpdateConfigurationListener(configuration.copy(name: editingValue))
+                                    }
+                                )
+                                .focused($shouldNameTextFieldFocused)
+                            } else {
+                                Text(configuration.name)
+                                    .font(.body)
+                            }
                         }
                     }
-                    .width(200)
+                    .width(220)
 
                     TableColumn(
                         R.string.localizable.settingsConfigurationLegendType(),
@@ -114,30 +133,34 @@ struct ConfigurationTableView: View {
                 },
                 rows: {
                     ForEach(configurations) { configuration in
-                        rowBuilder(configuration)
+                        TableRow(configuration)
                     }
                 }
             )
             .contextMenu {
-                Button(action: {
-                    if let selectedId = selection.wrappedValue {
-                        onEditConfigurationListener(selectedId)
+                if let selectedId = selection.wrappedValue {
+                    Button(action: {
+                        toggleEdit(at: selectedId)
+                    }) {
+                        Text(R.string.localizable.commonEdit())
+                        Image(systemName: "pencil")
                     }
-                }) {
-                    Text("Edit")
-                    Image(systemName: "pencil")
-                }
 
-                Button(action: {
-                    if let selectedId = selection.wrappedValue {
+                    Button(action: {
                         onRemoveConfigurationListener(selectedId)
+                    }) {
+                        Text(R.string.localizable.commonDelete())
+                        Image(systemName: "trash")
                     }
-                }) {
-                    Text("Delete")
-                    Image(systemName: "trash")
                 }
             }
         }
+    }
+
+    private func toggleEdit(at id: Configuration.ID) {
+        editing = id
+        editingValue = configurations.first(where: { $0.id == id })?.name ?? ""
+        shouldNameTextFieldFocused.toggle()
     }
 }
 

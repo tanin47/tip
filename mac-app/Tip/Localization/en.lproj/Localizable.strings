@@ -1,5 +1,7 @@
 /* Common */
 "Common.loading" = "Loading";
+"Common.edit" = "Edit";
+"Common.delete" = "Delete";
 
 /* Settings */
 "Settings.title" = "Settings";
