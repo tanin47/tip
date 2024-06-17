@@ -15,6 +15,7 @@ struct GeneralSettingsItemView: View {
                 configurations: presenter.filteredConfigurations,
                 selection: presenter.selection,
                 selectedType: presenter.configurationType,
+                editing: presenter.editing,
                 onCheckChangedListener: { configuration, isEnabled in
                     presenter.update(configuration: configuration, with: isEnabled)
                 },
@@ -30,16 +31,17 @@ struct GeneralSettingsItemView: View {
             )
             .frame(minWidth: 370)
 
-            if let selectedConfiguration = presenter.selectedConfiguration {
-                ConfigurationTableDetailView(
-                    configuration: selectedConfiguration,
-                    onConfigurationItemChanged: { newValue in
-                        //                        presenter.update(
-                        //                            configuration: selectedConfiguration
-                        //                        )
-                    }
-                )
-            }
+            ConfigurationTableDetailView(
+                configuration: presenter.selectedConfiguration,
+                onUpdateConfigurationListener: { configuration in
+                    presenter.update(newConfiguration: configuration)
+                },
+                onConfigurationItemChanged: { newValue in
+                    //                        presenter.update(
+                    //                            configuration: selectedConfiguration
+                    //                        )
+                }
+            )
         }
     }
 }

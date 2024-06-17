@@ -1,9 +1,11 @@
 import Foundation
+import OSLog
 import SwiftUI
 
 class GeneralSettingsPresenter: ObservableObject {
 
     private let database: TipDatabase
+    private let logger = Logger(subsystem: "tanin.tip", category: "GeneralSettingsPresenter")
 
     @Published
     private(set) var filteredConfigurations: [Configuration] = []
@@ -16,9 +18,7 @@ class GeneralSettingsPresenter: ObservableObject {
     private var _configurationType: ConfigurationSelectedType = .all
     var configurationType: Binding<ConfigurationSelectedType> {
         Binding(
-            get: {
-                self._configurationType
-            },
+            get: { self._configurationType },
             set: { value in
                 if value != self._configurationType {
                     self.filterConfiguration(for: value)
@@ -39,6 +39,19 @@ class GeneralSettingsPresenter: ObservableObject {
         )
     }
 
+    @Published
+    private(set) var editingConfiguration: Configuration.ID?
+    var editing: Binding<Configuration.ID?> {
+        Binding(
+            get: { self.editingConfiguration },
+            set: { value in
+                if value != self.editingConfiguration {
+                    self.editingConfiguration = value
+                }
+            }
+        )
+    }
+
     init(database: TipDatabase) {
         self.database = database
         reload()
@@ -52,7 +65,7 @@ class GeneralSettingsPresenter: ObservableObject {
             value: newConfiguration,
             configure: { _ in Configuration.filter(id: id) }
         ) {
-            print("\(row) has updated: \(newConfiguration)")
+            logger.trace("\(row) row(s) updated")
             reload()
         }
     }
@@ -65,7 +78,19 @@ class GeneralSettingsPresenter: ObservableObject {
             value: newConfiguration,
             configure: { _ in Configuration.filter(id: id) }
         ) {
-            print("\(row) has updated: \(newConfiguration)")
+            logger.trace("\(row) row(s) updated")
+            reload()
+            selectedConfiguration = newConfiguration
+        }
+    }
+
+    func update(newConfiguration: Configuration) {
+        if let row = database.update(
+            Configuration.table,
+            value: newConfiguration,
+            configure: { _ in Configuration.filter(id: newConfiguration.id) }
+        ) {
+            logger.trace("\(row) row(s) updated")
             reload()
         }
     }
@@ -84,6 +109,7 @@ class GeneralSettingsPresenter: ObservableObject {
 
     func deleteConfiguration(for id: Configuration.ID) {
         database.delete(Configuration.table) { _ in Configuration.filter(id: id) }
+        selectedConfiguration = nil
         reload()
     }
 

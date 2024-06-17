@@ -17,6 +17,7 @@
 "Settings.configuration.legend.name" = "Name";
 "Settings.configuration.legend.type" = "Type";
 "Settings.configuration.legend.enabled" = "Enabled";
+"Settings.configuration.empty.text" = "Select a configuration to continue...";
 
 /* Log */
 "Log.title" = "ログ";

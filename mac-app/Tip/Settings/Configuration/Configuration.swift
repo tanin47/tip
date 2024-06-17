@@ -36,10 +36,6 @@ struct Configuration: Codable, Equatable, Identifiable {
         return []
     }
 
-    static func == (lhs: Configuration, rhs: Configuration) -> Bool {
-        return lhs.id == rhs.id
-    }
-
     var typeName: String {
         if type == 1 {
             return "Text"

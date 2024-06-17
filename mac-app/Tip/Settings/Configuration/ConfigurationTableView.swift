@@ -1,4 +1,5 @@
 import Combine
+import Foundation
 import RswiftResources
 import SwiftUI
 
@@ -7,6 +8,7 @@ struct ConfigurationTableView: View {
     private let configurations: [Configuration]
     private let selection: Binding<Configuration.ID?>
     private let selectedType: Binding<ConfigurationSelectedType>
+    private let editing: Binding<Configuration.ID?>
     private let onCheckChangedListener: (Configuration, Bool) -> Void
     private let onNewConfigurationCreatedListener: (ConfigurationSelectedType) -> Void
     private let onUpdateConfigurationListener: (Configuration) -> Void
@@ -14,8 +16,6 @@ struct ConfigurationTableView: View {
 
     @State
     private var shouldShowCreatedNewConfigurationPopup = false
-    @State
-    private var editing: Configuration.ID?
     @State
     private var editingValue: String = ""
     @FocusState
@@ -25,6 +25,7 @@ struct ConfigurationTableView: View {
         configurations: [Configuration],
         selection: Binding<Configuration.ID?>,
         selectedType: Binding<ConfigurationSelectedType>,
+        editing: Binding<Configuration.ID?>,
         onCheckChangedListener: @escaping (Configuration, Bool) -> Void,
         onNewConfigurationCreatedListener: @escaping (ConfigurationSelectedType) -> Void,
         onUpdateConfigurationListener: @escaping (Configuration) -> Void,
@@ -33,6 +34,7 @@ struct ConfigurationTableView: View {
         self.configurations = configurations
         self.selection = selection
         self.selectedType = selectedType
+        self.editing = editing
         self.onCheckChangedListener = onCheckChangedListener
         self.onNewConfigurationCreatedListener = onNewConfigurationCreatedListener
         self.onUpdateConfigurationListener = onUpdateConfigurationListener
@@ -84,19 +86,17 @@ struct ConfigurationTableView: View {
                 selection: selection,
                 columns: {
                     TableColumn(R.string.localizable.settingsConfigurationLegendName()) { configuration in
-                        let idx = configurations.firstIndex { $0 == configuration }!
-                        let configuration = configurations[idx]
                         HStack(alignment: .center) {
                             Image(systemName: configuration.icon)
                                 .frame(width: 20, height: 20)
                                 .padding([.horizontal], 4)
 
-                            if let editing, editing == configuration.id {
+                            if let editingId = editing.wrappedValue, editingId == configuration.id {
                                 TextField(
                                     "",
                                     text: $editingValue,
                                     onCommit: {
-                                        self.editing = nil
+                                        editing.wrappedValue = nil
                                         onUpdateConfigurationListener(configuration.copy(name: editingValue))
                                     }
                                 )
@@ -116,8 +116,6 @@ struct ConfigurationTableView: View {
                     .width(50)
 
                     TableColumn(R.string.localizable.settingsConfigurationLegendEnabled()) { configuration in
-                        let idx = configurations.firstIndex { $0 == configuration }!
-                        let configuration = configurations[idx]
                         Toggle(
                             "",
                             isOn: Binding(
@@ -158,7 +156,7 @@ struct ConfigurationTableView: View {
     }
 
     private func toggleEdit(at id: Configuration.ID) {
-        editing = id
+        editing.wrappedValue = id
         editingValue = configurations.first(where: { $0.id == id })?.name ?? ""
         shouldNameTextFieldFocused.toggle()
     }
