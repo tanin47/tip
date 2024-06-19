@@ -9,9 +9,8 @@ struct TipApp: App {
 
     var body: some Scene {
         Settings {
-            EmptyView()
+            SettingsView()
         }
-        .environment(\.storeHelper, StoreHelper())
         .environment(\.db, TipDatabase())
     }
 }

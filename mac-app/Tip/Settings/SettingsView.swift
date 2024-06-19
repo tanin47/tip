@@ -4,9 +4,6 @@ import SwiftUI
 
 struct SettingsView: View {
 
-    @Environment(\.storeHelper)
-    private var storeHelper: StoreHelper
-
     @Environment(\.db)
     private var database: TipDatabase
 
@@ -17,20 +14,23 @@ struct SettingsView: View {
         TabView(selection: $selectedTab) {
             GeneralSettingsItemView(GeneralSettingsPresenter(database: database))
                 .tabItem {
-                    self.tabbarItem(text: R.string.localizable.settingsGeneralHeading(), image: "gearshape")
+                    self.tabbarItem(
+                        text: R.string.localizable.settingsGeneralHeading(),
+                        image: selectedTab == 0 ? "gearshape.fill" : "gearshape"
+                    )
                 }
                 .tag(0)
 
             BuySettingsItemView()
                 .tabItem {
-                    self.tabbarItem(text: "Buy", image: "gearshape")
+                    self.tabbarItem(
+                        text: "Buy",
+                        image: selectedTab == 1 ? "cart.fill" : "cart"
+                    )
                 }
                 .tag(1)
         }
         .frame(width: 800, height: 600)
-        .onAppear {
-            storeHelper.start()
-        }
     }
 
     func tabbarItem(text: String, image: String) -> some View {

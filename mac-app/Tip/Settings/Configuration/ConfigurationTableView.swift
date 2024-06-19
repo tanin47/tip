@@ -58,7 +58,6 @@ struct ConfigurationTableView: View {
                     Image(systemName: "plus")
                         .font(.caption2)
                 }
-                .padding([.horizontal], 8)
                 .popover(
                     isPresented: $shouldShowCreatedNewConfigurationPopup,
                     attachmentAnchor: .point(.bottom),
@@ -80,6 +79,7 @@ struct ConfigurationTableView: View {
                     }
                 )
             }
+            .padding([.all], 8)
 
             Table(
                 of: Configuration.self,

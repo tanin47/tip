@@ -1,5 +1,6 @@
 import OSLog
 import RswiftResources
+import StoreHelper
 import SwiftUI
 
 class TipAppDelegate: NSObject {
@@ -58,6 +59,7 @@ class TipAppDelegate: NSObject {
     }
 
     private var tipPopover: NSPopover?
+    private let storeHelper: StoreHelper = StoreHelper()
 
     override init() {
         func createProviderPath() -> String {
@@ -150,8 +152,9 @@ extension TipAppDelegate: NSApplicationDelegate {
             customForTest()
         }
 
-        // TODO: Remove. This is only for faster testing
-        self.openSettingsItem()
+        Task {
+            await storeHelper.startAsync()
+        }
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
@@ -191,6 +194,12 @@ extension TipAppDelegate: NSApplicationDelegate {
     private func createMenuItems() {
         let menu = NSMenu(title: "Tip")
         menu.delegate = self
+
+        let placeHolderView = EmptyView().environment(\.storeHelper, StoreHelper())
+        let placeholderMenuItem = NSMenuItem()
+        placeholderMenuItem.view = NSHostingView(rootView: placeHolderView)
+        menu.addItem(placeholderMenuItem)
+
         menu.addItem(
             withTitle: R.string.localizable.menuItemHowto(),
             action: #selector(howToSetupTip),
