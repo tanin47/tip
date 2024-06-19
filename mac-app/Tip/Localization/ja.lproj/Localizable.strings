@@ -3,21 +3,36 @@
 "Common.edit" = "調整";
 "Common.delete" = "消す";
 
-/* Setting */
+/* Settings */
 "Settings.title" = "設定";
 "Settings.general.heading" = "一般";
-"Settings.about.heading" = "Tipとは";
-"Settings.about.tippro" = "Become Tip Pro";
-"Settings.about.issueFeedback" = "Feedback & Issues";
-"Settings.about.ideaForImprovement" = "Got an idea to improve? Or something doesn't work as expected? Please let us know";
-"Settings.about.report" = "Report a bug";
-"Settings.about.help" = "Help & Documentation";
-"Settings.about.help" = "Quit";
+"Settings.purchase.heading" = "購入";
+
+/* Settings - Configuration */
 "Settings.configuration.create.title" = "Create %1$@ configuration";
 "Settings.configuration.legend.name" = "Name";
 "Settings.configuration.legend.type" = "Type";
 "Settings.configuration.legend.enabled" = "Enabled";
 "Settings.configuration.empty.text" = "Select a configuration to continue...";
+
+/* Settings - Purchase */
+"Settings.purchase.free.name" = "Free Forever";
+"Settings.purchase.free.feature" = "You are welcome to setup as many tip providers as you'd like. However, only the top 3 tips in the tooltip are enabled.";
+"Settings.purchase.trial.name" = "30-day free trial";
+"Settings.purchase.trial.feature" = "All tips are enabled for 30 days after you start the free trial.";
+"Settings.purchase.trial.description" = "If you would like to extend your trial, please email [support@programmabletooltip.com](mailto:support@programmabletooltip.com).";
+"Settings.purchase.trial.purchase.title" = "Click here to start the 30-day free trial";
+"Settings.purchase.trial.valid" = "The 30-day free trial will end on %1$@";
+"Settings.purchase.trial.ended" = "The 30-day free trial has previously ended on %1$@";
+"Settings.purchase.pro.name" = "%1$@Professional One-Time Purchase";
+"Settings.purchase.pro.feature" = "All tips are enabled.";
+"Settings.purchase.pro.description" = "The purchase is applicable for all your machines under the same Apple account.";
+"Settings.purchase.pro.purchase.title" = "Click here to buy";
+"Settings.purchase.footnote" = "If you encounter an issue, have a question, or have an idea for improvement, please don't hesitate to email us at [support@programmabletooltip.com](mailto:support@programmabletooltip.com)";
+"Settings.purchase.error.cannot.verified" = "Purcase cannot verified. Please try again, later.";
+"Settings.purchase.trial.error.cannot.payment" = "Your Apple account isn't allowed to start a 30-day trial.";
+"Settings.purchase.pro.error.cannot.payment" = "Your Apple account isn't allowed to make a purchase.";
+"Settings.purchase.success" = "Purchased on %1$@. Thank you for your support!";
 
 /* Log */
 "Log.title" = "ログ";

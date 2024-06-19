@@ -14,7 +14,7 @@
 		F33EDCFD23DE287200114AFB /* error_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F33EDCFC23DE287200114AFB /* error_provider.rb */; };
 		F33EDD0223DE99C600114AFB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F33EDD0123DE99C600114AFB /* Assets.xcassets */; };
 		F37DB94123D428C0002D799E /* FontAwesome-Solid.otf in Resources */ = {isa = PBXBuildFile; fileRef = F3E5B64A23BA846A002BEDD6 /* FontAwesome-Solid.otf */; };
-		F389E49E2C1ADBE400DB8448 /* BuySettingsItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F389E49D2C1ADBE400DB8448 /* BuySettingsItemView.swift */; };
+		F389E49E2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F389E49D2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift */; };
 		F39CD5E42C16F730004321CB /* StoreHelper in Frameworks */ = {isa = PBXBuildFile; productRef = F39CD5E32C16F730004321CB /* StoreHelper */; };
 		F39CD5E62C16F847004321CB /* Products.plist in Resources */ = {isa = PBXBuildFile; fileRef = F39CD5E52C16F847004321CB /* Products.plist */; };
 		F39D98B92481FF8A00BE2191 /* bundle_id_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F39D98B82481FF8A00BE2191 /* bundle_id_provider.rb */; };
@@ -30,6 +30,7 @@
 		FA0A2FF42C16C6E90090447C /* Configuration.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A2FF32C16C6E90090447C /* Configuration.swift */; };
 		FA0A30052C19816A0090447C /* SQLite in Frameworks */ = {isa = PBXBuildFile; productRef = FA0A30042C19816A0090447C /* SQLite */; };
 		FA0A30082C1981B80090447C /* TipDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A30072C1981B80090447C /* TipDatabase.swift */; };
+		FA0A30172C205EFA0090447C /* PurchaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A30162C205EFA0090447C /* PurchaseView.swift */; };
 		FA0E180D23E6AD86006B4DD6 /* TipUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */; };
 		FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */; };
 		FA1760552C086803004F526E /* TipReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760542C086803004F526E /* TipReceiver.swift */; };
@@ -77,7 +78,7 @@
 		F33EDCFC23DE287200114AFB /* error_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = error_provider.rb; sourceTree = "<group>"; };
 		F33EDD0123DE99C600114AFB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F37DB94823D54CA9002D799E /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		F389E49D2C1ADBE400DB8448 /* BuySettingsItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuySettingsItemView.swift; sourceTree = "<group>"; };
+		F389E49D2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseSettingsItemView.swift; sourceTree = "<group>"; };
 		F39CD5E02C16F4D5004321CB /* Tip.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Tip.storekit; sourceTree = "<group>"; };
 		F39CD5E52C16F847004321CB /* Products.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Products.plist; sourceTree = "<group>"; };
 		F39D98B82481FF8A00BE2191 /* bundle_id_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = bundle_id_provider.rb; sourceTree = "<group>"; };
@@ -96,6 +97,7 @@
 		FA0A2FF02C16C5070090447C /* ConfigurationPopoverRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationPopoverRow.swift; sourceTree = "<group>"; };
 		FA0A2FF32C16C6E90090447C /* Configuration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Configuration.swift; sourceTree = "<group>"; };
 		FA0A30072C1981B80090447C /* TipDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipDatabase.swift; sourceTree = "<group>"; };
+		FA0A30162C205EFA0090447C /* PurchaseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseView.swift; sourceTree = "<group>"; };
 		FA0E180723E6A7D3006B4DD6 /* TipUITests-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "TipUITests-Bridging-Header.h"; sourceTree = "<group>"; };
 		FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipUITests.swift; sourceTree = "<group>"; };
 		FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationTableDetailView.swift; sourceTree = "<group>"; };
@@ -223,6 +225,15 @@
 			path = Configuration;
 			sourceTree = "<group>";
 		};
+		FA0A30142C205EE40090447C /* Purchase */ = {
+			isa = PBXGroup;
+			children = (
+				F389E49D2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift */,
+				FA0A30162C205EFA0090447C /* PurchaseView.swift */,
+			);
+			path = Purchase;
+			sourceTree = "<group>";
+		};
 		FA1760532C084DDA004F526E /* Service */ = {
 			isa = PBXGroup;
 			children = (
@@ -289,7 +300,7 @@
 				FA0A2FEE2C16A8420090447C /* Configuration */,
 				FA09B63E2BED12F500291988 /* GeneralSettingsItemView.swift */,
 				FA8877E92BE3EA6A004AAF38 /* GeneralSettingsPresenter.swift */,
-				F389E49D2C1ADBE400DB8448 /* BuySettingsItemView.swift */,
+				FA0A30142C205EE40090447C /* Purchase */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -462,11 +473,12 @@
 				FA09B63D2BEB51A800291988 /* Text+CustomFont.swift in Sources */,
 				FAEFB1802BD54F55001EF7A1 /* TipApp.swift in Sources */,
 				FAEFB1872BD75DC9001EF7A1 /* LogView.swift in Sources */,
+				FA0A30172C205EFA0090447C /* PurchaseView.swift in Sources */,
 				FA936DEF2BCB9518006D7329 /* SettingsView.swift in Sources */,
 				FA7D73EB2C10A23600D92D49 /* URLTipHandler.swift in Sources */,
 				FA09B63F2BED12F500291988 /* GeneralSettingsItemView.swift in Sources */,
 				FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */,
-				F389E49E2C1ADBE400DB8448 /* BuySettingsItemView.swift in Sources */,
+				F389E49E2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift in Sources */,
 				FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */,
 				FA0A2FF12C16C5070090447C /* ConfigurationPopoverRow.swift in Sources */,
 				FA936DFA2BDBE0E3006D7329 /* TipRow.swift in Sources */,

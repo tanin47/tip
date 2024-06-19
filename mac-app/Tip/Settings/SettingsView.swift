@@ -21,10 +21,10 @@ struct SettingsView: View {
                 }
                 .tag(0)
 
-            BuySettingsItemView()
+            PurchaseSettingsItemView()
                 .tabItem {
                     self.tabbarItem(
-                        text: "Buy",
+                        text: R.string.localizable.settingsPurchaseHeading(),
                         image: selectedTab == 1 ? "cart.fill" : "cart"
                     )
                 }
