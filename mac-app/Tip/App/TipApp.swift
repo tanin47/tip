@@ -12,11 +12,12 @@ struct TipApp: App {
             SettingsView()
         }
         .environment(\.db, TipDatabase())
+        .environment(\.storeHelper, TipAppDelegate.storeHelper)
     }
 }
 
 struct StoreHelperKey: EnvironmentKey {
-    static var defaultValue: StoreHelper = StoreHelper()
+    static var defaultValue: StoreHelper = TipAppDelegate.storeHelper
 }
 
 extension EnvironmentValues {

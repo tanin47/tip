@@ -7,6 +7,9 @@ struct SettingsView: View {
     @Environment(\.db)
     private var database: TipDatabase
 
+    @Environment(\.storeHelper)
+    private var storeHelper: StoreHelper
+
     @State
     private var selectedTab: Int = 0
 
@@ -21,7 +24,7 @@ struct SettingsView: View {
                 }
                 .tag(0)
 
-            PurchaseSettingsItemView()
+            PurchaseSettingsItemView(storeHelper: storeHelper)
                 .tabItem {
                     self.tabbarItem(
                         text: R.string.localizable.settingsPurchaseHeading(),

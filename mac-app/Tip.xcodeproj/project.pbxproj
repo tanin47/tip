@@ -54,6 +54,7 @@
 		FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB1822BD5684C001EF7A1 /* TipAppDelegate.swift */; };
 		FAEFB1872BD75DC9001EF7A1 /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB1862BD75DC9001EF7A1 /* LogView.swift */; };
 		FAEFB1892BD7A3A7001EF7A1 /* LogViewPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB1882BD7A3A7001EF7A1 /* LogViewPresenter.swift */; };
+		FAF4A16C2C25A75B0083700F /* PurchaseSettingsItemPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAF4A16B2C25A75B0083700F /* PurchaseSettingsItemPresenter.swift */; };
 		FE22B0F2246678C3008657DA /* auto_execute_text_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = FE22B0F1246678C3008657DA /* auto_execute_text_provider.rb */; };
 /* End PBXBuildFile section */
 
@@ -122,6 +123,7 @@
 		FAEFB1822BD5684C001EF7A1 /* TipAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipAppDelegate.swift; sourceTree = "<group>"; };
 		FAEFB1862BD75DC9001EF7A1 /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
 		FAEFB1882BD7A3A7001EF7A1 /* LogViewPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewPresenter.swift; sourceTree = "<group>"; };
+		FAF4A16B2C25A75B0083700F /* PurchaseSettingsItemPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseSettingsItemPresenter.swift; sourceTree = "<group>"; };
 		FE22B0F1246678C3008657DA /* auto_execute_text_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = auto_execute_text_provider.rb; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -230,6 +232,7 @@
 			children = (
 				F389E49D2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift */,
 				FA0A30162C205EFA0090447C /* PurchaseView.swift */,
+				FAF4A16B2C25A75B0083700F /* PurchaseSettingsItemPresenter.swift */,
 			);
 			path = Purchase;
 			sourceTree = "<group>";
@@ -485,6 +488,7 @@
 				FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */,
 				FA7D73E72C0FFF0A00D92D49 /* Tipper.swift in Sources */,
 				FA0A2FF42C16C6E90090447C /* Configuration.swift in Sources */,
+				FAF4A16C2C25A75B0083700F /* PurchaseSettingsItemPresenter.swift in Sources */,
 				FA0A30082C1981B80090447C /* TipDatabase.swift in Sources */,
 				FA7D73EF2C10A27400D92D49 /* ExecuteTipHandler.swift in Sources */,
 				FA17605A2C0DC7A8004F526E /* Tip.swift in Sources */,

@@ -1,33 +1,19 @@
 import RswiftResources
 import StoreHelper
-import StoreKit
 import SwiftUI
 
-struct Purchase {
-    let product: Product?
-    let purchaseState: PurchaseState
-    let purchaseInfo: PurchaseInfo?
+enum Constants {
+    static let trial = "trial"
+    static let professional = "professional"
 }
 
 struct PurchaseSettingsItemView: View {
-    private enum Constants {
-        static let trial = "trial"
-        static let professional = "professional"
-    }
 
-    @Environment(\.storeHelper) var storeHelper
+    @ObservedObject
+    private var presenter: PurchaseSettingsItemPresenter
 
-    @State private var trial: Purchase = Purchase(product: nil, purchaseState: .unknown, purchaseInfo: nil)
-    @State private var professional: Purchase = Purchase(product: nil, purchaseState: .unknown, purchaseInfo: nil)
-
-    var professionalPrice: String {
-        let price: String
-        if let product = professional.product {
-            price = product.displayPrice + " "
-        } else {
-            price = ""
-        }
-        return price
+    init(storeHelper: StoreHelper) {
+        self.presenter = PurchaseSettingsItemPresenter(storeHelper: storeHelper)
     }
 
     var body: some View {
@@ -67,10 +53,21 @@ struct PurchaseSettingsItemView: View {
                 Text(LocalizedStringKey(R.string.localizable.settingsPurchaseTrialDescription()))
 
                 PurchaseView(
-                    storeHelper: storeHelper,
-                    purchase: $trial,
-                    title: R.string.localizable.settingsPurchaseTrialPurchaseTitle(),
-                    buttonModifier: TrialButtonModifier(),
+                    purchase: presenter.trial,
+                    purchaseSlotBuilder: { purchase in
+                        if presenter.professional.purchaseState == .purchased {
+                            Text("You have purchased Professional One-Time Purchase - Enjoy!")
+                                .foregroundColor(.green)
+                        } else {
+                            Button(R.string.localizable.settingsPurchaseTrialPurchaseTitle()) {
+                                Task {
+                                    if Task.isCancelled { return }
+                                    await presenter.purchase(purchase.product)
+                                }
+                            }
+                            .modifier(TrialButtonModifier())
+                        }
+                    },
                     purchasedSuccessSlotBuilder: { transaction in
                         let trialEndDate = Calendar.current.date(
                             byAdding: .day,
@@ -87,21 +84,19 @@ struct PurchaseSettingsItemView: View {
                                 .foregroundStyle(.red)
                         }
                     },
-                    purchasedCannotVerifiedSlotBuilder: {
+                    purchasedCannotVerifiedSlotBuilder: { purchase in
                         createPurchasedCannotVerifiedView(
                             with: R.string.localizable.settingsPurchaseErrorCannotVerified()
                         ) {
                             Task {
-                                trial = await setupProduct(with: Constants.trial)
+                                if Task.isCancelled { return }
+                                await presenter.loadPurchaseInfo(for: purchase.product?.id)
                             }
                         }
                     },
                     cannotMakePaymentsSlotBuilder: {
                         Text(R.string.localizable.settingsPurchaseTrialErrorCannotPayment())
                             .foregroundStyle(.gray)
-                    },
-                    onPurchaseCannotConfirm: {
-                        trial = await setupProduct(with: Constants.trial)
                     }
                 )
             }
@@ -110,7 +105,7 @@ struct PurchaseSettingsItemView: View {
             .border(.gray)
 
             VStack(alignment: .leading, spacing: 12.0) {
-                Text(R.string.localizable.settingsPurchaseProName(professionalPrice))
+                Text(R.string.localizable.settingsPurchaseProName(presenter.professionalPrice))
                     .font(.title)
                     .bold()
 
@@ -118,30 +113,34 @@ struct PurchaseSettingsItemView: View {
                 Text(R.string.localizable.settingsPurchaseProDescription())
 
                 PurchaseView(
-                    storeHelper: storeHelper,
-                    purchase: $professional,
-                    title: R.string.localizable.settingsPurchaseProPurchaseTitle(),
-                    buttonModifier: ProfessionalButtonModifier(),
+                    purchase: presenter.professional,
+                    purchaseSlotBuilder: { purchase in
+                        Button(R.string.localizable.settingsPurchaseProPurchaseTitle()) {
+                            Task {
+                                if Task.isCancelled { return }
+                                await presenter.purchase(purchase.product)
+                            }
+                        }
+                        .modifier(ProfessionalButtonModifier())
+                    },
                     purchasedSuccessSlotBuilder: { transaction in
                         Text(R.string.localizable.settingsPurchaseSuccess(transaction.purchaseDate.formatted()))
                             .bold()
                             .foregroundStyle(.green)
                     },
-                    purchasedCannotVerifiedSlotBuilder: {
+                    purchasedCannotVerifiedSlotBuilder: { purchase in
                         createPurchasedCannotVerifiedView(
                             with: R.string.localizable.settingsPurchaseErrorCannotVerified()
                         ) {
                             Task {
-                                professional = await setupProduct(with: Constants.professional)
+                                if Task.isCancelled { return }
+                                await presenter.loadPurchaseInfo(for: purchase.product?.id)
                             }
                         }
                     },
                     cannotMakePaymentsSlotBuilder: {
                         Text(R.string.localizable.settingsPurchaseProErrorCannotPayment())
                             .foregroundStyle(.gray)
-                    },
-                    onPurchaseCannotConfirm: {
-                        professional = await setupProduct(with: Constants.professional)
                     }
                 )
             }
@@ -160,24 +159,14 @@ struct PurchaseSettingsItemView: View {
         }
         .padding()
         .task {
-            trial = await setupProduct(with: Constants.trial)
-            professional = await setupProduct(with: Constants.professional)
+            await presenter.setupProduct(with: Constants.trial)
+            await presenter.setupProduct(with: Constants.professional)
         }
-        .onReceive(storeHelper.$purchasedProducts) { newProducts in
+        .onReceive(presenter.$purchasedProducts) { newProducts in
             Task {
                 if Task.isCancelled { return }
                 for newProduct in newProducts {
-                    if newProduct == Constants.trial {
-                        let info = await loadPurchaseInfo(for: newProduct)
-                        trial = Purchase(product: trial.product, purchaseState: trial.purchaseState, purchaseInfo: info)
-                    } else if newProduct == Constants.professional {
-                        let info = await loadPurchaseInfo(for: newProduct)
-                        professional = Purchase(
-                            product: professional.product,
-                            purchaseState: professional.purchaseState,
-                            purchaseInfo: info
-                        )
-                    }
+                    await self.presenter.loadPurchaseInfo(for: newProduct)
                 }
             }
         }
@@ -191,30 +180,17 @@ struct PurchaseSettingsItemView: View {
             Label(
                 title: {
                     Text(LocalizedStringKey(text))
-                        .foregroundColor(.orange)
                 },
                 icon: {
                     Image(systemName: "exclamationmark.circle")
-                        .foregroundColor(.orange)
                 }
             )
+            .foregroundColor(.orange)
 
             Button("Retry") {
                 onRetryButtonClickListener()
             }
         }
-    }
-
-    func setupProduct(with id: String) async -> Purchase {
-        let product = storeHelper.product(from: id)
-        let isPurchased = (try? await storeHelper.isPurchased(productId: id)) ?? false
-        let state = isPurchased ? PurchaseState.purchased : PurchaseState.notPurchased
-        let info = await loadPurchaseInfo(for: id)
-        return Purchase(product: product, purchaseState: state, purchaseInfo: info)
-    }
-
-    func loadPurchaseInfo(for id: String) async -> PurchaseInfo? {
-        return await storeHelper.purchaseInfo(for: id)
     }
 }
 

@@ -59,7 +59,8 @@ class TipAppDelegate: NSObject {
     }
 
     private var tipPopover: NSPopover?
-    private let storeHelper: StoreHelper = StoreHelper()
+
+    static let storeHelper: StoreHelper = StoreHelper()
 
     override init() {
         func createProviderPath() -> String {
@@ -153,7 +154,8 @@ extension TipAppDelegate: NSApplicationDelegate {
         }
 
         Task {
-            await storeHelper.startAsync()
+            TipAppDelegate.storeHelper.start()
+            TipAppDelegate.storeHelper.refreshProductsFromAppStore(rebuildCaches: true)
         }
     }
 
@@ -194,11 +196,6 @@ extension TipAppDelegate: NSApplicationDelegate {
     private func createMenuItems() {
         let menu = NSMenu(title: "Tip")
         menu.delegate = self
-
-        let placeHolderView = EmptyView().environment(\.storeHelper, StoreHelper())
-        let placeholderMenuItem = NSMenuItem()
-        placeholderMenuItem.view = NSHostingView(rootView: placeHolderView)
-        menu.addItem(placeholderMenuItem)
 
         menu.addItem(
             withTitle: R.string.localizable.menuItemHowto(),

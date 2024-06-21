@@ -3,41 +3,21 @@ import StoreHelper
 import StoreKit
 import SwiftUI
 
-struct PurchaseView<V1: View, V2: View, V3: View, B: ViewModifier>: View {
+struct PurchaseView<V1: View, V2: View, V3: View, V4: View>: View {
 
-    let storeHelper: StoreHelper
-    @Binding
-    var purchase: Purchase
+    let purchase: Purchase
 
-    let title: String
-    let buttonModifier: B
-
-    @ViewBuilder let purchasedSuccessSlotBuilder: (StoreKit.Transaction) -> V1
-    @ViewBuilder let purchasedCannotVerifiedSlotBuilder: () -> V2
-    @ViewBuilder let cannotMakePaymentsSlotBuilder: () -> V3
-
-    let onPurchaseCannotConfirm: () async -> Void
+    @ViewBuilder let purchaseSlotBuilder: (Purchase) -> V1
+    @ViewBuilder let purchasedSuccessSlotBuilder: (StoreKit.Transaction) -> V2
+    @ViewBuilder let purchasedCannotVerifiedSlotBuilder: (Purchase) -> V3
+    @ViewBuilder let cannotMakePaymentsSlotBuilder: () -> V4
 
     var body: some View {
-        if let product = purchase.product {
+        if purchase.product != nil {
             HStack(spacing: 4) {
                 switch purchase.purchaseState {
                 case .notPurchased, .failed, .cancelled, .failedVerification, .unknown, .notStarted:
-                    Button(title) {
-                        Task {
-                            let result = try? await storeHelper.purchase(product)
-                            if let result {
-                                purchase = Purchase(
-                                    product: product,
-                                    purchaseState: result.purchaseState,
-                                    purchaseInfo: purchase.purchaseInfo
-                                )
-                            } else {
-                                await onPurchaseCannotConfirm()
-                            }
-                        }
-                    }
-                    .modifier(buttonModifier)
+                    purchaseSlotBuilder(purchase)
                 case .pending, .inProgress:
                     ProgressView()
                         .progressViewStyle(CircularProgressViewStyle(tint: Color.gray))
@@ -47,7 +27,7 @@ struct PurchaseView<V1: View, V2: View, V3: View, B: ViewModifier>: View {
                     {
                         purchasedSuccessSlotBuilder(transaction)
                     } else {
-                        purchasedCannotVerifiedSlotBuilder()
+                        purchasedCannotVerifiedSlotBuilder(purchase)
                     }
                 case .userCannotMakePayments:
                     cannotMakePaymentsSlotBuilder()
