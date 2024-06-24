@@ -34,7 +34,7 @@ final class TipDatabase {
         }
 
         #if DEBUG
-            db.trace { logger.info($0) }
+            db.trace { self.logger.info("\($0)") }
         #endif
 
         initialize()
@@ -63,25 +63,58 @@ final class TipDatabase {
                 try db.run(
                     config.insertMany([
                         Configuration(
-                            name: "Calculate Text Length",
-                            description: "Tip to calculate highlighted text length",
+                            id: Configuration.Constants.default1,
+                            name: "Convert Unix Timestamp",
+                            description: "Tip to convert Unix timestamp to human-readable time",
                             type: 1,
-                            isEnabled: true
+                            isEnabled: true,
+                            detailsInJson: #"""
+                                {
+                                    "matches": {
+                                      "type": "regex",
+                                      "regex": {
+                                        "value": "\\d{10}"
+                                      }
+                                    },
+                                    "label": "{output}"
+                                }
+                                """#.trimmingCharacters(in: .whitespacesAndNewlines)
                         ),
                         Configuration(
-                            name: "Open with Google",
+                            id: Configuration.Constants.default2,
+                            name: "Open with Url",
                             description: "Tip to open the input with Google.com",
                             type: 2,
                             isEnabled: true,
-                            detailsInJson: """
-                                    [
-                                      {
-                                        "label": "matching",
-                                        "value": "*",
-                                        "execute": "https://www.google.com/search?q={input}"
+                            detailsInJson: #"""
+                                {
+                                    "matches": {
+                                      "type": "every",
+                                      "every": {
                                       }
-                                    ]
-                                """.trimmingCharacters(in: .whitespacesAndNewlines)
+                                    },
+                                    "command": "https://www.google.com/search?q={input}",
+                                    "label": "Search in Google"
+                                }
+                                """#.trimmingCharacters(in: .whitespacesAndNewlines)
+                        ),
+                        Configuration(
+                            id: Configuration.Constants.default3,
+                            name: "Text length",
+                            description: "Tip to calculate Text length",
+                            type: 1,
+                            isEnabled: true,
+                            detailsInJson: #"""
+                                {
+                                    "matches": {
+                                      "type": "every",
+                                      "every": {
+                                      }
+                                    },
+                                    "command": "length",
+                                    "label": "Text length: {output}"
+                                }
+                                """#.trimmingCharacters(in: .whitespacesAndNewlines)
                         ),
                     ]
                     )

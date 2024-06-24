@@ -1,17 +1,13 @@
 import Foundation
 import SQLite
 
-struct ConfigurationDetail: Codable, Identifiable {
-    let label: String
-    let value: String
-    let args: [String]
-
-    var id: String {
-        return label
-    }
-}
-
 struct Configuration: Codable, Equatable, Identifiable {
+
+    enum Constants {
+        static let default1 = "default_1"
+        static let default2 = "default_2"
+        static let default3 = "default_3"
+    }
 
     let id: String
     let name: String
@@ -19,6 +15,94 @@ struct Configuration: Codable, Equatable, Identifiable {
     let type: Int
     let isEnabled: Bool
     private let detailsInJson: String
+
+    struct Detail: Codable, Equatable {
+        let matches: Match
+        let command: String?
+        let label: String
+    }
+
+    enum Match: Codable, Equatable {
+
+        struct Value: Codable, Equatable {
+            let value: String?
+        }
+
+        case regex(RegexMatching)
+        case everyText(EveryTextMatching)
+        case startWith(StartWithMatching)
+        case contains(ContainsMatching)
+
+        init(from decoder: any Decoder) throws {
+            let container = try decoder.singleValueContainer()
+
+            if let r = try? container.decode(RegexMatching.self) {
+                self = .regex(r)
+            } else if let r = try? container.decode(EveryTextMatching.self) {
+                self = .everyText(r)
+            } else if let r = try? container.decode(StartWithMatching.self) {
+                self = .startWith(r)
+            } else if let r = try? container.decode(ContainsMatching.self) {
+                self = .contains(r)
+            } else {
+                throw DecodingError.typeMismatch(
+                    Match.self,
+                    DecodingError.Context(
+                        codingPath: decoder.codingPath,
+                        debugDescription: "Type for Match is mismatched"
+                    )
+                )
+            }
+        }
+
+        struct RegexMatching: Codable, Equatable {
+            let value: Value
+
+            enum CodingKeys: String, CodingKey {
+                case value = "regex"
+            }
+
+            var val: String {
+                return value.value!
+            }
+        }
+
+        struct EveryTextMatching: Codable, Equatable {
+            let value: Value
+
+            enum CodingKeys: String, CodingKey {
+                case value = "every"
+            }
+
+            var val: String? {
+                return value.value
+            }
+        }
+
+        struct StartWithMatching: Codable, Equatable {
+            let value: Value
+
+            enum CodingKeys: String, CodingKey {
+                case value = "start_with"
+            }
+
+            var val: String {
+                return value.value!
+            }
+        }
+
+        struct ContainsMatching: Codable, Equatable {
+            let value: Value
+
+            enum CodingKeys: String, CodingKey {
+                case value = "contains"
+            }
+
+            var val: String {
+                return value.value!
+            }
+        }
+    }
 
     var icon: String {
         if type == 1 {
@@ -32,8 +116,8 @@ struct Configuration: Codable, Equatable, Identifiable {
         }
     }
 
-    var details: [ConfigurationDetail] {
-        return []
+    var details: Configuration.Detail {
+        return try! JSONDecoder().decode(Configuration.Detail.self, from: detailsInJson.data(using: .utf8)!)
     }
 
     var typeName: String {

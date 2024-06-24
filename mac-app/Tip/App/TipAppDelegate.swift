@@ -5,14 +5,11 @@ import SwiftUI
 
 class TipAppDelegate: NSObject {
 
-    private var tipper: Tipper
-    private lazy var tipReceiver: TipReceiver = {
-        TipReceiver(tipper: self.tipper, listener: self)
-    }()
+    static let storeHelper: StoreHelper = StoreHelper()
+
     private lazy var statusItem: NSStatusItem = {
         return NSStatusBar.system.statusItem(withLength: CGFloat(NSStatusItem.variableLength))
     }()
-    private let logger = Logger(subsystem: "tanin.tip", category: "TipAppDelegate")
 
     private lazy var settingsWindow: NSWindow = {
         let window = NSWindow(
@@ -58,9 +55,12 @@ class TipAppDelegate: NSObject {
         return window
     }
 
-    private var tipPopover: NSPopover?
+    private let logger = Logger(subsystem: "tanin.tip", category: "TipAppDelegate")
+    private let tipDatabase = TipDatabase()
 
-    static let storeHelper: StoreHelper = StoreHelper()
+    private var tipper: Tipper
+    private var tipReceiver: TipReceiver?
+    private var tipPopover: NSPopover?
 
     override init() {
         func createProviderPath() -> String {
@@ -70,11 +70,18 @@ class TipAppDelegate: NSObject {
                 appropriateFor: nil,
                 create: true
             )
-            return "\(scriptDirectory.path)/provider.script"
+            let path = "\(scriptDirectory.path)/provider.script"
+            UserDefaults.standard.setValue(path, forKey: "provider")
+            return path
         }
 
         let path = UserDefaults.standard.string(forKey: "provider") ?? createProviderPath()
-        self.tipper = ExternalTipper(providerPath: path)
+
+        if ProcessInfo.processInfo.isUITesting {
+            self.tipper = ExternalTipper(providerPath: path)
+        } else {
+            self.tipper = BuiltInTipper()
+        }
     }
 
     @objc
@@ -107,7 +114,19 @@ class TipAppDelegate: NSObject {
         NSApp.terminate(nil)
     }
 
-    func showWindow(_ window: NSWindow) {
+    @objc
+    func deleteDatabase() {
+        tipDatabase.delete(Configuration.table)
+    }
+
+    @objc
+    func useExternalTipper() {
+        self.tipper = ExternalTipper(providerPath: UserDefaults.standard.string(forKey: "provider")!)
+        self.tipReceiver = TipReceiver(tipper: self.tipper, listener: self)
+        NSApp.servicesProvider = self.tipReceiver
+    }
+
+    private func showWindow(_ window: NSWindow) {
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
         window.center()
@@ -119,7 +138,7 @@ class TipAppDelegate: NSObject {
         window.setIsVisible(true)
     }
 
-    func showPopover(_ popover: NSPopover) {
+    private func showPopover(_ popover: NSPopover) {
         if popover.isShown {
             popover.close()
         }
@@ -139,6 +158,7 @@ extension TipAppDelegate: NSMenuDelegate {
 
 extension TipAppDelegate: NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
+        tipReceiver = TipReceiver(tipper: self.tipper, listener: self)
         NSApp.servicesProvider = self.tipReceiver
 
         createMenuItems()
@@ -171,7 +191,7 @@ extension TipAppDelegate: NSApplicationDelegate {
         if let testInput {
             let pboard = NSPasteboard.withUniqueName()
             pboard.setString(testInput, forType: .string)
-            tipReceiver.openTips(pboard, userData: "", error: nil)
+            tipReceiver?.openTips(pboard, userData: "", error: nil)
         }
 
         NSAppleEventManager.shared().setEventHandler(
@@ -200,12 +220,12 @@ extension TipAppDelegate: NSApplicationDelegate {
         menu.addItem(
             withTitle: R.string.localizable.menuItemHowto(),
             action: #selector(howToSetupTip),
-            keyEquivalent: ""
+            keyEquivalent: "i"
         )
         menu.addItem(
             withTitle: R.string.localizable.menuItemHelp(),
             action: #selector(openGithubProject),
-            keyEquivalent: ""
+            keyEquivalent: "o"
         )
         menu.addItem(NSMenuItem.separator())
         menu.addItem(
@@ -222,6 +242,13 @@ extension TipAppDelegate: NSApplicationDelegate {
         menu.addItem(withTitle: R.string.localizable.menuItemLog(), action: #selector(openLog), keyEquivalent: "l")
         menu.addItem(NSMenuItem.separator())
         menu.addItem(withTitle: R.string.localizable.menuItemQuit(), action: #selector(terminate), keyEquivalent: "q")
+
+        #if DEBUG
+            menu.addItem(NSMenuItem.separator())
+            menu.addItem(withTitle: "Delete Database", action: #selector(deleteDatabase), keyEquivalent: "D")
+            menu.addItem(withTitle: "Use External Tipper", action: #selector(useExternalTipper), keyEquivalent: "E")
+        #endif
+
         statusItem.menu = menu
     }
 }
@@ -233,7 +260,11 @@ extension TipAppDelegate: NSPopoverDelegate {
 
 extension TipAppDelegate: TipReceiverListener {
     func onTipProcessStarted() {
-        let vc = TipTableViewController(receiver: self.tipReceiver)
+        guard let receiver = tipReceiver else {
+            preconditionFailure("TipReceiver must not be null, this is setup error.")
+        }
+
+        let vc = TipTableViewController(receiver: receiver)
         let popover = NSPopover()
         popover.behavior = .transient
         popover.animates = true

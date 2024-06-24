@@ -6,7 +6,7 @@ struct ConfigurationTableDetailView: View {
 
     private let configuration: Configuration?
     private let onUpdateConfigurationListener: (Configuration) -> Void
-    private let onConfigurationItemChanged: (ConfigurationDetail) -> Void
+    private let onConfigurationItemChanged: (Configuration.Detail) -> Void
 
     @State
     private var descriptionEditingValue: String = ""
@@ -16,7 +16,7 @@ struct ConfigurationTableDetailView: View {
     init(
         configuration: Configuration?,
         onUpdateConfigurationListener: @escaping (Configuration) -> Void,
-        onConfigurationItemChanged: @escaping (ConfigurationDetail) -> Void
+        onConfigurationItemChanged: @escaping (Configuration.Detail) -> Void
     ) {
         self.configuration = configuration
         self.onUpdateConfigurationListener = onUpdateConfigurationListener
@@ -59,29 +59,29 @@ struct ConfigurationTableDetailView: View {
                     Divider()
 
                     LazyVStack(alignment: .leading) {
-                        ForEach(configuration.details) { detail in
-                            Text(detail.label)
-                                .font(.body)
-                                .bold()
-
-                            TextField(
-                                "",
-                                text: Binding(
-                                    get: { detail.value },
-                                    set: { newValue in
-                                        if newValue != detail.value {
-                                            //                                            let newItem = ConfigurationItemValue(
-                                            //                                                label: configValue.label,
-                                            //                                                value: newValue,
-                                            //                                                args: configValue.args
-                                            //                                            )
-                                            //                                        onConfigurationItemChanged(newValue)
-                                        }
-                                    }
-                                )
-                            )
-                            .border(.gray)
-                        }
+                        //                        ForEach(configuration.details) { detail in
+                        //                            Text(detail.label)
+                        //                                .font(.body)
+                        //                                .bold()
+                        //
+                        //                            TextField(
+                        //                                "",
+                        //                                text: Binding(
+                        //                                    get: { detail.value },
+                        //                                    set: { newValue in
+                        //                                        if newValue != detail.value {
+                        //                                            //                                            let newItem = ConfigurationItemValue(
+                        //                                            //                                                label: configValue.label,
+                        //                                            //                                                value: newValue,
+                        //                                            //                                                args: configValue.args
+                        //                                            //                                            )
+                        //                                            //                                        onConfigurationItemChanged(newValue)
+                        //                                        }
+                        //                                    }
+                        //                                )
+                        //                            )
+                        //                            .border(.gray)
+                        //                        }
                     }
                 }
                 .padding([.horizontal], 16)

@@ -16,7 +16,7 @@ class TipTableViewPresenter: ObservableObject {
         static let horizontalMarginAroundIcon: CGFloat = 6
         static let iconSize: CGFloat = 16
         static let verticalMarginBetweenRows: CGFloat = 2
-        static let maxAllowWidth: CGFloat = 300
+        static let maxAllowWidth: CGFloat = 350
     }
 
     @Published
@@ -34,7 +34,7 @@ class TipTableViewPresenter: ObservableObject {
     @Published
     var selectedIndex = 0
     @Published
-    var sizeThatFits: CGSize = CGSize(width: 200, height: 100)
+    var sizeThatFits: CGSize = CGSize(width: Constants.maxAllowWidth, height: 100)
     @Published
     var actionState: ActionState = .idle
 
@@ -107,7 +107,7 @@ class TipTableViewPresenter: ObservableObject {
 
     private func calculateSizeThatFits() {
         guard let tips else {
-            sizeThatFits = CGSize(width: 200, height: 100)
+            sizeThatFits = CGSize(width: Constants.maxAllowWidth, height: 100)
             return
         }
 
