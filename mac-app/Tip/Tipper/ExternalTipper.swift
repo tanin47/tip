@@ -3,6 +3,18 @@ import OSLog
 
 class ExternalTipper: BaseTipper {
 
+    enum Constants {
+        static let TipperExecutedNotification = NSNotification.Name("tipperExecutedNotification")
+    }
+
+    struct TipperExecutedInfo {
+        let executable: String
+        let args: [String]
+        let result: DispatchTimeoutResult
+        let stdout: Data
+        let stderr: Data
+    }
+
     enum ExternalTipperError: Error {
         case fileDoesntExist
         case permissionDenied
@@ -42,28 +54,22 @@ class ExternalTipper: BaseTipper {
                 return [
                     Tip(
                         type: .specialNotice,
-                        label: "No tips. You can add tips through your provider script. Click to see the instruction.",
-                        infoAction: .openProviderInstruction
+                        label:
+                            "No tips. You can customize your tips in Settings.",
+                        specialNoticeCta: .openSettings
                     )
                 ]
             }
         } catch ExternalTipperError.fileDoesntExist {
-            logger.error("Error - ProviderNotExistException: \(self.providerPath) doesn't exist.")
-            return [
-                Tip(
-                    type: .specialNotice,
-                    label:
-                        "\(self.providerPath) doesn't exist. Please make a provider script. Click to see instruction.",
-                    infoAction: .openProviderInstruction
-                )
-            ]
+            logger.error("Error - ProviderNotExistException: \(self.providerPath) doesn't exist. Do nothing.")
+            return []
         } catch ExternalTipperError.permissionDenied {
             logger.error("Error - ProviderPermissionDenied: \(self.providerPath) isn't executable.")
             return [
                 Tip(
                     type: .specialNotice,
                     label: "\(self.providerPath) isn't executable. Please chmod 755.",
-                    infoAction: .none
+                    specialNoticeCta: .openSettings
                 )
             ]
         } catch let ExternalTipperError.unixExecutionError(message) {
@@ -72,8 +78,8 @@ class ExternalTipper: BaseTipper {
                 Tip(
                     type: .specialNotice,
                     label:
-                        "Error occurred. Click to see logs in Console. You'll need to set the filter Process=Tip.",
-                    infoAction: .openConsole
+                        "Error occurred. Open Settings to see the latest execution info.",
+                    specialNoticeCta: .openSettings
                 )
             ]
         } catch DecodingError.valueNotFound,
@@ -86,8 +92,8 @@ class ExternalTipper: BaseTipper {
                 Tip(
                     type: .specialNotice,
                     label:
-                        "Malformed JSON returned from provider. Click to see logs in Console. You'll need to set the filter Process=Tip.",
-                    infoAction: .openConsole
+                        "Malformed JSON returned from the provider script. Open Settings to see the output of the latest execution.",
+                    specialNoticeCta: .openSettings
                 )
             ]
         } catch ExternalTipperError.unixExecutionTimedout {
@@ -96,8 +102,8 @@ class ExternalTipper: BaseTipper {
                 Tip(
                     type: .specialNotice,
                     label:
-                        "Error occurred. Click to see logs in Console. You'll need to set the filter Process=Tip.",
-                    infoAction: .openConsole
+                        "Timeout occurred. Open Settings for the debug instruction.",
+                    specialNoticeCta: .openSettings
                 )
             ]
         } catch {
@@ -106,8 +112,8 @@ class ExternalTipper: BaseTipper {
                 Tip(
                     type: .specialNotice,
                     label:
-                        "Error occurred. Click to see loggers in Console. You'll need to set the filter Process=Tip.",
-                    infoAction: .openConsole
+                        "Unknown error occurred. Open Settings for the debug instruction.",
+                    specialNoticeCta: .openSettings
                 )
             ]
         }
@@ -145,6 +151,20 @@ class ExternalTipper: BaseTipper {
             }
 
             let result = dispatcher.wait(timeout: .distantFuture)
+
+            NotificationCenter.default.post(
+                name: Constants.TipperExecutedNotification,
+                object: nil,
+                userInfo: [
+                    "tipperExecutedInfo": TipperExecutedInfo(
+                        executable: providerPath,
+                        args: args,
+                        result: result,
+                        stdout: outputData,
+                        stderr: errorData
+                    )
+                ]
+            )
 
             switch result {
             case .success:

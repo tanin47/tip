@@ -191,16 +191,6 @@ class TipTableViewPresenter: ObservableObject {
                 }
             )
             .store(in: &cancellable)
-
-        if ProcessInfo.processInfo.isUITesting {
-            dispatchForTest(with: index)
-        }
-    }
-
-    private func dispatchForTest(with index: Int) {
-        guard let tip = tips?[index], tip.type == .specialNotice else { return }
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(tip.infoAction.string, forType: .string)
     }
 
     private func calculateSize(for string: NSString, font: NSFont) -> CGSize {
@@ -226,19 +216,6 @@ class TipTableViewPresenter: ObservableObject {
     deinit {
         if let eventMonitoring {
             NSEvent.removeMonitor(eventMonitoring)
-        }
-    }
-}
-
-extension Tip.InfoAction {
-    fileprivate var string: String {
-        switch self {
-        case .none:
-            return "None"
-        case .openConsole:
-            return "OpenConsole"
-        case .openProviderInstruction:
-            return "OpenProviderInstruction"
         }
     }
 }

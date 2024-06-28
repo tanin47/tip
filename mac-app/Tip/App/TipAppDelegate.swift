@@ -7,6 +7,7 @@ class TipAppDelegate: NSObject {
 
     enum Constants {
         static let PopoverShouldCloseNotification = NSNotification.Name("popoverShouldCloseNotification")
+        static let OpenSettingsNotification = NSNotification.Name("openSettingsNotification")
     }
 
     static let storeHelper: StoreHelper = StoreHelper()
@@ -85,6 +86,7 @@ class TipAppDelegate: NSObject {
         if ProcessInfo.processInfo.isUITesting {
             self.tipper = ExternalTipper(providerPath: path)
         } else {
+//            self.tipper = ExternalTipper(providerPath: path)
             self.tipper = BuiltInTipper()
         }
     }
@@ -176,6 +178,7 @@ extension TipAppDelegate: NSApplicationDelegate {
         NSApp.servicesProvider = self.tipReceiver
 
         createMenuItems()
+        statusItem.isVisible = true  // When the app runs in the sandbox, setting to true is needed for some reason.
 
         if let button = statusItem.button {
             button.cell?.font = R.font.fontAwesome5FreeSolid(14)
@@ -198,6 +201,14 @@ extension TipAppDelegate: NSApplicationDelegate {
             name: TipAppDelegate.Constants.PopoverShouldCloseNotification,
             object: nil
         )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(openSettingsItem),
+            name: TipAppDelegate.Constants.OpenSettingsNotification,
+            object: nil
+        )
+        // Uncomment the below line for testing.
+//        showWindow(settingsWindow)
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {

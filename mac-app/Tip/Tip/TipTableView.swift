@@ -14,7 +14,8 @@ struct TipTableView: View {
             TipProgressView()
         } else if presenter.tips?.count == 1 && presenter.tips![0].type == .specialNotice {
             TipSpecialNoticeView(
-                text: presenter.tips![0].label
+                text: presenter.tips![0].label,
+                cta: presenter.tips![0].specialNoticeCta
             )
         } else {
             ScrollView {
@@ -59,8 +60,7 @@ struct TipProgressView: View {
 
 struct TipSpecialNoticeView: View {
     let text: String
-
-    // TODO: Support opening the setting page for the no-tip case. We'll need the instance of TipAppDelegate somehow.
+    let cta: Tip.SpecialNoticeCta
 
     private func getTextSize() -> CGSize {
         let font: NSFont = R.font.robotoMonoRegular(14)
@@ -95,17 +95,34 @@ struct TipSpecialNoticeView: View {
 
     var body: some View {
         let textSize = getTextSize()
-        // TODO: We should make the label red.
-        Label(
-            title: {
-                Text(text)
-                    .tipItemFont()
-            },
-            icon: {
-                Image(systemName: "exclamationmark.triangle")
+        let labelSize = CGSize(width: textSize.width + 4, height: textSize.height)
+
+        VStack(alignment: .leading, spacing: 16) {
+            Label(
+                title: {
+                    Text(text)
+                        .tipItemFont()
+                },
+                icon: {
+                    Image(systemName: "exclamationmark.triangle")
+                }
+            )
+            .frame(width: labelSize.width, height: labelSize.height)
+
+            if cta == .openSettings {
+                Button(action: {
+                    NotificationCenter.default.post(
+                        name: TipAppDelegate.Constants.OpenSettingsNotification,
+                        object: nil
+                    )
+                }) {
+                    Spacer()
+                    Text("Open Settings")
+                    Spacer()
+                }
             }
-        )
+        }
+        .frame(width: labelSize.width, height: labelSize.height + 16 + 24)
         .padding([.all], 8)
-        .frame(width: textSize.width + 16, height: textSize.height + 16)
     }
 }

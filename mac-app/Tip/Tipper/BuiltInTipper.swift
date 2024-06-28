@@ -63,8 +63,8 @@ final class BuiltInTipper: BaseTipper {
             return [
                 Tip(
                     type: .specialNotice,
-                    label: "No tips found",
-                    infoAction: .openProviderInstruction
+                    label: "No tips. You can customize your tips in Settings.",
+                    specialNoticeCta: .openSettings
                 )
             ]
         }

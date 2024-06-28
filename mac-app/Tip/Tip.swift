@@ -8,10 +8,9 @@ struct Tip: Codable, Hashable {
         case execute
     }
 
-    enum InfoAction: String, Codable {
+    enum SpecialNoticeCta: String, Codable {
         case none
-        case openConsole
-        case openProviderInstruction
+        case openSettings
     }
 
     let type: ItemType
@@ -26,7 +25,7 @@ struct Tip: Codable, Hashable {
     let value: String?
     let args: [String]?
     let autoExecuteIfFirst: Bool?
-    var infoAction: InfoAction = .none
+    var specialNoticeCta: SpecialNoticeCta = .none
 
     private enum CodingKeys: String, CodingKey {
         case type
@@ -42,14 +41,14 @@ struct Tip: Codable, Hashable {
         value: String = "",
         args: [String]? = nil,
         autoExecuteIfFirst: Bool? = false,
-        infoAction: InfoAction = .none
+        specialNoticeCta: SpecialNoticeCta = .none
     ) {
         self.type = type
         self._label = label
         self.value = value
         self.args = args
         self.autoExecuteIfFirst = autoExecuteIfFirst
-        self.infoAction = infoAction
+        self.specialNoticeCta = specialNoticeCta
     }
 }
 
