@@ -80,6 +80,7 @@ class TipAppDelegate: NSObject {
         if ProcessInfo.processInfo.isUITesting {
             self.tipper = ExternalTipper(providerPath: path)
         } else {
+//            self.tipper = ExternalTipper(providerPath: path)
             self.tipper = BuiltInTipper()
         }
     }

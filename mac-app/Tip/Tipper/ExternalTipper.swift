@@ -41,7 +41,7 @@ class ExternalTipper: BaseTipper {
             } else {
                 return [
                     Tip(
-                        type: .info,
+                        type: .specialNotice,
                         label: "No tips. You can add tips through your provider script. Click to see the instruction.",
                         infoAction: .openProviderInstruction
                     )
@@ -51,7 +51,7 @@ class ExternalTipper: BaseTipper {
             logger.error("Error - ProviderNotExistException: \(self.providerPath) doesn't exist.")
             return [
                 Tip(
-                    type: .info,
+                    type: .specialNotice,
                     label:
                         "\(self.providerPath) doesn't exist. Please make a provider script. Click to see instruction.",
                     infoAction: .openProviderInstruction
@@ -61,7 +61,7 @@ class ExternalTipper: BaseTipper {
             logger.error("Error - ProviderPermissionDenied: \(self.providerPath) isn't executable.")
             return [
                 Tip(
-                    type: .info,
+                    type: .specialNotice,
                     label: "\(self.providerPath) isn't executable. Please chmod 755.",
                     infoAction: .none
                 )
@@ -70,7 +70,7 @@ class ExternalTipper: BaseTipper {
             logger.error("Error - ProviderInvalid: \(message)")
             return [
                 Tip(
-                    type: .info,
+                    type: .specialNotice,
                     label:
                         "Error occurred. Click to see logs in Console. You'll need to set the filter Process=Tip.",
                     infoAction: .openConsole
@@ -84,7 +84,7 @@ class ExternalTipper: BaseTipper {
             logger.error("Malformed JSON")
             return [
                 Tip(
-                    type: .info,
+                    type: .specialNotice,
                     label:
                         "Malformed JSON returned from provider. Click to see logs in Console. You'll need to set the filter Process=Tip.",
                     infoAction: .openConsole
@@ -94,7 +94,7 @@ class ExternalTipper: BaseTipper {
             logger.error("Error - ProviderExecutionTimedout")
             return [
                 Tip(
-                    type: .info,
+                    type: .specialNotice,
                     label:
                         "Error occurred. Click to see logs in Console. You'll need to set the filter Process=Tip.",
                     infoAction: .openConsole
@@ -104,7 +104,7 @@ class ExternalTipper: BaseTipper {
             logger.error("Error - Generic Error: \(error.localizedDescription)")
             return [
                 Tip(
-                    type: .info,
+                    type: .specialNotice,
                     label:
                         "Error occurred. Click to see loggers in Console. You'll need to set the filter Process=Tip.",
                     infoAction: .openConsole

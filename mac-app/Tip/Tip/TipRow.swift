@@ -77,7 +77,7 @@ extension Tip.ItemType {
             imageName = "rectangle.portrait.and.arrow.forward"
         case .execute:
             imageName = "play.circle"
-        case .info:
+        case .specialNotice:
             imageName = "exclamationmark.triangle"
         }
         return imageName

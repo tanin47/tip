@@ -50,7 +50,7 @@ final class BuiltInTipper: BaseTipper {
         if tips.isEmpty {
             return [
                 Tip(
-                    type: .info,
+                    type: .specialNotice,
                     label: "No tips. You can add tips through your provider script. Click to see the instruction.",
                     infoAction: .openProviderInstruction
                 )

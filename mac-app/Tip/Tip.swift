@@ -2,7 +2,7 @@ import Foundation
 
 struct Tip: Codable, Hashable {
     enum ItemType: String, Codable {
-        case info
+        case specialNotice  // If this happens, then there will always be only one tip.
         case text
         case url
         case execute

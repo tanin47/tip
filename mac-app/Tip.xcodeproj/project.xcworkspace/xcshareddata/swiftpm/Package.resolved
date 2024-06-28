@@ -1,5 +1,4 @@
 {
-  "originHash" : "3736d69bb62afdd65f184d5bdecfbbe916269f3304239a9406d9e69af8869976",
   "pins" : [
     {
       "identity" : "r.swift",
@@ -56,5 +55,5 @@
       }
     }
   ],
-  "version" : 3
+  "version" : 2
 }

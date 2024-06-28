@@ -111,7 +111,7 @@ class TipTableViewPresenter: ObservableObject {
             return
         }
 
-        let font: NSFont = R.font.robotoMonoRegular(15)
+        let font: NSFont = R.font.robotoMonoRegular(14)
 
         let heightThatFits = tips.reduce(0) { accum, item in
             let textSize = calculateSize(
@@ -130,7 +130,7 @@ class TipTableViewPresenter: ObservableObject {
             return max(accum, min(width, Constants.maxAllowWidth))
         }
 
-        sizeThatFits = CGSize(width: widthThatFits, height: heightThatFits + 32)
+        sizeThatFits = CGSize(width: widthThatFits, height: heightThatFits + 16)  // +16 due to the top and bottom padding.
     }
 
     private func keyDown(with keyEvent: NSEvent) -> Bool {
@@ -201,7 +201,7 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     private func dispatchForTest(with index: Int) {
-        guard let tip = tips?[index], tip.type == .info else { return }
+        guard let tip = tips?[index], tip.type == .specialNotice else { return }
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(tip.infoAction.string, forType: .string)
     }

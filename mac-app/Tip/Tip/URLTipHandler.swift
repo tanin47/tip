@@ -3,13 +3,13 @@ import Combine
 
 class URLTipHandler: TipHandler {
     func shouldHandle(_ tip: Tip) -> Bool {
-        return tip.type == .url || tip.type == .info
+        return tip.type == .url || tip.type == .specialNotice
     }
 
     func handle(for tip: Tip) -> AnyPublisher<HandleResult, Error> {
         var _url: URL?
 
-        if tip.type == .info {
+        if tip.type == .specialNotice {
             switch tip.infoAction {
             case .openConsole:
                 _url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.Console")
