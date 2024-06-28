@@ -27,7 +27,9 @@ struct TipRow: View {
     }
 
     var body: some View {
-        HStack {
+        Button(action: {
+            onTapListener()
+        }) {
             Label(
                 title: {
                     Text(tip.label)
@@ -57,9 +59,7 @@ struct TipRow: View {
                 }
             )
         }
-        .onTapGesture {
-            onTapListener()
-        }
+        .buttonStyle(.plain)
         .focused($isFocused)
         .onReceive(Just(focus)) { focus in
             isFocused = focus
