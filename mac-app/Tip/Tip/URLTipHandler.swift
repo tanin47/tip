@@ -26,7 +26,8 @@ class URLTipHandler: TipHandler {
             return Just(HandleResult(handled: false, iconName: nil)).setFailureType(to: Error.self)
                 .eraseToAnyPublisher()
         }
-        let result = NSWorkspace.shared.open(url)
-        return Just(HandleResult(handled: result, iconName: nil)).setFailureType(to: Error.self).eraseToAnyPublisher()
+        return Just(NSWorkspace.shared.open(url)).map { result in
+            HandleResult(handled: result, iconName: nil)
+        }.setFailureType(to: Error.self).eraseToAnyPublisher()
     }
 }

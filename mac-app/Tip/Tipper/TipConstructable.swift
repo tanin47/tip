@@ -1,4 +1,5 @@
 import Foundation
+import OSLog
 
 protocol TipConstructable {
 
@@ -28,12 +29,18 @@ extension TipConstructable {
         }
     }
 
-    func convertIntoTipLabel(for input: String, and output: String) -> String {
+    func convertIntoTipLabel(for input: String, and output: String? = nil) -> String {
         let startingLabel = configuration.details.label
-        return
+
+        var str =
             startingLabel
             .replacingOccurrences(of: "{input}", with: input)
-            .replacingOccurrences(of: "{output}", with: output)
+
+        if let output {
+            str = str.replacingOccurrences(of: "{output}", with: output)
+        }
+
+        return str
     }
 }
 
@@ -61,7 +68,7 @@ struct TextTipConstructor: TipConstructable {
         let output = inputNSStr.value(forKey: command)
         return [
             Tip(
-                type: .url,
+                type: .text,
                 label: convertIntoTipLabel(for: input, and: String(describing: output!)),
                 value: String(input.count)
             )
@@ -94,6 +101,116 @@ struct URLTipConstructor: TipConstructable {
                 value: output
             )
         ]
+    }
+}
+
+struct ExecuteTipConstructor: TipConstructable {
+
+    internal let input: String
+    internal let args: [String]?
+    internal let bundleID: String
+    internal let configuration: Configuration
+    internal let continuous: Bool
+
+    private let path = try! FileManager.default.url(
+        for: .libraryDirectory,
+        in: .userDomainMask,
+        appropriateFor: nil,
+        create: false
+    )
+
+    private let logger = Logger(subsystem: "tanin.tip", category: "ExecuteTipConstructor")
+
+    init(input: String, args: [String]?, bundleID: String, configuration: Configuration, continuous: Bool) {
+        self.input = input
+        self.args = args
+        self.bundleID = bundleID
+        self.configuration = configuration
+        self.continuous = continuous
+    }
+
+    func createTip() -> [Tip] {
+        guard configuration.details.command != nil else { return [] }
+
+        if continuous {
+            guard let file = writeToFile(with: input) else {
+                fatalError("Internal error cannot, create write command into file")
+            }
+
+            do {
+                let dispatcher = DispatchGroup()
+
+                dispatcher.enter()
+
+                var outputData: String?
+                var errorData: String?
+                runProgram(
+                    url: file,
+                    args: args,
+                    stdOut: { out in
+                        outputData = out
+                        dispatcher.leave()
+                    },
+                    stdErr: { err in
+                        errorData = err
+                        dispatcher.leave()
+                    }
+                )
+
+                let result = dispatcher.wait(timeout: .distantFuture)
+                switch result {
+                case .success:
+                    if let outputData {
+                        if outputData.isEmpty {
+                            return [Tip(type: .specialNotice, label: "Script has no output", args: args)]
+                        } else {
+                            return [Tip(type: .text, label: outputData, value: outputData, args: args)]
+                        }
+                    } else if let errorData, !errorData.isEmpty {
+                        return [Tip(type: .specialNotice, label: errorData, args: args)]
+                    } else {
+                        return []
+                    }
+                case .timedOut:
+                    return [Tip(type: .specialNotice, label: "Script has timedout. Try again later...", args: args)]
+                }
+            } catch {
+                return [Tip(type: .specialNotice, label: "\(error)")]
+            }
+        } else {
+            return [Tip(type: .execute, label: convertIntoTipLabel(for: input), value: input, args: args)]
+        }
+    }
+
+    private func writeToFile(with content: String) -> URL? {
+        let baseURL = path
+        let scriptPath = baseURL.appendingPathComponent("scripts")
+        if !FileManager.default.fileExists(atPath: scriptPath.path) {
+            do {
+                try FileManager.default.createDirectory(
+                    atPath: scriptPath.path,
+                    withIntermediateDirectories: true,
+                    attributes: nil
+                )
+            } catch {
+                print(error.localizedDescription)
+            }
+        }
+
+        let temporaryFilename = UUID().uuidString.replacingOccurrences(of: "-", with: "")
+        let file = scriptPath.appendingPathComponent("\(temporaryFilename).sh")
+
+        let attr = [FileAttributeKey.posixPermissions: NSNumber(value: 0o777)]
+        if !FileManager.default.createFile(
+            atPath: file.path,
+            contents: content.data(using: .utf8),
+            attributes: attr
+        ) {
+            logger.error("Error: Cannot write file at \(file.absoluteString)")
+            return nil
+        }
+
+        return file
     }
 }
 

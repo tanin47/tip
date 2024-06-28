@@ -59,16 +59,18 @@ class TipReceiver {
         }
 
         tipper.continuous = continuous
-        if continuous {
-            NSApp.hide(self)
-        }
 
         let activateTipPublisher = tipper.activateTip(with: args)
-        listener.onTipProcessStarted()
         cancellable =
             activateTipPublisher
             .eraseToAnyPublisher()
             .receive(on: DispatchQueue.main)
+            .handleEvents(receiveSubscription: { [weak self] _ in
+                guard let self else { return }
+                DispatchQueue.main.async {
+                    self.listener.onTipProcessStarted()
+                }
+            })
             .sink { [weak self] completion in
                 guard let self else { return }
 

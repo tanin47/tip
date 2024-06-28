@@ -141,7 +141,6 @@ class TipTableViewPresenter: ObservableObject {
         case kVK_Return, kVK_ANSI_KeypadEnter:
             committedIndex = selectedIndex
             handled = true
-            onDismissListener()
         case kVK_Escape:
             handled = true
             onDismissListener()
@@ -187,9 +186,7 @@ class TipTableViewPresenter: ObservableObject {
                     }
 
                     if value.handled {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-                            self.onDismissListener()
-                        }
+                        self.onDismissListener()
                     }
                 }
             )

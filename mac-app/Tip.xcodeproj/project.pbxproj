@@ -36,6 +36,7 @@
 		FA1760552C086803004F526E /* TipReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760542C086803004F526E /* TipReceiver.swift */; };
 		FA1760582C0CAAF1004F526E /* ExternalTipper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760572C0CAAF1004F526E /* ExternalTipper.swift */; };
 		FA17605A2C0DC7A8004F526E /* Tip.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760592C0DC7A8004F526E /* Tip.swift */; };
+		FA41960C2C2EA7C30093E0BC /* Process.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA41960B2C2EA7C30093E0BC /* Process.swift */; };
 		FA7D73E72C0FFF0A00D92D49 /* Tipper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7D73E62C0FFF0A00D92D49 /* Tipper.swift */; };
 		FA7D73EB2C10A23600D92D49 /* URLTipHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7D73EA2C10A23600D92D49 /* URLTipHandler.swift */; };
 		FA7D73ED2C10A25600D92D49 /* TextTipHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7D73EC2C10A25600D92D49 /* TextTipHandler.swift */; };
@@ -107,6 +108,7 @@
 		FA1760542C086803004F526E /* TipReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipReceiver.swift; sourceTree = "<group>"; };
 		FA1760572C0CAAF1004F526E /* ExternalTipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalTipper.swift; sourceTree = "<group>"; };
 		FA1760592C0DC7A8004F526E /* Tip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tip.swift; sourceTree = "<group>"; };
+		FA41960B2C2EA7C30093E0BC /* Process.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Process.swift; sourceTree = "<group>"; };
 		FA7D73E62C0FFF0A00D92D49 /* Tipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tipper.swift; sourceTree = "<group>"; };
 		FA7D73EA2C10A23600D92D49 /* URLTipHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLTipHandler.swift; sourceTree = "<group>"; };
 		FA7D73EC2C10A25600D92D49 /* TextTipHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextTipHandler.swift; sourceTree = "<group>"; };
@@ -256,6 +258,7 @@
 				FA1760572C0CAAF1004F526E /* ExternalTipper.swift */,
 				FAF4A1722C26DAA90083700F /* BuiltInTipper.swift */,
 				FAF4A17C2C283B220083700F /* TipConstructable.swift */,
+				FA41960B2C2EA7C30093E0BC /* Process.swift */,
 			);
 			path = Tipper;
 			sourceTree = "<group>";
@@ -482,6 +485,7 @@
 				FAF4A1732C26DAA90083700F /* BuiltInTipper.swift in Sources */,
 				FA09B63D2BEB51A800291988 /* Text+CustomFont.swift in Sources */,
 				FAEFB1802BD54F55001EF7A1 /* TipApp.swift in Sources */,
+				FA41960C2C2EA7C30093E0BC /* Process.swift in Sources */,
 				FAEFB1872BD75DC9001EF7A1 /* LogView.swift in Sources */,
 				FA0A30172C205EFA0090447C /* PurchaseView.swift in Sources */,
 				FA936DEF2BCB9518006D7329 /* SettingsView.swift in Sources */,
@@ -671,7 +675,7 @@
 				BUNDLE_DISPLAY_NAME = "Tip debug";
 				BUNDLE_URL_SCHEME = tanintip;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_ENTITLEMENTS = Tip/Tip.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;

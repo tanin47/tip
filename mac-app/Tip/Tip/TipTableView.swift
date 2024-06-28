@@ -59,9 +59,9 @@ struct TipProgressView: View {
 
 struct TipSpecialNoticeView: View {
     let text: String
-    
+
     // TODO: Support opening the setting page for the no-tip case. We'll need the instance of TipAppDelegate somehow.
-    
+
     private func getTextSize() -> CGSize {
         let font: NSFont = R.font.robotoMonoRegular(14)
 

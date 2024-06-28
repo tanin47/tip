@@ -22,7 +22,7 @@ final class BuiltInTipper: BaseTipper {
         let _configurations = configurations.filter { $0.isEnabled }
         guard _configurations.count > 0 else { return [] }
 
-        let input = args[0]
+        let input = args[0].trimmingCharacters(in: .whitespaces)
         var bundleID: String = ""
         for (idx, arg) in args.enumerated() {
             if arg == "--bundle-identifier" {
@@ -38,6 +38,14 @@ final class BuiltInTipper: BaseTipper {
                 constructor = TextTipConstructor(input: input, bundleID: bundleID, configuration: configuration)
             case 2:
                 constructor = URLTipConstructor(input: input, bundleID: bundleID, configuration: configuration)
+            case 4:
+                constructor = ExecuteTipConstructor(
+                    input: input,
+                    args: args,
+                    bundleID: bundleID,
+                    configuration: configuration,
+                    continuous: continuous
+                )
             default:
                 fatalError("Doesn't support current configuration for Built-in Tipper \(configuration.typeName)")
             }
@@ -47,17 +55,19 @@ final class BuiltInTipper: BaseTipper {
             }
         }
 
-        if tips.isEmpty {
+        if !tips.isEmpty {
+            return tips
+        } else if self.continuous && tips.isEmpty {
+            return []
+        } else {
             return [
                 Tip(
                     type: .specialNotice,
-                    label: "No tips. You can add tips through your provider script. Click to see the instruction.",
+                    label: "No tips found",
                     infoAction: .openProviderInstruction
                 )
             ]
         }
-
-        return tips
     }
 
 }

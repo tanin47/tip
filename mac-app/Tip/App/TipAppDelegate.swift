@@ -5,6 +5,10 @@ import SwiftUI
 
 class TipAppDelegate: NSObject {
 
+    enum Constants {
+        static let PopoverShouldCloseNotification = NSNotification.Name("popoverShouldCloseNotification")
+    }
+
     static let storeHelper: StoreHelper = StoreHelper()
 
     private lazy var statusItem: NSStatusItem = {
@@ -61,6 +65,7 @@ class TipAppDelegate: NSObject {
     private var tipper: Tipper
     private var tipReceiver: TipReceiver?
     private var tipPopover: NSPopover?
+    private var tipTableViewController: TipTableViewController?
 
     override init() {
         func createProviderPath() -> String {
@@ -80,7 +85,6 @@ class TipAppDelegate: NSObject {
         if ProcessInfo.processInfo.isUITesting {
             self.tipper = ExternalTipper(providerPath: path)
         } else {
-//            self.tipper = ExternalTipper(providerPath: path)
             self.tipper = BuiltInTipper()
         }
     }
@@ -122,8 +126,10 @@ class TipAppDelegate: NSObject {
 
     @objc
     func useExternalTipper() {
-        self.tipper = ExternalTipper(providerPath: UserDefaults.standard.string(forKey: "provider")!)
-        self.tipReceiver = TipReceiver(tipper: self.tipper, listener: self)
+        tipper = ExternalTipper(providerPath: UserDefaults.standard.string(forKey: "provider")!)
+        tipReceiver = TipReceiver(tipper: self.tipper, listener: self)
+        tipTableViewController = TipTableViewController(receiver: tipReceiver!)
+
         NSApp.servicesProvider = self.tipReceiver
     }
 
@@ -152,6 +158,11 @@ class TipAppDelegate: NSObject {
             )
         }
     }
+
+    @objc
+    private func hidePopover() {
+        NSApp.hide(self)
+    }
 }
 
 extension TipAppDelegate: NSMenuDelegate {
@@ -160,6 +171,8 @@ extension TipAppDelegate: NSMenuDelegate {
 extension TipAppDelegate: NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         tipReceiver = TipReceiver(tipper: self.tipper, listener: self)
+        tipTableViewController = TipTableViewController(receiver: tipReceiver!)
+
         NSApp.servicesProvider = self.tipReceiver
 
         createMenuItems()
@@ -178,6 +191,13 @@ extension TipAppDelegate: NSApplicationDelegate {
             TipAppDelegate.storeHelper.start()
             TipAppDelegate.storeHelper.refreshProductsFromAppStore(rebuildCaches: true)
         }
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(hidePopover),
+            name: TipAppDelegate.Constants.PopoverShouldCloseNotification,
+            object: nil
+        )
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
@@ -261,35 +281,36 @@ extension TipAppDelegate: NSPopoverDelegate {
 
 extension TipAppDelegate: TipReceiverListener {
     func onTipProcessStarted() {
-        guard let receiver = tipReceiver else {
-            preconditionFailure("TipReceiver must not be null, this is setup error.")
-        }
+        tipPopover?.close()
 
-        let vc = TipTableViewController(receiver: receiver)
         let popover = NSPopover()
         popover.behavior = .transient
         popover.animates = true
         popover.delegate = self
-        popover.contentViewController = vc
-        vc.setLoading()
+        popover.contentViewController = tipTableViewController
+
+        tipTableViewController?.setLoading()
 
         tipPopover = popover
         showPopover(popover)
     }
 
     func onTipProcessEndedWithSuccess(from: TipReceiver, tips: [Tip]) {
-        let vc = self.tipPopover?.contentViewController as? TipTableViewController
-
         if tips.isEmpty && tipper.continuous {
             tipper.continuous = false
             tipPopover?.close()
         } else {
-            vc?.update(with: tips)
+            tipTableViewController?.update(with: tips)
         }
     }
 
     func onTipProcessEndedWithFailure(error: any Error) {
     }
+
+    /*
+     #!/bin/bash
+     echo "Stay Home"
+*/
 }
 
 extension ProcessInfo {

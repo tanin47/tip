@@ -7,6 +7,7 @@ struct Configuration: Codable, Equatable, Identifiable {
         static let default1 = "default_1"
         static let default2 = "default_2"
         static let default3 = "default_3"
+        static let default4 = "default_4"
     }
 
     let id: String

@@ -6,30 +6,35 @@ import SwiftUI
 final class TipDatabase {
 
     private let logger = Logger(subsystem: "tanin.tip", category: "TipDatabase")
+    private let dbPath: URL
     private let db: Connection
 
     init() {
-        let path =
-            NSSearchPathForDirectoriesInDomains(
-                .applicationSupportDirectory,
-                .userDomainMask,
-                true
-            ).first! + "/" + Bundle.main.bundleIdentifier!
-
         do {
-            try FileManager.default.createDirectory(
-                atPath: path,
-                withIntermediateDirectories: true,
-                attributes: nil
+            let path = try! FileManager.default.url(
+                for: .libraryDirectory,
+                in: .userDomainMask,
+                appropriateFor: nil,
+                create: false
             )
+
+            dbPath = path.appendingPathComponent("db")
+
+            if !FileManager.default.fileExists(atPath: dbPath.path) {
+                try FileManager.default.createDirectory(
+                    atPath: dbPath.path,
+                    withIntermediateDirectories: true,
+                    attributes: nil
+                )
+            }
         } catch {
             logger.error("Cannot create directory for Database: \(error)")
         }
 
         do {
-            db = try Connection("\(path)/tip.db")
+            db = try Connection("\(dbPath)/tip.db")
         } catch {
-            logger.error("Cannot create connection for Database: \(path)")
+            logger.error("Cannot create connection for Database: \(self.dbPath.path)")
             fatalError("Cannot create connection for Database ")
         }
 
@@ -113,6 +118,25 @@ final class TipDatabase {
                                     },
                                     "command": "length",
                                     "label": "Text length: {output}"
+                                }
+                                """#.trimmingCharacters(in: .whitespacesAndNewlines)
+                        ),
+                        Configuration(
+                            id: Configuration.Constants.default4,
+                            name: "Execute text as a script",
+                            description: "Tip to execute hightlighted text with bash",
+                            type: 4,
+                            isEnabled: true,
+                            detailsInJson: #"""
+                                {
+                                    "matches": {
+                                      "type": "start_with",
+                                      "start_with": {
+                                        "value": "#!/bin"
+                                      }
+                                    },
+                                    "command": "",
+                                    "label": "Execute as script\n\n{input}\n"
                                 }
                                 """#.trimmingCharacters(in: .whitespacesAndNewlines)
                         ),
