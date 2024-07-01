@@ -175,6 +175,7 @@ extension TipAppDelegate: NSApplicationDelegate {
         tipTableViewController = TipTableViewController(receiver: tipReceiver!)
 
         NSApp.servicesProvider = self.tipReceiver
+        NSUpdateDynamicServices()
 
         createMenuItems()
         statusItem.isVisible = true  // When the app runs in the sandbox, setting to true is needed for some reason.

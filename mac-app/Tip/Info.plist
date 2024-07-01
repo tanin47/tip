@@ -58,7 +58,7 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>${BUNDLE_DISPLAY_NAME}: open tips</string>
+				<string>${PRODUCT_NAME}: Open tips</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>openTips</string>
