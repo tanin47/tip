@@ -28,8 +28,8 @@ struct GeneralSettingsItemView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            VStack(alignment: .leading) {
+        VStack(alignment: .leading) {
+            VStack(alignment: .leading, spacing: 8) {
                 Text("Pre-configured tips")
                     .font(.title)
                     .bold()
@@ -93,6 +93,7 @@ struct GeneralSettingsItemView: View {
                                 }
                             )
                         }
+                        .controlSize(.small)
                     }
                     .disabled(hasPermissionGiven)
                     .alert(
@@ -128,9 +129,10 @@ struct GeneralSettingsItemView: View {
             .padding()
 
             Divider()
-                .padding([.all], 4)
 
             VStack(alignment: .leading, spacing: 8) {
+                let providerPath = UserDefaults.standard.string(forKey: "provider")!
+
                 Text("Programmable tips")
                     .font(.title)
                     .bold()
@@ -139,22 +141,21 @@ struct GeneralSettingsItemView: View {
                     "Using your favorite programming language, you can write your own custom script that provides tips based on the selected text. Your custom script must locate at the following location:"
                 )
                 .multilineTextAlignment(.leading)
-                .lineSpacing(10)
+                .lineSpacing(5)
                 .fixedSize(horizontal: false, vertical: true)
 
                 HStack(spacing: 8) {
-                    Text(scriptPath.path)
+                    Text(providerPath)
                         .font(.system(size: 12, design: .monospaced))
                         .textSelection(.enabled)
 
                     Button("Copy to clipboard") {
                         NSPasteboard.general.clearContents()
-                        NSPasteboard.general.setString(scriptPath.path, forType: .string)
+                        NSPasteboard.general.setString(providerPath, forType: .string)
                     }
                     .controlSize(.small)
                 }
 
-                let providerPath = UserDefaults.standard.string(forKey: "provider")!
                 if !FileManager.default.fileExists(atPath: providerPath) {
                     Text(
                         "The custom script doesn't exist. Create one if you want to program your tips. Or you can install a provided script as starter by selecting script folder from copy button"
@@ -188,7 +189,7 @@ struct GeneralSettingsItemView: View {
                 HStack(spacing: 8) {
                     if FileManager.default.fileExists(atPath: providerPath) {
                         Button("Open the script in an editor") {
-                            Helpers.openTextEditor(URL(string: UserDefaults.standard.string(forKey: "provider")!)!)
+                            Helpers.openTextEditor(URL(fileURLWithPath: providerPath))
                         }
                     } else {
                         Button("Select folder to install a provided script") {
