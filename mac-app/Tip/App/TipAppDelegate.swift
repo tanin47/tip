@@ -86,7 +86,7 @@ class TipAppDelegate: NSObject {
         if ProcessInfo.processInfo.isUITesting {
             self.tipper = ExternalTipper(providerPath: path)
         } else {
-//            self.tipper = ExternalTipper(providerPath: path)
+            //            self.tipper = ExternalTipper(providerPath: path)
             self.tipper = BuiltInTipper()
         }
     }
@@ -208,7 +208,7 @@ extension TipAppDelegate: NSApplicationDelegate {
             object: nil
         )
         // Uncomment the below line for testing.
-//        showWindow(settingsWindow)
+        //        showWindow(settingsWindow)
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
@@ -319,8 +319,7 @@ extension TipAppDelegate: TipReceiverListener {
     }
 
     /*
-     #!/bin/bash
-     echo "Stay Home"
+     curl -v https://httpbin.org/get
 */
 }
 

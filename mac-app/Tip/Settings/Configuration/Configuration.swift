@@ -2,6 +2,7 @@ import Foundation
 import SQLite
 
 struct Configuration: Codable, Equatable, Identifiable {
+    static let Empty = Configuration(name: "", description: "", type: 0, isEnabled: false)
 
     enum Constants {
         static let default1 = "default_1"

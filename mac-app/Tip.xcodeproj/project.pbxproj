@@ -36,7 +36,6 @@
 		FA1760552C086803004F526E /* TipReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760542C086803004F526E /* TipReceiver.swift */; };
 		FA1760582C0CAAF1004F526E /* ExternalTipper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760572C0CAAF1004F526E /* ExternalTipper.swift */; };
 		FA17605A2C0DC7A8004F526E /* Tip.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760592C0DC7A8004F526E /* Tip.swift */; };
-		FA41960C2C2EA7C30093E0BC /* Process.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA41960B2C2EA7C30093E0BC /* Process.swift */; };
 		FA7D73E72C0FFF0A00D92D49 /* Tipper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7D73E62C0FFF0A00D92D49 /* Tipper.swift */; };
 		FA7D73EB2C10A23600D92D49 /* URLTipHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7D73EA2C10A23600D92D49 /* URLTipHandler.swift */; };
 		FA7D73ED2C10A25600D92D49 /* TextTipHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7D73EC2C10A25600D92D49 /* TextTipHandler.swift */; };
@@ -51,6 +50,11 @@
 		FA936DFA2BDBE0E3006D7329 /* TipRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DF92BDBE0E3006D7329 /* TipRow.swift */; };
 		FA936DFD2BDCC25B006D7329 /* TipTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DFC2BDCC25B006D7329 /* TipTableView.swift */; };
 		FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DFE2BDCC268006D7329 /* TipTablePresenter.swift */; };
+		FAEC476A2C303D2B006CB680 /* EmptyTipConstructor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEC47692C303D2B006CB680 /* EmptyTipConstructor.swift */; };
+		FAEC476D2C303DB5006CB680 /* TextTipConstructor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEC476C2C303DB5006CB680 /* TextTipConstructor.swift */; };
+		FAEC47702C303E09006CB680 /* URLTipConstructor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEC476F2C303E09006CB680 /* URLTipConstructor.swift */; };
+		FAEC47732C303E3C006CB680 /* ExecuteTipConstructor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEC47722C303E3C006CB680 /* ExecuteTipConstructor.swift */; };
+		FAEC477B2C318CC3006CB680 /* provider.script in Resources */ = {isa = PBXBuildFile; fileRef = FAEC477A2C318CC3006CB680 /* provider.script */; };
 		FAEFB1802BD54F55001EF7A1 /* TipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB17F2BD54F55001EF7A1 /* TipApp.swift */; };
 		FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB1822BD5684C001EF7A1 /* TipAppDelegate.swift */; };
 		FAEFB1872BD75DC9001EF7A1 /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB1862BD75DC9001EF7A1 /* LogView.swift */; };
@@ -108,7 +112,6 @@
 		FA1760542C086803004F526E /* TipReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipReceiver.swift; sourceTree = "<group>"; };
 		FA1760572C0CAAF1004F526E /* ExternalTipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalTipper.swift; sourceTree = "<group>"; };
 		FA1760592C0DC7A8004F526E /* Tip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tip.swift; sourceTree = "<group>"; };
-		FA41960B2C2EA7C30093E0BC /* Process.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Process.swift; sourceTree = "<group>"; };
 		FA7D73E62C0FFF0A00D92D49 /* Tipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tipper.swift; sourceTree = "<group>"; };
 		FA7D73EA2C10A23600D92D49 /* URLTipHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLTipHandler.swift; sourceTree = "<group>"; };
 		FA7D73EC2C10A25600D92D49 /* TextTipHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextTipHandler.swift; sourceTree = "<group>"; };
@@ -123,6 +126,11 @@
 		FA936DF92BDBE0E3006D7329 /* TipRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipRow.swift; sourceTree = "<group>"; };
 		FA936DFC2BDCC25B006D7329 /* TipTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTableView.swift; sourceTree = "<group>"; };
 		FA936DFE2BDCC268006D7329 /* TipTablePresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTablePresenter.swift; sourceTree = "<group>"; };
+		FAEC47692C303D2B006CB680 /* EmptyTipConstructor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyTipConstructor.swift; sourceTree = "<group>"; };
+		FAEC476C2C303DB5006CB680 /* TextTipConstructor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextTipConstructor.swift; sourceTree = "<group>"; };
+		FAEC476F2C303E09006CB680 /* URLTipConstructor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLTipConstructor.swift; sourceTree = "<group>"; };
+		FAEC47722C303E3C006CB680 /* ExecuteTipConstructor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExecuteTipConstructor.swift; sourceTree = "<group>"; };
+		FAEC477A2C318CC3006CB680 /* provider.script */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = provider.script; sourceTree = "<group>"; };
 		FAEFB17F2BD54F55001EF7A1 /* TipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipApp.swift; sourceTree = "<group>"; };
 		FAEFB1822BD5684C001EF7A1 /* TipAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipAppDelegate.swift; sourceTree = "<group>"; };
 		FAEFB1862BD75DC9001EF7A1 /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
@@ -190,6 +198,7 @@
 				FA7D74092C119B8300D92D49 /* Localization */,
 				F39CD5E02C16F4D5004321CB /* Tip.storekit */,
 				F39CD5E52C16F847004321CB /* Products.plist */,
+				FAEC47792C318C5D006CB680 /* Script */,
 			);
 			path = Tip;
 			sourceTree = "<group>";
@@ -254,11 +263,14 @@
 		FA1760562C0CAAC1004F526E /* Tipper */ = {
 			isa = PBXGroup;
 			children = (
-				FA7D73E62C0FFF0A00D92D49 /* Tipper.swift */,
-				FA1760572C0CAAF1004F526E /* ExternalTipper.swift */,
-				FAF4A1722C26DAA90083700F /* BuiltInTipper.swift */,
 				FAF4A17C2C283B220083700F /* TipConstructable.swift */,
-				FA41960B2C2EA7C30093E0BC /* Process.swift */,
+				FAEC47692C303D2B006CB680 /* EmptyTipConstructor.swift */,
+				FAEC47722C303E3C006CB680 /* ExecuteTipConstructor.swift */,
+				FAEC476C2C303DB5006CB680 /* TextTipConstructor.swift */,
+				FAEC476F2C303E09006CB680 /* URLTipConstructor.swift */,
+				FAF4A1722C26DAA90083700F /* BuiltInTipper.swift */,
+				FA1760572C0CAAF1004F526E /* ExternalTipper.swift */,
+				FA7D73E62C0FFF0A00D92D49 /* Tipper.swift */,
 			);
 			path = Tipper;
 			sourceTree = "<group>";
@@ -283,16 +295,24 @@
 		FA936DFB2BDBE0E8006D7329 /* Tip */ = {
 			isa = PBXGroup;
 			children = (
-				FA936DF92BDBE0E3006D7329 /* TipRow.swift */,
 				FA8877E72BE35391004AAF38 /* TipHandlers.swift */,
+				FA7D73EE2C10A27400D92D49 /* ExecuteTipHandler.swift */,
+				FA7D73EC2C10A25600D92D49 /* TextTipHandler.swift */,
+				FA7D73EA2C10A23600D92D49 /* URLTipHandler.swift */,
+				FA936DF92BDBE0E3006D7329 /* TipRow.swift */,
 				FA936DFE2BDCC268006D7329 /* TipTablePresenter.swift */,
 				FA936DFC2BDCC25B006D7329 /* TipTableView.swift */,
 				FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */,
-				FA7D73EA2C10A23600D92D49 /* URLTipHandler.swift */,
-				FA7D73EC2C10A25600D92D49 /* TextTipHandler.swift */,
-				FA7D73EE2C10A27400D92D49 /* ExecuteTipHandler.swift */,
 			);
 			path = Tip;
+			sourceTree = "<group>";
+		};
+		FAEC47792C318C5D006CB680 /* Script */ = {
+			isa = PBXGroup;
+			children = (
+				FAEC477A2C318CC3006CB680 /* provider.script */,
+			);
+			path = Script;
 			sourceTree = "<group>";
 		};
 		FAEFB1812BD54F5C001EF7A1 /* App */ = {
@@ -426,6 +446,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F3E5B64B23BA846A002BEDD6 /* FontAwesome-Solid.otf in Resources */,
+				FAEC477B2C318CC3006CB680 /* provider.script in Resources */,
 				FA7D74102C11F56B00D92D49 /* Localizable.strings in Resources */,
 				F39CD5E62C16F847004321CB /* Products.plist in Resources */,
 				F33EDD0223DE99C600114AFB /* Assets.xcassets in Resources */,
@@ -480,12 +501,13 @@
 			files = (
 				FA8877DD2BDE759D004AAF38 /* UIColor+ColorScheme.swift in Sources */,
 				FAEFB1892BD7A3A7001EF7A1 /* LogViewPresenter.swift in Sources */,
+				FAEC476A2C303D2B006CB680 /* EmptyTipConstructor.swift in Sources */,
+				FAEC47732C303E3C006CB680 /* ExecuteTipConstructor.swift in Sources */,
 				FA1760582C0CAAF1004F526E /* ExternalTipper.swift in Sources */,
 				FA09B6452BEDEF7C00291988 /* ConfigurationTableView.swift in Sources */,
 				FAF4A1732C26DAA90083700F /* BuiltInTipper.swift in Sources */,
 				FA09B63D2BEB51A800291988 /* Text+CustomFont.swift in Sources */,
 				FAEFB1802BD54F55001EF7A1 /* TipApp.swift in Sources */,
-				FA41960C2C2EA7C30093E0BC /* Process.swift in Sources */,
 				FAEFB1872BD75DC9001EF7A1 /* LogView.swift in Sources */,
 				FA0A30172C205EFA0090447C /* PurchaseView.swift in Sources */,
 				FA936DEF2BCB9518006D7329 /* SettingsView.swift in Sources */,
@@ -495,6 +517,7 @@
 				FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */,
 				F389E49E2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift in Sources */,
 				FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */,
+				FAEC476D2C303DB5006CB680 /* TextTipConstructor.swift in Sources */,
 				FA0A2FF12C16C5070090447C /* ConfigurationPopoverRow.swift in Sources */,
 				FA936DFA2BDBE0E3006D7329 /* TipRow.swift in Sources */,
 				FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */,
@@ -509,6 +532,7 @@
 				FA7D73ED2C10A25600D92D49 /* TextTipHandler.swift in Sources */,
 				FA8877E82BE35391004AAF38 /* TipHandlers.swift in Sources */,
 				FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */,
+				FAEC47702C303E09006CB680 /* URLTipConstructor.swift in Sources */,
 				FA8877EA2BE3EA6A004AAF38 /* GeneralSettingsPresenter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

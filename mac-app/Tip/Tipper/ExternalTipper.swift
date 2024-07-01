@@ -181,7 +181,7 @@ class ExternalTipper: BaseTipper {
         }
     }
 
-    func logOutputAndError(output: Data, error: Data) {
+    private func logOutputAndError(output: Data, error: Data) {
         logger.error("Error: \(String(data: error, encoding: .utf8) ?? "")")
         logger.info("Info: \(String(data: output, encoding: .utf8) ?? "")")
     }

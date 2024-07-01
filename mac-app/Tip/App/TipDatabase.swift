@@ -124,24 +124,22 @@ final class TipDatabase {
                         Configuration(
                             id: Configuration.Constants.default4,
                             name: "Execute text as a script",
-                            description: "Tip to execute hightlighted text with bash",
+                            description: "Tip to execute hightlighted text as script with #!",
                             type: 4,
                             isEnabled: true,
                             detailsInJson: #"""
                                 {
                                     "matches": {
-                                      "type": "start_with",
-                                      "start_with": {
-                                        "value": "#!/bin"
+                                      "type": "every",
+                                      "every": {
                                       }
                                     },
-                                    "command": "",
+                                    "command": "/bin/bash",
                                     "label": "Execute as script\n\n{input}\n"
                                 }
                                 """#.trimmingCharacters(in: .whitespacesAndNewlines)
                         ),
-                    ]
-                    )
+                    ])
                 )
             }
         } catch {
