@@ -213,7 +213,7 @@ extension TipAppDelegate: NSApplicationDelegate {
             object: nil
         )
         // DEV-TIPS: Uncomment the below line for testing.
-//        showWindow(logWindow)
+        //        showWindow(logWindow)
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {

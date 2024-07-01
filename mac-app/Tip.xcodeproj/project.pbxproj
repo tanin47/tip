@@ -13,6 +13,7 @@
 		F33EDCFB23DE262600114AFB /* unexecutable_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F33EDCFA23DE262600114AFB /* unexecutable_provider.rb */; };
 		F33EDCFD23DE287200114AFB /* error_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F33EDCFC23DE287200114AFB /* error_provider.rb */; };
 		F33EDD0223DE99C600114AFB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F33EDD0123DE99C600114AFB /* Assets.xcassets */; };
+		F37317042C329F5A001C401B /* Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = F37317032C329F59001C401B /* Helpers.swift */; };
 		F37DB94123D428C0002D799E /* FontAwesome-Solid.otf in Resources */ = {isa = PBXBuildFile; fileRef = F3E5B64A23BA846A002BEDD6 /* FontAwesome-Solid.otf */; };
 		F389E49E2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F389E49D2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift */; };
 		F39CD5E42C16F730004321CB /* StoreHelper in Frameworks */ = {isa = PBXBuildFile; productRef = F39CD5E32C16F730004321CB /* StoreHelper */; };
@@ -85,6 +86,7 @@
 		F33EDCFA23DE262600114AFB /* unexecutable_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = unexecutable_provider.rb; sourceTree = "<group>"; };
 		F33EDCFC23DE287200114AFB /* error_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = error_provider.rb; sourceTree = "<group>"; };
 		F33EDD0123DE99C600114AFB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F37317032C329F59001C401B /* Helpers.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Helpers.swift; sourceTree = "<group>"; };
 		F37DB94823D54CA9002D799E /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F389E49D2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseSettingsItemView.swift; sourceTree = "<group>"; };
 		F39CD5E02C16F4D5004321CB /* Tip.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Tip.storekit; sourceTree = "<group>"; };
@@ -183,6 +185,7 @@
 		F300997623B8159D0000B9E3 /* Tip */ = {
 			isa = PBXGroup;
 			children = (
+				F37317032C329F59001C401B /* Helpers.swift */,
 				FAEFB1812BD54F5C001EF7A1 /* App */,
 				F33EDD0123DE99C600114AFB /* Assets.xcassets */,
 				FA8877DE2BDE785B004AAF38 /* Extension */,
@@ -530,6 +533,7 @@
 				FA1760552C086803004F526E /* TipReceiver.swift in Sources */,
 				FA936DFD2BDCC25B006D7329 /* TipTableView.swift in Sources */,
 				FA7D73ED2C10A25600D92D49 /* TextTipHandler.swift in Sources */,
+				F37317042C329F5A001C401B /* Helpers.swift in Sources */,
 				FA8877E82BE35391004AAF38 /* TipHandlers.swift in Sources */,
 				FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */,
 				FAEC47702C303E09006CB680 /* URLTipConstructor.swift in Sources */,

@@ -12,8 +12,7 @@ struct LogView: View {
     private let formatter: DateFormatter = DateFormatter()
 
     init() {
-        formatter.dateStyle = .short
-        formatter.timeStyle = .short
+        formatter.dateFormat = "HH:mm:ss.SSS"
     }
 
     var body: some View {
@@ -119,7 +118,7 @@ struct LogView: View {
                                 ForEach(presenter.filteredLogMessages) { item in
                                     let log = item.entry
                                     Text(
-                                        "[\(formatter.string(from: log.date))] \(log.category) [\(log.level.string)] : \(log.composedMessage)"
+                                        "**\(formatter.string(from: log.date)):** \(log.composedMessage)"
                                     )
                                     .font(.system(size: 10, design: .monospaced))
                                     .foregroundColor(.black)
