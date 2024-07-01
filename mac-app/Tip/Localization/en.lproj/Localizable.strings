@@ -51,6 +51,5 @@
 "Log.type.debug" = "Debug";
 "Log.type.info" = "Info";
 "Log.type.error" = "Error";
-"Log.action.update" = "Update";
+"Log.action.update" = "Force reload";
 "Log.action.clear" = "Clear";
-"Log.action.hide" = "Hide";

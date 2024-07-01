@@ -8,11 +8,13 @@ class ExternalTipper: BaseTipper {
     }
 
     struct TipperExecutedInfo {
-        let executable: String
-        let args: [String]
+        let cmdPreview: String
+        let cmdFile: URL
+        let stdoutPreview: String
+        let stdoutFile: URL
+        let stderrPreview: String
+        let stderrFile: URL
         let result: DispatchTimeoutResult
-        let stdout: Data
-        let stderr: Data
     }
 
     enum ExternalTipperError: Error {
@@ -24,6 +26,18 @@ class ExternalTipper: BaseTipper {
 
     private let providerPath: String
     private let logger = Logger(subsystem: "tanin.tip", category: "ExternalTipper")
+
+    private lazy var supportDir = {
+        try! FileManager.default.url(
+            for: .applicationSupportDirectory,
+            in: .userDomainMask,
+            appropriateFor: nil,
+            create: true
+        )
+    }()
+    private lazy var cmdFile = supportDir.appendingPathComponent("cmd.txt")
+    private lazy var stdoutFile = supportDir.appendingPathComponent("stdout.txt")
+    private lazy var stderrFile = supportDir.appendingPathComponent("stderr.txt")
 
     init(providerPath: String) {
         self.providerPath = providerPath
@@ -127,7 +141,7 @@ class ExternalTipper: BaseTipper {
             task.standardOutput = outputPipe.fileHandleForWriting
             task.standardError = errorPipe.fileHandleForWriting
 
-            logger.info("Run: \(task.scriptURL.path) with args: \(args)")
+            logger.info("Run: \(task.scriptURL.path, privacy: .public) with args: \(args, privacy: .public)")
             let dispatcher = DispatchGroup()
 
             var outputData = Data()
@@ -136,32 +150,42 @@ class ExternalTipper: BaseTipper {
             dispatcher.enter()
             task.execute(withArguments: args) { error in
                 if let error {
-                    self.logger.error("Error: unixExecutionError \(error)")
+                    self.logger.error("Error: unixExecutionError \(error, privacy: .public)")
                 }
 
                 errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
                 outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
-                #if DEBUG
-                    self.logOutputAndError(output: outputData, error: errorData)
-                #endif
-                if ProcessInfo.processInfo.isUITesting {
-                    self.logOutputAndError(output: outputData, error: errorData)
-                }
                 dispatcher.leave()
             }
 
             let result = dispatcher.wait(timeout: .distantFuture)
+
+            let cmd = "\(providerPath) \(args.map { a in "\"\(a)\"" }.joined(separator: " "))"
+            try! cmd.write(to: cmdFile, atomically: true, encoding: .utf8)
+
+            let stdout = String(data: outputData, encoding: .utf8)!
+            try! stdout.write(to: stdoutFile, atomically: true, encoding: .utf8)
+
+            let stderr = String(data: errorData, encoding: .utf8)!
+            try! stderr.write(to: stderrFile, atomically: true, encoding: .utf8)
+
+            #if DEBUG
+                logger.info("stdout: \(stdout, privacy: .public)")
+                logger.info("stderr: \(stderr, privacy: .public)")
+            #endif
 
             NotificationCenter.default.post(
                 name: Constants.TipperExecutedNotification,
                 object: nil,
                 userInfo: [
                     "tipperExecutedInfo": TipperExecutedInfo(
-                        executable: providerPath,
-                        args: args,
-                        result: result,
-                        stdout: outputData,
-                        stderr: errorData
+                        cmdPreview: String(cmd.prefix(500)),
+                        cmdFile: cmdFile,
+                        stdoutPreview: String(stdout.prefix(500)),
+                        stdoutFile: stdoutFile,
+                        stderrPreview: String(stderr.prefix(500)),
+                        stderrFile: stderrFile,
+                        result: result
                     )
                 ]
             )
@@ -179,10 +203,5 @@ class ExternalTipper: BaseTipper {
         } catch {
             throw ExternalTipperError.unixExecutionError(error.localizedDescription)
         }
-    }
-
-    private func logOutputAndError(output: Data, error: Data) {
-        logger.error("Error: \(String(data: error, encoding: .utf8) ?? "")")
-        logger.info("Info: \(String(data: output, encoding: .utf8) ?? "")")
     }
 }

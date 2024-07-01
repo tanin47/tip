@@ -188,14 +188,7 @@ struct GeneralSettingsItemView: View {
                 HStack(spacing: 8) {
                     if FileManager.default.fileExists(atPath: providerPath) {
                         Button("Open the script in an editor") {
-                            Process.launchedProcess(
-                                launchPath: "/usr/bin/open",
-                                arguments: [
-                                    "-a",
-                                    "TextEdit",
-                                    UserDefaults.standard.string(forKey: "provider")!,
-                                ]
-                            )
+                            Helpers.openTextEditor(URL(string: UserDefaults.standard.string(forKey: "provider")!)!)
                         }
                     } else {
                         Button("Select folder to install a provided script") {
@@ -232,39 +225,14 @@ struct GeneralSettingsItemView: View {
                         }
                     }
 
-                    Button("Show logs") {
+                    Button("Show log") {
+                        NotificationCenter.default.post(
+                            name: TipAppDelegate.Constants.OpenLogNotification,
+                            object: nil
+                        )
                     }
                 }
 
-                // TODO: Move to the log panel
-                //                if let info = presenter.tipperExecutedInfo {
-                //                    VStack(alignment: .leading) {
-                //                        Text("Last execution")
-                //
-                //                        HStack {
-                //                            Text("Command:")
-                //                                .bold()
-                //
-                //                            Text(
-                //                                "\(UserDefaults.standard.string(forKey: "provider")!) \(info.args.joined(separator: " "))"
-                //                            )
-                //                        }
-                //
-                //                        HStack {
-                //                            Text("Standard Output:")
-                //                                .bold()
-                //
-                //                            Text(String(decoding: info.stdout, as: UTF8.self))
-                //                        }
-                //
-                //                        HStack {
-                //                            Text("Standard Error:")
-                //                                .bold()
-                //
-                //                            Text(String(decoding: info.stderr, as: UTF8.self))
-                //                        }
-                //                    }
-                //                }
             }
             .padding()
         }

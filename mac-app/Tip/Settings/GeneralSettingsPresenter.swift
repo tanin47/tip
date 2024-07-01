@@ -8,9 +8,6 @@ class GeneralSettingsPresenter: ObservableObject {
     private let logger = Logger(subsystem: "tanin.tip", category: "GeneralSettingsPresenter")
 
     @Published
-    private(set) var tipperExecutedInfo: ExternalTipper.TipperExecutedInfo?
-
-    @Published
     private(set) var filteredConfigurations: [Configuration] = []
     private var configurations: [Configuration] = [] {
         didSet {
@@ -58,13 +55,6 @@ class GeneralSettingsPresenter: ObservableObject {
     init(database: TipDatabase) {
         self.database = database
         reload()
-
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(updateTipperExecutedInfo),
-            name: ExternalTipper.Constants.TipperExecutedNotification,
-            object: nil
-        )
     }
 
     func update(configuration: Configuration, with isEnabled: Bool) {
@@ -130,15 +120,5 @@ class GeneralSettingsPresenter: ObservableObject {
     private func filterConfiguration(for type: ConfigurationSelectedType) {
         filteredConfigurations =
             database.query(Configuration.table) { _ in Configuration.filter(for: type) } ?? []
-    }
-
-    @objc
-    private func updateTipperExecutedInfo(_ notification: NSNotification) {
-        guard let info = notification.userInfo?["tipperExecutedInfo"] as? ExternalTipper.TipperExecutedInfo else {
-            return
-        }
-
-        // TODO: Make it work even when the Settings panel is not visible.
-        tipperExecutedInfo = info
     }
 }

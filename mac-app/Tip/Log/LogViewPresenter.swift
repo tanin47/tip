@@ -20,6 +20,9 @@ struct LogEntry: Identifiable {
 class LogViewPresenter: ObservableObject {
 
     @Published
+    private(set) var tipperExecutedInfo: ExternalTipper.TipperExecutedInfo?
+
+    @Published
     var filteredLogMessages: [LogEntry] = []
     private var logMessages: [LogEntry] = [] {
         didSet {
@@ -52,6 +55,13 @@ class LogViewPresenter: ObservableObject {
         }
         self.timer?.fire()
         RunLoop.main.add(self.timer!, forMode: RunLoop.Mode.default)
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(updateTipperExecutedInfo),
+            name: ExternalTipper.Constants.TipperExecutedNotification,
+            object: nil
+        )
     }
 
     func filterLog(for level: OSLogEntryLog.Level) {
@@ -108,5 +118,14 @@ class LogViewPresenter: ObservableObject {
             allEntries
             .compactMap { $0 as? OSLogEntryLog }
             .filter { $0.subsystem == Bundle.main.bundleIdentifier! }
+    }
+
+    @objc
+    private func updateTipperExecutedInfo(_ notification: NSNotification) {
+        guard let info = notification.userInfo?["tipperExecutedInfo"] as? ExternalTipper.TipperExecutedInfo else {
+            return
+        }
+
+        tipperExecutedInfo = info
     }
 }

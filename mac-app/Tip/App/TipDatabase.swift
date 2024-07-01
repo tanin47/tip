@@ -28,18 +28,18 @@ final class TipDatabase {
                 )
             }
         } catch {
-            logger.error("Cannot create directory for Database: \(error)")
+            logger.error("Cannot create directory for Database: \(error, privacy: .public)")
         }
 
         do {
             db = try Connection("\(dbPath)/tip.db")
         } catch {
-            logger.error("Cannot create connection for Database: \(self.dbPath.path)")
+            logger.error("Cannot create connection for Database: \(self.dbPath.path, privacy: .public)")
             fatalError("Cannot create connection for Database ")
         }
 
         #if DEBUG
-            db.trace { self.logger.info("\($0)") }
+            db.trace { self.logger.info("\($0, privacy: .public)") }
         #endif
 
         initialize()
@@ -143,7 +143,7 @@ final class TipDatabase {
                 )
             }
         } catch {
-            logger.error("Cannot create Configuration Table: \(error)")
+            logger.error("Cannot create Configuration Table: \(error, privacy: .public)")
         }
     }
 
@@ -151,7 +151,7 @@ final class TipDatabase {
         do {
             try db.run(table.insert(or: .replace, encodable: value))
         } catch {
-            logger.error("Cannot create: \(error)")
+            logger.error("Cannot create: \(error, privacy: .public)")
         }
     }
 
@@ -165,7 +165,7 @@ final class TipDatabase {
                 return try row.decode()
             }
         } catch {
-            logger.error("Cannot query: \(error)")
+            logger.error("Cannot query: \(error, privacy: .public)")
         }
         return nil
     }
@@ -182,7 +182,7 @@ final class TipDatabase {
                 _table.update(value)
             )
         } catch {
-            logger.error("Cannot update: \(error)")
+            logger.error("Cannot update: \(error, privacy: .public)")
         }
         return nil
     }
@@ -198,7 +198,7 @@ final class TipDatabase {
                 _table.delete()
             )
         } catch {
-            logger.error("Cannot delete: \(error)")
+            logger.error("Cannot delete: \(error, privacy: .public)")
         }
         return nil
     }

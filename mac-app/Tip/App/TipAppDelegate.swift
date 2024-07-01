@@ -8,6 +8,7 @@ class TipAppDelegate: NSObject {
     enum Constants {
         static let PopoverShouldCloseNotification = NSNotification.Name("popoverShouldCloseNotification")
         static let OpenSettingsNotification = NSNotification.Name("openSettingsNotification")
+        static let OpenLogNotification = NSNotification.Name("openLogNotification")
     }
 
     static let storeHelper: StoreHelper = StoreHelper()
@@ -39,9 +40,7 @@ class TipAppDelegate: NSObject {
         )
         window.title = R.string.localizable.logTitle()
         window.isReleasedWhenClosed = false
-        let contentView = LogView(onHideButtonTapped: {
-            window.close()
-        })
+        let contentView = LogView()
         window.contentView = NSHostingView(rootView: contentView)
         return window
     }()
@@ -207,8 +206,14 @@ extension TipAppDelegate: NSApplicationDelegate {
             name: TipAppDelegate.Constants.OpenSettingsNotification,
             object: nil
         )
-        // Uncomment the below line for testing.
-        //        showWindow(settingsWindow)
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(openLog),
+            name: TipAppDelegate.Constants.OpenLogNotification,
+            object: nil
+        )
+        // DEV-TIPS: Uncomment the below line for testing.
+//        showWindow(logWindow)
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {

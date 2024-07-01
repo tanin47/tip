@@ -9,75 +9,166 @@ struct LogView: View {
     @ObservedObject
     private var presenter: LogViewPresenter = LogViewPresenter()
 
-    private let onHideButtonTapped: (() -> Void)
     private let formatter: DateFormatter = DateFormatter()
 
-    init(onHideButtonTapped: @escaping () -> Void) {
-        self.onHideButtonTapped = onHideButtonTapped
+    init() {
         formatter.dateStyle = .short
         formatter.timeStyle = .short
     }
 
     var body: some View {
         VStack {
-            ScrollViewReader { reader in
-                ScrollView {
-                    LazyVStack {
-                        ForEach(presenter.filteredLogMessages) { item in
-                            let log = item.entry
-                            Text(
-                                "[\(formatter.string(from: log.date))] \(log.category) [\(log.level.string)] : \(log.composedMessage)"
-                            )
-                            .font(.title3)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Last custom script execution")
+                    .font(.title)
+
+                if let info = presenter.tipperExecutedInfo {
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text("Command:")
+                            .bold()
+                            .frame(width: 120, alignment: .trailing)
+                        Text(info.cmdPreview)
+                            .font(.system(size: 11, design: .monospaced))
                             .textSelection(.enabled)
-                            .foregroundColor(.black)
-                            .padding([.all], 4)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .lineLimit(2)
+
+                        Button("View full") {
+                            Helpers.openTextEditor(info.cmdFile)
                         }
+                        .controlSize(.small)
                     }
-                    Divider()
-                        .foregroundColor(.clear)
-                        .id(bottomId)
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text("Standard output:")
+                            .bold()
+                            .frame(width: 120, alignment: .trailing)
+
+                        let s = info.stdoutPreview
+                        let textView =
+                            if s.isEmpty {
+                                Text("Empty")
+                                    .italic()
+                                    .foregroundColor(.gray)
+                            } else {
+                                Text(s)
+                            }
+
+                        textView
+                            .font(.system(size: 11, design: .monospaced))
+                            .textSelection(.enabled)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .lineLimit(2)
+
+                        Button("View full") {
+                            Helpers.openTextEditor(info.stdoutFile)
+                        }
+                        .controlSize(.small)
+                        .disabled(s.isEmpty)
+                    }
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text("Standard error:")
+                            .bold()
+                            .frame(width: 120, alignment: .trailing)
+
+                        let s = info.stderrPreview
+                        let textView =
+                            if s.isEmpty {
+                                Text("Empty")
+                                    .italic()
+                                    .foregroundColor(.gray)
+                            } else {
+                                Text(s)
+                            }
+
+                        textView
+                            .font(.system(size: 11, design: .monospaced))
+                            .textSelection(.enabled)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .lineLimit(2)
+
+                        Button("View full") {
+                            Helpers.openTextEditor(info.stderrFile)
+                        }
+                        .controlSize(.small)
+                        .disabled(s.isEmpty)
+                    }
+                } else {
+                    Text(
+                        "No execution has happened since the log window has been opened. Please try activitating tooltip."
+                    )
                 }
-                .onReceive(presenter.$filteredLogMessages) { items in
-                    reader.scrollTo(bottomId)
-                }
-                .background(.white)
-                .border(.gray)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
+            .border(.gray)
 
-            Spacer()
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Incoming Logs")
+                    .font(.title)
 
-            HStack {
+                ScrollViewReader { reader in
+                    ScrollView {
+                        LazyVStack {
+                            if presenter.filteredLogMessages.count == 0 {
+                                Text("No incoming logs. Please activate tooltips to see incoming logs.")
+                                    .italic()
+                                    .padding()
+                                    .foregroundColor(.black)
+                                    .frame(maxWidth: .infinity)
+                            } else {
+                                ForEach(presenter.filteredLogMessages) { item in
+                                    let log = item.entry
+                                    Text(
+                                        "[\(formatter.string(from: log.date))] \(log.category) [\(log.level.string)] : \(log.composedMessage)"
+                                    )
+                                    .font(.system(size: 10, design: .monospaced))
+                                    .foregroundColor(.black)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .textSelection(.enabled)
+                                }
+                            }
+                        }
+
+                        Divider()
+                            .foregroundColor(.clear)
+                            .id(bottomId)
+                    }
+                    .padding([.all], 1)
+                    .onReceive(presenter.$filteredLogMessages) { items in
+                        reader.scrollTo(bottomId)
+                    }
+                }
+                .background(.gray)
+
                 Spacer()
 
-                Picker(selection: presenter.filteredLevel, label: Text(R.string.localizable.logType())) {
-                    Text(R.string.localizable.logTypeAll()).tag(OSLogEntryLog.Level.undefined)
-                    Text(R.string.localizable.logTypeDebug()).tag(OSLogEntryLog.Level.debug)
-                    Text(R.string.localizable.logTypeInfo()).tag(OSLogEntryLog.Level.info)
-                    Text(R.string.localizable.logTypeError()).tag(OSLogEntryLog.Level.error)
-                }
-                .pickerStyle(.radioGroup)
-                .horizontalRadioGroupLayout()
-                .padding()
+                HStack {
+                    Spacer()
 
-                Button(R.string.localizable.logActionUpdate()) {
-                    presenter.updateLog()
-                }
+                    Picker(selection: presenter.filteredLevel, label: Text(R.string.localizable.logType())) {
+                        Text(R.string.localizable.logTypeAll()).tag(OSLogEntryLog.Level.undefined)
+                        Text(R.string.localizable.logTypeDebug()).tag(OSLogEntryLog.Level.debug)
+                        Text(R.string.localizable.logTypeInfo()).tag(OSLogEntryLog.Level.info)
+                        Text(R.string.localizable.logTypeError()).tag(OSLogEntryLog.Level.error)
+                    }
+                    .pickerStyle(.radioGroup)
+                    .horizontalRadioGroupLayout()
 
-                Button(R.string.localizable.logActionClear()) {
-                    presenter.clearLog()
-                }
+                    Button(R.string.localizable.logActionUpdate()) {
+                        presenter.updateLog()
+                    }
 
-                Button(R.string.localizable.logActionHide()) {
-                    onHideButtonTapped()
+                    Button(R.string.localizable.logActionClear()) {
+                        presenter.clearLog()
+                    }
                 }
             }
             .padding()
+            .border(.gray)
         }
         .frame(width: 800, height: 600)
+        .padding()
     }
 }
 
