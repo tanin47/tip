@@ -56,7 +56,7 @@ final class TipDatabase {
                     table.column(Configuration.Row.description)
                     table.column(Configuration.Row.type)
                     table.column(Configuration.Row.enabled, defaultValue: false)
-                    table.column(Configuration.Row.details, defaultValue: "[]")
+                    table.column(Configuration.Row.details, defaultValue: "{}")
 
                     table.unique(Configuration.Row.id)
                 }
@@ -76,7 +76,6 @@ final class TipDatabase {
                             detailsInJson: #"""
                                 {
                                     "matches": {
-                                      "type": "regex",
                                       "regex": {
                                         "value": "\\d{10}"
                                       }
@@ -94,7 +93,6 @@ final class TipDatabase {
                             detailsInJson: #"""
                                 {
                                     "matches": {
-                                      "type": "every",
                                       "every": {
                                       }
                                     },
@@ -112,7 +110,6 @@ final class TipDatabase {
                             detailsInJson: #"""
                                 {
                                     "matches": {
-                                      "type": "every",
                                       "every": {
                                       }
                                     },
@@ -130,7 +127,6 @@ final class TipDatabase {
                             detailsInJson: #"""
                                 {
                                     "matches": {
-                                      "type": "every",
                                       "every": {
                                       }
                                     },
@@ -162,6 +158,21 @@ final class TipDatabase {
                 _table = configure(table)
             }
             return try db.prepareRowIterator(_table).map { row in
+                return try row.decode()
+            }
+        } catch {
+            logger.error("Cannot query: \(error, privacy: .public)")
+        }
+        return nil
+    }
+
+    func queryOne<T: Decodable>(_ table: SQLite.Table, configure: ((SQLite.Table) -> SQLite.Table)? = nil) -> T? {
+        do {
+            var _table = table
+            if let configure {
+                _table = configure(table)
+            }
+            return try db.pluck(_table).map { row in
                 return try row.decode()
             }
         } catch {

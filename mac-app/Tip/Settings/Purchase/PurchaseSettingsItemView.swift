@@ -12,7 +12,7 @@ struct PurchaseSettingsItemView: View {
     @ObservedObject
     private var presenter: PurchaseSettingsItemPresenter
 
-    init(storeHelper: StoreHelper) {
+    init(_ storeHelper: StoreHelper) {
         self.presenter = PurchaseSettingsItemPresenter(storeHelper: storeHelper)
     }
 

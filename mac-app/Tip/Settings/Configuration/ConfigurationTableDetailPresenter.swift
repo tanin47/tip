@@ -1,0 +1,98 @@
+import Combine
+import Foundation
+import OSLog
+import SwiftUI
+
+class ConfigurationTableDetailPresenter: ObservableObject {
+
+    @Published
+    private(set) var configuration: Configuration
+    private var detail: Configuration.Detail {
+        return configuration.details
+    }
+    private let onUpdateConfigurationListener: (Configuration) -> Void
+
+    var descriptionEditing: Binding<String> {
+        Binding(
+            get: {
+                self.configuration.description
+            },
+            set: { value in
+                if value != self.configuration.description {
+                    self.configuration = self.configuration.copy(description: value)
+                    self.saveNewConfiguration()
+                }
+            }
+        )
+    }
+
+    var commandEditing: Binding<String> {
+        Binding(
+            get: {
+                self.detail.command ?? ""
+            },
+            set: { value in
+                if value != self.detail.command {
+                    self.configuration = self.configuration.copy(command: value)
+                    self.saveNewConfiguration()
+                }
+            }
+        )
+    }
+
+    var labelEditing: Binding<String> {
+        Binding(
+            get: {
+                self.detail.label
+            },
+            set: { value in
+                if value != self.detail.label {
+                    self.configuration = self.configuration.copy(label: value)
+                    self.saveNewConfiguration()
+                }
+            }
+        )
+    }
+
+    var matchEditing: Binding<String> {
+        Binding(
+            get: {
+                self.detail.matchValue.value ?? ""
+            },
+            set: { value in
+                if value != self.detail.matchValue.value {
+                    self.configuration = self.configuration.copy(matches: self.matchStyle.wrappedValue.matches(value))
+                    self.saveNewConfiguration()
+                }
+            }
+        )
+    }
+
+    var matchStyle: Binding<MatchStyle> {
+        Binding(
+            get: {
+                self.detail.matchStyle
+            },
+            set: { value in
+                if value != self.detail.matchStyle {
+                    self.configuration = self.configuration.copy(matches: value.matches(self.matchEditing.wrappedValue))
+                    self.saveNewConfiguration()
+                }
+            }
+        )
+    }
+
+    private let logger = Logger(subsystem: "tanin.tip", category: "ConfigurationTableDetailPresenter")
+
+    private var cancellable: AnyCancellable?
+
+    init(configuration: Configuration, onUpdateConfigurationListener: @escaping (Configuration) -> Void) {
+        self.configuration = configuration
+        self.onUpdateConfigurationListener = onUpdateConfigurationListener
+    }
+
+    func saveNewConfiguration() {
+        logger.info("Save new Configuration: \(String(describing: self.configuration))")
+        onUpdateConfigurationListener(configuration)
+    }
+}

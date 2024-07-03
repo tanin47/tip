@@ -4,98 +4,175 @@ import SwiftUI
 
 struct ConfigurationTableDetailView: View {
 
-    private let configuration: Configuration?
-    private let onUpdateConfigurationListener: (Configuration) -> Void
-    private let onConfigurationItemChanged: (Configuration.Detail) -> Void
+    @ObservedObject
+    private var presenter: ConfigurationTableDetailPresenter
 
-    @State
-    private var descriptionEditingValue: String = ""
-    @FocusState
-    private var descriptionTextFieldFocused: Bool
-
-    init(
-        configuration: Configuration?,
-        onUpdateConfigurationListener: @escaping (Configuration) -> Void,
-        onConfigurationItemChanged: @escaping (Configuration.Detail) -> Void
-    ) {
-        self.configuration = configuration
-        self.onUpdateConfigurationListener = onUpdateConfigurationListener
-        self.onConfigurationItemChanged = onConfigurationItemChanged
+    init(_ configuration: Configuration, onUpdateConfigurationListener: @escaping (Configuration) -> Void) {
+        self.presenter = ConfigurationTableDetailPresenter(
+            configuration: configuration,
+            onUpdateConfigurationListener: onUpdateConfigurationListener
+        )
     }
 
     var body: some View {
-        if let configuration {
-            ScrollView {
-                VStack(alignment: .leading) {
-                    HStack(spacing: 8) {
-                        Image(systemName: configuration.icon)
-                            .frame(width: 64, height: 64)
+        ScrollView {
+            VStack(alignment: .leading) {
+                HStack(spacing: 8) {
+                    Image(systemName: presenter.configuration.icon)
+                        .font(.headline)
 
-                        Text(configuration.name)
-                    }
+                    Text(presenter.configuration.name)
+                }
+                .padding([.vertical], 12)
+
+                Divider()
+
+                VStack(alignment: .leading, spacing: 8) {
+
+                    Text("Description")
+                        .font(.body)
+                        .bold()
+
+                    TextField(
+                        "",
+                        text: presenter.descriptionEditing
+                    )
+                    .lineLimit(5)
+                    .border(.gray)
 
                     Divider()
 
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Description")
+                    if presenter.matchStyle.wrappedValue != .none {
+                        Text("Match Rule")
+                            .font(.body)
+                            .bold()
+
+                        Picker("", selection: presenter.matchStyle) {
+                            ForEach(
+                                MatchStyle.allCases,
+                                content: { style in
+                                    Text(style.rawValue)
+                                        .font(.body)
+                                }
+                            )
+                        }
+                        .pickerStyle(.menu)
+                    }
+
+                    if presenter.matchStyle.wrappedValue.needsEditText {
+                        TextField(
+                            "",
+                            text: presenter.matchEditing
+                        )
+                        .lineLimit(1)
+                        .border(.gray)
+                    }
+
+                    if presenter.configuration.details.command != nil {
+                        Text("Command")
                             .font(.body)
                             .bold()
 
                         TextField(
                             "",
-                            text: $descriptionEditingValue
+                            text: presenter.commandEditing
                         )
-                        .lineLimit(5)
-                        .onSubmit(of: .text) {
-                            if descriptionTextFieldFocused {
-                                descriptionTextFieldFocused.toggle()
-                            }
-                            onUpdateConfigurationListener(configuration.copy(description: descriptionEditingValue))
-                        }
-                        .focused($descriptionTextFieldFocused)
+                        .lineLimit(1)
                         .border(.gray)
+
+                        Text(
+                            "Configure how Tip is executed, **{input}** represents the hightlighted text..."
+                        )
+                        .font(.footnote)
+                        .padding([.vertical], 4)
                     }
 
-                    Divider()
+                    Text("Shown Label")
+                        .font(.body)
+                        .bold()
 
-                    LazyVStack(alignment: .leading) {
-                        //                        ForEach(configuration.details) { detail in
-                        //                            Text(detail.label)
-                        //                                .font(.body)
-                        //                                .bold()
-                        //
-                        //                            TextField(
-                        //                                "",
-                        //                                text: Binding(
-                        //                                    get: { detail.value },
-                        //                                    set: { newValue in
-                        //                                        if newValue != detail.value {
-                        //                                            //                                            let newItem = ConfigurationItemValue(
-                        //                                            //                                                label: configValue.label,
-                        //                                            //                                                value: newValue,
-                        //                                            //                                                args: configValue.args
-                        //                                            //                                            )
-                        //                                            //                                        onConfigurationItemChanged(newValue)
-                        //                                        }
-                        //                                    }
-                        //                                )
-                        //                            )
-                        //                            .border(.gray)
-                        //                        }
-                    }
-                }
-                .padding([.horizontal], 16)
-            }
-            .onReceive(Just(configuration)) { newConfiguration in
-                if !descriptionTextFieldFocused {
-                    descriptionEditingValue = configuration.description
+                    TextField(
+                        "",
+                        text: presenter.labelEditing
+                    )
+                    .lineLimit(1)
+                    .border(.gray)
+
+                    Text(
+                        "Configure how Tip is shown, **{input}** represents the hightlighted text, **{output}** is the result of execution..."
+                    )
+                    .font(.footnote)
+                    .padding([.vertical], 4)
                 }
             }
-        } else {
-            ZStack(alignment: .center) {
-                Text(R.string.localizable.settingsConfigurationEmptyText())
-                    .font(.title2)
-            }
+            .padding([.horizontal], 16)
+        }
+    }
+}
+
+enum MatchStyle: String, Equatable, CaseIterable, Identifiable {
+    static var allCases: [MatchStyle] {
+        return [.everyText, .startWith, .contains]
+    }
+
+    case none
+    case everyText = "Every Text"
+    case startWith = "Start With"
+    case contains = "Contains"
+
+    var needsEditText: Bool {
+        switch self {
+        case .none:
+            return false
+        case .everyText:
+            return false
+        case .startWith:
+            return true
+        case .contains:
+            return true
+        }
+    }
+
+    var id: MatchStyle { self }
+
+    func matches(_ value: String) -> Configuration.Match {
+        switch self {
+        case .none:
+            fatalError("Cannot support this type")
+        case .everyText:
+            return .everyText(Configuration.Match.EveryTextMatching())
+        case .startWith:
+            return .startWith(Configuration.Match.StartWithMatching(value))
+        case .contains:
+            return .contains(Configuration.Match.ContainsMatching(value))
+        }
+    }
+}
+
+extension Configuration.Detail {
+    var matchStyle: MatchStyle {
+        switch matches {
+        case .regex:
+            return .none
+        case .everyText:
+            return .everyText
+        case .startWith:
+            return .startWith
+        case .contains:
+            return .contains
+        }
+    }
+
+    var matchValue: Configuration.Match.Value {
+        switch matches {
+        case let .regex(value):
+            return value.value
+        case let .everyText(value):
+            return value.value
+        case let .startWith(value):
+            return value.value
+        case let .contains(value):
+            return value.value
         }
     }
 }

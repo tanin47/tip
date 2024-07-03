@@ -66,7 +66,7 @@ class GeneralSettingsPresenter: ObservableObject {
             configure: { _ in Configuration.filter(id: id) }
         ) {
             logger.trace("\(row) row(s) updated")
-            reload()
+            selectedConfiguration = updateSelectedConfiguration(for: selection.wrappedValue)
         }
     }
 
@@ -79,8 +79,7 @@ class GeneralSettingsPresenter: ObservableObject {
             configure: { _ in Configuration.filter(id: id) }
         ) {
             logger.trace("\(row) row(s) updated")
-            reload()
-            selectedConfiguration = newConfiguration
+            selectedConfiguration = updateSelectedConfiguration(for: selection.wrappedValue)
         }
     }
 
@@ -91,7 +90,7 @@ class GeneralSettingsPresenter: ObservableObject {
             configure: { _ in Configuration.filter(id: newConfiguration.id) }
         ) {
             logger.trace("\(row) row(s) updated")
-            reload()
+            selectedConfiguration = updateSelectedConfiguration(for: selection.wrappedValue)
         }
     }
 
@@ -111,6 +110,12 @@ class GeneralSettingsPresenter: ObservableObject {
         database.delete(Configuration.table) { _ in Configuration.filter(id: id) }
         selectedConfiguration = nil
         reload()
+    }
+
+    func updateSelectedConfiguration(for id: Configuration.ID?) -> Configuration? {
+        reload()
+        guard let id else { return nil }
+        return configurations.first(where: { $0.id == id })
     }
 
     private func reload() {

@@ -24,7 +24,7 @@ struct SettingsView: View {
                 }
                 .tag(0)
 
-            PurchaseSettingsItemView(storeHelper: storeHelper)
+            PurchaseSettingsItemView(storeHelper)
                 .tabItem {
                     self.tabbarItem(
                         text: R.string.localizable.settingsPurchaseHeading(),

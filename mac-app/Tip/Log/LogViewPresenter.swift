@@ -128,4 +128,8 @@ class LogViewPresenter: ObservableObject {
 
         tipperExecutedInfo = info
     }
+
+    deinit {
+        NotificationCenter.default.removeObserver(self)
+    }
 }

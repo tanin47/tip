@@ -23,7 +23,7 @@ extension TipConstructable {
         case .everyText(_):
             return true
         case let .startWith(matching):
-            return input.starts(with: matching.val)
+            return input.startsWith(matching.val)
         case let .contains(matching):
             return input.contains(matching.val)
         }
@@ -42,4 +42,12 @@ extension TipConstructable {
 
         return str
     }
+}
+
+extension String {
+
+    func startsWith(_ string: String) -> Bool {
+        return range(of: string, options: [.anchored, .caseInsensitive]) != nil
+    }
+
 }

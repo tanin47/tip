@@ -55,17 +55,19 @@ struct GeneralSettingsItemView: View {
                     )
                     .frame(minWidth: 370)
 
-                    ConfigurationTableDetailView(
-                        configuration: presenter.selectedConfiguration,
-                        onUpdateConfigurationListener: { configuration in
-                            presenter.update(newConfiguration: configuration)
-                        },
-                        onConfigurationItemChanged: { newValue in
-                            //                        presenter.update(
-                            //                            configuration: selectedConfiguration
-                            //                        )
+                    if let selectedConfiguration = presenter.selectedConfiguration {
+                        ConfigurationTableDetailView(
+                            selectedConfiguration,
+                            onUpdateConfigurationListener: { configuration in
+                                presenter.update(newConfiguration: configuration)
+                            }
+                        )
+                    } else {
+                        ZStack(alignment: .center) {
+                            Text(R.string.localizable.settingsConfigurationEmptyText())
+                                .font(.title2)
                         }
-                    )
+                    }
                 }
                 .border(.gray)
 

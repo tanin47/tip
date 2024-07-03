@@ -18,7 +18,13 @@ struct Configuration: Codable, Equatable, Identifiable {
     let isEnabled: Bool
     private let detailsInJson: String
 
-    struct Detail: Codable, Equatable {
+    struct Detail: Codable, Equatable, Identifiable {
+        static func == (lhs: Configuration.Detail, rhs: Configuration.Detail) -> Bool {
+            return lhs.id == rhs.id
+        }
+
+        @CodableIgnored
+        var id: String?
         let matches: Match
         let command: String?
         let label: String
@@ -28,12 +34,21 @@ struct Configuration: Codable, Equatable, Identifiable {
 
         struct Value: Codable, Equatable {
             let value: String?
+
+            static let Empty = Value(value: nil)
         }
 
         case regex(RegexMatching)
         case everyText(EveryTextMatching)
         case startWith(StartWithMatching)
         case contains(ContainsMatching)
+
+        enum CodingKeys: String, CodingKey {
+            case regex = "regex"
+            case everyText = "every"
+            case startWith = "start_with"
+            case contains = "contains"
+        }
 
         init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
@@ -54,6 +69,20 @@ struct Configuration: Codable, Equatable, Identifiable {
                         debugDescription: "Type for Match is mismatched"
                     )
                 )
+            }
+        }
+
+        func encode(to encoder: any Encoder) throws {
+            var container = encoder.singleValueContainer()
+            switch self {
+            case let .regex(matching):
+                try container.encode(matching)
+            case let .everyText(matching):
+                try container.encode(matching)
+            case let .startWith(matching):
+                try container.encode(matching)
+            case let .contains(matching):
+                try container.encode(matching)
             }
         }
 
@@ -79,6 +108,10 @@ struct Configuration: Codable, Equatable, Identifiable {
             var val: String? {
                 return value.value
             }
+
+            init() {
+                self.value = Value.Empty
+            }
         }
 
         struct StartWithMatching: Codable, Equatable {
@@ -90,6 +123,10 @@ struct Configuration: Codable, Equatable, Identifiable {
 
             var val: String {
                 return value.value!
+            }
+
+            init(_ text: String) {
+                self.value = Value(value: text)
             }
         }
 
@@ -103,7 +140,12 @@ struct Configuration: Codable, Equatable, Identifiable {
             var val: String {
                 return value.value!
             }
+
+            init(_ text: String) {
+                self.value = Value(value: text)
+            }
         }
+
     }
 
     var icon: String {
@@ -149,7 +191,7 @@ struct Configuration: Codable, Equatable, Identifiable {
         description: String,
         type: Int,
         isEnabled: Bool,
-        detailsInJson: String = "[]"
+        detailsInJson: String = "{}"
     ) {
         self.id = id
         self.name = name
@@ -173,6 +215,22 @@ struct Configuration: Codable, Equatable, Identifiable {
             isEnabled: isEnabled ?? self.isEnabled,
             detailsInJson: detailsInJson ?? self.detailsInJson
         )
+    }
+
+    func copy(matches: Configuration.Match? = nil, command: String? = nil, label: String? = nil) -> Configuration {
+        let detail = details
+        let newDetail = Configuration.Detail(
+            id: self.id,
+            matches: matches ?? detail.matches,
+            command: command ?? detail.command,
+            label: label ?? detail.label
+        )
+        return copy(detail: newDetail)
+    }
+
+    func copy(detail: Configuration.Detail) -> Configuration {
+        let newDetail = try! JSONEncoder().encode(detail)
+        return copy(detailsInJson: String(decoding: newDetail, as: UTF8.self))
     }
 }
 

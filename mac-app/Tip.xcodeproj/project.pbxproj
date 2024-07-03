@@ -56,6 +56,8 @@
 		FAEC47702C303E09006CB680 /* URLTipConstructor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEC476F2C303E09006CB680 /* URLTipConstructor.swift */; };
 		FAEC47732C303E3C006CB680 /* ExecuteTipConstructor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEC47722C303E3C006CB680 /* ExecuteTipConstructor.swift */; };
 		FAEC477B2C318CC3006CB680 /* provider.script in Resources */ = {isa = PBXBuildFile; fileRef = FAEC477A2C318CC3006CB680 /* provider.script */; };
+		FAEC47822C3437BF006CB680 /* Codable+Ignored.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEC47812C3437BF006CB680 /* Codable+Ignored.swift */; };
+		FAEC47852C352B45006CB680 /* ConfigurationTableDetailPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEC47842C352B45006CB680 /* ConfigurationTableDetailPresenter.swift */; };
 		FAEFB1802BD54F55001EF7A1 /* TipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB17F2BD54F55001EF7A1 /* TipApp.swift */; };
 		FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB1822BD5684C001EF7A1 /* TipAppDelegate.swift */; };
 		FAEFB1872BD75DC9001EF7A1 /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB1862BD75DC9001EF7A1 /* LogView.swift */; };
@@ -133,6 +135,8 @@
 		FAEC476F2C303E09006CB680 /* URLTipConstructor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLTipConstructor.swift; sourceTree = "<group>"; };
 		FAEC47722C303E3C006CB680 /* ExecuteTipConstructor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExecuteTipConstructor.swift; sourceTree = "<group>"; };
 		FAEC477A2C318CC3006CB680 /* provider.script */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = provider.script; sourceTree = "<group>"; };
+		FAEC47812C3437BF006CB680 /* Codable+Ignored.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Codable+Ignored.swift"; sourceTree = "<group>"; };
+		FAEC47842C352B45006CB680 /* ConfigurationTableDetailPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationTableDetailPresenter.swift; sourceTree = "<group>"; };
 		FAEFB17F2BD54F55001EF7A1 /* TipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipApp.swift; sourceTree = "<group>"; };
 		FAEFB1822BD5684C001EF7A1 /* TipAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipAppDelegate.swift; sourceTree = "<group>"; };
 		FAEFB1862BD75DC9001EF7A1 /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
@@ -241,6 +245,7 @@
 				FA0A2FF02C16C5070090447C /* ConfigurationPopoverRow.swift */,
 				FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */,
 				FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */,
+				FAEC47842C352B45006CB680 /* ConfigurationTableDetailPresenter.swift */,
 			);
 			path = Configuration;
 			sourceTree = "<group>";
@@ -291,6 +296,7 @@
 			children = (
 				FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */,
 				FA09B63C2BEB51A800291988 /* Text+CustomFont.swift */,
+				FAEC47812C3437BF006CB680 /* Codable+Ignored.swift */,
 			);
 			path = Extension;
 			sourceTree = "<group>";
@@ -515,9 +521,11 @@
 				FA0A30172C205EFA0090447C /* PurchaseView.swift in Sources */,
 				FA936DEF2BCB9518006D7329 /* SettingsView.swift in Sources */,
 				FAF4A17D2C283B220083700F /* TipConstructable.swift in Sources */,
+				FAEC47852C352B45006CB680 /* ConfigurationTableDetailPresenter.swift in Sources */,
 				FA7D73EB2C10A23600D92D49 /* URLTipHandler.swift in Sources */,
 				FA09B63F2BED12F500291988 /* GeneralSettingsItemView.swift in Sources */,
 				FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */,
+				FAEC47822C3437BF006CB680 /* Codable+Ignored.swift in Sources */,
 				F389E49E2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift in Sources */,
 				FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */,
 				FAEC476D2C303DB5006CB680 /* TextTipConstructor.swift in Sources */,
