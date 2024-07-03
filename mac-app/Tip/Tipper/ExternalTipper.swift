@@ -28,7 +28,6 @@ class ExternalTipper: BaseTipper {
     }
 
     enum ExternalTipperError: Error {
-        case fileDoesntExist
         case permissionDenied
         case unixExecutionError(_ messsage: String)
         case unixExecutionTimedout
@@ -49,14 +48,23 @@ class ExternalTipper: BaseTipper {
     private lazy var stderrFile = supportDir.appendingPathComponent("stderr.txt")
 
     override func makeTip(with args: [String]) -> [Tip] {
-        do {
-            if !FileManager.default.fileExists(atPath: Constants.ProviderPath) {
-                throw ExternalTipperError.fileDoesntExist
-            }
+        if !FileManager.default.fileExists(atPath: Constants.ProviderPath) {
+            logger.error("Error - ProviderNotExistException: \(Constants.ProviderPath) doesn't exist. Do nothing.")
+            return []
+        }
 
-            if !FileManager.default.isExecutableFile(atPath: Constants.ProviderPath) {
-                throw ExternalTipperError.permissionDenied
-            }
+        if !FileManager.default.isExecutableFile(atPath: Constants.ProviderPath) {
+            logger.error("Error - ProviderPermissionDenied: \(Constants.ProviderPath) isn't executable.")
+            return [
+                Tip(
+                    type: .specialNotice,
+                    label: "\(Constants.ProviderPath) isn't executable. Please chmod 755.",
+                    specialNoticeCta: .openSettings
+                )
+            ]
+        }
+
+        do {
 
             let tips: [Tip]
             if let data = try execute(args) {
@@ -79,18 +87,6 @@ class ExternalTipper: BaseTipper {
                     )
                 ]
             }
-        } catch ExternalTipperError.fileDoesntExist {
-            logger.error("Error - ProviderNotExistException: \(Constants.ProviderPath) doesn't exist. Do nothing.")
-            return []
-        } catch ExternalTipperError.permissionDenied {
-            logger.error("Error - ProviderPermissionDenied: \(Constants.ProviderPath) isn't executable.")
-            return [
-                Tip(
-                    type: .specialNotice,
-                    label: "\(Constants.ProviderPath) isn't executable. Please chmod 755.",
-                    specialNoticeCta: .openSettings
-                )
-            ]
         } catch let ExternalTipperError.unixExecutionError(message) {
             logger.error("Error - ProviderInvalid: \(message)")
             return [

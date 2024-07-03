@@ -175,7 +175,7 @@ struct Configuration: Codable, Equatable, Identifiable {
             return ""
         }
     }
-    
+
     var isDefault: Bool {
         return id.contains("default")
     }

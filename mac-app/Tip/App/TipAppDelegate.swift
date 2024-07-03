@@ -62,20 +62,10 @@ class TipAppDelegate: NSObject {
     private let logger = Logger(subsystem: "tanin.tip", category: "TipAppDelegate")
     private let tipDatabase = TipDatabase()
 
-    private var tipper: Tipper
+    private var tipper: Tipper = CompositeTipper()
     private var tipReceiver: TipReceiver?
     private var tipPopover: NSPopover?
     private var tipTableViewController: TipTableViewController?
-
-    override init() {
-
-        if ProcessInfo.processInfo.isUITesting {
-            self.tipper = ExternalTipper()
-        } else {
-            //            self.tipper = ExternalTipper(providerPath: path)
-            self.tipper = BuiltInTipper()
-        }
-    }
 
     @objc
     func howToSetupTip() {
@@ -110,15 +100,6 @@ class TipAppDelegate: NSObject {
     @objc
     func deleteDatabase() {
         tipDatabase.delete(Configuration.table)
-    }
-
-    @objc
-    func useExternalTipper() {
-        tipper = ExternalTipper()
-        tipReceiver = TipReceiver(tipper: self.tipper, listener: self)
-        tipTableViewController = TipTableViewController(receiver: tipReceiver!)
-
-        NSApp.servicesProvider = self.tipReceiver
     }
 
     private func showWindow(_ window: NSWindow) {
@@ -271,7 +252,6 @@ extension TipAppDelegate: NSApplicationDelegate {
         #if DEBUG
             menu.addItem(NSMenuItem.separator())
             menu.addItem(withTitle: "Delete Database", action: #selector(deleteDatabase), keyEquivalent: "D")
-            menu.addItem(withTitle: "Use External Tipper", action: #selector(useExternalTipper), keyEquivalent: "E")
         #endif
 
         statusItem.menu = menu

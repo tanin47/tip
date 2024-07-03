@@ -22,6 +22,7 @@
 		F39D98BE248332E500BE2191 /* execute_empty_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F39D98BD248332E500BE2191 /* execute_empty_provider.rb */; };
 		F3A35D2D23D6301200982791 /* malformed_json_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F3A35D2C23D6301200982791 /* malformed_json_provider.rb */; };
 		F3A35D3223D636ED00982791 /* empty_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F3A35D3123D636EC00982791 /* empty_provider.rb */; };
+		F3A83AF12C35998B0051019E /* CompositeTipper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3A83AF02C35998B0051019E /* CompositeTipper.swift */; };
 		F3E5B64B23BA846A002BEDD6 /* FontAwesome-Solid.otf in Resources */ = {isa = PBXBuildFile; fileRef = F3E5B64A23BA846A002BEDD6 /* FontAwesome-Solid.otf */; };
 		F3EA2538246A528000B21837 /* auto_execute_url_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F3EA2537246A528000B21837 /* auto_execute_url_provider.rb */; };
 		FA09B63D2BEB51A800291988 /* Text+CustomFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA09B63C2BEB51A800291988 /* Text+CustomFont.swift */; };
@@ -97,6 +98,7 @@
 		F39D98BD248332E500BE2191 /* execute_empty_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = execute_empty_provider.rb; sourceTree = "<group>"; };
 		F3A35D2C23D6301200982791 /* malformed_json_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = malformed_json_provider.rb; sourceTree = "<group>"; };
 		F3A35D3123D636EC00982791 /* empty_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = empty_provider.rb; sourceTree = "<group>"; };
+		F3A83AF02C35998B0051019E /* CompositeTipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositeTipper.swift; sourceTree = "<group>"; };
 		F3E5B64A23BA846A002BEDD6 /* FontAwesome-Solid.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "FontAwesome-Solid.otf"; sourceTree = "<group>"; };
 		F3EA2537246A528000B21837 /* auto_execute_url_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = auto_execute_url_provider.rb; sourceTree = "<group>"; };
 		FA09B63C2BEB51A800291988 /* Text+CustomFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Text+CustomFont.swift"; sourceTree = "<group>"; };
@@ -273,6 +275,7 @@
 			children = (
 				FAF4A17C2C283B220083700F /* TipConstructable.swift */,
 				FAEC47692C303D2B006CB680 /* EmptyTipConstructor.swift */,
+				F3A83AF02C35998B0051019E /* CompositeTipper.swift */,
 				FAEC47722C303E3C006CB680 /* ExecuteTipConstructor.swift */,
 				FAEC476C2C303DB5006CB680 /* TextTipConstructor.swift */,
 				FAEC476F2C303E09006CB680 /* URLTipConstructor.swift */,
@@ -530,6 +533,7 @@
 				FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */,
 				FAEC476D2C303DB5006CB680 /* TextTipConstructor.swift in Sources */,
 				FA0A2FF12C16C5070090447C /* ConfigurationPopoverRow.swift in Sources */,
+				F3A83AF12C35998B0051019E /* CompositeTipper.swift in Sources */,
 				FA936DFA2BDBE0E3006D7329 /* TipRow.swift in Sources */,
 				FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */,
 				FA7D73E72C0FFF0A00D92D49 /* Tipper.swift in Sources */,
