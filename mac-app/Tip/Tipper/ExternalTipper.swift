@@ -5,6 +5,16 @@ class ExternalTipper: BaseTipper {
 
     enum Constants {
         static let TipperExecutedNotification = NSNotification.Name("tipperExecutedNotification")
+        static let ProviderPath = {
+            let scriptDirectory = try! FileManager.default.url(
+                for: .applicationScriptsDirectory,
+                in: .userDomainMask,
+                appropriateFor: nil,
+                create: true
+            )
+
+            return "\(scriptDirectory.path)/provider.script"
+        }()
     }
 
     struct TipperExecutedInfo {
@@ -24,7 +34,6 @@ class ExternalTipper: BaseTipper {
         case unixExecutionTimedout
     }
 
-    private let providerPath: String
     private let logger = Logger(subsystem: "tanin.tip", category: "ExternalTipper")
 
     private lazy var supportDir = {
@@ -39,17 +48,13 @@ class ExternalTipper: BaseTipper {
     private lazy var stdoutFile = supportDir.appendingPathComponent("stdout.txt")
     private lazy var stderrFile = supportDir.appendingPathComponent("stderr.txt")
 
-    init(providerPath: String) {
-        self.providerPath = providerPath
-    }
-
     override func makeTip(with args: [String]) -> [Tip] {
         do {
-            if !FileManager.default.fileExists(atPath: providerPath) {
+            if !FileManager.default.fileExists(atPath: Constants.ProviderPath) {
                 throw ExternalTipperError.fileDoesntExist
             }
 
-            if !FileManager.default.isExecutableFile(atPath: providerPath) {
+            if !FileManager.default.isExecutableFile(atPath: Constants.ProviderPath) {
                 throw ExternalTipperError.permissionDenied
             }
 
@@ -75,14 +80,14 @@ class ExternalTipper: BaseTipper {
                 ]
             }
         } catch ExternalTipperError.fileDoesntExist {
-            logger.error("Error - ProviderNotExistException: \(self.providerPath) doesn't exist. Do nothing.")
+            logger.error("Error - ProviderNotExistException: \(Constants.ProviderPath) doesn't exist. Do nothing.")
             return []
         } catch ExternalTipperError.permissionDenied {
-            logger.error("Error - ProviderPermissionDenied: \(self.providerPath) isn't executable.")
+            logger.error("Error - ProviderPermissionDenied: \(Constants.ProviderPath) isn't executable.")
             return [
                 Tip(
                     type: .specialNotice,
-                    label: "\(self.providerPath) isn't executable. Please chmod 755.",
+                    label: "\(Constants.ProviderPath) isn't executable. Please chmod 755.",
                     specialNoticeCta: .openSettings
                 )
             ]
@@ -135,7 +140,7 @@ class ExternalTipper: BaseTipper {
 
     private func execute(_ args: [String]) throws -> Data? {
         do {
-            let task = try NSUserUnixTask(url: URL(fileURLWithPath: providerPath))
+            let task = try NSUserUnixTask(url: URL(fileURLWithPath: Constants.ProviderPath))
             let errorPipe = Pipe()
             let outputPipe = Pipe()
             task.standardOutput = outputPipe.fileHandleForWriting
@@ -160,7 +165,7 @@ class ExternalTipper: BaseTipper {
 
             let result = dispatcher.wait(timeout: .distantFuture)
 
-            let cmd = "\(providerPath) \(args.map { a in "\"\(a)\"" }.joined(separator: " "))"
+            let cmd = "\(Constants.ProviderPath) \(args.map { a in "\"\(a)\"" }.joined(separator: " "))"
             try! cmd.write(to: cmdFile, atomically: true, encoding: .utf8)
 
             let stdout = String(data: outputData, encoding: .utf8)!

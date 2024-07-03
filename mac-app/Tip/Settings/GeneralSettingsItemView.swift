@@ -133,8 +133,6 @@ struct GeneralSettingsItemView: View {
             Divider()
 
             VStack(alignment: .leading, spacing: 8) {
-                let providerPath = UserDefaults.standard.string(forKey: "provider")!
-
                 Text("Programmable tips")
                     .font(.title)
                     .bold()
@@ -147,23 +145,23 @@ struct GeneralSettingsItemView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
                 HStack(spacing: 8) {
-                    Text(providerPath)
+                    Text(ExternalTipper.Constants.ProviderPath)
                         .font(.system(size: 12, design: .monospaced))
                         .textSelection(.enabled)
 
                     Button("Copy to clipboard") {
                         NSPasteboard.general.clearContents()
-                        NSPasteboard.general.setString(providerPath, forType: .string)
+                        NSPasteboard.general.setString(ExternalTipper.Constants.ProviderPath, forType: .string)
                     }
                     .controlSize(.small)
                 }
 
-                if !FileManager.default.fileExists(atPath: providerPath) {
+                if !FileManager.default.fileExists(atPath: ExternalTipper.Constants.ProviderPath) {
                     Text(
                         "The custom script doesn't exist. Create one if you want to program your tips. Or you can install a provided script as starter by selecting script folder from copy button"
                     )
                     .foregroundColor(.orange)
-                } else if !FileManager.default.isExecutableFile(atPath: providerPath) {
+                } else if !FileManager.default.isExecutableFile(atPath: ExternalTipper.Constants.ProviderPath) {
                     VStack(alignment: .leading) {
                         Text(
                             "The custom script is not executable. Please add the executable permission using the command below:"
@@ -171,7 +169,7 @@ struct GeneralSettingsItemView: View {
                         .foregroundColor(.red)
 
                         HStack {
-                            let cmd = "chmod 755 \(UserDefaults.standard.string(forKey: "provider")!)"
+                            let cmd = "chmod 755 \(ExternalTipper.Constants.ProviderPath)"
                             Text(cmd)
                                 .font(.system(size: 12, design: .monospaced))
                                 .foregroundColor(.red)
@@ -189,9 +187,9 @@ struct GeneralSettingsItemView: View {
                 }
 
                 HStack(spacing: 8) {
-                    if FileManager.default.fileExists(atPath: providerPath) {
+                    if FileManager.default.fileExists(atPath: ExternalTipper.Constants.ProviderPath) {
                         Button("Open the script in an editor") {
-                            Helpers.openTextEditor(URL(fileURLWithPath: providerPath))
+                            Helpers.openTextEditor(URL(fileURLWithPath: ExternalTipper.Constants.ProviderPath))
                         }
                     } else {
                         Button("Select folder to install a provided script") {

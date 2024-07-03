@@ -68,22 +68,9 @@ class TipAppDelegate: NSObject {
     private var tipTableViewController: TipTableViewController?
 
     override init() {
-        func createProviderPath() -> String {
-            let scriptDirectory = try! FileManager.default.url(
-                for: .applicationScriptsDirectory,
-                in: .userDomainMask,
-                appropriateFor: nil,
-                create: true
-            )
-            let path = "\(scriptDirectory.path)/provider.script"
-            UserDefaults.standard.setValue(path, forKey: "provider")
-            return path
-        }
-
-        let path = UserDefaults.standard.string(forKey: "provider") ?? createProviderPath()
 
         if ProcessInfo.processInfo.isUITesting {
-            self.tipper = ExternalTipper(providerPath: path)
+            self.tipper = ExternalTipper()
         } else {
             //            self.tipper = ExternalTipper(providerPath: path)
             self.tipper = BuiltInTipper()
@@ -127,7 +114,7 @@ class TipAppDelegate: NSObject {
 
     @objc
     func useExternalTipper() {
-        tipper = ExternalTipper(providerPath: UserDefaults.standard.string(forKey: "provider")!)
+        tipper = ExternalTipper()
         tipReceiver = TipReceiver(tipper: self.tipper, listener: self)
         tipTableViewController = TipTableViewController(receiver: tipReceiver!)
 
