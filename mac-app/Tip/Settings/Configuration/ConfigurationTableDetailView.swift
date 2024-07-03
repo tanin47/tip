@@ -23,6 +23,7 @@ struct ConfigurationTableDetailView: View {
 
                     Text(presenter.configuration.name)
                 }
+                .padding([.top], 8)
                 .padding([.vertical], 12)
 
                 Divider()

@@ -66,7 +66,7 @@ class GeneralSettingsPresenter: ObservableObject {
             configure: { _ in Configuration.filter(id: id) }
         ) {
             logger.trace("\(row) row(s) updated")
-            selectedConfiguration = updateSelectedConfiguration(for: selection.wrappedValue)
+            selectedConfiguration = reloadConfiguration(for: selection.wrappedValue)
         }
     }
 
@@ -79,7 +79,7 @@ class GeneralSettingsPresenter: ObservableObject {
             configure: { _ in Configuration.filter(id: id) }
         ) {
             logger.trace("\(row) row(s) updated")
-            selectedConfiguration = updateSelectedConfiguration(for: selection.wrappedValue)
+            selectedConfiguration = reloadConfiguration(for: selection.wrappedValue)
         }
     }
 
@@ -90,17 +90,12 @@ class GeneralSettingsPresenter: ObservableObject {
             configure: { _ in Configuration.filter(id: newConfiguration.id) }
         ) {
             logger.trace("\(row) row(s) updated")
-            selectedConfiguration = updateSelectedConfiguration(for: selection.wrappedValue)
+            selectedConfiguration = reloadConfiguration(for: selection.wrappedValue)
         }
     }
 
     func addDefaultConfiguration(for type: ConfigurationSelectedType) {
-        let defaultConfiguration = Configuration(
-            name: "New \(type.name) configuration",
-            description: "",
-            type: type.rawValue,
-            isEnabled: false
-        )
+        let defaultConfiguration = Configuration(for: type)
         database.insert(Configuration.table, with: defaultConfiguration)
         selectedConfiguration = defaultConfiguration
         reload()
@@ -112,7 +107,7 @@ class GeneralSettingsPresenter: ObservableObject {
         reload()
     }
 
-    func updateSelectedConfiguration(for id: Configuration.ID?) -> Configuration? {
+    func reloadConfiguration(for id: Configuration.ID?) -> Configuration? {
         reload()
         guard let id else { return nil }
         return configurations.first(where: { $0.id == id })

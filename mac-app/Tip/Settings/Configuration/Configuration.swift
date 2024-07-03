@@ -2,7 +2,7 @@ import Foundation
 import SQLite
 
 struct Configuration: Codable, Equatable, Identifiable {
-    static let Empty = Configuration(name: "", description: "", type: 0, isEnabled: false)
+    static let Empty = Configuration(name: "", description: "", type: 0, isEnabled: false, detailsInJson: "{}")
 
     enum Constants {
         static let default1 = "default_1"
@@ -175,6 +175,10 @@ struct Configuration: Codable, Equatable, Identifiable {
             return ""
         }
     }
+    
+    var isDefault: Bool {
+        return id.contains("default")
+    }
 
     private enum CodingKeys: String, CodingKey {
         case id
@@ -252,5 +256,23 @@ extension Configuration {
 
     static func filter(id: String) -> Table {
         return Configuration.table.filter(Row.id == id)
+    }
+
+    init(for configurationSelectedType: ConfigurationSelectedType) {
+        id = UUID().uuidString
+        name = "New \(configurationSelectedType.name) configuration"
+        description = "New \(configurationSelectedType.name) description"
+        type = configurationSelectedType.rawValue
+        isEnabled = false
+        detailsInJson = #"""
+            {
+              "matches": {
+                "every": {
+                }
+              },
+              "command": "{input}"
+              "label": "{output}"
+            }
+            """#.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }
