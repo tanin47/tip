@@ -1,7 +1,12 @@
 import Combine
+import StoreHelper
 import SwiftUI
 
 struct TipTableView: View {
+
+    @Environment(\.storeHelper)
+    private var storeHelper: StoreHelper
+
     @ObservedObject
     var presenter: TipTableViewPresenter
 
@@ -40,6 +45,9 @@ struct TipTableView: View {
                 .padding([.vertical], 8)
             }
             .frame(width: presenter.sizeThatFits.width, height: presenter.sizeThatFits.height, alignment: .topLeading)
+            .onReceive(storeHelper.$purchasedProducts) { purchasedProductIds in
+                presenter.updatePurchaseState(productIds: purchasedProductIds)
+            }
         }
     }
 }

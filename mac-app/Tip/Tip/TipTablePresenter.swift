@@ -50,6 +50,7 @@ class TipTableViewPresenter: ObservableObject {
     private var onDismissListener: () -> Void
     private var eventMonitoring: Any?
     private var cancellable: Set<AnyCancellable> = []
+    private var isPurchased: Bool = false
 
     private let logger = Logger(subsystem: "tanin.tip", category: "TipTableViewPresenter")
 
@@ -83,8 +84,12 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     func checkLockState(for idx: Int) -> Bool {
-        // hardcoded to always return false
+        guard isPurchased else { return idx >= 2 }
         return false
+    }
+
+    func updatePurchaseState(productIds: [String]) {
+        isPurchased = !productIds.isEmpty
     }
 
     private func updateHandlers() {
