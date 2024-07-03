@@ -18,6 +18,17 @@ final class CompositeTipper: BaseTipper {
         tips.append(contentsOf: builtInTipper.makeTip(with: args))
         tips.append(contentsOf: externalTipper.makeTip(with: args))
 
+        if tips.isEmpty {
+            return [
+                Tip(
+                    type: .specialNotice,
+                    label:
+                        "No tips. You can customize your tips in Settings.",
+                    specialNoticeCta: .openSettings
+                )
+            ]
+        }
+
         for tip in tips {
             if tip.type == .specialNotice {
                 return [tip]

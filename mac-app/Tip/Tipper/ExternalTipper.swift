@@ -65,28 +65,10 @@ class ExternalTipper: BaseTipper {
         }
 
         do {
+            let data = try execute(args)!
+            let tips = try JSONDecoder().decode([Tip].self, from: data)
 
-            let tips: [Tip]
-            if let data = try execute(args) {
-                tips = try JSONDecoder().decode([Tip].self, from: data)
-            } else {
-                tips = []
-            }
-
-            if !tips.isEmpty {
-                return tips
-            } else if self.continuous && tips.isEmpty {
-                return []
-            } else {
-                return [
-                    Tip(
-                        type: .specialNotice,
-                        label:
-                            "No tips. You can customize your tips in Settings.",
-                        specialNoticeCta: .openSettings
-                    )
-                ]
-            }
+            return tips
         } catch let ExternalTipperError.unixExecutionError(message) {
             logger.error("Error - ProviderInvalid: \(message)")
             return [
