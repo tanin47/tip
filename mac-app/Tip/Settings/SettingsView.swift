@@ -15,16 +15,21 @@ struct SettingsView: View {
     @Environment(\.storeHelper)
     private var storeHelper: StoreHelper
 
-    @State
-    var selectedTab: Int = Tab.General.rawValue
+    @ObservedObject
+    private var presenter: SettingsPresenter
+
+    init(_ presenter: SettingsPresenter) {
+        self.presenter = presenter
+    }
 
     var body: some View {
-        TabView(selection: $selectedTab) {
+        TabView(selection: presenter.selectedTab) {
             GeneralSettingsItemView(GeneralSettingsPresenter(database: database))
                 .tabItem {
                     self.tabbarItem(
                         text: R.string.localizable.settingsGeneralHeading(),
-                        image: selectedTab == Tab.General.rawValue ? "gearshape.fill" : "gearshape"
+                        image: presenter.selectedTab.wrappedValue == Tab.General.rawValue
+                            ? "gearshape.fill" : "gearshape"
                     )
                 }
                 .tag(0)
@@ -33,7 +38,7 @@ struct SettingsView: View {
                 .tabItem {
                     self.tabbarItem(
                         text: R.string.localizable.settingsPurchaseHeading(),
-                        image: selectedTab == Tab.Buy.rawValue ? "cart.fill" : "cart"
+                        image: presenter.selectedTab.wrappedValue == Tab.Buy.rawValue ? "cart.fill" : "cart"
                     )
                 }
                 .tag(1)

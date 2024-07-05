@@ -21,8 +21,8 @@ struct GeneralSettingsItemView: View {
     @State
     private var hasPermissionGiven: Bool = false
 
-    init(_ persenter: GeneralSettingsPresenter) {
-        self.presenter = persenter
+    init(_ presenter: GeneralSettingsPresenter) {
+        self.presenter = presenter
 
         hasPermissionGiven = scriptPath.startAccessingSecurityScopedResource()
     }

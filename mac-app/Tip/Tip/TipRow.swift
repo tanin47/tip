@@ -72,9 +72,7 @@ struct TipRow: View {
                 Spacer()
             }
             .contentShape(Rectangle())
-            .padding([.all], 0)
         }
-        .padding([.all], 0)
         .buttonStyle(.plain)
         .focused($isFocused)
         .onReceive(Just(focus)) { focus in

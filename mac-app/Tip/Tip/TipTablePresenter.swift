@@ -195,7 +195,8 @@ class TipTableViewPresenter: ObservableObject {
         publisher.receive(on: DispatchQueue.main)
             .sink(
                 receiveCompletion: { _ in },
-                receiveValue: { value in
+                receiveValue: { [weak self] value in
+                    guard let self else { return }
                     if let icon = value.iconName {
                         self.actionState = .done(imageSystemName: icon)
                     } else {

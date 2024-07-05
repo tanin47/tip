@@ -52,6 +52,7 @@
 		FA936DFA2BDBE0E3006D7329 /* TipRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DF92BDBE0E3006D7329 /* TipRow.swift */; };
 		FA936DFD2BDCC25B006D7329 /* TipTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DFC2BDCC25B006D7329 /* TipTableView.swift */; };
 		FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DFE2BDCC268006D7329 /* TipTablePresenter.swift */; };
+		FAA602FA2C3846B800114A13 /* SettingsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA602F92C3846B800114A13 /* SettingsPresenter.swift */; };
 		FAEC476A2C303D2B006CB680 /* EmptyTipConstructor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEC47692C303D2B006CB680 /* EmptyTipConstructor.swift */; };
 		FAEC476D2C303DB5006CB680 /* TextTipConstructor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEC476C2C303DB5006CB680 /* TextTipConstructor.swift */; };
 		FAEC47702C303E09006CB680 /* URLTipConstructor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEC476F2C303E09006CB680 /* URLTipConstructor.swift */; };
@@ -132,6 +133,7 @@
 		FA936DF92BDBE0E3006D7329 /* TipRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipRow.swift; sourceTree = "<group>"; };
 		FA936DFC2BDCC25B006D7329 /* TipTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTableView.swift; sourceTree = "<group>"; };
 		FA936DFE2BDCC268006D7329 /* TipTablePresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTablePresenter.swift; sourceTree = "<group>"; };
+		FAA602F92C3846B800114A13 /* SettingsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPresenter.swift; sourceTree = "<group>"; };
 		FAEC47692C303D2B006CB680 /* EmptyTipConstructor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyTipConstructor.swift; sourceTree = "<group>"; };
 		FAEC476C2C303DB5006CB680 /* TextTipConstructor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextTipConstructor.swift; sourceTree = "<group>"; };
 		FAEC476F2C303E09006CB680 /* URLTipConstructor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLTipConstructor.swift; sourceTree = "<group>"; };
@@ -319,6 +321,15 @@
 			path = Tip;
 			sourceTree = "<group>";
 		};
+		FAA602FC2C3846C500114A13 /* General */ = {
+			isa = PBXGroup;
+			children = (
+				FA09B63E2BED12F500291988 /* GeneralSettingsItemView.swift */,
+				FA8877E92BE3EA6A004AAF38 /* GeneralSettingsPresenter.swift */,
+			);
+			path = General;
+			sourceTree = "<group>";
+		};
 		FAEC47792C318C5D006CB680 /* Script */ = {
 			isa = PBXGroup;
 			children = (
@@ -341,9 +352,9 @@
 			isa = PBXGroup;
 			children = (
 				FA936DEE2BCB9518006D7329 /* SettingsView.swift */,
+				FAA602F92C3846B800114A13 /* SettingsPresenter.swift */,
 				FA0A2FEE2C16A8420090447C /* Configuration */,
-				FA09B63E2BED12F500291988 /* GeneralSettingsItemView.swift */,
-				FA8877E92BE3EA6A004AAF38 /* GeneralSettingsPresenter.swift */,
+				FAA602FC2C3846C500114A13 /* General */,
 				FA0A30142C205EE40090447C /* Purchase */,
 			);
 			path = Settings;
@@ -530,6 +541,7 @@
 				FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */,
 				FAEC47822C3437BF006CB680 /* Codable+Ignored.swift in Sources */,
 				F389E49E2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift in Sources */,
+				FAA602FA2C3846B800114A13 /* SettingsPresenter.swift in Sources */,
 				FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */,
 				FAEC476D2C303DB5006CB680 /* TextTipConstructor.swift in Sources */,
 				FA0A2FF12C16C5070090447C /* ConfigurationPopoverRow.swift in Sources */,

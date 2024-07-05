@@ -40,7 +40,6 @@ struct TipTableView: View {
                                     }
                                 )
                                 .id(idx)
-                                .padding([.all], 0)
                                 .background(presenter.selectedIndex == idx ? Color.blue : Color.clear)
                                 .simultaneousGesture(
                                     DragGesture(minimumDistance: 0)
@@ -64,7 +63,7 @@ struct TipTableView: View {
                     if presenter.selectedIndex != newSelectedIndex {
                         reader.scrollTo(newSelectedIndex)
                         // If the below line is removed, the arrow key's effect would be delayed by 1 tick.
-                        // print("new: \(newSelectedIndex), current: \(presenter.selectedindex)") would show the difference.
+                        // print("new: \(newSelectedIndex), current: \(presenter.selectedIndex)")
                         presenter.selectedIndex = newSelectedIndex
                     }
                 }

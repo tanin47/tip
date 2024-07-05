@@ -17,6 +17,8 @@ class TipAppDelegate: NSObject {
         return NSStatusBar.system.statusItem(withLength: CGFloat(NSStatusItem.variableLength))
     }()
 
+    private lazy var settingsPresenter: SettingsPresenter = SettingsPresenter()
+
     private lazy var settingsWindow: NSWindow = {
         let window = NSWindow(
             contentRect: NSRect.zero,
@@ -26,16 +28,9 @@ class TipAppDelegate: NSObject {
         )
         window.title = R.string.localizable.settingsTitle()
         window.isReleasedWhenClosed = false
-        let contentView = SettingsView()
+        let contentView = SettingsView(settingsPresenter)
         window.contentView = NSHostingView(rootView: contentView)
-
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(windowClosing),
-            name: NSWindow.willCloseNotification,
-            object: window
-        )
-
+        window.delegate = self
         return window
     }()
 
@@ -50,14 +45,7 @@ class TipAppDelegate: NSObject {
         window.isReleasedWhenClosed = false
         let contentView = LogView()
         window.contentView = NSHostingView(rootView: contentView)
-
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(windowClosing),
-            name: NSWindow.willCloseNotification,
-            object: window
-        )
-
+        window.delegate = self
         return window
     }()
 
@@ -72,6 +60,7 @@ class TipAppDelegate: NSObject {
         window.isReleasedWhenClosed = true
         window.backgroundColor = NSColor.clear
         window.makeKeyAndOrderFront(self)
+        window.delegate = self
         return window
     }
 
@@ -95,21 +84,7 @@ class TipAppDelegate: NSObject {
 
     @objc
     func windowClosing(_ notification: NSNotification) {
-        var isSettingsVisible = settingsWindow.isVisible
-        var isLogVisible = logWindow.isVisible
 
-        if let obj = notification.object as? NSWindow {
-            if obj == settingsWindow {
-                isSettingsVisible = false
-            } else if obj == logWindow {
-                isLogVisible = false
-            }
-
-        }
-
-        if !isSettingsVisible && !isLogVisible {
-            NSApp.setActivationPolicy(.accessory)
-        }
     }
 
     @objc
@@ -130,13 +105,7 @@ class TipAppDelegate: NSObject {
     @objc
     func openSettingsItem(_ notification: NSNotification) {
         let tab = (notification.userInfo?["tab"] as? SettingsView.Tab) ?? SettingsView.Tab.General
-        let view =
-            ((settingsWindow.contentView as! NSHostingView<SettingsView> as! NSHostingView).rootView as SettingsView)
-
-        // TODO: This doesn't work. Why?
-        view.selectedTab = tab.rawValue
-        //        print("View: \(view.selectedTab) \(tab)")
-
+        settingsPresenter.select(tab: tab)
         showWindow(settingsWindow)
     }
 
@@ -192,6 +161,27 @@ class TipAppDelegate: NSObject {
 }
 
 extension TipAppDelegate: NSMenuDelegate {
+}
+
+extension TipAppDelegate: NSWindowDelegate {
+
+    func windowWillClose(_ notification: Notification) {
+        var isSettingsVisible = settingsWindow.isVisible
+        var isLogVisible = logWindow.isVisible
+
+        if let obj = notification.object as? NSWindow {
+            if obj == settingsWindow {
+                isSettingsVisible = false
+            } else if obj == logWindow {
+                isLogVisible = false
+            }
+
+        }
+
+        if !isSettingsVisible && !isLogVisible {
+            NSApp.setActivationPolicy(.accessory)
+        }
+    }
 }
 
 extension TipAppDelegate: NSApplicationDelegate {

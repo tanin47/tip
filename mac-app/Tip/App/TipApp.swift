@@ -9,7 +9,7 @@ struct TipApp: App {
 
     var body: some Scene {
         Settings {
-            SettingsView()
+            SettingsView(SettingsPresenter())
         }
         .environment(\.db, TipDatabase())
         .environment(\.storeHelper, TipAppDelegate.storeHelper)
