@@ -23,30 +23,46 @@ struct TipTableView: View {
                 cta: presenter.tips![0].specialNoticeCta
             )
         } else {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 4) {
-                    if let tips = presenter.tips {
-                        ForEach(Array(tips.enumerated()), id: \.element.label) { idx, tip in
-                            TipRow(
-                                focus: idx == presenter.selectedIndex,
-                                locked: presenter.checkLockState(for: idx),
-                                actionState: (idx == presenter.selectedIndex) ? presenter.actionState : .idle,
-                                tip: tip,
-                                onTapListener: {
-                                    presenter.selectedIndex = idx
-                                    presenter.committedIndex = idx
-                                }
-                            )
-                            .padding([.horizontal], 4)
-                            .background(presenter.selectedIndex == idx ? Color.blue : Color.clear)
+            ScrollViewReader { reader in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 4) {
+                        if let tips = presenter.tips {
+                            ForEach(Array(tips.enumerated()), id: \.element.label) { idx, tip in
+                                TipRow(
+                                    focus: idx == presenter.selectedIndex,
+                                    // Using presenter.checkLockState(..) would be delayed by 1 tick.
+                                    locked: !presenter.isPurchased && idx > 2,
+                                    actionState: (idx == presenter.selectedIndex) ? presenter.actionState : .idle,
+                                    tip: tip,
+                                    onTapListener: {
+                                        presenter.selectedIndex = idx
+                                        presenter.committedIndex = idx
+                                    }
+                                )
+                                .id(idx)
+                                .padding([.horizontal], 4)
+                                .background(presenter.selectedIndex == idx ? Color.blue : Color.clear)
+                            }
                         }
                     }
+                    .padding([.vertical], 8)
                 }
-                .padding([.vertical], 8)
-            }
-            .frame(width: presenter.sizeThatFits.width, height: presenter.sizeThatFits.height, alignment: .topLeading)
-            .onReceive(storeHelper.$purchasedProducts) { purchasedProductIds in
-                presenter.updatePurchaseState(productIds: purchasedProductIds)
+                .frame(
+                    width: presenter.sizeThatFits.width,
+                    height: presenter.sizeThatFits.height,
+                    alignment: .topLeading
+                )
+                .onReceive(storeHelper.$purchasedProducts) { purchasedProductIds in
+                    presenter.updatePurchaseState(productIds: purchasedProductIds)
+                }
+                .onReceive(presenter.$selectedIndex) { newSelectedIndex in
+                    if presenter.selectedIndex != newSelectedIndex {
+                        reader.scrollTo(newSelectedIndex)
+                        // If the below line is removed, the arrow key's effect would be delayed by 1 tick.
+                        // print("new: \(newSelectedIndex), current: \(presenter.selectedindex)") would show the difference.
+                        presenter.selectedIndex = newSelectedIndex
+                    }
+                }
             }
         }
     }

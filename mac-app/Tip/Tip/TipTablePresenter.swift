@@ -13,9 +13,7 @@ enum ActionState {
 class TipTableViewPresenter: ObservableObject {
 
     private enum Constants {
-        static let horizontalMarginAroundIcon: CGFloat = 6
-        static let iconSize: CGFloat = 16
-        static let verticalMarginBetweenRows: CGFloat = 2
+        static let iconSize: CGFloat = 44
         static let maxAllowWidth: CGFloat = 350
     }
 
@@ -50,7 +48,8 @@ class TipTableViewPresenter: ObservableObject {
     private var onDismissListener: () -> Void
     private var eventMonitoring: Any?
     private var cancellable: Set<AnyCancellable> = []
-    private var isPurchased: Bool = false
+    @Published
+    private(set) var isPurchased: Bool = false
 
     private let logger = Logger(subsystem: "tanin.tip", category: "TipTableViewPresenter")
 
@@ -116,7 +115,7 @@ class TipTableViewPresenter: ObservableObject {
             return
         }
 
-        let font: NSFont = R.font.robotoMonoRegular(14)
+        let font: NSFont = R.font.robotoMonoRegular(12)
 
         let heightThatFits = tips.reduce(0) { accum, item in
             let textSize = calculateSize(
@@ -128,10 +127,7 @@ class TipTableViewPresenter: ObservableObject {
         }
 
         let widthThatFits = tips.reduce(0) { accum, item in
-            let width =
-                calculateSize(for: item.label as NSString, font: font).width
-                + Constants.horizontalMarginAroundIcon
-                + Constants.iconSize
+            let width = calculateSize(for: item.label as NSString, font: font).width + Constants.iconSize
             return max(accum, min(width, Constants.maxAllowWidth))
         }
 
@@ -190,7 +186,7 @@ class TipTableViewPresenter: ObservableObject {
                         self.actionState = .done(imageSystemName: tip.type.imageSystemName)
                     }
 
-                    if value.handled {
+                    if value.handled && tip.type != .text {
                         self.onDismissListener()
                     }
                 }

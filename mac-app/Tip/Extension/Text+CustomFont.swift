@@ -3,7 +3,7 @@ import SwiftUI
 
 extension Text {
     func tipItemFont() -> Text {
-        font(R.font.robotoMonoRegular(14))
+        font(R.font.robotoMonoRegular(12))
     }
 }
 
