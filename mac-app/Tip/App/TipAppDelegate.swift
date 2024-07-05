@@ -108,7 +108,7 @@ class TipAppDelegate: NSObject {
         }
 
         if !isSettingsVisible && !isLogVisible {
-            NSApp.setActivationPolicy(.prohibited)
+            NSApp.setActivationPolicy(.accessory)
         }
     }
 
@@ -174,12 +174,13 @@ class TipAppDelegate: NSObject {
                 preferredEdge: .minY
             )
             // The below is needed. Otherwise, we would need to click 2 times to select a tip. This only happens when the tooltip is activated for the first time.
+
             let window = popover.contentViewController!.view.window!
 
             if window.canBecomeKey {
                 window.makeKeyAndOrderFront(self)
             } else {
-                window.orderFront(self)
+                window.orderFrontRegardless()
             }
         }
     }

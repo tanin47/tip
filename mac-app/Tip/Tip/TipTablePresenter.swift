@@ -117,13 +117,20 @@ class TipTableViewPresenter: ObservableObject {
 
         let font: NSFont = R.font.robotoMonoRegular(12)
 
-        let heightThatFits = tips.reduce(0) { accum, item in
+        var heightThatFits: CGFloat = 0
+
+        for (index, tip) in tips.enumerated() {
+            if index >= 8 { break }
+
             let textSize = calculateSize(
-                for: item.label as NSString,
+                for: tip.label as NSString,
                 font: font
             )
-            let height = textSize.height
-            return accum + height
+            var height: CGFloat = textSize.height + 8
+
+            if index == 7 { height = height / 2 }
+
+            heightThatFits += height
         }
 
         let widthThatFits = tips.reduce(0) { accum, item in
@@ -131,7 +138,7 @@ class TipTableViewPresenter: ObservableObject {
             return max(accum, min(width, Constants.maxAllowWidth))
         }
 
-        sizeThatFits = CGSize(width: widthThatFits, height: heightThatFits + 16)  // +16 due to the top and bottom padding.
+        sizeThatFits = CGSize(width: widthThatFits, height: heightThatFits)
     }
 
     private func keyDown(with keyEvent: NSEvent) -> Bool {
