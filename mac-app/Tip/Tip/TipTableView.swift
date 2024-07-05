@@ -45,7 +45,6 @@ struct TipTableView: View {
                             }
                         }
                     }
-                    .padding([.vertical], 8)
                 }
                 .frame(
                     width: presenter.sizeThatFits.width,
