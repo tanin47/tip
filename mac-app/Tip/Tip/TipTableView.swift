@@ -42,6 +42,12 @@ struct TipTableView: View {
                                 .id(idx)
                                 .padding([.horizontal], 4)
                                 .background(presenter.selectedIndex == idx ? Color.blue : Color.clear)
+                                .simultaneousGesture(
+                                    DragGesture(minimumDistance: 0)
+                                        .onChanged { _ in
+                                            presenter.selectedIndex = idx
+                                        }
+                                )
                             }
                         }
                     }

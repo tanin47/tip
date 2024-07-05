@@ -10,12 +10,10 @@ class TipTableViewController: NSViewController {
         presenter = TipTableViewPresenter(
             handlers: [URLTipHandler(), TextTipHandler(), ExecuteTipHandler(tipReceiver: receiver)],
             onDismissListener: {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-                    NotificationCenter.default.post(
-                        name: TipAppDelegate.Constants.PopoverShouldCloseNotification,
-                        object: nil
-                    )
-                }
+                NotificationCenter.default.post(
+                    name: TipAppDelegate.Constants.PopoverShouldCloseNotification,
+                    object: nil
+                )
             }
         )
         super.init(nibName: nil, bundle: nil)

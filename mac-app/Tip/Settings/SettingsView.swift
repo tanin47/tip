@@ -4,6 +4,11 @@ import SwiftUI
 
 struct SettingsView: View {
 
+    enum Tab: Int {
+        case General = 0
+        case Buy = 1
+    }
+
     @Environment(\.db)
     private var database: TipDatabase
 
@@ -11,7 +16,7 @@ struct SettingsView: View {
     private var storeHelper: StoreHelper
 
     @State
-    private var selectedTab: Int = 0
+    var selectedTab: Int = Tab.General.rawValue
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -19,7 +24,7 @@ struct SettingsView: View {
                 .tabItem {
                     self.tabbarItem(
                         text: R.string.localizable.settingsGeneralHeading(),
-                        image: selectedTab == 0 ? "gearshape.fill" : "gearshape"
+                        image: selectedTab == Tab.General.rawValue ? "gearshape.fill" : "gearshape"
                     )
                 }
                 .tag(0)
@@ -28,7 +33,7 @@ struct SettingsView: View {
                 .tabItem {
                     self.tabbarItem(
                         text: R.string.localizable.settingsPurchaseHeading(),
-                        image: selectedTab == 1 ? "cart.fill" : "cart"
+                        image: selectedTab == Tab.Buy.rawValue ? "cart.fill" : "cart"
                     )
                 }
                 .tag(1)

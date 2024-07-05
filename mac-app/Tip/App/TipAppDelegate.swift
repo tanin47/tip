@@ -88,7 +88,15 @@ class TipAppDelegate: NSObject {
     }
 
     @objc
-    func openSettingsItem() {
+    func openSettingsItem(_ notification: NSNotification) {
+        let tab = (notification.userInfo?["tab"] as? SettingsView.Tab) ?? SettingsView.Tab.General
+        let view =
+            ((settingsWindow.contentView as! NSHostingView<SettingsView> as! NSHostingView).rootView as SettingsView)
+
+        // TODO: This doesn't work. Why?
+        view.selectedTab = tab.rawValue
+        //        print("View: \(view.selectedTab) \(tab)")
+
         showWindow(settingsWindow)
     }
 

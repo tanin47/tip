@@ -13,7 +13,7 @@ enum ActionState {
 class TipTableViewPresenter: ObservableObject {
 
     private enum Constants {
-        static let iconSize: CGFloat = 44
+        static let iconSize: CGFloat = 48
         static let maxAllowWidth: CGFloat = 350
     }
 
@@ -166,9 +166,18 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     private func dispatchCommitAction(with index: Int) {
-        guard let tips, !checkLockState(for: index) else { return }
+        if checkLockState(for: index) {
+            NotificationCenter.default.post(
+                name: TipAppDelegate.Constants.OpenSettingsNotification,
+                object: nil,
+                userInfo: [
+                    "tab": SettingsView.Tab.Buy
+                ]
+            )
+            return
+        }
 
-        let tip = tips[index]
+        let tip = tips![index]
         guard let handler = handlers[tip] else {
             logger.error("Cannot find handler for this tip: \([tip])")
             return
