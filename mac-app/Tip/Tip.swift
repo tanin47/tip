@@ -11,6 +11,7 @@ struct Tip: Codable, Hashable {
     enum SpecialNoticeCta: String, Codable {
         case none
         case openSettings
+        case openLog
     }
 
     let type: ItemType

@@ -75,8 +75,8 @@ class ExternalTipper: BaseTipper {
                 Tip(
                     type: .specialNotice,
                     label:
-                        "Error occurred. Open Settings to see the latest execution info.",
-                    specialNoticeCta: .openSettings
+                        "Error occurred. Open Log to debug.",
+                    specialNoticeCta: .openLog
                 )
             ]
         } catch DecodingError.valueNotFound,
@@ -89,8 +89,8 @@ class ExternalTipper: BaseTipper {
                 Tip(
                     type: .specialNotice,
                     label:
-                        "Malformed JSON returned from the provider script. Open Settings to see the output of the latest execution.",
-                    specialNoticeCta: .openSettings
+                        "Malformed JSON returned from the provider script. Open Log to debug.",
+                    specialNoticeCta: .openLog
                 )
             ]
         } catch ExternalTipperError.unixExecutionTimedout {
@@ -99,8 +99,8 @@ class ExternalTipper: BaseTipper {
                 Tip(
                     type: .specialNotice,
                     label:
-                        "Timeout occurred. Open Settings for the debug instruction.",
-                    specialNoticeCta: .openSettings
+                        "Timeout occurred. Open Log to debug.",
+                    specialNoticeCta: .openLog
                 )
             ]
         } catch {
@@ -109,8 +109,8 @@ class ExternalTipper: BaseTipper {
                 Tip(
                     type: .specialNotice,
                     label:
-                        "Unknown error occurred. Open Settings for the debug instruction.",
-                    specialNoticeCta: .openSettings
+                        "Unknown error occurred. Open Log to debug.",
+                    specialNoticeCta: .openLog
                 )
             ]
         }

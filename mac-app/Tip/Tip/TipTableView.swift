@@ -25,13 +25,13 @@ struct TipTableView: View {
         } else {
             ScrollViewReader { reader in
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: 0) {
                         if let tips = presenter.tips {
                             ForEach(Array(tips.enumerated()), id: \.element.label) { idx, tip in
                                 TipRow(
                                     focus: idx == presenter.selectedIndex,
                                     // Using presenter.checkLockState(..) would be delayed by 1 tick.
-                                    locked: !presenter.isPurchased && idx > 2,
+                                    locked: !presenter.isPurchased && idx >= 2,
                                     actionState: (idx == presenter.selectedIndex) ? presenter.actionState : .idle,
                                     tip: tip,
                                     onTapListener: {
@@ -40,7 +40,7 @@ struct TipTableView: View {
                                     }
                                 )
                                 .id(idx)
-                                .padding([.horizontal], 4)
+                                .padding([.all], 0)
                                 .background(presenter.selectedIndex == idx ? Color.blue : Color.clear)
                                 .simultaneousGesture(
                                     DragGesture(minimumDistance: 0)
@@ -124,21 +124,26 @@ struct TipSpecialNoticeView: View {
 
     var body: some View {
         let textSize = getTextSize()
-        let labelSize = CGSize(width: textSize.width + 4, height: textSize.height)
+        let labelSize = CGSize(width: textSize.width + TipRow.IconWidth, height: textSize.height)
 
         VStack(alignment: .leading, spacing: 16) {
-            Label(
-                title: {
-                    Text(text)
-                        .tipItemFont()
-                },
-                icon: {
-                    Image(systemName: "exclamationmark.triangle")
-                }
-            )
-            .frame(width: labelSize.width, height: labelSize.height)
+            HStack(alignment: .firstTextBaseline, spacing: 2) {
+                Image(systemName: "exclamationmark.triangle")
+                    .font(R.font.robotoMonoRegular(11))
+                    .frame(width: TipRow.IconWidth, height: TipRow.IconHeight)
 
-            if cta == .openSettings {
+                Text(text)
+                    .tipItemFont()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(nil)
+            }
+            .frame(maxWidth: .infinity)
+
+            switch cta {
+            case .none:
+                EmptyView()
+            case .openSettings:
                 Button(action: {
                     NotificationCenter.default.post(
                         name: TipAppDelegate.Constants.OpenSettingsNotification,
@@ -149,9 +154,20 @@ struct TipSpecialNoticeView: View {
                     Text("Open Settings")
                     Spacer()
                 }
+            case .openLog:
+                Button(action: {
+                    NotificationCenter.default.post(
+                        name: TipAppDelegate.Constants.OpenLogNotification,
+                        object: nil
+                    )
+                }) {
+                    Spacer()
+                    Text("Open Log")
+                    Spacer()
+                }
             }
         }
-        .frame(width: labelSize.width, height: labelSize.height + 16 + 24)
         .padding([.all], 8)
+        .frame(width: labelSize.width, height: labelSize.height + 16 + 24)
     }
 }

@@ -3,8 +3,8 @@ import SwiftUI
 
 struct TipRow: View {
 
-    private static let IconWidth: CGFloat = 22
-    private static let IconHeight: CGFloat = 16
+    static let IconWidth: CGFloat = 22
+    static let IconHeight: CGFloat = 16
 
     @FocusState
     private var isFocused: Bool
@@ -63,15 +63,18 @@ struct TipRow: View {
                 Text(tip.label)
                     .tipItemFont()
                     .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
                     .blur(radius: locked ? 2 : 0)
+                    .padding([.vertical], 4)
+                    .lineLimit(nil)
+                    .frame(maxWidth: .infinity, alignment: .leading)
 
                 Spacer()
             }
             .contentShape(Rectangle())
+            .padding([.all], 0)
         }
-        .padding([.vertical], 4)
-        .padding([.horizontal], 0)
+        .padding([.all], 0)
         .buttonStyle(.plain)
         .focused($isFocused)
         .onReceive(Just(focus)) { focus in

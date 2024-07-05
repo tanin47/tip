@@ -195,7 +195,7 @@ class TipTableViewPresenter: ObservableObject {
                         self.actionState = .done(imageSystemName: tip.type.imageSystemName)
                     }
 
-                    if value.handled && tip.type != .text {
+                    if value.handled {
                         self.onDismissListener()
                     }
                 }

@@ -28,6 +28,14 @@ class TipAppDelegate: NSObject {
         window.isReleasedWhenClosed = false
         let contentView = SettingsView()
         window.contentView = NSHostingView(rootView: contentView)
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(windowClosing),
+            name: NSWindow.willCloseNotification,
+            object: window
+        )
+
         return window
     }()
 
@@ -42,6 +50,14 @@ class TipAppDelegate: NSObject {
         window.isReleasedWhenClosed = false
         let contentView = LogView()
         window.contentView = NSHostingView(rootView: contentView)
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(windowClosing),
+            name: NSWindow.willCloseNotification,
+            object: window
+        )
+
         return window
     }()
 
@@ -78,6 +94,25 @@ class TipAppDelegate: NSObject {
     }
 
     @objc
+    func windowClosing(_ notification: NSNotification) {
+        var isSettingsVisible = settingsWindow.isVisible
+        var isLogVisible = logWindow.isVisible
+
+        if let obj = notification.object as? NSWindow {
+            if obj == settingsWindow {
+                isSettingsVisible = false
+            } else if obj == logWindow {
+                isLogVisible = false
+            }
+
+        }
+
+        if !isSettingsVisible && !isLogVisible {
+            NSApp.setActivationPolicy(.prohibited)
+        }
+    }
+
+    @objc
     func openLog() {
         showWindow(logWindow)
     }
@@ -85,6 +120,11 @@ class TipAppDelegate: NSObject {
     @objc
     func hideStatusItem() {
         statusItem.isVisible = false
+    }
+
+    @objc
+    func openSettingsItemFromMenuItem() {
+        showWindow(settingsWindow)
     }
 
     @objc
@@ -133,6 +173,14 @@ class TipAppDelegate: NSObject {
                 of: contentView,
                 preferredEdge: .minY
             )
+            // The below is needed. Otherwise, we would need to click 2 times to select a tip. This only happens when the tooltip is activated for the first time.
+            let window = popover.contentViewController!.view.window!
+
+            if window.canBecomeKey {
+                window.makeKeyAndOrderFront(self)
+            } else {
+                window.orderFront(self)
+            }
         }
     }
 
@@ -189,6 +237,7 @@ extension TipAppDelegate: NSApplicationDelegate {
             name: TipAppDelegate.Constants.OpenLogNotification,
             object: nil
         )
+
         // DEV-TIPS: Uncomment the below line for testing.
         //        showWindow(settingsWindow)
     }
@@ -250,7 +299,7 @@ extension TipAppDelegate: NSApplicationDelegate {
         menu.addItem(NSMenuItem.separator())
         menu.addItem(
             withTitle: R.string.localizable.menuItemSettings(),
-            action: #selector(openSettingsItem),
+            action: #selector(openSettingsItemFromMenuItem),
             keyEquivalent: ","
         )
         menu.addItem(withTitle: R.string.localizable.menuItemLog(), action: #selector(openLog), keyEquivalent: "l")
