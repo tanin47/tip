@@ -2,6 +2,7 @@ import Carbon.HIToolbox
 import Combine
 import Foundation
 import OSLog
+import StoreHelper
 import SwiftUI
 
 enum ActionState {
@@ -29,8 +30,15 @@ class TipTableViewPresenter: ObservableObject {
     }
     @Published
     var isLoading: Bool = false
+
+    let selectedIndexDidChanged: CurrentValueSubject<Int, Never> = CurrentValueSubject(0)
     @Published
-    var selectedIndex = 0
+    var selectedIndex = 0 {
+        didSet {
+            selectedIndexDidChanged.send(selectedIndex)
+        }
+    }
+
     @Published
     var sizeThatFits: CGSize = CGSize(width: Constants.maxAllowWidth, height: 100)
     @Published
@@ -87,8 +95,9 @@ class TipTableViewPresenter: ObservableObject {
         return false
     }
 
-    func updatePurchaseState(productIds: [String]) {
+    func updatePurchaseState(with: StoreHelper, for productIds: [String]) {
         isPurchased = !productIds.isEmpty
+        // we need to check the transaction date for trial where it is already expired or not
     }
 
     private func updateHandlers() {

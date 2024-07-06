@@ -30,8 +30,7 @@ struct TipTableView: View {
                             ForEach(Array(tips.enumerated()), id: \.element.label) { idx, tip in
                                 TipRow(
                                     focus: idx == presenter.selectedIndex,
-                                    // Using presenter.checkLockState(..) would be delayed by 1 tick.
-                                    locked: !presenter.isPurchased && idx >= 2,
+                                    locked: presenter.checkLockState(for: idx),
                                     actionState: (idx == presenter.selectedIndex) ? presenter.actionState : .idle,
                                     tip: tip,
                                     onTapListener: {
@@ -57,15 +56,10 @@ struct TipTableView: View {
                     alignment: .topLeading
                 )
                 .onReceive(storeHelper.$purchasedProducts) { purchasedProductIds in
-                    presenter.updatePurchaseState(productIds: purchasedProductIds)
+                    presenter.updatePurchaseState(with: storeHelper, for: purchasedProductIds)
                 }
-                .onReceive(presenter.$selectedIndex) { newSelectedIndex in
-                    if presenter.selectedIndex != newSelectedIndex {
-                        reader.scrollTo(newSelectedIndex)
-                        // If the below line is removed, the arrow key's effect would be delayed by 1 tick.
-                        // print("new: \(newSelectedIndex), current: \(presenter.selectedIndex)")
-                        presenter.selectedIndex = newSelectedIndex
-                    }
+                .onReceive(presenter.selectedIndexDidChanged) { newSelectedIndex in
+                    reader.scrollTo(newSelectedIndex)
                 }
             }
         }
