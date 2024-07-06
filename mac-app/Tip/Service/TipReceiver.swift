@@ -67,9 +67,7 @@ class TipReceiver {
             .receive(on: DispatchQueue.main)
             .handleEvents(receiveSubscription: { [weak self] _ in
                 guard let self else { return }
-                DispatchQueue.main.async {
-                    self.listener.onTipProcessStarted()
-                }
+                self.listener.onTipProcessStarted()
             })
             .sink { [weak self] completion in
                 guard let self else { return }

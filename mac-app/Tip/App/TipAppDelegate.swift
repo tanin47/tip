@@ -72,6 +72,7 @@ class TipAppDelegate: NSObject {
     private var tipReceiver: TipReceiver?
     private var tipPopover: NSPopover?
     private var tipTableViewController: TipTableViewController?
+    private var tipIsInProgress: Bool = false
 
     @objc
     func openHelpUrl() {
@@ -233,9 +234,13 @@ extension TipAppDelegate: NSApplicationDelegate {
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
-        if NSApp.orderedWindows.isEmpty {
-            statusItem.isVisible = true
+        if tipIsInProgress {
+            // The app is activated because the tooltip is activated. We don't resurrect the status item in this case.
+            // We only resurrect the status item when the app is activated.
+            return
         }
+
+        statusItem.isVisible = true
     }
 
     private func customForTest() {
@@ -301,21 +306,26 @@ extension TipAppDelegate: NSApplicationDelegate {
 
 extension TipAppDelegate: NSPopoverDelegate {
     func popoverWillClose(_ notification: Notification) {
+        tipIsInProgress = false
     }
 }
 
 extension TipAppDelegate: TipReceiverListener {
     func onTipProcessStarted() {
-        let popover = NSPopover()
-        popover.behavior = .transient
-        popover.animates = true
-        popover.delegate = self
-        popover.contentViewController = tipTableViewController
+        tipIsInProgress = true
 
-        tipTableViewController?.setLoading()
+        DispatchQueue.main.async {
+            let popover = NSPopover()
+            popover.behavior = .transient
+            popover.animates = true
+            popover.delegate = self
+            popover.contentViewController = self.tipTableViewController
 
-        tipPopover = popover
-        showPopover(popover)
+            self.tipTableViewController?.setLoading()
+
+            self.tipPopover = popover
+            self.showPopover(popover)
+        }
     }
 
     func onTipProcessEndedWithSuccess(from: TipReceiver, tips: [Tip]) {
