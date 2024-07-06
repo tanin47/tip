@@ -51,7 +51,7 @@ class TipAppDelegate: NSObject {
         return window
     }()
 
-    private var tipWindow: NSWindow {
+    private lazy var tipWindow: NSWindow = {
         let loc = NSEvent.mouseLocation
         let window = NSWindow(
             contentRect: NSMakeRect(loc.x, loc.y, 1, 1),
@@ -63,7 +63,7 @@ class TipAppDelegate: NSObject {
         window.makeKeyAndOrderFront(self)
         window.delegate = self
         return window
-    }
+    }()
 
     private let logger = Logger(subsystem: "tanin.tip", category: "TipAppDelegate")
     private let tipDatabase = TipDatabase()
@@ -132,6 +132,9 @@ class TipAppDelegate: NSObject {
         if popover.isShown {
             popover.close()
         }
+
+        let loc = NSEvent.mouseLocation
+        tipWindow.setFrameOrigin(NSPoint(x: loc.x, y: loc.y))
 
         if let contentView = tipWindow.contentView {
             popover.show(
@@ -303,8 +306,6 @@ extension TipAppDelegate: NSPopoverDelegate {
 
 extension TipAppDelegate: TipReceiverListener {
     func onTipProcessStarted() {
-        tipPopover?.close()
-
         let popover = NSPopover()
         popover.behavior = .transient
         popover.animates = true
