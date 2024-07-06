@@ -48,9 +48,9 @@ class PurchaseSettingsItemPresenter: ObservableObject {
         let info = await storeHelper.purchaseInfo(for: id)
 
         await MainActor.run {
-            if id == Constants.trial {
+            if id == PurchaseSettingsItemView.trial {
                 trial = Purchase(product: product, purchaseState: state, purchaseInfo: info)
-            } else if id == Constants.professional {
+            } else if id == PurchaseSettingsItemView.professional {
                 professional = Purchase(product: product, purchaseState: state, purchaseInfo: info)
             }
             self.objectWillChange.send()
@@ -62,9 +62,9 @@ class PurchaseSettingsItemPresenter: ObservableObject {
         let info = await storeHelper.purchaseInfo(for: id)
 
         await MainActor.run {
-            if id == Constants.trial {
+            if id == PurchaseSettingsItemView.trial {
                 trial = Purchase(product: trial.product, purchaseState: trial.purchaseState, purchaseInfo: info)
-            } else if id == Constants.professional {
+            } else if id == PurchaseSettingsItemView.professional {
                 professional = Purchase(
                     product: professional.product,
                     purchaseState: professional.purchaseState,
@@ -82,13 +82,13 @@ class PurchaseSettingsItemPresenter: ObservableObject {
         let id = product.id
         if let result {
             await MainActor.run {
-                if id == Constants.trial {
+                if id == PurchaseSettingsItemView.trial {
                     trial = Purchase(
                         product: trial.product,
                         purchaseState: result.purchaseState,
                         purchaseInfo: trial.purchaseInfo
                     )
-                } else if id == Constants.professional {
+                } else if id == PurchaseSettingsItemView.professional {
                     professional = Purchase(
                         product: professional.product,
                         purchaseState: result.purchaseState,

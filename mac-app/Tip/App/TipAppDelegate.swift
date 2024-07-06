@@ -14,7 +14,9 @@ class TipAppDelegate: NSObject {
     static let storeHelper: StoreHelper = StoreHelper()
 
     private lazy var statusItem: NSStatusItem = {
-        return NSStatusBar.system.statusItem(withLength: CGFloat(NSStatusItem.variableLength))
+        var statusItem = NSStatusBar.system.statusItem(withLength: CGFloat(NSStatusItem.variableLength))
+        statusItem.isVisible = true
+        return statusItem
     }()
 
     private lazy var settingsPresenter: SettingsPresenter = SettingsPresenter()
@@ -57,7 +59,6 @@ class TipAppDelegate: NSObject {
             backing: .buffered,
             defer: false
         )
-        window.isReleasedWhenClosed = true
         window.backgroundColor = NSColor.clear
         window.makeKeyAndOrderFront(self)
         window.delegate = self
@@ -73,13 +74,8 @@ class TipAppDelegate: NSObject {
     private var tipTableViewController: TipTableViewController?
 
     @objc
-    func howToSetupTip() {
-        NSWorkspace.shared.open(URL(string: "https://github.com/tanin47/tip#installation")!)
-    }
-
-    @objc
-    func openGithubProject() {
-        NSWorkspace.shared.open(URL(string: "https://github.com/tanin47/")!)
+    func openHelpUrl() {
+        NSWorkspace.shared.open(URL(string: "https://programmabletooltip.com/help")!)
     }
 
     @objc
@@ -95,6 +91,7 @@ class TipAppDelegate: NSObject {
     @objc
     func hideStatusItem() {
         statusItem.isVisible = false
+        NSApp.hide(self)  // Unfocus the whole app.
     }
 
     @objc
@@ -193,7 +190,6 @@ extension TipAppDelegate: NSApplicationDelegate {
         NSUpdateDynamicServices()
 
         createMenuItems()
-        statusItem.isVisible = true  // When the app runs in the sandbox, setting to true is needed for some reason.
 
         if let button = statusItem.button {
             button.cell?.font = R.font.fontAwesome5FreeSolid(14)
@@ -207,7 +203,7 @@ extension TipAppDelegate: NSApplicationDelegate {
 
         Task {
             TipAppDelegate.storeHelper.start()
-            TipAppDelegate.storeHelper.refreshProductsFromAppStore(rebuildCaches: true)
+            TipAppDelegate.storeHelper.refreshProductsFromAppStore()
         }
 
         NotificationCenter.default.addObserver(
@@ -272,34 +268,28 @@ extension TipAppDelegate: NSApplicationDelegate {
         menu.delegate = self
 
         menu.addItem(
-            withTitle: R.string.localizable.menuItemHowto(),
-            action: #selector(howToSetupTip),
-            keyEquivalent: "i"
+            withTitle: R.string.localizable.menuItemSettings(),
+            action: #selector(openSettingsItemFromMenuItem),
+            keyEquivalent: ""
         )
-        menu.addItem(
-            withTitle: R.string.localizable.menuItemHelp(),
-            action: #selector(openGithubProject),
-            keyEquivalent: "o"
-        )
-        menu.addItem(NSMenuItem.separator())
+        menu.addItem(withTitle: R.string.localizable.menuItemLog(), action: #selector(openLog), keyEquivalent: "")
         menu.addItem(
             withTitle: R.string.localizable.menuItemHide(),
             action: #selector(hideStatusItem),
-            keyEquivalent: "h"
+            keyEquivalent: ""
         )
         menu.addItem(NSMenuItem.separator())
         menu.addItem(
-            withTitle: R.string.localizable.menuItemSettings(),
-            action: #selector(openSettingsItemFromMenuItem),
-            keyEquivalent: ","
+            withTitle: R.string.localizable.menuItemHelp(),
+            action: #selector(openHelpUrl),
+            keyEquivalent: ""
         )
-        menu.addItem(withTitle: R.string.localizable.menuItemLog(), action: #selector(openLog), keyEquivalent: "l")
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(withTitle: R.string.localizable.menuItemQuit(), action: #selector(terminate), keyEquivalent: "q")
+        menu.addItem(withTitle: R.string.localizable.menuItemQuit(), action: #selector(terminate), keyEquivalent: "")
 
         #if DEBUG
             menu.addItem(NSMenuItem.separator())
-            menu.addItem(withTitle: "Delete Database", action: #selector(deleteDatabase), keyEquivalent: "D")
+            menu.addItem(withTitle: "Delete Database", action: #selector(deleteDatabase), keyEquivalent: "")
         #endif
 
         statusItem.menu = menu
@@ -332,7 +322,7 @@ extension TipAppDelegate: TipReceiverListener {
             tipper.continuous = false
             tipPopover?.close()
         } else {
-            tipTableViewController?.update(with: tips)
+            tipTableViewController!.update(with: tips)
         }
     }
 

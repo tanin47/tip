@@ -96,8 +96,9 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     func updatePurchaseState(with: StoreHelper, for productIds: [String]) {
-        isPurchased = !productIds.isEmpty
-        // we need to check the transaction date for trial where it is already expired or not
+        isPurchased =
+            productIds.contains(PurchaseSettingsItemView.trial)
+            || productIds.contains(PurchaseSettingsItemView.professional)
     }
 
     private func updateHandlers() {
@@ -127,17 +128,18 @@ class TipTableViewPresenter: ObservableObject {
         let font: NSFont = R.font.robotoMonoRegular(12)
 
         var heightThatFits: CGFloat = 0
+        let lineLimit: Int = 7
 
         for (index, tip) in tips.enumerated() {
-            if index >= 8 { break }
+            if index > lineLimit { break }
 
             let textSize = calculateSize(
                 for: tip.label as NSString,
                 font: font
             )
-            var height: CGFloat = textSize.height + 8
+            var height: CGFloat = textSize.height + 8  // + 8 for padding
 
-            if index == 7 { height = height / 2 }
+            if index == lineLimit { height = height / 2 }
 
             heightThatFits += height
         }
@@ -147,7 +149,7 @@ class TipTableViewPresenter: ObservableObject {
             return max(accum, min(width, Constants.maxAllowWidth))
         }
 
-        sizeThatFits = CGSize(width: widthThatFits, height: heightThatFits)
+        sizeThatFits = CGSize(width: widthThatFits, height: heightThatFits + 1)  // + 1 for border
     }
 
     private func keyDown(with keyEvent: NSEvent) -> Bool {

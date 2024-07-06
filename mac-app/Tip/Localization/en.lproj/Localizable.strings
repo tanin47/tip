@@ -38,10 +38,9 @@
 "Log.title" = "Log";
 
 /* Menu */
-"Menu.item.howto" = "How to setup Tip";
 "Menu.item.help" = "Help & Documentation";
 "Menu.item.hide" = "Hide this menu";
-"Menu.item.settings" = "Settings...";
+"Menu.item.settings" = "Settings";
 "Menu.item.log" = "Show log";
 "Menu.item.quit" = "Quit";
  

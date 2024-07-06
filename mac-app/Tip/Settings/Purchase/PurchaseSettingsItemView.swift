@@ -2,12 +2,10 @@ import RswiftResources
 import StoreHelper
 import SwiftUI
 
-enum Constants {
+struct PurchaseSettingsItemView: View {
+
     static let trial = "trial"
     static let professional = "professional"
-}
-
-struct PurchaseSettingsItemView: View {
 
     @ObservedObject
     private var presenter: PurchaseSettingsItemPresenter
@@ -159,8 +157,8 @@ struct PurchaseSettingsItemView: View {
         }
         .padding()
         .task {
-            await presenter.setupProduct(with: Constants.trial)
-            await presenter.setupProduct(with: Constants.professional)
+            await presenter.setupProduct(with: PurchaseSettingsItemView.trial)
+            await presenter.setupProduct(with: PurchaseSettingsItemView.professional)
         }
         .onReceive(presenter.$purchasedProducts) { newProducts in
             Task {

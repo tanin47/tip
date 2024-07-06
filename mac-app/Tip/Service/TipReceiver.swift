@@ -83,7 +83,7 @@ class TipReceiver {
                 }
             } receiveValue: { [weak self] tips in
                 guard let self else { return }
-                self.logger.info("Tips: \(tips)")
+                self.logger.info("Parsed tips: \(tips, privacy: .public)")
                 self.listener.onTipProcessEndedWithSuccess(from: self, tips: tips)
             }
     }
