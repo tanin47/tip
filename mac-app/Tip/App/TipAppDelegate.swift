@@ -278,22 +278,22 @@ extension TipAppDelegate: NSApplicationDelegate {
         menu.addItem(
             withTitle: R.string.localizable.menuItemSettings(),
             action: #selector(openSettingsItemFromMenuItem),
-            keyEquivalent: ""
+            keyEquivalent: "s"
         )
-        menu.addItem(withTitle: R.string.localizable.menuItemLog(), action: #selector(openLog), keyEquivalent: "")
+        menu.addItem(withTitle: R.string.localizable.menuItemLog(), action: #selector(openLog), keyEquivalent: "l")
         menu.addItem(
             withTitle: R.string.localizable.menuItemHide(),
             action: #selector(hideStatusItem),
-            keyEquivalent: ""
+            keyEquivalent: "d"
         )
         menu.addItem(NSMenuItem.separator())
         menu.addItem(
             withTitle: R.string.localizable.menuItemHelp(),
             action: #selector(openHelpUrl),
-            keyEquivalent: ""
+            keyEquivalent: "h"
         )
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(withTitle: R.string.localizable.menuItemQuit(), action: #selector(terminate), keyEquivalent: "")
+        menu.addItem(withTitle: R.string.localizable.menuItemQuit(), action: #selector(terminate), keyEquivalent: "q")
 
         #if DEBUG
             menu.addItem(NSMenuItem.separator())
@@ -305,6 +305,10 @@ extension TipAppDelegate: NSApplicationDelegate {
 }
 
 extension TipAppDelegate: NSPopoverDelegate {
+    func popoverWillShow(_ notification: Notification) {
+        tipIsInProgress = true
+    }
+
     func popoverWillClose(_ notification: Notification) {
         tipIsInProgress = false
     }
@@ -312,8 +316,6 @@ extension TipAppDelegate: NSPopoverDelegate {
 
 extension TipAppDelegate: TipReceiverListener {
     func onTipProcessStarted() {
-        tipIsInProgress = true
-
         DispatchQueue.main.async {
             let popover = NSPopover()
             popover.behavior = .transient
