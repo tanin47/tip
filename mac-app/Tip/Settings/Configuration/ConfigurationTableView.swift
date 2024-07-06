@@ -10,12 +10,9 @@ struct ConfigurationTableView: View {
     private let selectedType: Binding<ConfigurationSelectedType>
     private let editing: Binding<Configuration.ID?>
     private let onCheckChangedListener: (Configuration, Bool) -> Void
-    private let onNewConfigurationCreatedListener: (ConfigurationSelectedType) -> Void
     private let onUpdateConfigurationListener: (Configuration) -> Void
     private let onRemoveConfigurationListener: (Configuration.ID) -> Void
 
-    @State
-    private var shouldShowCreatedNewConfigurationPopup = false
     @State
     private var editingValue: String = ""
     @FocusState
@@ -27,7 +24,6 @@ struct ConfigurationTableView: View {
         selectedType: Binding<ConfigurationSelectedType>,
         editing: Binding<Configuration.ID?>,
         onCheckChangedListener: @escaping (Configuration, Bool) -> Void,
-        onNewConfigurationCreatedListener: @escaping (ConfigurationSelectedType) -> Void,
         onUpdateConfigurationListener: @escaping (Configuration) -> Void,
         onRemoveConfigurationListener: @escaping (Configuration.ID) -> Void
     ) {
@@ -36,51 +32,12 @@ struct ConfigurationTableView: View {
         self.selectedType = selectedType
         self.editing = editing
         self.onCheckChangedListener = onCheckChangedListener
-        self.onNewConfigurationCreatedListener = onNewConfigurationCreatedListener
         self.onUpdateConfigurationListener = onUpdateConfigurationListener
         self.onRemoveConfigurationListener = onRemoveConfigurationListener
     }
 
     var body: some View {
         VStack {
-            HStack(spacing: 4) {
-                Picker("", selection: selectedType) {
-                    ForEach(ConfigurationSelectedType.allCases) { selectedType in
-                        Text(selectedType.name)
-                            .font(.callout)
-                    }
-                }
-                .pickerStyle(.segmented)
-
-                Button(action: {
-                    shouldShowCreatedNewConfigurationPopup = true
-                }) {
-                    Image(systemName: "plus")
-                        .font(.caption2)
-                }
-                .popover(
-                    isPresented: $shouldShowCreatedNewConfigurationPopup,
-                    attachmentAnchor: .point(.bottom),
-                    arrowEdge: .bottom,
-                    content: {
-                        ForEach([
-                            ConfigurationSelectedType.text,
-                            ConfigurationSelectedType.url,
-                            ConfigurationSelectedType.execute,
-                        ]) { type in
-                            ConfigurationPopoverRow(
-                                type: type,
-                                onTapListener: {
-                                    onNewConfigurationCreatedListener(type)
-                                    shouldShowCreatedNewConfigurationPopup = false
-                                }
-                            )
-                        }
-                    }
-                )
-            }
-            .padding([.all], 8)
-
             Table(
                 of: Configuration.self,
                 selection: selection,

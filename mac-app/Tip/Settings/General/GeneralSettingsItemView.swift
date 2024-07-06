@@ -21,6 +21,9 @@ struct GeneralSettingsItemView: View {
     @State
     private var hasPermissionGiven: Bool = false
 
+    @State
+    private var shouldShowCreatedNewConfigurationPopup = false
+
     init(_ presenter: GeneralSettingsPresenter) {
         self.presenter = presenter
 
@@ -29,106 +32,129 @@ struct GeneralSettingsItemView: View {
 
     var body: some View {
         VStack(alignment: .leading) {
-            VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
                 Text("Pre-configured tips")
                     .font(.title)
                     .bold()
 
-                NavigationView {
-                    ConfigurationTableView(
-                        configurations: presenter.filteredConfigurations,
-                        selection: presenter.selection,
-                        selectedType: presenter.configurationType,
-                        editing: presenter.editing,
-                        onCheckChangedListener: { configuration, isEnabled in
-                            presenter.update(configuration: configuration, with: isEnabled)
-                        },
-                        onNewConfigurationCreatedListener: { itemType in
-                            presenter.addDefaultConfiguration(for: itemType)
-                        },
-                        onUpdateConfigurationListener: { configuration in
-                            presenter.update(configuration: configuration, with: configuration.name)
-                        },
-                        onRemoveConfigurationListener: { id in
-                            presenter.deleteConfiguration(for: id)
-                        }
-                    )
-                    .frame(minWidth: 370)
-
-                    if let selectedConfiguration = presenter.selectedConfiguration {
-                        ConfigurationTableDetailView(
-                            selectedConfiguration,
-                            onUpdateConfigurationListener: { configuration in
-                                presenter.update(newConfiguration: configuration)
-                            }
-                        )
-                    } else {
-                        ZStack(alignment: .center) {
-                            Text(R.string.localizable.settingsConfigurationEmptyText())
-                                .font(.title2)
-                        }
-                    }
+                Button(action: {
+                    shouldShowCreatedNewConfigurationPopup = true
+                }) {
+                    Image(systemName: "plus")
+                        .font(.caption2)
                 }
-                .border(.gray)
-
-                if !hasPermissionGiven {
-                    Text(
-                        "For execute tip to work properly, you must give the write access to the application script folder by selecting it"
-                    )
-                    .multilineTextAlignment(.leading)
-                    .lineSpacing(10)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding([.vertical], 8)
-
-                    HStack(spacing: 8) {
-                        Text(scriptPath.path)
-                            .font(.system(size: 12, design: .monospaced))
-                            .textSelection(.enabled)
-
-                        Button("Open folder to give Tip access") {
-                            beginOpenPanel(
-                                onResultOK: { openPanel in
-                                    shouldShowPermissionAlert = true
-                                },
-                                onError: { openPanel in
-                                    shouldShowErrorAlert = true
+                .popover(
+                    isPresented: $shouldShowCreatedNewConfigurationPopup,
+                    attachmentAnchor: .point(.bottom),
+                    arrowEdge: .bottom,
+                    content: {
+                        ForEach([
+                            ConfigurationSelectedType.text,
+                            ConfigurationSelectedType.url,
+                            ConfigurationSelectedType.execute,
+                        ]) { type in
+                            ConfigurationPopoverRow(
+                                type: type,
+                                onTapListener: {
+                                    presenter.addDefaultConfiguration(for: type)
+                                    shouldShowCreatedNewConfigurationPopup = false
                                 }
                             )
                         }
-                        .controlSize(.small)
                     }
-                    .disabled(hasPermissionGiven)
-                    .alert(
-                        "You are all set!",
-                        isPresented: $shouldShowPermissionAlert,
-                        actions: {
-                            Button("OK") {
-                                hasPermissionGiven = true
-                            }
-                        },
-                        message: {
-                            Text("Execute Tip should work properly. Try to highlight scriptable text and run tip again")
-                                .font(.body)
+                )
+            }
+
+            NavigationView {
+                ConfigurationTableView(
+                    configurations: presenter.filteredConfigurations,
+                    selection: presenter.selection,
+                    selectedType: presenter.configurationType,
+                    editing: presenter.editing,
+                    onCheckChangedListener: { configuration, isEnabled in
+                        presenter.update(configuration: configuration, with: isEnabled)
+                    },
+                    onUpdateConfigurationListener: { configuration in
+                        presenter.update(configuration: configuration, with: configuration.name)
+                    },
+                    onRemoveConfigurationListener: { id in
+                        presenter.deleteConfiguration(for: id)
+                    }
+                )
+                .frame(minWidth: 370)
+
+                if let selectedConfiguration = presenter.selectedConfiguration {
+                    ConfigurationTableDetailView(
+                        selectedConfiguration,
+                        onUpdateConfigurationListener: { configuration in
+                            presenter.update(newConfiguration: configuration)
                         }
                     )
-                    .alert(
-                        "Error",
-                        isPresented: $shouldShowErrorAlert,
-                        actions: {
-                            Button("OK") {
-                                hasPermissionGiven = false
-                            }
-                        },
-                        message: {
-                            Text(
-                                "You must select the corect folder \(scriptPath.path) for execute tip to work correctly"
-                            )
-                            .font(.body)
-                        }
-                    )
+                } else {
+                    ZStack(alignment: .center) {
+                        Text(R.string.localizable.settingsConfigurationEmptyText())
+                            .font(.title2)
+                    }
                 }
             }
-            .padding()
+            .border(.gray)
+
+            if !hasPermissionGiven {
+                Text(
+                    "For execute tip to work properly, you must give the write access to the application script folder by selecting it"
+                )
+                .multilineTextAlignment(.leading)
+                .lineSpacing(10)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding([.vertical], 8)
+
+                HStack(spacing: 8) {
+                    Text(scriptPath.path)
+                        .font(.system(size: 12, design: .monospaced))
+                        .textSelection(.enabled)
+
+                    Button("Open folder to give Tip access") {
+                        beginOpenPanel(
+                            onResultOK: { openPanel in
+                                shouldShowPermissionAlert = true
+                            },
+                            onError: { openPanel in
+                                shouldShowErrorAlert = true
+                            }
+                        )
+                    }
+                    .controlSize(.small)
+                }
+                .disabled(hasPermissionGiven)
+                .alert(
+                    "You are all set!",
+                    isPresented: $shouldShowPermissionAlert,
+                    actions: {
+                        Button("OK") {
+                            hasPermissionGiven = true
+                        }
+                    },
+                    message: {
+                        Text("Execute Tip should work properly. Try to highlight scriptable text and run tip again")
+                            .font(.body)
+                    }
+                )
+                .alert(
+                    "Error",
+                    isPresented: $shouldShowErrorAlert,
+                    actions: {
+                        Button("OK") {
+                            hasPermissionGiven = false
+                        }
+                    },
+                    message: {
+                        Text(
+                            "You must select the correct folder \(scriptPath.path) for execute tip to work correctly"
+                        )
+                        .font(.body)
+                    }
+                )
+            }
 
             Divider()
 
@@ -233,10 +259,9 @@ struct GeneralSettingsItemView: View {
                         )
                     }
                 }
-
             }
-            .padding()
         }
+        .padding()
         .onAppear {
             scriptPath.stopAccessingSecurityScopedResource()
         }

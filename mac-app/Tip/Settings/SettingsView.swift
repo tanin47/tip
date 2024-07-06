@@ -32,7 +32,7 @@ struct SettingsView: View {
                             ? "gearshape.fill" : "gearshape"
                     )
                 }
-                .tag(0)
+                .tag(Tab.General.rawValue)
 
             PurchaseSettingsItemView(storeHelper)
                 .tabItem {
@@ -41,7 +41,7 @@ struct SettingsView: View {
                         image: presenter.selectedTab.wrappedValue == Tab.Buy.rawValue ? "cart.fill" : "cart"
                     )
                 }
-                .tag(1)
+                .tag(Tab.Buy.rawValue)
         }
         .frame(width: 800, height: 600)
     }
