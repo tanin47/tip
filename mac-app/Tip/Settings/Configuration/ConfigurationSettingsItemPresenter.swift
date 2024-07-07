@@ -2,10 +2,10 @@ import Foundation
 import OSLog
 import SwiftUI
 
-class GeneralSettingsPresenter: ObservableObject {
+class ConfigurationSettingsItemPresenter: ObservableObject {
 
     private let database: TipDatabase
-    private let logger = Logger(subsystem: "tanin.tip", category: "GeneralSettingsPresenter")
+    private let logger = Logger(subsystem: "tanin.tip", category: "ConfigurationSettingsPresenter")
 
     @Published
     private(set) var filteredConfigurations: [Configuration] = []

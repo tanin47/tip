@@ -6,6 +6,7 @@ import SwiftUI
 class TipAppDelegate: NSObject {
 
     enum Constants {
+        static let PopoverDidShowNotification = NSNotification.Name("popoverDidShowNotification")
         static let PopoverShouldCloseNotification = NSNotification.Name("popoverShouldCloseNotification")
         static let OpenSettingsNotification = NSNotification.Name("openSettingsNotification")
         static let OpenLogNotification = NSNotification.Name("openLogNotification")
@@ -102,8 +103,10 @@ class TipAppDelegate: NSObject {
 
     @objc
     func openSettingsItem(_ notification: NSNotification) {
-        let tab = (notification.userInfo?["tab"] as? SettingsView.Tab) ?? SettingsView.Tab.General
-        settingsPresenter.select(tab: tab)
+        let tab = notification.userInfo?["tab"] as? SettingsView.Tab
+        if let tab {
+            settingsPresenter.select(tab: tab)
+        }
         showWindow(settingsWindow)
     }
 
@@ -278,7 +281,7 @@ extension TipAppDelegate: NSApplicationDelegate {
         menu.addItem(
             withTitle: R.string.localizable.menuItemSettings(),
             action: #selector(openSettingsItemFromMenuItem),
-            keyEquivalent: "s"
+            keyEquivalent: ","
         )
         menu.addItem(withTitle: R.string.localizable.menuItemLog(), action: #selector(openLog), keyEquivalent: "l")
         menu.addItem(
@@ -307,6 +310,7 @@ extension TipAppDelegate: NSApplicationDelegate {
 extension TipAppDelegate: NSPopoverDelegate {
     func popoverWillShow(_ notification: Notification) {
         tipIsInProgress = true
+        NotificationCenter.default.post(Notification(name: TipAppDelegate.Constants.PopoverDidShowNotification))
     }
 
     func popoverWillClose(_ notification: Notification) {
@@ -341,10 +345,6 @@ extension TipAppDelegate: TipReceiverListener {
 
     func onTipProcessEndedWithFailure(error: any Error) {
     }
-
-    /*
-     curl -v https://httpbin.org/get
-*/
 }
 
 extension ProcessInfo {

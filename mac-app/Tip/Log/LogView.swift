@@ -33,7 +33,7 @@ struct LogView: View {
                             .lineLimit(2)
 
                         Button("View full") {
-                            Helpers.openTextEditor(info.cmdFile)
+                            Process.openTextEditor(info.cmdFile)
                         }
                         .controlSize(.small)
                     }
@@ -59,7 +59,7 @@ struct LogView: View {
                             .lineLimit(2)
 
                         Button("View full") {
-                            Helpers.openTextEditor(info.stdoutFile)
+                            Process.openTextEditor(info.stdoutFile)
                         }
                         .controlSize(.small)
                         .disabled(s.isEmpty)
@@ -86,7 +86,7 @@ struct LogView: View {
                             .lineLimit(2)
 
                         Button("View full") {
-                            Helpers.openTextEditor(info.stderrFile)
+                            Process.openTextEditor(info.stderrFile)
                         }
                         .controlSize(.small)
                         .disabled(s.isEmpty)

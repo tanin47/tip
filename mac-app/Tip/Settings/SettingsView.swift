@@ -6,7 +6,8 @@ struct SettingsView: View {
 
     enum Tab: Int {
         case General = 0
-        case Buy = 1
+        case Configuration = 1
+        case Buy = 2
     }
 
     @Environment(\.db)
@@ -24,15 +25,25 @@ struct SettingsView: View {
 
     var body: some View {
         TabView(selection: presenter.selectedTab) {
-            GeneralSettingsItemView(GeneralSettingsPresenter(database: database))
+            GeneralSettingsItemView(GeneralSettingsItemPresenter())
                 .tabItem {
                     self.tabbarItem(
                         text: R.string.localizable.settingsGeneralHeading(),
-                        image: presenter.selectedTab.wrappedValue == Tab.General.rawValue
+                        image: presenter.selectedTab.wrappedValue == Tab.Configuration.rawValue
                             ? "gearshape.fill" : "gearshape"
                     )
                 }
                 .tag(Tab.General.rawValue)
+
+            ConfigurationSettingsItemView(ConfigurationSettingsItemPresenter(database: database))
+                .tabItem {
+                    self.tabbarItem(
+                        text: "Configuration",
+                        image: presenter.selectedTab.wrappedValue == Tab.Configuration.rawValue
+                            ? "info.circle.fill" : "info.circle"
+                    )
+                }
+                .tag(Tab.Configuration.rawValue)
 
             PurchaseSettingsItemView(storeHelper)
                 .tabItem {

@@ -23,6 +23,10 @@ class SettingsPresenter: ObservableObject {
         tab = SettingsView.Tab.General.rawValue
     }
 
+    func selectConfigurationTab() {
+        tab = SettingsView.Tab.Configuration.rawValue
+    }
+
     func selectBuyTab() {
         tab = SettingsView.Tab.Buy.rawValue
     }
