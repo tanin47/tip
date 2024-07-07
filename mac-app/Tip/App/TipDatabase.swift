@@ -19,7 +19,7 @@ final class TipDatabase {
             )
 
             dbPath = path.appendingPathComponent("db")
-            logger.info("DB: \(self.dbPath.absoluteString, privacy: .public)")
+            logger.info("DB: \(self.dbPath.path, privacy: .public)")
 
             if !FileManager.default.fileExists(atPath: dbPath.path) {
                 try FileManager.default.createDirectory(

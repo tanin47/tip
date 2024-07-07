@@ -124,7 +124,7 @@ struct ExecuteTipConstructor: TipConstructable {
             contents: content.data(using: .utf8),
             attributes: [FileAttributeKey.posixPermissions: NSNumber(value: 0o777)]
         ) {
-            logger.error("Error: Cannot write file at \(file.absoluteString)")
+            logger.error("Error: Cannot write file at \(file.path)")
             return nil
         }
 

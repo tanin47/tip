@@ -15,7 +15,7 @@ class Helpers {
             arguments: [
                 "-a",
                 "TextEdit",
-                path.absoluteString,
+                path.path,
             ]
         )
     }

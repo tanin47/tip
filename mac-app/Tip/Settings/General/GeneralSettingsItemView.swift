@@ -5,13 +5,6 @@ struct GeneralSettingsItemView: View {
     @ObservedObject
     private var presenter: GeneralSettingsPresenter
 
-    private let scriptPath = try! FileManager.default.url(
-        for: .applicationScriptsDirectory,
-        in: .userDomainMask,
-        appropriateFor: nil,
-        create: true
-    )
-
     @State
     private var shouldShowPermissionAlert: Bool = false
 
@@ -27,7 +20,7 @@ struct GeneralSettingsItemView: View {
     init(_ presenter: GeneralSettingsPresenter) {
         self.presenter = presenter
 
-        hasPermissionGiven = scriptPath.startAccessingSecurityScopedResource()
+        hasPermissionGiven = ExternalTipper.Constants.ScriptDir.startAccessingSecurityScopedResource()
     }
 
     var body: some View {
@@ -109,7 +102,7 @@ struct GeneralSettingsItemView: View {
                 .padding([.vertical], 8)
 
                 HStack(spacing: 8) {
-                    Text(scriptPath.path)
+                    Text(ExternalTipper.Constants.ScriptDir.path)
                         .font(.system(size: 12, design: .monospaced))
                         .textSelection(.enabled)
 
@@ -149,7 +142,7 @@ struct GeneralSettingsItemView: View {
                     },
                     message: {
                         Text(
-                            "You must select the correct folder \(scriptPath.path) for execute tip to work correctly"
+                            "You must select the folder: \(ExternalTipper.Constants.ScriptDir.path)"
                         )
                         .font(.body)
                     }
@@ -171,54 +164,31 @@ struct GeneralSettingsItemView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
                 HStack(spacing: 8) {
-                    Text(ExternalTipper.Constants.ProviderPath)
+                    Text(ExternalTipper.Constants.ProviderPath.path)
                         .font(.system(size: 12, design: .monospaced))
                         .textSelection(.enabled)
 
                     Button("Copy to clipboard") {
                         NSPasteboard.general.clearContents()
-                        NSPasteboard.general.setString(ExternalTipper.Constants.ProviderPath, forType: .string)
+                        NSPasteboard.general.setString(
+                            ExternalTipper.Constants.ProviderPath.path,
+                            forType: .string
+                        )
                     }
                     .controlSize(.small)
                 }
 
-                if !FileManager.default.fileExists(atPath: ExternalTipper.Constants.ProviderPath) {
-                    Text(
-                        "The custom script doesn't exist. Create one if you want to program your tips. Or you can install a provided script as starter by selecting script folder from copy button"
-                    )
-                    .foregroundColor(.orange)
-                } else if !FileManager.default.isExecutableFile(atPath: ExternalTipper.Constants.ProviderPath) {
+                if !FileManager.default.fileExists(atPath: ExternalTipper.Constants.ProviderPath.path) {
                     VStack(alignment: .leading) {
                         Text(
-                            "The custom script is not executable. Please add the executable permission using the command below:"
+                            "The custom script doesn't exist. Create one if you want to program your tips. Or you can install a provided script as starter by selecting script folder from copy button"
                         )
-                        .foregroundColor(.red)
+                        .foregroundColor(.orange)
+                        .multilineTextAlignment(.leading)
+                        .lineSpacing(5)
+                        .fixedSize(horizontal: false, vertical: true)
 
-                        HStack {
-                            let cmd = "chmod 755 \(ExternalTipper.Constants.ProviderPath)"
-                            Text(cmd)
-                                .font(.system(size: 12, design: .monospaced))
-                                .foregroundColor(.red)
-                                .textSelection(.enabled)
-
-                            Button("Copy to clipboard") {
-                                NSPasteboard.general.clearContents()
-                                NSPasteboard.general.setString(cmd, forType: .string)
-                            }
-                            .controlSize(.small)
-                        }
-                    }
-                    .padding()
-                    .border(.red)
-                }
-
-                HStack(spacing: 8) {
-                    if FileManager.default.fileExists(atPath: ExternalTipper.Constants.ProviderPath) {
-                        Button("Open the script in an editor") {
-                            Helpers.openTextEditor(URL(fileURLWithPath: ExternalTipper.Constants.ProviderPath))
-                        }
-                    } else {
-                        Button("Select folder to install a provided script") {
+                        Button("Click here to open the script folder to install an example custom script") {
                             beginOpenPanel(
                                 onResultOK: { openPanel in
                                     guard let url = openPanel.url, url.startAccessingSecurityScopedResource(),
@@ -231,12 +201,10 @@ struct GeneralSettingsItemView: View {
                                     }
 
                                     do {
-                                        let destinationURL = url.appendingPathComponent("provider.script")
-
                                         try FileManager.default.createFile(
-                                            atPath: destinationURL.path,
+                                            atPath: ExternalTipper.Constants.ProviderPath.path,
                                             contents: Data(contentsOf: providerURL),
-                                            attributes: [FileAttributeKey.posixPermissions: NSNumber(value: 0o777)]
+                                            attributes: [FileAttributeKey.posixPermissions: NSNumber(value: 0o755)]
                                         )
                                         shouldShowPermissionAlert = true
                                     } catch {
@@ -248,6 +216,77 @@ struct GeneralSettingsItemView: View {
                                 onError: { openPanel in
                                     shouldShowErrorAlert = true
                                 }
+                            )
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(.orange)
+                    }
+                    .padding()
+                    .border(.orange)
+                } else if !FileManager.default.isExecutableFile(
+                    atPath: ExternalTipper.Constants.ProviderPath.path
+                ) {
+                    VStack(alignment: .leading) {
+                        Text(
+                            "The custom script is not executable. Please add the executable permission using the command below:"
+                        )
+                        .foregroundColor(.red)
+                        .multilineTextAlignment(.leading)
+                        .lineSpacing(5)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                        HStack {
+                            let cmd = "chmod 755 \(ExternalTipper.Constants.ProviderPath.path)"
+                            Text(cmd)
+                                .font(.system(size: 12, design: .monospaced))
+                                .foregroundColor(.red)
+                                .textSelection(.enabled)
+
+                            Button("Copy to clipboard") {
+                                NSPasteboard.general.clearContents()
+                                NSPasteboard.general.setString(cmd, forType: .string)
+                            }
+                            .controlSize(.small)
+                            .buttonStyle(.borderedProminent)
+                            .tint(.red)
+                        }
+
+                        Button("Click here to open the script folder and add the executable permission") {
+                            beginOpenPanel(
+                                onResultOK: { openPanel in
+                                    guard let url = openPanel.url, url.startAccessingSecurityScopedResource() else {
+                                        return
+                                    }
+
+                                    do {
+                                        try FileManager.default.setAttributes(
+                                            [FileAttributeKey.posixPermissions: NSNumber(value: 0o755)],
+                                            ofItemAtPath: ExternalTipper.Constants.ProviderPath.path
+                                        )
+                                        shouldShowPermissionAlert = true
+                                    } catch {
+                                        print(error)
+                                    }
+
+                                    url.stopAccessingSecurityScopedResource()
+                                },
+                                onError: { openPanel in
+                                    shouldShowErrorAlert = true
+                                }
+                            )
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(.red)
+                    }
+                    .padding()
+                    .border(.red)
+                }
+
+                HStack(spacing: 8) {
+                    if FileManager.default.fileExists(atPath: ExternalTipper.Constants.ProviderPath.path) {
+                        Button("Open the script in an editor") {
+                            Helpers.openTextEditor(
+                                URL(fileURLWithPath: ExternalTipper.Constants.ProviderPath.path)
                             )
                         }
                     }
@@ -263,7 +302,7 @@ struct GeneralSettingsItemView: View {
         }
         .padding()
         .onAppear {
-            scriptPath.stopAccessingSecurityScopedResource()
+            ExternalTipper.Constants.ScriptDir.stopAccessingSecurityScopedResource()
         }
     }
 
@@ -273,15 +312,15 @@ struct GeneralSettingsItemView: View {
         onCancel: ((NSOpenPanel) -> Void)? = nil
     ) {
         let openPanel = NSOpenPanel()
-        openPanel.directoryURL = scriptPath
+        openPanel.directoryURL = ExternalTipper.Constants.ScriptDir
         openPanel.allowsMultipleSelection = false
         openPanel.canChooseDirectories = true
         openPanel.canCreateDirectories = false
         openPanel.canChooseFiles = false
         openPanel.begin { result in
             if result == .OK {
-                if openPanel.url == scriptPath {
-                    handleURLReceivedFromOpenPanel(scriptPath)
+                if openPanel.url == ExternalTipper.Constants.ScriptDir {
+                    handleURLReceivedFromOpenPanel(ExternalTipper.Constants.ScriptDir)
                     onResultOK(openPanel)
                 } else {
                     onError(openPanel)

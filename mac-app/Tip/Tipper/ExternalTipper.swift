@@ -5,16 +5,13 @@ class ExternalTipper: BaseTipper {
 
     enum Constants {
         static let TipperExecutedNotification = NSNotification.Name("tipperExecutedNotification")
-        static let ProviderPath = {
-            let scriptDirectory = try! FileManager.default.url(
-                for: .applicationScriptsDirectory,
-                in: .userDomainMask,
-                appropriateFor: nil,
-                create: true
-            )
-
-            return "\(scriptDirectory.path)/provider.script"
-        }()
+        static let ScriptDir: URL = try! FileManager.default.url(
+            for: .applicationScriptsDirectory,
+            in: .userDomainMask,
+            appropriateFor: nil,
+            create: true
+        )
+        static let ProviderPath: URL = ScriptDir.appendingPathComponent("provider.script")
     }
 
     struct TipperExecutedInfo {
@@ -48,13 +45,13 @@ class ExternalTipper: BaseTipper {
     private lazy var stderrFile = supportDir.appendingPathComponent("stderr.txt")
 
     override func makeTip(with args: [String]) -> [Tip] {
-        if !FileManager.default.fileExists(atPath: Constants.ProviderPath) {
-            logger.error("Error - ProviderNotExistException: \(Constants.ProviderPath) doesn't exist. Do nothing.")
+        if !FileManager.default.fileExists(atPath: Constants.ProviderPath.path) {
+            logger.error("Error - ProviderNotExistException: \(Constants.ProviderPath.path) doesn't exist. Do nothing.")
             return []
         }
 
-        if !FileManager.default.isExecutableFile(atPath: Constants.ProviderPath) {
-            logger.error("Error - ProviderPermissionDenied: \(Constants.ProviderPath) isn't executable.")
+        if !FileManager.default.isExecutableFile(atPath: Constants.ProviderPath.path) {
+            logger.error("Error - ProviderPermissionDenied: \(Constants.ProviderPath.path) isn't executable.")
             return [
                 Tip(
                     type: .specialNotice,
@@ -118,7 +115,7 @@ class ExternalTipper: BaseTipper {
 
     private func execute(_ args: [String]) throws -> Data? {
         do {
-            let task = try NSUserUnixTask(url: URL(fileURLWithPath: Constants.ProviderPath))
+            let task = try NSUserUnixTask(url: URL(fileURLWithPath: Constants.ProviderPath.path))
             let errorPipe = Pipe()
             let outputPipe = Pipe()
             task.standardOutput = outputPipe.fileHandleForWriting
