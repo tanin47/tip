@@ -34,6 +34,8 @@ class TipReceiver {
 
     @objc
     func openTips(_ pboard: NSPasteboard, userData: String, error: NSErrorPointer) {
+        logger.info("Received the NSService activation.")
+
         if !pboard.canReadObject(forClasses: [NSString.self], options: [:]) {
             logger.error("Error: cannot read Pasteboard in other types except for string")
             return

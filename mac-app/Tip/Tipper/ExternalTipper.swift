@@ -55,7 +55,7 @@ class ExternalTipper: BaseTipper {
             return [
                 Tip(
                     type: .specialNotice,
-                    label: "\(Constants.ProviderPath) isn't executable. Please chmod 755.",
+                    label: "\(Constants.ProviderPath.path) isn't executable. Please chmod 755.",
                     specialNoticeCta: .openSettings
                 )
             ]
@@ -140,7 +140,7 @@ class ExternalTipper: BaseTipper {
 
             let result = dispatcher.wait(timeout: .distantFuture)
 
-            let cmd = "\(Constants.ProviderPath) \(args.map { a in "\"\(a)\"" }.joined(separator: " "))"
+            let cmd = "\(Constants.ProviderPath.path) \(args.map { a in "\"\(a)\"" }.joined(separator: " "))"
             try! cmd.write(to: cmdFile, atomically: true, encoding: .utf8)
 
             let stdout = String(data: outputData, encoding: .utf8)!

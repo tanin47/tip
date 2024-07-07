@@ -18,17 +18,21 @@ struct ConfigurationPopoverRow: View {
     var body: some View {
         HStack {
             Text(R.string.localizable.settingsConfigurationCreateTitle(type.name))
-                .font(.body)
+                .tipItemFont()
+                .padding([.vertical], 6)
+                .padding([.horizontal], 8)
                 .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
-                .onHover { hovering in
-                    focus = hovering
-                }
-                .onTapGesture {
-                    onTapListener()
-                }
+
+            Spacer()
         }
-        .frame(maxWidth: .infinity)
-        .padding([.all], 8)
+        .padding([.all], 0)
         .background(focus ? Color.blue : Color.clear)
+        .onHover { hovering in
+            focus = hovering
+        }
+        .onTapGesture {
+            onTapListener()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

@@ -25,34 +25,42 @@ struct GeneralSettingsItemView: View {
 
     var body: some View {
         VStack(alignment: .leading) {
-            HStack(spacing: 8) {
+            HStack(alignment: .center, spacing: 8) {
                 Text("Pre-configured tips")
                     .font(.title)
                     .bold()
 
+                Spacer()
+
                 Button(action: {
                     shouldShowCreatedNewConfigurationPopup = true
                 }) {
-                    Image(systemName: "plus")
-                        .font(.caption2)
+                    HStack {
+                        Image(systemName: "plus")
+                            .font(.caption2)
+
+                        Text("Add pre-configured tip")
+                    }
                 }
                 .popover(
                     isPresented: $shouldShowCreatedNewConfigurationPopup,
                     attachmentAnchor: .point(.bottom),
                     arrowEdge: .bottom,
                     content: {
-                        ForEach([
-                            ConfigurationSelectedType.text,
-                            ConfigurationSelectedType.url,
-                            ConfigurationSelectedType.execute,
-                        ]) { type in
-                            ConfigurationPopoverRow(
-                                type: type,
-                                onTapListener: {
-                                    presenter.addDefaultConfiguration(for: type)
-                                    shouldShowCreatedNewConfigurationPopup = false
-                                }
-                            )
+                        VStack(alignment: .leading, spacing: 0) {
+                            ForEach([
+                                ConfigurationSelectedType.text,
+                                ConfigurationSelectedType.url,
+                                ConfigurationSelectedType.execute,
+                            ]) { type in
+                                ConfigurationPopoverRow(
+                                    type: type,
+                                    onTapListener: {
+                                        presenter.addDefaultConfiguration(for: type)
+                                        shouldShowCreatedNewConfigurationPopup = false
+                                    }
+                                )
+                            }
                         }
                     }
                 )
