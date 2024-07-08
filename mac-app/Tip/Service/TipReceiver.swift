@@ -3,6 +3,7 @@ import Combine
 import OSLog
 
 protocol TipReceiverListener {
+    func onTipNSServiceReceived()
     func onTipProcessStarted()
     func onTipProcessEndedWithSuccess(from: TipReceiver, tips: [Tip])
     func onTipProcessEndedWithFailure(error: Error)
@@ -35,6 +36,7 @@ class TipReceiver {
     @objc
     func openTips(_ pboard: NSPasteboard, userData: String, error: NSErrorPointer) {
         logger.info("Received the NSService activation.")
+        listener.onTipNSServiceReceived()
 
         if !pboard.canReadObject(forClasses: [NSString.self], options: [:]) {
             logger.error("Error: cannot read Pasteboard in other types except for string")

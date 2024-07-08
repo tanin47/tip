@@ -307,6 +307,10 @@ extension TipAppDelegate: NSApplicationDelegate {
 }
 
 extension TipAppDelegate: TipReceiverListener {
+    func onTipNSServiceReceived() {
+        self.tipTableViewController!.isShown = true
+    }
+
     func onTipProcessStarted() {
         DispatchQueue.main.async {
             let popover = NSPopover()

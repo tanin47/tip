@@ -7,7 +7,12 @@ class TipTableViewController: NSViewController, NSPopoverDelegate {
     private let presenter: TipTableViewPresenter
 
     var isShown: Bool {
-        return presenter.isShown
+        set {
+            presenter.isShown = newValue
+        }
+        get {
+            return presenter.isShown
+        }
     }
 
     init(receiver: TipReceiver) {
@@ -39,10 +44,6 @@ class TipTableViewController: NSViewController, NSPopoverDelegate {
 
     func update(with tipItems: [Tip]) {
         presenter.update(with: tipItems)
-    }
-
-    func popoverWillShow(_ notification: Notification) {
-        presenter.isShown = true
     }
 
     func popoverDidShow(_ notification: Notification) {
