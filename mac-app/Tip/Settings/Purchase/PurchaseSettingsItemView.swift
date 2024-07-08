@@ -4,9 +4,6 @@ import SwiftUI
 
 struct PurchaseSettingsItemView: View {
 
-    static let trial = "trial"
-    static let professional = "professional"
-
     @ObservedObject
     private var presenter: PurchaseSettingsItemPresenter
 
@@ -67,18 +64,13 @@ struct PurchaseSettingsItemView: View {
                         }
                     },
                     purchasedSuccessSlotBuilder: { transaction in
-                        let trialEndDate = Calendar.current.date(
-                            byAdding: .day,
-                            value: 30,
-                            to: transaction.purchaseDate
-                        )!
+                        let trialEndDate = StoreHelper.Products.trialEndDate(from: transaction.purchaseDate)
                         let currentDate = Date()
-
-                        if currentDate < trialEndDate {
+                        if trialEndDate - currentDate > 0 {
                             Text(R.string.localizable.settingsPurchaseTrialValid(trialEndDate.formatted()))
                                 .foregroundStyle(.green)
                         } else {
-                            Text(R.string.localizable.settingsPurchaseTrialValid(trialEndDate.formatted()))
+                            Text(R.string.localizable.settingsPurchaseTrialEnded(trialEndDate.formatted()))
                                 .foregroundStyle(.red)
                         }
                     },
@@ -157,8 +149,7 @@ struct PurchaseSettingsItemView: View {
         }
         .padding()
         .task {
-            await presenter.setupProduct(with: PurchaseSettingsItemView.trial)
-            await presenter.setupProduct(with: PurchaseSettingsItemView.professional)
+            await presenter.setupProduct()
         }
         .onReceive(presenter.$purchasedProducts) { newProducts in
             Task {

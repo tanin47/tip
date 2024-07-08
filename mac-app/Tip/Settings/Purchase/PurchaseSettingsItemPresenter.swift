@@ -41,18 +41,17 @@ class PurchaseSettingsItemPresenter: ObservableObject {
         }
     }
 
-    func setupProduct(with id: ProductId) async {
-        let product = storeHelper.product(from: id)
-        let isPurchased = (try? await storeHelper.isPurchased(productId: id)) ?? false
-        let state = isPurchased ? PurchaseState.purchased : PurchaseState.notPurchased
-        let info = await storeHelper.purchaseInfo(for: id)
+    func setupProduct() async {
+        let (trialProduct, trialState, trialInfo) = await storeHelper.setupTrialProduct()
+        let (professionalProduct, professionalState, professionalInfo) = await storeHelper.setupProfessionalProduct()
 
         await MainActor.run {
-            if id == PurchaseSettingsItemView.trial {
-                trial = Purchase(product: product, purchaseState: state, purchaseInfo: info)
-            } else if id == PurchaseSettingsItemView.professional {
-                professional = Purchase(product: product, purchaseState: state, purchaseInfo: info)
-            }
+            trial = Purchase(product: trialProduct, purchaseState: trialState, purchaseInfo: trialInfo)
+            professional = Purchase(
+                product: professionalProduct,
+                purchaseState: professionalState,
+                purchaseInfo: professionalInfo
+            )
             self.objectWillChange.send()
         }
     }
@@ -62,9 +61,9 @@ class PurchaseSettingsItemPresenter: ObservableObject {
         let info = await storeHelper.purchaseInfo(for: id)
 
         await MainActor.run {
-            if id == PurchaseSettingsItemView.trial {
+            if id == StoreHelper.Products.trial {
                 trial = Purchase(product: trial.product, purchaseState: trial.purchaseState, purchaseInfo: info)
-            } else if id == PurchaseSettingsItemView.professional {
+            } else if id == StoreHelper.Products.professional {
                 professional = Purchase(
                     product: professional.product,
                     purchaseState: professional.purchaseState,
@@ -82,13 +81,13 @@ class PurchaseSettingsItemPresenter: ObservableObject {
         let id = product.id
         if let result {
             await MainActor.run {
-                if id == PurchaseSettingsItemView.trial {
+                if id == StoreHelper.Products.trial {
                     trial = Purchase(
                         product: trial.product,
                         purchaseState: result.purchaseState,
                         purchaseInfo: trial.purchaseInfo
                     )
-                } else if id == PurchaseSettingsItemView.professional {
+                } else if id == StoreHelper.Products.professional {
                     professional = Purchase(
                         product: professional.product,
                         purchaseState: result.purchaseState,

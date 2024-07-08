@@ -56,7 +56,10 @@ struct TipTableView: View {
                     alignment: .topLeading
                 )
                 .onReceive(storeHelper.$purchasedProducts) { purchasedProductIds in
-                    presenter.updatePurchaseState(with: storeHelper, for: purchasedProductIds)
+                    Task {
+                        if Task.isCancelled { return }
+                        await presenter.updatePurchaseState(with: storeHelper)
+                    }
                 }
                 .onReceive(presenter.selectedIndexDidChanged) { newSelectedIndex in
                     reader.scrollTo(newSelectedIndex)

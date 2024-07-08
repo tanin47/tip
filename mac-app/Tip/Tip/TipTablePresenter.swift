@@ -97,10 +97,11 @@ class TipTableViewPresenter: ObservableObject {
         return false
     }
 
-    func updatePurchaseState(with: StoreHelper, for productIds: [String]) {
-        isPurchased =
-            productIds.contains(PurchaseSettingsItemView.trial)
-            || productIds.contains(PurchaseSettingsItemView.professional)
+    func updatePurchaseState(with storeHelper: StoreHelper) async {
+        let valid = await storeHelper.isProductValid()
+        await MainActor.run {
+            self.isPurchased = valid
+        }
     }
 
     private func updateHandlers() {
