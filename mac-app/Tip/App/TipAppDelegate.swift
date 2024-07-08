@@ -74,6 +74,8 @@ class TipAppDelegate: NSObject {
     private var tipPopover: NSPopover?
     private var tipTableViewController: TipTableViewController?
 
+    private var suppressStatusItemShowing: Int = 0
+
     @objc
     func openHelpUrl() {
         NSWorkspace.shared.open(URL(string: "https://programmabletooltip.com/help")!)
@@ -236,7 +238,13 @@ extension TipAppDelegate: NSApplicationDelegate {
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
-        if self.tipTableViewController!.isShown {
+        // There's no elegant way to detect the NSService activation and the closing of the popover.
+        // Therefore, we increase the counter when NSService is activated and decrease it when we skip showing the status item.
+        // It should work correctly most of the times and be able to recover if it is stuck in an odd state.
+        // An example of an odd state: NSService is activated, so we increment the suppress counter. Then, the app crashes.
+        // Using a counter instead of a boolean would recover when a user repeatedly double-click on the app executable.
+        if suppressStatusItemShowing > 0 {
+            suppressStatusItemShowing -= 1
             // The app is activated because the tooltip is activated. We don't resurrect the status item in this case.
             // We only resurrect the status item when the app is activated.
             return
@@ -308,7 +316,7 @@ extension TipAppDelegate: NSApplicationDelegate {
 
 extension TipAppDelegate: TipReceiverListener {
     func onTipNSServiceReceived() {
-        self.tipTableViewController!.isShown = true
+        suppressStatusItemShowing += 1
     }
 
     func onTipProcessStarted() {
