@@ -7,63 +7,69 @@ struct GeneralSettingsItemView: View {
     private var presenter: GeneralSettingsItemPresenter
 
     @State
-    var tipEditingValue: String = ""
+    var tipEditingValue: String = "Phoenix Dragon Garuda"
 
     init(_ presenter: GeneralSettingsItemPresenter) {
         self.presenter = presenter
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("How to use Tips")
-                .font(.title)
-                .bold()
+        VStack(alignment: .leading, spacing: 32) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Set up the shortcut")
+                    .font(.title)
+                    .bold()
 
-            HStack(spacing: 8) {
-                Text("Set the shortcut to activate Tip at Keyboard Shortcut > Services > Text > Tip")
+                HStack {
+                    Text("1. Go to **Keyboard Shortcuts**:")
 
-                Button("Go to Keyboard Shortcuts") {
-                    NSWorkspace.shared.open(
-                        URL(string: "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Shortcuts")!
-                    )
+                    Button("Click here to go to Keyboard Shortcuts") {
+                        NSWorkspace.shared.open(
+                            URL(string: "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Shortcuts")!
+                        )
+                    }
                 }
+
+                Text("2. Click on **Services** on the left menu.")
+                Text("3. Expand the **Text** section.")
+                Text("4. Configure the shortcut for: **Programmable Tooltip: Open the tooltip**")
             }
 
-            Text("Try out your first Tip")
+            Divider()
+
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Test the tooltip")
+                    .font(.title)
+                    .bold()
+
+                Text("1. Select the text in the below textbox.")
+
+                TextField(
+                    "Write any text...",
+                    text: $tipEditingValue
+                )
                 .font(.title)
-                .bold()
 
-            TextField(
-                "You can try to write anything here...",
-                text: $tipEditingValue
-            )
-            .lineLimit(1)
-            .border(.gray)
-
-            HStack(spacing: 20) {
-                Text(tipEditingValue.isEmpty ? " " : tipEditingValue)
-                    .font(.system(size: 12, design: .monospaced))
-                    .textSelection(.enabled)
-                    .padding([.all], 4)
-                    .border(.gray)
+                Text("2. Activate Programmable Tooltip by pressing the shortcut.")
+                Text(
+                    "Alternatively, you can use right-click, choose **Services**, and choose: **Programmable Tooltip: Open the tooltip**."
+                )
 
                 if presenter.hasFirstTipEnabled {
                     Label(
-                        title: { Text("Congratulations! You have created your first Tip") },
+                        title: {
+                            Text(
+                                "Congratulations! You have activated your Programmable Tooltip.\nPlease go to the Configuration tab to configure your tips."
+                            )
+                            .lineSpacing(5)
+                        },
                         icon: { Image(systemName: "checkmark.circle.fill") }
                     )
                     .foregroundColor(.green)
-                } else {
-                    Label(
-                        title: { Text("Highlight text on the left and enable with your shortcut to activate Tip") },
-                        icon: { Image(systemName: "questionmark.circle.fill") }
-                    )
-                    .foregroundColor(.orange)
                 }
             }
 
             Spacer()
-                .frame(maxHeight: .infinity)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()

@@ -2,9 +2,13 @@ import AppKit
 import Foundation
 import SwiftUI
 
-class TipTableViewController: NSViewController {
+class TipTableViewController: NSViewController, NSPopoverDelegate {
 
     private let presenter: TipTableViewPresenter
+
+    var isShown: Bool {
+        return presenter.isShown
+    }
 
     init(receiver: TipReceiver) {
         presenter = TipTableViewPresenter(
@@ -35,5 +39,17 @@ class TipTableViewController: NSViewController {
 
     func update(with tipItems: [Tip]) {
         presenter.update(with: tipItems)
+    }
+
+    func popoverWillShow(_ notification: Notification) {
+        presenter.isShown = true
+    }
+
+    func popoverDidShow(_ notification: Notification) {
+        NotificationCenter.default.post(Notification(name: TipAppDelegate.Constants.PopoverDidShowNotification))
+    }
+
+    func popoverWillClose(_ notification: Notification) {
+        presenter.isShown = false
     }
 }

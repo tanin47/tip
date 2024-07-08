@@ -8,7 +8,7 @@ class GeneralSettingsItemPresenter: ObservableObject {
     private(set) var hasFirstTipEnabled: Bool = false
 
     init() {
-        hasFirstTipEnabled = UserDefaults.standard.bool(forKey: "hasFirstTipEnabled")
+        hasFirstTipEnabled = false
     }
 
     func register() {
@@ -22,7 +22,6 @@ class GeneralSettingsItemPresenter: ObservableObject {
 
     @objc
     func popoverDidShow() {
-        UserDefaults.standard.setValue(true, forKey: "hasFirstTipEnabled")
         hasFirstTipEnabled = true
     }
 

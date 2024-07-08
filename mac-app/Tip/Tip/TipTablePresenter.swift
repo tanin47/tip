@@ -31,6 +31,8 @@ class TipTableViewPresenter: ObservableObject {
     @Published
     var isLoading: Bool = false
 
+    var isShown: Bool = false
+
     let selectedIndexDidChanged: CurrentValueSubject<Int, Never> = CurrentValueSubject(0)
     @Published
     var selectedIndex = 0 {
@@ -153,6 +155,7 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     private func keyDown(with keyEvent: NSEvent) -> Bool {
+        if !isShown { return false }
         guard let tips else { return false }
 
         var handled = false
