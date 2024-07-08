@@ -50,7 +50,7 @@ struct GeneralSettingsItemView: View {
                 )
                 .font(.title)
 
-                Text("2. Activate Programmable Tooltip by pressing the shortcut.")
+                Text("2. Open the tooltip by pressing the shortcut that you previously set.")
                 Text(
                     "Alternatively, you can use right-click, choose **Services**, and choose: **Programmable Tooltip: Open the tooltip**."
                 )
