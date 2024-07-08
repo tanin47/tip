@@ -7,6 +7,10 @@ class ConfigurationTableDetailPresenter: ObservableObject {
 
     @Published
     private(set) var configuration: Configuration
+
+    @Published
+    private(set) var shouldAskForScriptDirPermission: Bool
+
     private var detail: Configuration.Detail {
         return configuration.details
     }
@@ -89,6 +93,11 @@ class ConfigurationTableDetailPresenter: ObservableObject {
     init(configuration: Configuration, onUpdateConfigurationListener: @escaping (Configuration) -> Void) {
         self.configuration = configuration
         self.onUpdateConfigurationListener = onUpdateConfigurationListener
+
+        self.shouldAskForScriptDirPermission =
+            configuration.type == 4 ? !ExternalTipper.Constants.ScriptDir.startAccessingSecurityScopedResource() : false
+
+        ExternalTipper.Constants.ScriptDir.stopAccessingSecurityScopedResource()
     }
 
     func saveNewConfiguration() {

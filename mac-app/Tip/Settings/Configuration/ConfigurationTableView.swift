@@ -93,7 +93,9 @@ struct ConfigurationTableView: View {
                 }
             )
             .contextMenu {
-                if let selectedId = selection.wrappedValue {
+                if let selectedId = selection.wrappedValue,
+                    let configuration = configurations.first(where: { $0.id == selectedId })
+                {
                     Button(action: {
                         toggleEdit(at: selectedId)
                     }) {
@@ -107,6 +109,7 @@ struct ConfigurationTableView: View {
                         Text(R.string.localizable.commonDelete())
                         Image(systemName: "trash")
                     }
+                    .disabled(configuration.isBuiltInConfig)
                 }
             }
         }
@@ -143,4 +146,8 @@ enum ConfigurationSelectedType: Int, CaseIterable, Identifiable {
         }
     }
 
+    // TODO: We decided to launch v1 with URL for creating new configuration
+    static var supportedConfiguration: [ConfigurationSelectedType] {
+        return [.url]
+    }
 }

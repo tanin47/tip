@@ -87,8 +87,8 @@ final class TipDatabase {
                         ),
                         Configuration(
                             id: Configuration.Constants.default2,
-                            name: "Open with Url",
-                            description: "Tip to open the input with Google.com",
+                            name: "Open with URL",
+                            description: "Tip to open the hightlighted text with Google",
                             type: 2,
                             isEnabled: true,
                             detailsInJson: #"""
@@ -105,7 +105,7 @@ final class TipDatabase {
                         Configuration(
                             id: Configuration.Constants.default3,
                             name: "Text length",
-                            description: "Tip to calculate Text length",
+                            description: "Tip to calculate hightlighted text's length",
                             type: 1,
                             isEnabled: true,
                             detailsInJson: #"""
@@ -119,23 +119,24 @@ final class TipDatabase {
                                 }
                                 """#.trimmingCharacters(in: .whitespacesAndNewlines)
                         ),
-                        Configuration(
-                            id: Configuration.Constants.default4,
-                            name: "Execute text as a script",
-                            description: "Tip to execute hightlighted text as script with #!",
-                            type: 4,
-                            isEnabled: true,
-                            detailsInJson: #"""
-                                {
-                                    "matches": {
-                                      "every": {
-                                      }
-                                    },
-                                    "command": "/bin/bash",
-                                    "label": "Execute as script\n\n{input}\n"
-                                }
-                                """#.trimmingCharacters(in: .whitespacesAndNewlines)
-                        ),
+                        // TODO: We decided to launch v1 with no Execute Tip
+                        //                        Configuration(
+                        //                            id: Configuration.Constants.default4,
+                        //                            name: "Execute text as a script",
+                        //                            description: "Tip to execute hightlighted text as script with #!",
+                        //                            type: 4,
+                        //                            isEnabled: true,
+                        //                            detailsInJson: #"""
+                        //                                {
+                        //                                    "matches": {
+                        //                                      "every": {
+                        //                                      }
+                        //                                    },
+                        //                                    "command": "/bin/bash",
+                        //                                    "label": "Execute as script\n\n{input}\n"
+                        //                                }
+                        //                                """#.trimmingCharacters(in: .whitespacesAndNewlines)
+                        //                        ),
                     ])
                 )
             }

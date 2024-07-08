@@ -12,15 +12,10 @@ struct ConfigurationSettingsItemView: View {
     private var shouldShowErrorAlert: Bool = false
 
     @State
-    private var hasPermissionGiven: Bool = false
-
-    @State
     private var shouldShowCreatedNewConfigurationPopup = false
 
     init(_ presenter: ConfigurationSettingsItemPresenter) {
         self.presenter = presenter
-
-        hasPermissionGiven = ExternalTipper.Constants.ScriptDir.startAccessingSecurityScopedResource()
     }
 
     var body: some View {
@@ -47,12 +42,8 @@ struct ConfigurationSettingsItemView: View {
                     attachmentAnchor: .point(.bottom),
                     arrowEdge: .bottom,
                     content: {
-                        VStack(alignment: .leading, spacing: 0) {
-                            ForEach([
-                                ConfigurationSelectedType.text,
-                                ConfigurationSelectedType.url,
-                                ConfigurationSelectedType.execute,
-                            ]) { type in
+                        VStack(alignment: .leading) {
+                            ForEach(ConfigurationSelectedType.supportedConfiguration) { type in
                                 ConfigurationPopoverRow(
                                     type: type,
                                     onTapListener: {
@@ -100,63 +91,6 @@ struct ConfigurationSettingsItemView: View {
             }
             .border(.gray)
 
-            if !hasPermissionGiven {
-                Text(
-                    "For execute tip to work properly, you must give the write access to the application script folder by selecting it"
-                )
-                .multilineTextAlignment(.leading)
-                .lineSpacing(10)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding([.vertical], 8)
-
-                HStack(spacing: 8) {
-                    Text(ExternalTipper.Constants.ScriptDir.path)
-                        .font(.system(size: 12, design: .monospaced))
-                        .textSelection(.enabled)
-
-                    Button("Open folder to give Tip access") {
-                        beginOpenPanel(
-                            onResultOK: { openPanel in
-                                shouldShowPermissionAlert = true
-                            },
-                            onError: { openPanel in
-                                shouldShowErrorAlert = true
-                            }
-                        )
-                    }
-                    .controlSize(.small)
-                }
-                .disabled(hasPermissionGiven)
-                .alert(
-                    "You are all set!",
-                    isPresented: $shouldShowPermissionAlert,
-                    actions: {
-                        Button("OK") {
-                            hasPermissionGiven = true
-                        }
-                    },
-                    message: {
-                        Text("Execute Tip should work properly. Try to highlight scriptable text and run tip again")
-                            .font(.body)
-                    }
-                )
-                .alert(
-                    "Error",
-                    isPresented: $shouldShowErrorAlert,
-                    actions: {
-                        Button("OK") {
-                            hasPermissionGiven = false
-                        }
-                    },
-                    message: {
-                        Text(
-                            "You must select the folder: \(ExternalTipper.Constants.ScriptDir.path)"
-                        )
-                        .font(.body)
-                    }
-                )
-            }
-
             Divider()
 
             VStack(alignment: .leading, spacing: 8) {
@@ -189,7 +123,7 @@ struct ConfigurationSettingsItemView: View {
                 if !FileManager.default.fileExists(atPath: ExternalTipper.Constants.ProviderPath.path) {
                     VStack(alignment: .leading) {
                         Text(
-                            "The custom script doesn't exist. Create one if you want to program your tips. Or you can install a provided script as starter by selecting script folder from copy button"
+                            "The custom script doesn't exist. Create one if you want to program your tips. Or you can install a provided script as starter by selecting script folder from button below"
                         )
                         .foregroundColor(.orange)
                         .multilineTextAlignment(.leading)
@@ -313,8 +247,11 @@ struct ConfigurationSettingsItemView: View {
             ExternalTipper.Constants.ScriptDir.stopAccessingSecurityScopedResource()
         }
     }
+}
 
-    private func beginOpenPanel(
+extension View {
+
+    func beginOpenPanel(
         onResultOK: @escaping (NSOpenPanel) -> Void,
         onError: @escaping (NSOpenPanel) -> Void,
         onCancel: ((NSOpenPanel) -> Void)? = nil

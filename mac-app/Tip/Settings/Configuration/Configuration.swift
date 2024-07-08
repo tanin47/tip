@@ -165,19 +165,33 @@ struct Configuration: Codable, Equatable, Identifiable {
     }
 
     var typeName: String {
-        if type == 1 {
+        switch type {
+        case 1:  // text
             return "Text"
-        } else if type == 2 {
+        case 2:  // url
             return "URL"
-        } else if type == 4 {
+        case 4:
             return "Execute"
-        } else {
-            return ""
+        default:
+            fatalError("Unsupported type \(type)")
         }
     }
 
-    var isDefault: Bool {
+    var isBuiltInConfig: Bool {
         return id.contains("default")
+    }
+
+    var commandDescription: String? {
+        switch type {
+        case 1:  // text
+            return nil
+        case 2:  // url
+            return "URL to open"
+        case 4:
+            return "Run by interpreter"
+        default:
+            fatalError("Unsupported type \(type)")
+        }
     }
 
     private enum CodingKeys: String, CodingKey {

@@ -253,8 +253,8 @@
 				FA8877E92BE3EA6A004AAF38 /* ConfigurationSettingsItemPresenter.swift */,
 				FA0A2FF32C16C6E90090447C /* Configuration.swift */,
 				FA0A2FF02C16C5070090447C /* ConfigurationPopoverRow.swift */,
-				FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */,
 				FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */,
+				FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */,
 				FAEC47842C352B45006CB680 /* ConfigurationTableDetailPresenter.swift */,
 			);
 			path = Configuration;

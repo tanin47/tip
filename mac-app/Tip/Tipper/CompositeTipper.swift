@@ -15,6 +15,8 @@ final class CompositeTipper: BaseTipper {
     override func makeTip(with args: [String]) -> [Tip] {
         var tips: [Tip] = []
 
+        builtInTipper.continuous = continuous
+        externalTipper.continuous = continuous
         tips.append(contentsOf: builtInTipper.makeTip(with: args))
         tips.append(contentsOf: externalTipper.makeTip(with: args))
 

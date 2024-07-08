@@ -7,6 +7,12 @@ struct ConfigurationTableDetailView: View {
     @ObservedObject
     private var presenter: ConfigurationTableDetailPresenter
 
+    @State
+    private var shouldShowPermissionAlert: Bool = false
+
+    @State
+    private var shouldShowErrorAlert: Bool = false
+
     init(_ configuration: Configuration, onUpdateConfigurationListener: @escaping (Configuration) -> Void) {
         self.presenter = ConfigurationTableDetailPresenter(
             configuration: configuration,
@@ -19,10 +25,10 @@ struct ConfigurationTableDetailView: View {
             VStack(alignment: .leading) {
                 HStack(spacing: 8) {
                     Image(systemName: presenter.configuration.icon)
-                        .font(.headline)
 
                     Text(presenter.configuration.name)
                 }
+                .font(.headline)
                 .padding([.top], 8)
                 .padding([.vertical], 12)
 
@@ -34,43 +40,52 @@ struct ConfigurationTableDetailView: View {
                         .font(.body)
                         .bold()
 
-                    TextField(
-                        "",
-                        text: presenter.descriptionEditing
-                    )
-                    .lineLimit(5)
-                    .border(.gray)
-
-                    Divider()
-
-                    if presenter.matchStyle.wrappedValue != .none {
-                        Text("Match Rule")
-                            .font(.body)
-                            .bold()
-
-                        Picker("", selection: presenter.matchStyle) {
-                            ForEach(
-                                MatchStyle.allCases,
-                                content: { style in
-                                    Text(style.rawValue)
-                                        .font(.body)
-                                }
-                            )
-                        }
-                        .pickerStyle(.menu)
-                    }
-
-                    if presenter.matchStyle.wrappedValue.needsEditText {
+                    if presenter.configuration.isBuiltInConfig {
+                        Text(presenter.descriptionEditing.wrappedValue)
+                            .font(.callout)
+                    } else {
                         TextField(
                             "",
-                            text: presenter.matchEditing
+                            text: presenter.descriptionEditing
                         )
-                        .lineLimit(1)
+                        .lineLimit(5)
                         .border(.gray)
                     }
 
-                    if presenter.configuration.details.command != nil {
-                        Text("Command")
+                    Divider()
+
+                    if !presenter.configuration.isBuiltInConfig {
+                        if presenter.matchStyle.wrappedValue != .none {
+                            Text("Match Rule")
+                                .font(.body)
+                                .bold()
+
+                            Picker("", selection: presenter.matchStyle) {
+                                ForEach(
+                                    MatchStyle.allCases,
+                                    content: { style in
+                                        Text(style.rawValue)
+                                            .font(.body)
+                                    }
+                                )
+                            }
+                            .pickerStyle(.menu)
+                            .padding([.vertical], 4)
+                        }
+
+                        if presenter.matchStyle.wrappedValue.needsEditText {
+                            TextField(
+                                "",
+                                text: presenter.matchEditing
+                            )
+                            .lineLimit(1)
+                            .border(.gray)
+                            .padding([.vertical], 4)
+                        }
+                    }
+
+                    if let commandDescription = presenter.configuration.commandDescription {
+                        Text(commandDescription)
                             .font(.body)
                             .bold()
 
@@ -88,22 +103,78 @@ struct ConfigurationTableDetailView: View {
                         .padding([.vertical], 4)
                     }
 
-                    Text("Shown Label")
-                        .font(.body)
-                        .bold()
+                    if !presenter.configuration.isBuiltInConfig {
+                        Text("Shown Label")
+                            .font(.body)
+                            .bold()
 
-                    TextField(
-                        "",
-                        text: presenter.labelEditing
-                    )
-                    .lineLimit(1)
-                    .border(.gray)
+                        TextField(
+                            "",
+                            text: presenter.labelEditing
+                        )
+                        .lineLimit(1)
+                        .border(.gray)
 
-                    Text(
-                        "Configure how Tip is shown, **{input}** represents the hightlighted text, **{output}** is the result of execution..."
-                    )
-                    .font(.footnote)
-                    .padding([.vertical], 4)
+                        Text(
+                            "Configure how Tip is shown, **{input}** represents the hightlighted text, **{output}** is the result of execution..."
+                        )
+                        .font(.footnote)
+                        .padding([.vertical], 4)
+                    }
+
+                    if presenter.shouldAskForScriptDirPermission {
+                        HStack(spacing: 4) {
+                            Text(
+                                "For execute tip to work properly, you must give the write access to the application script folder from button below"
+                            )
+                            .foregroundColor(.orange)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding([.vertical], 8)
+
+                            Button("Open folder") {
+                                beginOpenPanel(
+                                    onResultOK: { openPanel in
+                                        shouldShowPermissionAlert = true
+                                    },
+                                    onError: { openPanel in
+                                        shouldShowErrorAlert = true
+                                    }
+                                )
+                            }
+                            .controlSize(.small)
+                            .buttonStyle(.borderedProminent)
+                            .tint(.orange)
+                        }
+                        .alert(
+                            "You are all set!",
+                            isPresented: $shouldShowPermissionAlert,
+                            actions: {
+                                Button("OK") {
+                                }
+                            },
+                            message: {
+                                Text(
+                                    "Execute Tip should work properly. Try to highlight scriptable text and run tip again"
+                                )
+                                .font(.body)
+                            }
+                        )
+                        .alert(
+                            "Error",
+                            isPresented: $shouldShowErrorAlert,
+                            actions: {
+                                Button("OK") {
+                                }
+                            },
+                            message: {
+                                Text(
+                                    "You must select the folder: \(ExternalTipper.Constants.ScriptDir.path)"
+                                )
+                                .font(.body)
+                            }
+                        )
+                    }
                 }
             }
             .padding([.horizontal], 16)
