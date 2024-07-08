@@ -186,9 +186,9 @@ struct Configuration: Codable, Equatable, Identifiable {
         case 1:  // text
             return nil
         case 2:  // url
-            return "URL to open"
+            return R.string.localizable.configurationCommandDescriptionUrl()
         case 4:
-            return "Run by interpreter"
+            return R.string.localizable.configurationCommandDescriptionExecute()
         default:
             fatalError("Unsupported type \(type)")
         }
@@ -274,8 +274,8 @@ extension Configuration {
 
     init(for configurationSelectedType: ConfigurationSelectedType) {
         id = UUID().uuidString
-        name = "New \(configurationSelectedType.name) configuration"
-        description = "New \(configurationSelectedType.name) description"
+        name = R.string.localizable.settingsConfigurationNewTitle(configurationSelectedType.name)
+        description = R.string.localizable.settingsConfigurationNewDescription(configurationSelectedType.name)
         type = configurationSelectedType.rawValue
         isEnabled = false
         detailsInJson = #"""

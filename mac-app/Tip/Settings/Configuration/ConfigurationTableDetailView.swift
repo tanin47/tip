@@ -36,7 +36,7 @@ struct ConfigurationTableDetailView: View {
 
                 VStack(alignment: .leading, spacing: 8) {
 
-                    Text("Description")
+                    Text(R.string.localizable.settingsConfigurationDetailDescription())
                         .font(.body)
                         .bold()
 
@@ -56,7 +56,7 @@ struct ConfigurationTableDetailView: View {
 
                     if !presenter.configuration.isBuiltInConfig {
                         if presenter.matchStyle.wrappedValue != .none {
-                            Text("Match Rule")
+                            Text(R.string.localizable.settingsConfigurationDetailMatch())
                                 .font(.body)
                                 .bold()
 
@@ -64,7 +64,7 @@ struct ConfigurationTableDetailView: View {
                                 ForEach(
                                     MatchStyle.allCases,
                                     content: { style in
-                                        Text(style.rawValue)
+                                        Text(style.text)
                                             .font(.body)
                                     }
                                 )
@@ -96,15 +96,13 @@ struct ConfigurationTableDetailView: View {
                         .lineLimit(1)
                         .border(.gray)
 
-                        Text(
-                            "Configure how Tip is executed, **{input}** represents the hightlighted text..."
-                        )
-                        .font(.footnote)
-                        .padding([.vertical], 4)
+                        Text(R.string.localizable.settingsConfigurationDetailCommandExplanation())
+                            .font(.footnote)
+                            .padding([.vertical], 4)
                     }
 
                     if !presenter.configuration.isBuiltInConfig {
-                        Text("Shown Label")
+                        Text(R.string.localizable.settingsConfigurationDetailLabel())
                             .font(.body)
                             .bold()
 
@@ -115,24 +113,20 @@ struct ConfigurationTableDetailView: View {
                         .lineLimit(1)
                         .border(.gray)
 
-                        Text(
-                            "Configure how Tip is shown, **{input}** represents the hightlighted text, **{output}** is the result of execution..."
-                        )
-                        .font(.footnote)
-                        .padding([.vertical], 4)
+                        Text(R.string.localizable.settingsConfigurationDetailLabelExplanation())
+                            .font(.footnote)
+                            .padding([.vertical], 4)
                     }
 
                     if presenter.shouldAskForScriptDirPermission {
                         HStack(spacing: 4) {
-                            Text(
-                                "For execute tip to work properly, you must give the write access to the application script folder from button below"
-                            )
-                            .foregroundColor(.orange)
-                            .multilineTextAlignment(.leading)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .padding([.vertical], 8)
+                            Text(R.string.localizable.settingsConfigurationDetailOpenFolderExplanation())
+                                .foregroundColor(.orange)
+                                .multilineTextAlignment(.leading)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .padding([.vertical], 8)
 
-                            Button("Open folder") {
+                            Button(R.string.localizable.settingsConfigurationDetailOpenFolder()) {
                                 beginOpenPanel(
                                     onResultOK: { openPanel in
                                         shouldShowPermissionAlert = true
@@ -147,29 +141,29 @@ struct ConfigurationTableDetailView: View {
                             .tint(.orange)
                         }
                         .alert(
-                            "You are all set!",
+                            R.string.localizable.commonSuccess(),
                             isPresented: $shouldShowPermissionAlert,
                             actions: {
-                                Button("OK") {
+                                Button(R.string.localizable.commonOk()) {
                                 }
                             },
                             message: {
-                                Text(
-                                    "Execute Tip should work properly. Try to highlight scriptable text and run tip again"
-                                )
-                                .font(.body)
+                                Text(R.string.localizable.settingsConfigurationDetailAlertSuccessMessage())
+                                    .font(.body)
                             }
                         )
                         .alert(
-                            "Error",
+                            R.string.localizable.commonError(),
                             isPresented: $shouldShowErrorAlert,
                             actions: {
-                                Button("OK") {
+                                Button(R.string.localizable.commonOk()) {
                                 }
                             },
                             message: {
                                 Text(
-                                    "You must select the folder: \(ExternalTipper.Constants.ScriptDir.path)"
+                                    R.string.localizable.settingsConfigurationDetailAlertErrorMessage(
+                                        ExternalTipper.Constants.ScriptDir.path
+                                    )
                                 )
                                 .font(.body)
                             }
@@ -188,9 +182,9 @@ enum MatchStyle: String, Equatable, CaseIterable, Identifiable {
     }
 
     case none
-    case everyText = "Every Text"
-    case startWith = "Start With"
-    case contains = "Contains"
+    case everyText
+    case startWith
+    case contains
 
     var needsEditText: Bool {
         switch self {
@@ -202,6 +196,15 @@ enum MatchStyle: String, Equatable, CaseIterable, Identifiable {
             return true
         case .contains:
             return true
+        }
+    }
+
+    var text: String {
+        switch self {
+        case .everyText: return R.string.localizable.settingsConfigurationDetailMatchStyleEvery()
+        case .startWith: return R.string.localizable.settingsConfigurationDetailMatchStyleStartWith()
+        case .contains: return R.string.localizable.settingsConfigurationDetailMatchStyleContains()
+        case .none: return ""
         }
     }
 

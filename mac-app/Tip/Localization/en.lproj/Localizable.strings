@@ -1,19 +1,73 @@
+/* App */
+"App.name" = "Programmable Tooltip";
+
 /* Common */
 "Common.loading" = "Loading...";
 "Common.edit" = "Edit";
 "Common.delete" = "Delete";
+"Common.ok" = "OK";
+"Common.success" = "Success!";
+"Common.error" = "Error";
+"Common.retry" = "Retry";
+"Common.open.settings" = "Open Settings";
+"Common.show.log" = "Show log";
+
+/* Configuration */
+"Configuration.command.description.url" = "URL to open";
+"Configuration.command.description.execute" = "Run by interpreter";
 
 /* Settings */
 "Settings.title" = "Settings";
 "Settings.general.heading" = "General";
 "Settings.purchase.heading" = "Buy";
 
+/* Settings - General */
+"Settings.general.starting.words" = "Phoenix Dragon Garuda";
+"Settings.general.setup" = "Set up the shortcut";
+"Settings.general.keyboard.shortcuts.title" = "1. Go to **Keyboard Shortcuts**:";
+"Settings.general.keyboard.shortcuts.open" = "Click here to go to Keyboard Shortcuts";
+"Settings.general.keyboard.shortcuts.services" = "2. Click on **Services** on the left menu.";
+"Settings.general.keyboard.shortcuts.services.text" = "3. Expand the **Text** section.";
+"Settings.general.keyboard.shortcuts.services.configure" = "4. Configure the shortcut for: **Programmable Tooltip: Open the tooltip**";
+"Settings.general.test.title" = "Test the tooltip";
+"Settings.general.test.select.text" = "1. Select the text in the below textbox.";
+"Settings.general.test.placeholder" = "Write any text...";
+"Settings.general.test.open.shortcut" = "2. Open the tooltip by pressing the shortcut that you previously set.";
+"Settings.general.test.open.explanation" = "Alternatively, you can use right-click, choose **Services**, and choose: **Programmable Tooltip: Open the tooltip**.";
+"Settings.general.test.success.message" = "Congratulations! You have activated your Programmable Tooltip.\nPlease go to the Configuration tab to configure your tips.";
+
 /* Settings - Configuration */
 "Settings.configuration.create.title" = "Create %1$@ configuration";
+"Settings.configuration.new.title" = "New %1$@ configuration";
+"Settings.configuration.new.description" = "New %1$@ description";
 "Settings.configuration.legend.name" = "Name";
 "Settings.configuration.legend.type" = "Type";
 "Settings.configuration.legend.enabled" = "Enabled";
 "Settings.configuration.empty.text" = "Select a configuration to continue...";
+"Settings.configuration.preconfigured.title" = "Pre-configured tips";
+"Settings.configuration.preconfigured.add" = "Add %1$@";
+"Settings.configuration.programmable.title" = "Programmable tips";
+"Settings.configuration.programmable.explanation" = "Using your favorite programming language, you can write your own custom script that provides tips based on the selected text. Your custom script must locate at the following location:";
+"Settings.configuration.programmable.copy" = "Copy to Clipboard";
+"Settings.configuration.programmable.doesntExist" = "The custom script doesn't exist. Create one if you want to program your tips. Or you can install a provided script as starter by selecting script folder from button below";
+"Settings.configuration.programmable.install" = "Click here to install an example custom script";
+"Settings.configuration.programmable.openFolderAndInstall" = "Click here to open the script folder to install an example custom script";
+"Settings.configuration.programmable.nonExecutable" = "The custom script is not executable. Please add the executable permission using the command below:";
+"Settings.configuration.programmable.recheck" = "Recheck";
+"Settings.configuration.programmable.edit" = "Open the script in an editor";
+"Settings.configuration.programmable.log" = "Show log";
+"Settings.configuration.detail.description" = "Description";
+"Settings.configuration.detail.match" = "Match Rule";
+"Settings.configuration.detail.command.explanation" = "Configure how Tip is executed, **{input}** represents the hightlighted text...";
+"Settings.configuration.detail.label" = "Shown Label";
+"Settings.configuration.detail.label.explanation" = "Configure how Tip is shown, **{input}** represents the hightlighted text, **{output}** is the result of execution...";
+"Settings.configuration.detail.openFolder" = "Open script folder";
+"Settings.configuration.detail.openFolder.explanation" = "For execute tip to work properly, you must give the write access to the application script folder from button below";
+"Settings.configuration.detail.alert.success.message" = "Try to highlight scriptable text and run tip again";
+"Settings.configuration.detail.alert.error.message" = "You must select the folder %1$@";
+"Settings.configuration.detail.match.style.every" = "Every Text";
+"Settings.configuration.detail.match.style.startWith" = "Start With";
+"Settings.configuration.detail.match.style.contains" = "Contains";
 
 /* Settings - Purchase */
 "Settings.purchase.free.name" = "Free Forever";
@@ -28,14 +82,12 @@
 "Settings.purchase.pro.feature" = "All tips are enabled.";
 "Settings.purchase.pro.description" = "The purchase is applicable for all your machines under the same Apple account.";
 "Settings.purchase.pro.purchase.title" = "Click here to buy";
+"Settings.purchase.trial.pro.purchased" = "You have purchased Professional One-Time Purchase - Enjoy!";
 "Settings.purchase.footnote" = "If you encounter an issue, have a question, or have an idea for improvement, please don't hesitate to email us at [support@programmabletooltip.com](mailto:support@programmabletooltip.com)";
 "Settings.purchase.error.cannot.verified" = "Purcase cannot verified. Please try again, later.";
 "Settings.purchase.trial.error.cannot.payment" = "Your Apple account isn't allowed to start a 30-day trial.";
 "Settings.purchase.pro.error.cannot.payment" = "Your Apple account isn't allowed to make a purchase.";
 "Settings.purchase.success" = "Purchased on %1$@. Thank you for your support!";
-
-/* Log */
-"Log.title" = "Log";
 
 /* Menu */
 "Menu.item.help" = "Help & Documentation";
@@ -45,6 +97,13 @@
 "Menu.item.quit" = "Quit";
  
 /* Log */
+"Log.execution.title" = "Last custom script execution";
+"Log.execution.command" = "Command:";
+"Log.execution.viewfull" = "View full";
+"Log.execution.empty" = "Empty";
+"Log.execution.no.log" = "No execution has happened since the log window has been opened. Please try activitating tooltip.";
+"Log.title" = "Incoming Logs";
+"Log.no.log" = "No incoming logs. Please activate tooltips to see incoming logs.";
 "Log.type" = "Log type: ";
 "Log.type.all" = "All";
 "Log.type.debug" = "Debug";

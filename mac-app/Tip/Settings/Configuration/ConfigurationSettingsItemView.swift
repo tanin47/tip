@@ -21,7 +21,7 @@ struct ConfigurationSettingsItemView: View {
     var body: some View {
         VStack(alignment: .leading) {
             HStack(alignment: .center, spacing: 8) {
-                Text("Pre-configured tips")
+                Text(R.string.localizable.settingsConfigurationPreconfiguredTitle())
                     .font(.title)
                     .bold()
 
@@ -34,7 +34,11 @@ struct ConfigurationSettingsItemView: View {
                         Image(systemName: "plus")
                             .font(.caption2)
 
-                        Text("Add pre-configured tip")
+                        Text(
+                            R.string.localizable.settingsConfigurationPreconfiguredAdd(
+                                R.string.localizable.settingsConfigurationPreconfiguredTitle()
+                            )
+                        )
                     }
                 }
                 .popover(
@@ -94,23 +98,21 @@ struct ConfigurationSettingsItemView: View {
             Divider()
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("Programmable tips")
+                Text(R.string.localizable.settingsConfigurationProgrammableTitle())
                     .font(.title)
                     .bold()
 
-                Text(
-                    "Using your favorite programming language, you can write your own custom script that provides tips based on the selected text. Your custom script must locate at the following location:"
-                )
-                .multilineTextAlignment(.leading)
-                .lineSpacing(5)
-                .fixedSize(horizontal: false, vertical: true)
+                Text(R.string.localizable.settingsConfigurationProgrammableExplanation())
+                    .multilineTextAlignment(.leading)
+                    .lineSpacing(5)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 HStack(spacing: 8) {
                     Text(ExternalTipper.Constants.ProviderPath.path)
                         .font(.system(size: 12, design: .monospaced))
                         .textSelection(.enabled)
 
-                    Button("Copy to clipboard") {
+                    Button(R.string.localizable.settingsConfigurationProgrammableCopy()) {
                         NSPasteboard.general.clearContents()
                         NSPasteboard.general.setString(
                             ExternalTipper.Constants.ProviderPath.path,
@@ -137,16 +139,14 @@ struct ConfigurationSettingsItemView: View {
 
     func viewForFileDoesntExist(_ hasPermission: Bool) -> some View {
         VStack(alignment: .leading) {
-            Text(
-                "The custom script doesn't exist. Create one if you want to program your tips. Or you can install a provided script as starter by selecting script folder from button below"
-            )
-            .foregroundColor(.orange)
-            .multilineTextAlignment(.leading)
-            .lineSpacing(5)
-            .fixedSize(horizontal: false, vertical: true)
+            Text(R.string.localizable.settingsConfigurationProgrammableDoesntExist())
+                .foregroundColor(.orange)
+                .multilineTextAlignment(.leading)
+                .lineSpacing(5)
+                .fixedSize(horizontal: false, vertical: true)
 
             if hasPermission {
-                Button("Click here to install an example custom script") {
+                Button(R.string.localizable.settingsConfigurationProgrammableInstall()) {
                     do {
                         let url = ExternalTipper.Constants.ProviderPath
                         guard url.startAccessingSecurityScopedResource(),
@@ -171,7 +171,7 @@ struct ConfigurationSettingsItemView: View {
                 .buttonStyle(.borderedProminent)
                 .tint(.orange)
             } else {
-                Button("Click here to open the script folder to install an example custom script") {
+                Button(R.string.localizable.settingsConfigurationProgrammableOpenFolderAndInstall()) {
                     beginOpenPanel(
                         onResultOK: { openPanel in
                             guard let url = openPanel.url, url.startAccessingSecurityScopedResource(),
@@ -214,13 +214,11 @@ struct ConfigurationSettingsItemView: View {
 
     func viewForFileExistButNotExecutable() -> some View {
         VStack(alignment: .leading) {
-            Text(
-                "The custom script is not executable. Please add the executable permission using the command below:"
-            )
-            .foregroundColor(.red)
-            .multilineTextAlignment(.leading)
-            .lineSpacing(5)
-            .fixedSize(horizontal: false, vertical: true)
+            Text(R.string.localizable.settingsConfigurationProgrammableNonExecutable())
+                .foregroundColor(.red)
+                .multilineTextAlignment(.leading)
+                .lineSpacing(5)
+                .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 4) {
                 let cmd = "chmod 755 \(ExternalTipper.Constants.ProviderPath.path)"
@@ -229,7 +227,7 @@ struct ConfigurationSettingsItemView: View {
                     .foregroundColor(.red)
                     .textSelection(.enabled)
 
-                Button("Copy to clipboard") {
+                Button(R.string.localizable.settingsConfigurationProgrammableCopy()) {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(cmd, forType: .string)
                 }
@@ -242,7 +240,7 @@ struct ConfigurationSettingsItemView: View {
                 }) {
                     HStack(spacing: 4) {
                         Image(systemName: "arrow.clockwise")
-                        Text("Recheck")
+                        Text(R.string.localizable.settingsConfigurationProgrammableRecheck())
                     }
                 }
                 .controlSize(.small)
@@ -257,14 +255,14 @@ struct ConfigurationSettingsItemView: View {
     func viewForNormal() -> some View {
         HStack(spacing: 8) {
             if FileManager.default.fileExists(atPath: ExternalTipper.Constants.ProviderPath.path) {
-                Button("Open the script in an editor") {
+                Button(R.string.localizable.settingsConfigurationProgrammableEdit()) {
                     Process.openTextEditor(
                         URL(fileURLWithPath: ExternalTipper.Constants.ProviderPath.path)
                     )
                 }
             }
 
-            Button("Show log") {
+            Button(R.string.localizable.settingsConfigurationProgrammableLog()) {
                 NotificationCenter.default.post(
                     name: TipAppDelegate.Constants.OpenLogNotification,
                     object: nil

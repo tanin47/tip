@@ -1,5 +1,6 @@
 import Combine
 import OSLog
+import RswiftResources
 import SwiftUI
 
 struct LogView: View {
@@ -18,12 +19,12 @@ struct LogView: View {
     var body: some View {
         VStack {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Last custom script execution")
+                Text(R.string.localizable.logExecutionTitle)
                     .font(.title)
 
                 if let info = presenter.tipperExecutedInfo {
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
-                        Text("Command:")
+                        Text(R.string.localizable.logExecutionCommand())
                             .bold()
                             .frame(width: 120, alignment: .trailing)
                         Text(info.cmdPreview)
@@ -32,7 +33,7 @@ struct LogView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .lineLimit(2)
 
-                        Button("View full") {
+                        Button(R.string.localizable.logExecutionViewfull()) {
                             Process.openTextEditor(info.cmdFile)
                         }
                         .controlSize(.small)
@@ -45,7 +46,7 @@ struct LogView: View {
                         let s = info.stdoutPreview
                         let textView =
                             if s.isEmpty {
-                                Text("Empty")
+                                Text(R.string.localizable.logExecutionEmpty())
                                     .italic()
                                     .foregroundColor(.gray)
                             } else {
@@ -58,7 +59,7 @@ struct LogView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .lineLimit(2)
 
-                        Button("View full") {
+                        Button(R.string.localizable.logExecutionViewfull()) {
                             Process.openTextEditor(info.stdoutFile)
                         }
                         .controlSize(.small)
@@ -72,7 +73,7 @@ struct LogView: View {
                         let s = info.stderrPreview
                         let textView =
                             if s.isEmpty {
-                                Text("Empty")
+                                Text(R.string.localizable.logExecutionEmpty())
                                     .italic()
                                     .foregroundColor(.gray)
                             } else {
@@ -85,16 +86,15 @@ struct LogView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .lineLimit(2)
 
-                        Button("View full") {
+                        Button(R.string.localizable.logExecutionViewfull()) {
                             Process.openTextEditor(info.stderrFile)
                         }
                         .controlSize(.small)
                         .disabled(s.isEmpty)
                     }
                 } else {
-                    Text(
-                        "No execution has happened since the log window has been opened. Please try activitating tooltip."
-                    )
+                    Text(R.string.localizable.logExecutionNoLog())
+                        .font(.body)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -102,14 +102,14 @@ struct LogView: View {
             .border(.gray)
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("Incoming Logs")
+                Text(R.string.localizable.logTitle())
                     .font(.title)
 
                 ScrollViewReader { reader in
                     ScrollView {
                         LazyVStack {
                             if presenter.filteredLogMessages.count == 0 {
-                                Text("No incoming logs. Please activate tooltips to see incoming logs.")
+                                Text(R.string.localizable.logNoLog())
                                     .italic()
                                     .padding()
                                     .foregroundColor(.black)

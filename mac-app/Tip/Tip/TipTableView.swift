@@ -147,7 +147,7 @@ struct TipSpecialNoticeView: View {
                     )
                 }) {
                     Spacer()
-                    Text("Open Settings")
+                    Text(R.string.localizable.commonOpenSettings())
                     Spacer()
                 }
             case .openLog:
@@ -158,7 +158,7 @@ struct TipSpecialNoticeView: View {
                     )
                 }) {
                     Spacer()
-                    Text("Open Log")
+                    Text(R.string.localizable.commonShowLog())
                     Spacer()
                 }
             }

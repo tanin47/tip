@@ -14,7 +14,7 @@ struct PurchaseSettingsItemView: View {
     var body: some View {
         VStack(alignment: .leading) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Programmable Tooltip")
+                Text(R.string.localizable.appName)
                     .font(.title)
                     .bold()
 
@@ -51,7 +51,7 @@ struct PurchaseSettingsItemView: View {
                     purchase: presenter.trial,
                     purchaseSlotBuilder: { purchase in
                         if presenter.professional.purchaseState == .purchased {
-                            Text("You have purchased Professional One-Time Purchase - Enjoy!")
+                            Text(R.string.localizable.settingsPurchaseTrialProPurchased())
                                 .foregroundColor(.green)
                         } else {
                             Button(R.string.localizable.settingsPurchaseTrialPurchaseTitle()) {
@@ -176,7 +176,7 @@ struct PurchaseSettingsItemView: View {
             )
             .foregroundColor(.orange)
 
-            Button("Retry") {
+            Button(R.string.localizable.commonRetry()) {
                 onRetryButtonClickListener()
             }
         }

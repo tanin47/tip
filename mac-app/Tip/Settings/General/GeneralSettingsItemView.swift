@@ -1,4 +1,5 @@
 import Foundation
+import RswiftResources
 import SwiftUI
 
 struct GeneralSettingsItemView: View {
@@ -7,7 +8,7 @@ struct GeneralSettingsItemView: View {
     private var presenter: GeneralSettingsItemPresenter
 
     @State
-    var tipEditingValue: String = "Phoenix Dragon Garuda"
+    var tipEditingValue: String = R.string.localizable.settingsGeneralStartingWords()
 
     init(_ presenter: GeneralSettingsItemPresenter) {
         self.presenter = presenter
@@ -16,52 +17,48 @@ struct GeneralSettingsItemView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 32) {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Set up the shortcut")
+                Text(R.string.localizable.settingsGeneralSetup())
                     .font(.title)
                     .bold()
 
                 HStack {
-                    Text("1. Go to **Keyboard Shortcuts**:")
+                    Text(LocalizedStringKey(R.string.localizable.settingsGeneralKeyboardShortcutsTitle()))
 
-                    Button("Click here to go to Keyboard Shortcuts") {
+                    Button(R.string.localizable.settingsGeneralKeyboardShortcutsOpen()) {
                         NSWorkspace.shared.open(
                             URL(string: "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Shortcuts")!
                         )
                     }
                 }
 
-                Text("2. Click on **Services** on the left menu.")
-                Text("3. Expand the **Text** section.")
-                Text("4. Configure the shortcut for: **Programmable Tooltip: Open the tooltip**")
+                Text(LocalizedStringKey(R.string.localizable.settingsGeneralKeyboardShortcutsServices()))
+                Text(LocalizedStringKey(R.string.localizable.settingsGeneralKeyboardShortcutsServicesText()))
+                Text(LocalizedStringKey(R.string.localizable.settingsGeneralKeyboardShortcutsServicesConfigure()))
             }
 
             Divider()
 
             VStack(alignment: .leading, spacing: 16) {
-                Text("Test the tooltip")
+                Text(R.string.localizable.settingsGeneralTestTitle())
                     .font(.title)
                     .bold()
 
-                Text("1. Select the text in the below textbox.")
+                Text(R.string.localizable.settingsGeneralTestSelectText())
 
                 TextField(
-                    "Write any text...",
+                    R.string.localizable.settingsGeneralTestPlaceholder(),
                     text: $tipEditingValue
                 )
                 .font(.title)
 
-                Text("2. Open the tooltip by pressing the shortcut that you previously set.")
-                Text(
-                    "Alternatively, you can use right-click, choose **Services**, and choose: **Programmable Tooltip: Open the tooltip**."
-                )
+                Text(R.string.localizable.settingsGeneralTestOpenShortcut())
+                Text(LocalizedStringKey(R.string.localizable.settingsGeneralTestOpenExplanation()))
 
                 if presenter.hasFirstTipEnabled {
                     Label(
                         title: {
-                            Text(
-                                "Congratulations! You have activated your Programmable Tooltip.\nPlease go to the Configuration tab to configure your tips."
-                            )
-                            .lineSpacing(5)
+                            Text(R.string.localizable.settingsGeneralTestSuccessMessage())
+                                .lineSpacing(5)
                         },
                         icon: { Image(systemName: "checkmark.circle.fill") }
                     )
