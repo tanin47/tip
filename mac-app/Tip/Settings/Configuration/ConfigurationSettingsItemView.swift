@@ -120,131 +120,156 @@ struct ConfigurationSettingsItemView: View {
                     .controlSize(.small)
                 }
 
-                if !FileManager.default.fileExists(atPath: ExternalTipper.Constants.ProviderPath.path) {
-                    VStack(alignment: .leading) {
-                        Text(
-                            "The custom script doesn't exist. Create one if you want to program your tips. Or you can install a provided script as starter by selecting script folder from button below"
-                        )
-                        .foregroundColor(.orange)
-                        .multilineTextAlignment(.leading)
-                        .lineSpacing(5)
-                        .fixedSize(horizontal: false, vertical: true)
-
-                        Button("Click here to open the script folder to install an example custom script") {
-                            beginOpenPanel(
-                                onResultOK: { openPanel in
-                                    guard let url = openPanel.url, url.startAccessingSecurityScopedResource(),
-                                        let providerURL = Bundle.main.url(
-                                            forResource: "provider",
-                                            withExtension: "script"
-                                        )
-                                    else {
-                                        return
-                                    }
-
-                                    do {
-                                        try FileManager.default.createFile(
-                                            atPath: ExternalTipper.Constants.ProviderPath.path,
-                                            contents: Data(contentsOf: providerURL),
-                                            attributes: [FileAttributeKey.posixPermissions: NSNumber(value: 0o755)]
-                                        )
-                                        shouldShowPermissionAlert = true
-                                    } catch {
-                                        print(error)
-                                    }
-
-                                    url.stopAccessingSecurityScopedResource()
-                                },
-                                onError: { openPanel in
-                                    shouldShowErrorAlert = true
-                                }
-                            )
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(.orange)
-                    }
-                    .padding()
-                    .border(.orange)
-                } else if !FileManager.default.isExecutableFile(
-                    atPath: ExternalTipper.Constants.ProviderPath.path
-                ) {
-                    VStack(alignment: .leading) {
-                        Text(
-                            "The custom script is not executable. Please add the executable permission using the command below:"
-                        )
-                        .foregroundColor(.red)
-                        .multilineTextAlignment(.leading)
-                        .lineSpacing(5)
-                        .fixedSize(horizontal: false, vertical: true)
-
-                        HStack {
-                            let cmd = "chmod 755 \(ExternalTipper.Constants.ProviderPath.path)"
-                            Text(cmd)
-                                .font(.system(size: 12, design: .monospaced))
-                                .foregroundColor(.red)
-                                .textSelection(.enabled)
-
-                            Button("Copy to clipboard") {
-                                NSPasteboard.general.clearContents()
-                                NSPasteboard.general.setString(cmd, forType: .string)
-                            }
-                            .controlSize(.small)
-                            .buttonStyle(.borderedProminent)
-                            .tint(.red)
-                        }
-
-                        Button("Click here to open the script folder and add the executable permission") {
-                            beginOpenPanel(
-                                onResultOK: { openPanel in
-                                    guard let url = openPanel.url, url.startAccessingSecurityScopedResource() else {
-                                        return
-                                    }
-
-                                    do {
-                                        try FileManager.default.setAttributes(
-                                            [FileAttributeKey.posixPermissions: NSNumber(value: 0o755)],
-                                            ofItemAtPath: ExternalTipper.Constants.ProviderPath.path
-                                        )
-                                        shouldShowPermissionAlert = true
-                                    } catch {
-                                        print(error)
-                                    }
-
-                                    url.stopAccessingSecurityScopedResource()
-                                },
-                                onError: { openPanel in
-                                    shouldShowErrorAlert = true
-                                }
-                            )
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(.red)
-                    }
-                    .padding()
-                    .border(.red)
-                }
-
-                HStack(spacing: 8) {
-                    if FileManager.default.fileExists(atPath: ExternalTipper.Constants.ProviderPath.path) {
-                        Button("Open the script in an editor") {
-                            Process.openTextEditor(
-                                URL(fileURLWithPath: ExternalTipper.Constants.ProviderPath.path)
-                            )
-                        }
-                    }
-
-                    Button("Show log") {
-                        NotificationCenter.default.post(
-                            name: TipAppDelegate.Constants.OpenLogNotification,
-                            object: nil
-                        )
-                    }
+                switch presenter.scriptingFileState {
+                case .unknown:
+                    EmptyView()
+                case let .fileDoesntExist(hasPermission):
+                    viewForFileDoesntExist(hasPermission)
+                case .fileExistButNotExecutable:
+                    viewForFileExistButNotExecutable()
+                case .normal:
+                    viewForNormal()
                 }
             }
         }
         .padding()
-        .onAppear {
-            ExternalTipper.Constants.ScriptDir.stopAccessingSecurityScopedResource()
+    }
+
+    func viewForFileDoesntExist(_ hasPermission: Bool) -> some View {
+        VStack(alignment: .leading) {
+            Text(
+                "The custom script doesn't exist. Create one if you want to program your tips. Or you can install a provided script as starter by selecting script folder from button below"
+            )
+            .foregroundColor(.orange)
+            .multilineTextAlignment(.leading)
+            .lineSpacing(5)
+            .fixedSize(horizontal: false, vertical: true)
+
+            if hasPermission {
+                Button("Click here to install an example custom script") {
+                    do {
+                        let url = ExternalTipper.Constants.ProviderPath
+                        guard url.startAccessingSecurityScopedResource(),
+                            let providerURL = Bundle.main.url(
+                                forResource: "provider",
+                                withExtension: "script"
+                            )
+                        else {
+                            return
+                        }
+
+                        try FileManager.default.createFile(
+                            atPath: url.path,
+                            contents: Data(contentsOf: providerURL),
+                            attributes: [FileAttributeKey.posixPermissions: NSNumber(value: 0o755)]
+                        )
+                    } catch {
+                        print(error)
+                    }
+                    presenter.checkScriptingFileState()
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.orange)
+            } else {
+                Button("Click here to open the script folder to install an example custom script") {
+                    beginOpenPanel(
+                        onResultOK: { openPanel in
+                            guard let url = openPanel.url, url.startAccessingSecurityScopedResource(),
+                                let providerURL = Bundle.main.url(
+                                    forResource: "provider",
+                                    withExtension: "script"
+                                )
+                            else {
+                                return
+                            }
+
+                            do {
+                                try FileManager.default.createFile(
+                                    atPath: ExternalTipper.Constants.ProviderPath.path,
+                                    contents: Data(contentsOf: providerURL),
+                                    attributes: [FileAttributeKey.posixPermissions: NSNumber(value: 0o755)]
+                                )
+                                shouldShowPermissionAlert = true
+                            } catch {
+                                print(error)
+                            }
+
+                            url.stopAccessingSecurityScopedResource()
+                            presenter.checkScriptingFileState()
+                        },
+                        onError: { openPanel in
+                            shouldShowErrorAlert = true
+                            presenter.checkScriptingFileState()
+                        }
+                    )
+
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.orange)
+            }
+        }
+        .padding()
+        .border(.orange)
+    }
+
+    func viewForFileExistButNotExecutable() -> some View {
+        VStack(alignment: .leading) {
+            Text(
+                "The custom script is not executable. Please add the executable permission using the command below:"
+            )
+            .foregroundColor(.red)
+            .multilineTextAlignment(.leading)
+            .lineSpacing(5)
+            .fixedSize(horizontal: false, vertical: true)
+
+            HStack(spacing: 4) {
+                let cmd = "chmod 755 \(ExternalTipper.Constants.ProviderPath.path)"
+                Text(cmd)
+                    .font(.system(size: 12, design: .monospaced))
+                    .foregroundColor(.red)
+                    .textSelection(.enabled)
+
+                Button("Copy to clipboard") {
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(cmd, forType: .string)
+                }
+                .controlSize(.small)
+                .buttonStyle(.borderedProminent)
+                .tint(.red)
+
+                Button(action: {
+                    presenter.checkScriptingFileState()
+                }) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "arrow.clockwise")
+                        Text("Recheck")
+                    }
+                }
+                .controlSize(.small)
+                .buttonStyle(.borderedProminent)
+                .tint(.red)
+            }
+        }
+        .padding()
+        .border(.red)
+    }
+
+    func viewForNormal() -> some View {
+        HStack(spacing: 8) {
+            if FileManager.default.fileExists(atPath: ExternalTipper.Constants.ProviderPath.path) {
+                Button("Open the script in an editor") {
+                    Process.openTextEditor(
+                        URL(fileURLWithPath: ExternalTipper.Constants.ProviderPath.path)
+                    )
+                }
+            }
+
+            Button("Show log") {
+                NotificationCenter.default.post(
+                    name: TipAppDelegate.Constants.OpenLogNotification,
+                    object: nil
+                )
+            }
         }
     }
 }
