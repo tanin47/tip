@@ -224,7 +224,7 @@ enum MatchStyle: String, Equatable, CaseIterable, Identifiable {
     }
 }
 
-extension Configuration.Detail {
+extension Configuration {
     var matchStyle: MatchStyle {
         switch matches {
         case .regex:

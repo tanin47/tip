@@ -61,10 +61,10 @@ class ConfigurationTableDetailPresenter: ObservableObject {
     var matchEditing: Binding<String> {
         Binding(
             get: {
-                self.detail.matchValue.value ?? ""
+                self.configuration.matchValue.value ?? ""
             },
             set: { value in
-                if value != self.detail.matchValue.value {
+                if value != self.configuration.matchValue.value {
                     self.configuration = self.configuration.copy(matches: self.matchStyle.wrappedValue.matches(value))
                     self.saveNewConfiguration()
                 }
@@ -75,10 +75,10 @@ class ConfigurationTableDetailPresenter: ObservableObject {
     var matchStyle: Binding<MatchStyle> {
         Binding(
             get: {
-                self.detail.matchStyle
+                self.configuration.matchStyle
             },
             set: { value in
-                if value != self.detail.matchStyle {
+                if value != self.configuration.matchStyle {
                     self.configuration = self.configuration.copy(matches: value.matches(self.matchEditing.wrappedValue))
                     self.saveNewConfiguration()
                 }

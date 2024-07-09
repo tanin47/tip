@@ -14,9 +14,9 @@ protocol TipConstructable {
 extension TipConstructable {
 
     func matches() -> Bool {
-        let detail = configuration.details
+        let match = configuration.matches
 
-        switch detail.matches {
+        switch match {
         case let .regex(matching):
             let pattern = try! NSRegularExpression(pattern: matching.val)
             return pattern.matches(input)

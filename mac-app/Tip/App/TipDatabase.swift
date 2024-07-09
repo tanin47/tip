@@ -57,6 +57,7 @@ final class TipDatabase {
                     table.column(Configuration.Row.description)
                     table.column(Configuration.Row.type)
                     table.column(Configuration.Row.enabled, defaultValue: false)
+                    table.column(Configuration.Row.matches, defaultValue: "")
                     table.column(Configuration.Row.details, defaultValue: "{}")
 
                     table.unique(Configuration.Row.id)
@@ -74,13 +75,15 @@ final class TipDatabase {
                             description: "Tip to convert Unix timestamp to human-readable time",
                             type: 1,
                             isEnabled: true,
+                            matches: .regex(
+                                Configuration.Match.RegexMatching(
+                                    #"""
+                                        \d{10}
+                                    """#.trimmingCharacters(in: .whitespacesAndNewlines)
+                                )
+                            ),
                             detailsInJson: #"""
                                 {
-                                    "matches": {
-                                      "regex": {
-                                        "value": "\\d{10}"
-                                      }
-                                    },
                                     "label": "{output}"
                                 }
                                 """#.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -91,12 +94,9 @@ final class TipDatabase {
                             description: "Tip to open the hightlighted text with Google",
                             type: 2,
                             isEnabled: true,
+                            matches: .everyText(Configuration.Match.EveryTextMatching()),
                             detailsInJson: #"""
                                 {
-                                    "matches": {
-                                      "every": {
-                                      }
-                                    },
                                     "command": "https://www.google.com/search?q={input}",
                                     "label": "Search in Google"
                                 }
@@ -108,6 +108,7 @@ final class TipDatabase {
                             description: "Tip to calculate hightlighted text's length",
                             type: 1,
                             isEnabled: true,
+                            matches: .everyText(Configuration.Match.EveryTextMatching()),
                             detailsInJson: #"""
                                 {
                                     "matches": {
@@ -126,12 +127,9 @@ final class TipDatabase {
                         //                            description: "Tip to execute hightlighted text as script with #!",
                         //                            type: 4,
                         //                            isEnabled: true,
+                        //                            matches: .everyText(Configuration.Match.EveryTextMatching()),
                         //                            detailsInJson: #"""
                         //                                {
-                        //                                    "matches": {
-                        //                                      "every": {
-                        //                                      }
-                        //                                    },
                         //                                    "command": "/bin/bash",
                         //                                    "label": "Execute as script\n\n{input}\n"
                         //                                }

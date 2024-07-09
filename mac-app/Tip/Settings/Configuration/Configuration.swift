@@ -2,7 +2,14 @@ import Foundation
 import SQLite
 
 struct Configuration: Codable, Equatable, Identifiable {
-    static let Empty = Configuration(name: "", description: "", type: 0, isEnabled: false, detailsInJson: "{}")
+    static let Empty = Configuration(
+        name: "",
+        description: "",
+        type: 0,
+        isEnabled: false,
+        matches: .everyText(Configuration.Match.EveryTextMatching()),
+        detailsInJson: "{}"
+    )
 
     enum Constants {
         static let default1 = "default_1"
@@ -16,6 +23,7 @@ struct Configuration: Codable, Equatable, Identifiable {
     let description: String
     let type: Int
     let isEnabled: Bool
+    let matches: Match
     private let detailsInJson: String
 
     struct Detail: Codable, Equatable, Identifiable {
@@ -25,9 +33,18 @@ struct Configuration: Codable, Equatable, Identifiable {
 
         @CodableIgnored
         var id: String?
-        let matches: Match
         let command: String?
         let label: String
+
+        init(
+            id: String,
+            command: String? = "{input}",
+            label: String = "{output}"
+        ) {
+            self.id = id
+            self.command = command
+            self.label = label
+        }
     }
 
     enum Match: Codable, Equatable {
@@ -95,6 +112,10 @@ struct Configuration: Codable, Equatable, Identifiable {
 
             var val: String {
                 return value.value!
+            }
+
+            init(_ str: String) {
+                self.value = Value(value: str)
             }
         }
 
@@ -201,6 +222,7 @@ struct Configuration: Codable, Equatable, Identifiable {
         case type
         case isEnabled = "enabled"
         case detailsInJson = "details"
+        case matches
     }
 
     init(
@@ -209,6 +231,7 @@ struct Configuration: Codable, Equatable, Identifiable {
         description: String,
         type: Int,
         isEnabled: Bool,
+        matches: Match,
         detailsInJson: String = "{}"
     ) {
         self.id = id
@@ -216,6 +239,7 @@ struct Configuration: Codable, Equatable, Identifiable {
         self.description = description
         self.type = type
         self.isEnabled = isEnabled
+        self.matches = matches
         self.detailsInJson = detailsInJson
     }
 
@@ -223,6 +247,7 @@ struct Configuration: Codable, Equatable, Identifiable {
         name: String? = nil,
         description: String? = nil,
         isEnabled: Bool? = nil,
+        matches: Match? = nil,
         detailsInJson: String? = nil
     ) -> Configuration {
         return Configuration(
@@ -231,6 +256,7 @@ struct Configuration: Codable, Equatable, Identifiable {
             description: description ?? self.description,
             type: self.type,
             isEnabled: isEnabled ?? self.isEnabled,
+            matches: matches ?? self.matches,
             detailsInJson: detailsInJson ?? self.detailsInJson
         )
     }
@@ -239,7 +265,6 @@ struct Configuration: Codable, Equatable, Identifiable {
         let detail = details
         let newDetail = Configuration.Detail(
             id: self.id,
-            matches: matches ?? detail.matches,
             command: command ?? detail.command,
             label: label ?? detail.label
         )
@@ -261,6 +286,7 @@ extension Configuration {
         static let description = Expression<String>("description")
         static let type = Expression<Int>("type")
         static let enabled = Expression<Bool>("enabled")
+        static let matches = Expression<String>("matches")
         static let details = Expression<String>("details")
     }
 
@@ -273,20 +299,14 @@ extension Configuration {
     }
 
     init(for configurationSelectedType: ConfigurationSelectedType) {
-        id = UUID().uuidString
+        let _id = UUID().uuidString
+        id = _id
         name = R.string.localizable.settingsConfigurationNewTitle(configurationSelectedType.name)
         description = R.string.localizable.settingsConfigurationNewDescription(configurationSelectedType.name)
         type = configurationSelectedType.rawValue
         isEnabled = false
-        detailsInJson = #"""
-            {
-              "matches": {
-                "every": {
-                }
-              },
-              "command": "{input}"
-              "label": "{output}"
-            }
-            """#.trimmingCharacters(in: .whitespacesAndNewlines)
+        matches = .everyText(Match.EveryTextMatching())
+        let detail = Detail(id: _id)
+        detailsInJson = String(data: try! JSONEncoder().encode(detail), encoding: .utf8) ?? ""
     }
 }
