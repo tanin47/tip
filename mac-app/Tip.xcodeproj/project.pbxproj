@@ -151,6 +151,7 @@
 		FAEFB1862BD75DC9001EF7A1 /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
 		FAEFB1882BD7A3A7001EF7A1 /* LogViewPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewPresenter.swift; sourceTree = "<group>"; };
 		FAF107BE2C3BB79200D03801 /* StoreHelper+Tip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StoreHelper+Tip.swift"; sourceTree = "<group>"; };
+		FAF107C32C3D802E00D03801 /* ci_post_clone.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = ci_post_clone.sh; sourceTree = "<group>"; };
 		FAF4A16B2C25A75B0083700F /* PurchaseSettingsItemPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseSettingsItemPresenter.swift; sourceTree = "<group>"; };
 		FAF4A1722C26DAA90083700F /* BuiltInTipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuiltInTipper.swift; sourceTree = "<group>"; };
 		FAF4A17C2C283B220083700F /* TipConstructable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipConstructable.swift; sourceTree = "<group>"; };
@@ -181,6 +182,7 @@
 		F300996B23B8159D0000B9E3 = {
 			isa = PBXGroup;
 			children = (
+				FAF107C22C3D7FFF00D03801 /* ci_scripts */,
 				F300997623B8159D0000B9E3 /* Tip */,
 				F300999523B8159E0000B9E3 /* TipUITests */,
 				F300997523B8159D0000B9E3 /* Products */,
@@ -376,6 +378,14 @@
 				FAEFB1882BD7A3A7001EF7A1 /* LogViewPresenter.swift */,
 			);
 			path = Log;
+			sourceTree = "<group>";
+		};
+		FAF107C22C3D7FFF00D03801 /* ci_scripts */ = {
+			isa = PBXGroup;
+			children = (
+				FAF107C32C3D802E00D03801 /* ci_post_clone.sh */,
+			);
+			path = ci_scripts;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
