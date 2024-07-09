@@ -134,7 +134,7 @@ struct TipSpecialNoticeView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .lineLimit(nil)
             }
-            .frame(maxWidth: .infinity)
+            .frame(width: labelSize.width, height: labelSize.height)
 
             switch cta {
             case .none:
@@ -164,6 +164,5 @@ struct TipSpecialNoticeView: View {
             }
         }
         .padding([.all], 8)
-        .frame(width: labelSize.width, height: labelSize.height + 16 + 24)
     }
 }

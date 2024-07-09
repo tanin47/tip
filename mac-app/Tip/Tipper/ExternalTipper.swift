@@ -67,7 +67,7 @@ class ExternalTipper: BaseTipper {
 
             return tips
         } catch let ExternalTipperError.unixExecutionError(message) {
-            logger.error("Error - ProviderInvalid: \(message)")
+            logger.error("Error - ProviderInvalid: \(message, privacy: .public)")
             return [
                 Tip(
                     type: .specialNotice,
@@ -101,7 +101,7 @@ class ExternalTipper: BaseTipper {
                 )
             ]
         } catch {
-            logger.error("Error - Generic Error: \(error.localizedDescription)")
+            logger.error("Error - Generic Error: \(error.localizedDescription, privacy: .public)")
             return [
                 Tip(
                     type: .specialNotice,
