@@ -320,18 +320,16 @@ extension TipAppDelegate: TipReceiverListener {
     }
 
     func onTipProcessStarted() {
-        DispatchQueue.main.async {
-            let popover = NSPopover()
-            popover.behavior = .transient
-            popover.animates = true
-            popover.delegate = self.tipTableViewController
-            popover.contentViewController = self.tipTableViewController
+        let popover = NSPopover()
+        popover.behavior = .transient
+        popover.animates = true
+        popover.delegate = self.tipTableViewController
+        popover.contentViewController = self.tipTableViewController
 
-            self.tipTableViewController?.setLoading()
+        self.tipTableViewController?.setLoading()
 
-            self.tipPopover = popover
-            self.showPopover(popover)
-        }
+        self.tipPopover = popover
+        self.showPopover(popover)
     }
 
     func onTipProcessEndedWithSuccess(from: TipReceiver, tips: [Tip]) {

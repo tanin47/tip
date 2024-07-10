@@ -4,7 +4,7 @@ import Foundation
 protocol Tipper {
     var continuous: Bool { get set }
 
-    func activateTip(with args: [String]) -> any Publisher<[Tip], Error>
+    func activateTip(with args: [String]) async -> [Tip]
 }
 
 class BaseTipper: Tipper {
@@ -12,10 +12,9 @@ class BaseTipper: Tipper {
     var continuous: Bool = false
     private let queue = DispatchQueue(label: "\(Bundle.main.bundleIdentifier!).backgroundQueue", qos: .background)
 
-    func activateTip(with args: [String]) -> any Publisher<[Tip], Error> {
-        return Just(makeTip(with: args))
-            .setFailureType(to: Error.self)
-            .subscribe(on: queue)
+    func activateTip(with args: [String]) async -> [Tip] {
+        let tips = makeTip(with: args)
+        return tips
     }
 
     func makeTip(with args: [String]) -> [Tip] {

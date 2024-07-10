@@ -75,9 +75,10 @@ struct TipProgressView: View {
             ProgressView()
                 .progressViewStyle(CircularProgressViewStyle(tint: Color.gray))
                 .controlSize(.small)
-                .padding([.trailing], 1)
+                .padding([.trailing], 2)
 
             Text(R.string.localizable.commonLoading())
+                .padding([.trailing], 4)
         }
         .padding([.all], 8)
     }

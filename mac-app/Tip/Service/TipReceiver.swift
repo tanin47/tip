@@ -63,31 +63,15 @@ class TipReceiver {
         }
 
         tipper.continuous = continuous
-
-        let activateTipPublisher = tipper.activateTip(with: args)
-        cancellable =
-            activateTipPublisher
-            .eraseToAnyPublisher()
-            .receive(on: DispatchQueue.main)
-            .handleEvents(receiveSubscription: { [weak self] _ in
-                guard let self else { return }
-                self.listener.onTipProcessStarted()
-            })
-            .sink { [weak self] completion in
-                guard let self else { return }
-
-                switch completion {
-                case .finished:
-                    break
-                case let .failure(error):
-                    self.logger.error("Error: \(error)")
-                    self.listener.onTipProcessEndedWithFailure(error: error)
-                }
-            } receiveValue: { [weak self] tips in
-                guard let self else { return }
+        listener.onTipProcessStarted()
+        Task {
+            if Task.isCancelled { return }
+            let tips = await tipper.activateTip(with: args)
+            await MainActor.run {
                 self.logger.info("Parsed tips: \(tips, privacy: .public)")
-                self.listener.onTipProcessEndedWithSuccess(from: self, tips: tips)
+                listener.onTipProcessEndedWithSuccess(from: self, tips: tips)
             }
+        }
     }
 
     @objc
