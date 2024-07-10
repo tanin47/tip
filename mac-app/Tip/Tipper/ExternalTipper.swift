@@ -120,16 +120,16 @@ class ExternalTipper: BaseTipper {
                 dispatcher.leave()
             }
 
-            let result = dispatcher.wait(timeout: .distantFuture)
+            let result = dispatcher.wait(timeout: .now() + 5)
 
             let cmd = "\(Constants.ProviderPath.path) \(args.map { a in "\"\(a)\"" }.joined(separator: " "))"
-            try! cmd.write(to: cmdFile, atomically: true, encoding: .utf8)
+            try! cmd.write(to: cmdFile, atomically: false, encoding: .utf8)
 
             let stdout = String(data: outputData, encoding: .utf8)!
-            try! stdout.write(to: stdoutFile, atomically: true, encoding: .utf8)
+            try! stdout.write(to: stdoutFile, atomically: false, encoding: .utf8)
 
             let stderr = String(data: errorData, encoding: .utf8)!
-            try! stderr.write(to: stderrFile, atomically: true, encoding: .utf8)
+            try! stderr.write(to: stderrFile, atomically: false, encoding: .utf8)
 
             #if DEBUG
                 logger.info("stdout: \(stdout, privacy: .public)")
