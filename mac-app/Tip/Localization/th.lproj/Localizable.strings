@@ -111,3 +111,13 @@
 "Log.type.error" = "Error";
 "Log.action.update" = "Force reload";
 "Log.action.clear" = "Clear";
+
+/* Tipper */
+"Tipper.no.tips" = "No tips. You can customize your tips in Settings.";
+"Tipper.no.permission" = "No permission to write into the script folder, open Settings and give access to the script folder.";
+"Tipper.execution.error.nooutput" = "Execution has no output";
+"Tipper.execution.error.timedout" = "Execution has timedout. Try again later...";
+"Tipper.execution.error.unknown" = "Execution has error %1$@. Open Log to debug";
+"Tipper.execution.error.chmod.permission" = "%1$@ isn't executable. Please chmod 755.";
+"Tipper.execution.error.debug" = "Error occurred. Open Log to debug.";
+"Tipper.execution.error.malformed" = "Malformed JSON returned from the provider script. Open Log to debug.";

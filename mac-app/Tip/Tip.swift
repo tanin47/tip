@@ -56,3 +56,29 @@ struct Tip: Codable, Hashable {
 func == (lhs: Tip, rhs: Tip) -> Bool {
     return lhs.type == rhs.type && lhs.label == rhs.label
 }
+
+extension Tip {
+    static func noAction(
+        label: String,
+        value: String = "",
+        args: [String]? = nil
+    ) -> Tip {
+        return Tip(type: .specialNotice, label: label, specialNoticeCta: .none)
+    }
+
+    static func openLog(
+        label: String,
+        value: String = "",
+        args: [String]? = nil
+    ) -> Tip {
+        return Tip(type: .specialNotice, label: label, specialNoticeCta: .openLog)
+    }
+
+    static func openSettings(
+        label: String,
+        value: String = "",
+        args: [String]? = nil
+    ) -> Tip {
+        return Tip(type: .specialNotice, label: label, specialNoticeCta: .openSettings)
+    }
+}

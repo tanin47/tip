@@ -67,13 +67,7 @@ final class BuiltInTipper: BaseTipper {
         } else if self.continuous && tips.isEmpty {
             return []
         } else {
-            return [
-                Tip(
-                    type: .specialNotice,
-                    label: "No tips. You can customize your tips in Settings.",
-                    specialNoticeCta: .openSettings
-                )
-            ]
+            return [Tip.openSettings(label: R.string.localizable.tipperNoTips())]
         }
     }
 

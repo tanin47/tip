@@ -3,7 +3,7 @@ import Combine
 
 class URLTipHandler: TipHandler {
     func shouldHandle(_ tip: Tip) -> Bool {
-        return tip.type == .url || tip.type == .specialNotice
+        return tip.type == .url
     }
 
     func handle(for tip: Tip) -> AnyPublisher<HandleResult, Error> {

@@ -143,7 +143,10 @@ struct TipSpecialNoticeView: View {
                 Button(action: {
                     NotificationCenter.default.post(
                         name: TipAppDelegate.Constants.OpenSettingsNotification,
-                        object: nil
+                        object: nil,
+                        userInfo: [
+                            "tab": SettingsView.Tab.Configuration
+                        ]
                     )
                 }) {
                     Spacer()

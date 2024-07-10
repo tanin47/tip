@@ -1,11 +1,3 @@
-//
-//  CompositeTipper.swift
-//  Tip
-//
-//  Created by Tanin on 7/3/24.
-//  Copyright © 2024 Tanin Na Nakorn. All rights reserved.
-//
-
 import Foundation
 
 final class CompositeTipper: BaseTipper {
@@ -22,12 +14,7 @@ final class CompositeTipper: BaseTipper {
 
         if tips.isEmpty {
             return [
-                Tip(
-                    type: .specialNotice,
-                    label:
-                        "No tips. You can customize your tips in Settings.",
-                    specialNoticeCta: .openSettings
-                )
+                Tip(type: .specialNotice, label: R.string.localizable.tipperNoTips(), specialNoticeCta: .openSettings)
             ]
         }
 

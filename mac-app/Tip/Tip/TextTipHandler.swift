@@ -7,12 +7,13 @@ class TextTipHandler: TipHandler {
     }
 
     func handle(for tip: Tip) -> AnyPublisher<HandleResult, Error> {
-        let pb = NSPasteboard.general
-        pb.clearContents()
-        pb.setString(tip.value ?? "", forType: .string)
-        return Just(HandleResult(handled: true, iconName: "checkmark.rectangle.portrait")).setFailureType(
-            to: Error.self
-        )
-        .eraseToAnyPublisher()
+        if let value = tip.value, !value.isEmpty {
+            let pboard = NSPasteboard.general
+            pboard.clearContents()
+            pboard.setString(value, forType: .string)
+        }
+        return Just(HandleResult(handled: true, iconName: "checkmark.rectangle.portrait"))
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
     }
 }

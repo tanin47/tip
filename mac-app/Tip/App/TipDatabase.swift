@@ -40,7 +40,7 @@ final class TipDatabase {
         }
 
         #if DEBUG
-            db.trace { self.logger.info("\($0, privacy: .public)") }
+            db.trace { self.logger.trace("\($0, privacy: .private)") }
         #endif
 
         initialize()

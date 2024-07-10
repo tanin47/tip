@@ -31,15 +31,7 @@ struct ExecuteTipConstructor: TipConstructable {
 
         if continuous {
             guard let file = writeToFile(with: input, command: binCommand) else {
-                return [
-                    Tip(
-                        type: .specialNotice,
-                        label:
-                            "No permission to write into the script folder, open Settings and give access to the script folder",
-                        args: args,
-                        specialNoticeCta: .openSettings
-                    )
-                ]
+                return [Tip.openSettings(label: R.string.localizable.tipperNoPermission(), args: args)]
             }
 
             do {
@@ -77,7 +69,7 @@ struct ExecuteTipConstructor: TipConstructable {
                     let outputData = String(data: outputData, encoding: .utf8)
                     if let outputData {
                         if outputData.isEmpty {
-                            return [Tip(type: .specialNotice, label: "Script has no output", args: args)]
+                            return [Tip.openLog(label: R.string.localizable.tipperExecutionErrorNooutput(), args: args)]
                         } else {
                             return [Tip(type: .text, label: outputData, value: outputData, args: args)]
                         }
@@ -85,10 +77,15 @@ struct ExecuteTipConstructor: TipConstructable {
                         return []
                     }
                 case .timedOut:
-                    return [Tip(type: .specialNotice, label: "Script has timedout. Try again later...", args: args)]
+                    return [Tip.openLog(label: R.string.localizable.tipperExecutionErrorTimedout(), args: args)]
                 }
             } catch {
-                return [Tip(type: .specialNotice, label: "Script has error. \(error)", args: args)]
+                return [
+                    Tip.openLog(
+                        label: R.string.localizable.tipperExecutionErrorUnknown(error.localizedDescription),
+                        args: args
+                    )
+                ]
             }
         } else {
             return [Tip(type: .execute, label: convertIntoTipLabel(for: input), value: input, args: args)]

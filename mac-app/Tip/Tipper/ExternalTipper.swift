@@ -53,10 +53,9 @@ class ExternalTipper: BaseTipper {
         if !FileManager.default.isExecutableFile(atPath: Constants.ProviderPath.path) {
             logger.error("Error - ProviderPermissionDenied: \(Constants.ProviderPath.path) isn't executable.")
             return [
-                Tip(
-                    type: .specialNotice,
-                    label: "\(Constants.ProviderPath.path) isn't executable. Please chmod 755.",
-                    specialNoticeCta: .openSettings
+                Tip.openSettings(
+                    label: R.string.localizable.tipperExecutionErrorChmodPermission(Constants.ProviderPath.path),
+                    args: args
                 )
             ]
         }
@@ -69,12 +68,7 @@ class ExternalTipper: BaseTipper {
         } catch let ExternalTipperError.unixExecutionError(message) {
             logger.error("Error - ProviderInvalid: \(message, privacy: .public)")
             return [
-                Tip(
-                    type: .specialNotice,
-                    label:
-                        "Error occurred. Open Log to debug.",
-                    specialNoticeCta: .openLog
-                )
+                Tip.openLog(label: R.string.localizable.tipperExecutionErrorUnknown(message), args: args)
             ]
         } catch DecodingError.valueNotFound,
             DecodingError.dataCorrupted,
@@ -83,31 +77,19 @@ class ExternalTipper: BaseTipper {
         {
             logger.error("Malformed JSON")
             return [
-                Tip(
-                    type: .specialNotice,
-                    label:
-                        "Malformed JSON returned from the provider script. Open Log to debug.",
-                    specialNoticeCta: .openLog
-                )
+                Tip.openLog(label: R.string.localizable.tipperExecutionErrorMalformed(), args: args)
             ]
         } catch ExternalTipperError.unixExecutionTimedout {
             logger.error("Error - ProviderExecutionTimedout")
             return [
-                Tip(
-                    type: .specialNotice,
-                    label:
-                        "Timeout occurred. Open Log to debug.",
-                    specialNoticeCta: .openLog
-                )
+                Tip.openLog(label: R.string.localizable.tipperExecutionErrorTimedout(), args: args)
             ]
         } catch {
             logger.error("Error - Generic Error: \(error.localizedDescription, privacy: .public)")
             return [
-                Tip(
-                    type: .specialNotice,
-                    label:
-                        "Unknown error occurred. Open Log to debug.",
-                    specialNoticeCta: .openLog
+                Tip.openLog(
+                    label: R.string.localizable.tipperExecutionErrorUnknown(error.localizedDescription),
+                    args: args
                 )
             ]
         }
