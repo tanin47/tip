@@ -18,9 +18,16 @@ struct PurchaseSettingsItemView: View {
                     .font(.title)
                     .bold()
 
-                if let versionNumber = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
-                    Text(versionNumber)
+                if let versionNumber = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String,
+                    let versionBuild = Bundle.main.infoDictionary?["CFBundleVersion"]
+                {
+                    Text("\(versionNumber) (\(versionBuild))")
                         .font(.title)
+                        .onTapGesture {
+                            let pboard = NSPasteboard.general
+                            pboard.clearContents()
+                            pboard.setString("\(versionNumber) (\(versionBuild))", forType: .string)
+                        }
                 }
 
                 Link("programmabletooltip.com", destination: URL(string: "https://programmabletooltip.com")!)

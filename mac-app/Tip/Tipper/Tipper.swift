@@ -13,11 +13,16 @@ class BaseTipper: Tipper {
     private let queue = DispatchQueue(label: "\(Bundle.main.bundleIdentifier!).backgroundQueue", qos: .background)
 
     func activateTip(with args: [String]) async -> [Tip] {
-        let tips = makeTip(with: args)
-        return tips
+        do {
+            return try await async(timedoutAfter: 15) {
+                await self.makeTip(with: args)
+            }
+        } catch {
+            return [Tip.openLog(label: R.string.localizable.tipperExecutionErrorTimedout(), args: args)]
+        }
     }
 
-    func makeTip(with args: [String]) -> [Tip] {
+    func makeTip(with args: [String]) async -> [Tip] {
         fatalError("This method should be overriden by subclass")
     }
 }

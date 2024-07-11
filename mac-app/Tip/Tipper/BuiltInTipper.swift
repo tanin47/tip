@@ -13,7 +13,7 @@ final class BuiltInTipper: BaseTipper {
         self.configurations = database.query(Configuration.table) ?? []
     }
 
-    override func makeTip(with args: [String]) -> [Tip] {
+    override func makeTip(with args: [String]) async -> [Tip] {
         // TODO: This hits DB every time we create tip, probably not the best but this will do for now
         configurations = database.query(Configuration.table) ?? []
 

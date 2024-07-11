@@ -4,13 +4,13 @@ final class CompositeTipper: BaseTipper {
     private let builtInTipper = BuiltInTipper()
     private let externalTipper = ExternalTipper()
 
-    override func makeTip(with args: [String]) -> [Tip] {
+    override func makeTip(with args: [String]) async -> [Tip] {
         var tips: [Tip] = []
 
         builtInTipper.continuous = continuous
         externalTipper.continuous = continuous
-        tips.append(contentsOf: builtInTipper.makeTip(with: args))
-        tips.append(contentsOf: externalTipper.makeTip(with: args))
+        tips.append(contentsOf: await builtInTipper.makeTip(with: args))
+        tips.append(contentsOf: await externalTipper.makeTip(with: args))
 
         if tips.isEmpty {
             return [

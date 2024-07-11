@@ -21,7 +21,6 @@ class ExternalTipper: BaseTipper {
         let stdoutFile: URL
         let stderrPreview: String
         let stderrFile: URL
-        let result: DispatchTimeoutResult
     }
 
     enum ExternalTipperError: Error {
@@ -44,7 +43,7 @@ class ExternalTipper: BaseTipper {
     private lazy var stdoutFile = supportDir.appendingPathComponent("stdout.txt")
     private lazy var stderrFile = supportDir.appendingPathComponent("stderr.txt")
 
-    override func makeTip(with args: [String]) -> [Tip] {
+    override func makeTip(with args: [String]) async -> [Tip] {
         if !FileManager.default.fileExists(atPath: Constants.ProviderPath.path) {
             logger.error("Error - ProviderNotExistException: \(Constants.ProviderPath.path) doesn't exist. Do nothing.")
             return []
@@ -61,9 +60,8 @@ class ExternalTipper: BaseTipper {
         }
 
         do {
-            let data = try execute(args)!
+            let data = try await execute(args)
             let tips = try JSONDecoder().decode([Tip].self, from: data)
-
             return tips
         } catch let ExternalTipperError.unixExecutionError(message) {
             logger.error("Error - ProviderInvalid: \(message, privacy: .public)")
@@ -79,11 +77,6 @@ class ExternalTipper: BaseTipper {
             return [
                 Tip.openLog(label: R.string.localizable.tipperExecutionErrorMalformed(), args: args)
             ]
-        } catch ExternalTipperError.unixExecutionTimedout {
-            logger.error("Error - ProviderExecutionTimedout")
-            return [
-                Tip.openLog(label: R.string.localizable.tipperExecutionErrorTimedout(), args: args)
-            ]
         } catch {
             logger.error("Error - Generic Error: \(error.localizedDescription, privacy: .public)")
             return [
@@ -95,32 +88,20 @@ class ExternalTipper: BaseTipper {
         }
     }
 
-    private func execute(_ args: [String]) throws -> Data? {
+    private func execute(_ args: [String]) async throws -> Data {
         do {
             let task = try NSUserUnixTask(url: URL(fileURLWithPath: Constants.ProviderPath.path))
+
             let errorPipe = Pipe()
             let outputPipe = Pipe()
             task.standardOutput = outputPipe.fileHandleForWriting
             task.standardError = errorPipe.fileHandleForWriting
 
             logger.info("Run: \(task.scriptURL.path, privacy: .public) with args: \(args, privacy: .public)")
-            let dispatcher = DispatchGroup()
 
-            var outputData = Data()
-            var errorData = Data()
-
-            dispatcher.enter()
-            task.execute(withArguments: args) { error in
-                if let error {
-                    self.logger.error("Error: unixExecutionError \(error, privacy: .public)")
-                }
-
-                errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
-                outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
-                dispatcher.leave()
-            }
-
-            let result = dispatcher.wait(timeout: .now() + 15)
+            try await task.execute(withArguments: args)
+            let outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
+            let errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
 
             let cmd = "\(Constants.ProviderPath.path) \(args.map { a in "\"\(a)\"" }.joined(separator: " "))"
             try! cmd.write(to: cmdFile, atomically: false, encoding: .utf8)
@@ -146,21 +127,15 @@ class ExternalTipper: BaseTipper {
                         stdoutPreview: String(stdout.prefix(500)),
                         stdoutFile: stdoutFile,
                         stderrPreview: String(stderr.prefix(500)),
-                        stderrFile: stderrFile,
-                        result: result
+                        stderrFile: stderrFile
                     )
                 ]
             )
 
-            switch result {
-            case .success:
-                if outputData.isEmpty {
-                    throw ExternalTipperError.unixExecutionError("output Data is empty")
-                } else {
-                    return outputData
-                }
-            case .timedOut:
-                throw ExternalTipperError.unixExecutionTimedout
+            if outputData.isEmpty {
+                throw ExternalTipperError.unixExecutionError("Output Data is empty")
+            } else {
+                return outputData
             }
         } catch {
             throw ExternalTipperError.unixExecutionError(error.localizedDescription)

@@ -57,10 +57,12 @@ class LogViewPresenter: ObservableObject {
         RunLoop.main.add(self.timer!, forMode: RunLoop.Mode.default)
 
         NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(updateTipperExecutedInfo),
-            name: ExternalTipper.Constants.TipperExecutedNotification,
-            object: nil
+            forName: ExternalTipper.Constants.TipperExecutedNotification,
+            object: nil,
+            queue: OperationQueue.main,
+            using: { notification in
+                self.updateTipperExecutedInfo(notification)
+            }
         )
     }
 
@@ -120,8 +122,7 @@ class LogViewPresenter: ObservableObject {
             .filter { $0.subsystem == Bundle.main.bundleIdentifier! }
     }
 
-    @objc
-    private func updateTipperExecutedInfo(_ notification: NSNotification) {
+    private func updateTipperExecutedInfo(_ notification: Notification) {
         guard let info = notification.userInfo?["tipperExecutedInfo"] as? ExternalTipper.TipperExecutedInfo else {
             return
         }
