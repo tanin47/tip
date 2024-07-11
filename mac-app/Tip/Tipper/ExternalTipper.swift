@@ -120,7 +120,7 @@ class ExternalTipper: BaseTipper {
                 dispatcher.leave()
             }
 
-            let result = dispatcher.wait(timeout: .now() + 5)
+            let result = dispatcher.wait(timeout: .now() + 15)
 
             let cmd = "\(Constants.ProviderPath.path) \(args.map { a in "\"\(a)\"" }.joined(separator: " "))"
             try! cmd.write(to: cmdFile, atomically: false, encoding: .utf8)
