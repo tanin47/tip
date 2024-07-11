@@ -1,44 +1,16 @@
 {
-  "identifier" : "9B7B3A7E",
+  "identifier" : "911B69C5",
   "nonRenewingSubscriptions" : [
 
   ],
   "products" : [
-    {
-      "displayPrice" : "39.99",
-      "familyShareable" : false,
-      "internalID" : "61DB033A",
-      "localizations" : [
-        {
-          "description" : "",
-          "displayName" : "",
-          "locale" : "en_US"
-        }
-      ],
-      "productID" : "professional",
-      "referenceName" : "professional",
-      "type" : "NonConsumable"
-    },
-    {
-      "displayPrice" : "0",
-      "familyShareable" : false,
-      "internalID" : "A98A9CFE",
-      "localizations" : [
-        {
-          "description" : "",
-          "displayName" : "",
-          "locale" : "en_US"
-        }
-      ],
-      "productID" : "trial",
-      "referenceName" : "trial",
-      "type" : "NonConsumable"
-    }
+
   ],
   "settings" : {
+    "_applicationInternalID" : "1495732622",
+    "_developerTeamID" : "S6482XAL5E",
     "_failTransactionsEnabled" : false,
-    "_locale" : "en_US",
-    "_storefront" : "USA",
+    "_lastSynchronizedDate" : 742361555.61037195,
     "_storeKitErrors" : [
       {
         "current" : null,

@@ -96,7 +96,6 @@
 		F37317032C329F59001C401B /* Helpers.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Helpers.swift; sourceTree = "<group>"; };
 		F37DB94823D54CA9002D799E /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F389E49D2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseSettingsItemView.swift; sourceTree = "<group>"; };
-		F39CD5E02C16F4D5004321CB /* Tip.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Tip.storekit; sourceTree = "<group>"; };
 		F39CD5E52C16F847004321CB /* Products.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Products.plist; sourceTree = "<group>"; };
 		F39D98B82481FF8A00BE2191 /* bundle_id_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = bundle_id_provider.rb; sourceTree = "<group>"; };
 		F39D98BD248332E500BE2191 /* execute_empty_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = execute_empty_provider.rb; sourceTree = "<group>"; };
@@ -105,13 +104,10 @@
 		F3A83AF02C35998B0051019E /* CompositeTipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositeTipper.swift; sourceTree = "<group>"; };
 		F3E5B64A23BA846A002BEDD6 /* FontAwesome-Solid.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "FontAwesome-Solid.otf"; sourceTree = "<group>"; };
 		F3EA2537246A528000B21837 /* auto_execute_url_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = auto_execute_url_provider.rb; sourceTree = "<group>"; };
+		F3EEDF972C3F89CC00281DE0 /* Tip.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Tip.storekit; sourceTree = "<group>"; };
 		FA09B63C2BEB51A800291988 /* Text+CustomFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Text+CustomFont.swift"; sourceTree = "<group>"; };
 		FA09B63E2BED12F500291988 /* ConfigurationSettingsItemView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ConfigurationSettingsItemView.swift; sourceTree = "<group>"; };
 		FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationTableView.swift; sourceTree = "<group>"; };
-		FA0A2FE52C129AF70090447C /* th */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = th; path = th.lproj/Localizable.strings; sourceTree = "<group>"; };
-		FA0A2FE72C12ACFB0090447C /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
-		FA0A2FE82C12AD1E0090447C /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
-		FA0A2FE92C12AD230090447C /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		FA0A2FF02C16C5070090447C /* ConfigurationPopoverRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationPopoverRow.swift; sourceTree = "<group>"; };
 		FA0A2FF32C16C6E90090447C /* Configuration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Configuration.swift; sourceTree = "<group>"; };
 		FA0A30072C1981B80090447C /* TipDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipDatabase.swift; sourceTree = "<group>"; };
@@ -127,7 +123,6 @@
 		FA7D73EC2C10A25600D92D49 /* TextTipHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextTipHandler.swift; sourceTree = "<group>"; };
 		FA7D73EE2C10A27400D92D49 /* ExecuteTipHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExecuteTipHandler.swift; sourceTree = "<group>"; };
 		FA7D740F2C11F56B00D92D49 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
-		FA7D74122C11F5CA00D92D49 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+ColorScheme.swift"; sourceTree = "<group>"; };
 		FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTableViewController.swift; sourceTree = "<group>"; };
 		FA8877E72BE35391004AAF38 /* TipHandlers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipHandlers.swift; sourceTree = "<group>"; };
@@ -215,9 +210,9 @@
 				FA1760562C0CAAC1004F526E /* Tipper */,
 				FA1760592C0DC7A8004F526E /* Tip.swift */,
 				FA7D74092C119B8300D92D49 /* Localization */,
-				F39CD5E02C16F4D5004321CB /* Tip.storekit */,
 				F39CD5E52C16F847004321CB /* Products.plist */,
 				FAEC47792C318C5D006CB680 /* Script */,
+				F3EEDF972C3F89CC00281DE0 /* Tip.storekit */,
 			);
 			path = Tip;
 			sourceTree = "<group>";
@@ -460,11 +455,6 @@
 			knownRegions = (
 				en,
 				Base,
-				ja,
-				th,
-				ko,
-				"zh-Hans",
-				de,
 			);
 			mainGroup = F300996B23B8159D0000B9E3;
 			packageReferences = (
@@ -614,11 +604,6 @@
 			isa = PBXVariantGroup;
 			children = (
 				FA7D740F2C11F56B00D92D49 /* en */,
-				FA7D74122C11F5CA00D92D49 /* ja */,
-				FA0A2FE52C129AF70090447C /* th */,
-				FA0A2FE72C12ACFB0090447C /* ko */,
-				FA0A2FE82C12AD1E0090447C /* zh-Hans */,
-				FA0A2FE92C12AD230090447C /* de */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
