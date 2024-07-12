@@ -96,7 +96,7 @@ struct ConfigurationTableDetailView: View {
                         .lineLimit(1)
                         .border(.gray)
 
-                        Text(R.string.localizable.settingsConfigurationDetailCommandExplanation())
+                        Text(LocalizedStringKey(R.string.localizable.settingsConfigurationDetailCommandExplanation()))
                             .font(.footnote)
                             .padding([.vertical], 4)
                     }
@@ -113,7 +113,7 @@ struct ConfigurationTableDetailView: View {
                         .lineLimit(1)
                         .border(.gray)
 
-                        Text(R.string.localizable.settingsConfigurationDetailLabelExplanation())
+                        Text(LocalizedStringKey(R.string.localizable.settingsConfigurationDetailLabelExplanation()))
                             .font(.footnote)
                             .padding([.vertical], 4)
                     }

@@ -19,6 +19,7 @@
 /* Settings */
 "Settings.title" = "Settings";
 "Settings.general.heading" = "General";
+"Settings.configuration.heading" = "Configuration";
 "Settings.purchase.heading" = "Buy";
 
 /* Settings - General */

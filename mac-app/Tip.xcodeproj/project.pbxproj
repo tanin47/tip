@@ -136,6 +136,7 @@
 		FAA603022C39773C00114A13 /* GeneralSettingsItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsItemView.swift; sourceTree = "<group>"; };
 		FAA603102C3A7C7200114A13 /* GeneralSettingsItemPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsItemPresenter.swift; sourceTree = "<group>"; };
 		FADF19A12C3FB5F50002EDC6 /* Async+Timeout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Async+Timeout.swift"; sourceTree = "<group>"; };
+		FADF43DE2C40E3D20029A218 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		FAEC47692C303D2B006CB680 /* EmptyTipConstructor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyTipConstructor.swift; sourceTree = "<group>"; };
 		FAEC476C2C303DB5006CB680 /* TextTipConstructor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextTipConstructor.swift; sourceTree = "<group>"; };
 		FAEC476F2C303E09006CB680 /* URLTipConstructor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLTipConstructor.swift; sourceTree = "<group>"; };
@@ -458,6 +459,7 @@
 			knownRegions = (
 				en,
 				Base,
+				ja,
 			);
 			mainGroup = F300996B23B8159D0000B9E3;
 			packageReferences = (
@@ -608,6 +610,7 @@
 			isa = PBXVariantGroup;
 			children = (
 				FA7D740F2C11F56B00D92D49 /* en */,
+				FADF43DE2C40E3D20029A218 /* ja */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";

@@ -38,7 +38,7 @@ struct SettingsView: View {
             ConfigurationSettingsItemView(ConfigurationSettingsItemPresenter(database: database))
                 .tabItem {
                     self.tabbarItem(
-                        text: "Configuration",
+                        text: R.string.localizable.settingsConfigurationHeading(),
                         image: presenter.selectedTab.wrappedValue == Tab.Configuration.rawValue
                             ? "info.circle.fill" : "info.circle"
                     )
