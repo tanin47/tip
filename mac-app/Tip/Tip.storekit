@@ -4,13 +4,44 @@
 
   ],
   "products" : [
-
+    {
+      "displayPrice" : "39.99",
+      "familyShareable" : false,
+      "internalID" : "6503656773",
+      "localizations" : [
+        {
+          "description" : "Professional product shows all items",
+          "displayName" : "Professional",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "professional",
+      "referenceName" : "professional",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0.0",
+      "familyShareable" : false,
+      "internalID" : "6504334949",
+      "localizations" : [
+        {
+          "description" : "Trial product shows up to first 2 items",
+          "displayName" : "Trial",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "trial",
+      "referenceName" : "trial",
+      "type" : "NonConsumable"
+    }
   ],
   "settings" : {
     "_applicationInternalID" : "1495732622",
     "_developerTeamID" : "S6482XAL5E",
     "_failTransactionsEnabled" : false,
-    "_lastSynchronizedDate" : 742372790.09840703,
+    "_lastSynchronizedDate" : 742531363.77529597,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
     "_storeKitErrors" : [
       {
         "current" : null,
