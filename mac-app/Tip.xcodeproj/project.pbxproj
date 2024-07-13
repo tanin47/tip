@@ -119,6 +119,7 @@
 		FA1760542C086803004F526E /* TipReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipReceiver.swift; sourceTree = "<group>"; };
 		FA1760572C0CAAF1004F526E /* ExternalTipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalTipper.swift; sourceTree = "<group>"; };
 		FA1760592C0DC7A8004F526E /* Tip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tip.swift; sourceTree = "<group>"; };
+		FA1AAF062C4244FA007757B6 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
 		FA7D73E62C0FFF0A00D92D49 /* Tipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tipper.swift; sourceTree = "<group>"; };
 		FA7D73EA2C10A23600D92D49 /* URLTipHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLTipHandler.swift; sourceTree = "<group>"; };
 		FA7D73EC2C10A25600D92D49 /* TextTipHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextTipHandler.swift; sourceTree = "<group>"; };
@@ -460,6 +461,7 @@
 				en,
 				Base,
 				ja,
+				ko,
 			);
 			mainGroup = F300996B23B8159D0000B9E3;
 			packageReferences = (
@@ -611,6 +613,7 @@
 			children = (
 				FA7D740F2C11F56B00D92D49 /* en */,
 				FADF43DE2C40E3D20029A218 /* ja */,
+				FA1AAF062C4244FA007757B6 /* ko */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";

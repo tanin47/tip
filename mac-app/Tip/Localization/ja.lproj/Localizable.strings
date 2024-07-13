@@ -1,7 +1,7 @@
-/* アプリ */
+/* App */
 "App.name" = "Programmable Tooltip";
 
-/* コモン */
+/* Common */
 "Common.loading" = "読み込み中...";
 "Common.edit" = "編集";
 "Common.delete" = "削除";
@@ -12,49 +12,48 @@
 "Common.open.settings" = "設定を開く";
 "Common.show.log" = "ログを表示";
 
-/* 設定 */
+/* Configuration */
 "Configuration.command.description.url" = "開くURL";
 "Configuration.command.description.execute" = "インタプリタによる実行";
 
-/* 設定 */
+/* Settings */
 "Settings.title" = "設定";
 "Settings.general.heading" = "全般";
 "Settings.configuration.heading" = "構成";
 "Settings.purchase.heading" = "購入";
 
-/* 設定 - 全般 */
-"Settings.general.starting.words" = "チップテスト便利";
+/* Settings - General */
+"Settings.general.starting.words" = "東京　寿司　アニメ";
 "Settings.general.setup" = "ショートカットの作成する";
-"Settings.general.keyboard.shortcuts.title" = "１。**キーボードショートカット**へ移動する。：";
-"Settings.general.keyboard.shortcuts.open" = "ここをクリックしてキーボードショートカットに移動します。";
+"Settings.general.keyboard.shortcuts.title" = "１。**キーボードショートカット**へ移動する。:";
+"Settings.general.keyboard.shortcuts.open" = "ここをクリックしてキーボードショートカットに移動します";
 "Settings.general.keyboard.shortcuts.services" = "２。左メニューの**サービス**をクリックします。";
 "Settings.general.keyboard.shortcuts.services.text" = "３。**テキスト**セクションを展開します。";
 "Settings.general.keyboard.shortcuts.services.configure" = "４。ショートカットを設定します。： **Programmable Tooltip: Open the tooltip**";
-"Settings.general.test.title" = "ツールチップをテストする";
+"Settings.general.test.title" = "Tooltipをテストする";
 "Settings.general.test.select.text" = "１。下のテキストボックスのテキストを選択します。";
 "Settings.general.test.placeholder" = "任意のテキストを書く...";
-"Settings.general.test.open.shortcut" = "２。ショートカットを押してツールチップを開く。";
-
+"Settings.general.test.open.shortcut" = "２。ショートカットを押してTooltipを開く。";
 "Settings.general.test.open.explanation" = "または、右クリックを使用し、**サービス**を選択し、選択することができます。：**Programmable Tooltip: Open the tooltip**";
-"Settings.general.test.success.message" = "おめでとうございます！プログラム可能なツールチップを有効にしました。";
+"Settings.general.test.success.message" = "おめでとうございます！プログラム可能なTooltipを有効にしました。";
 
-/* 設定 - 構成 */
+/* Settings - Configuration */
 "Settings.configuration.create.title" = "%1$@設定を作成します";
 "Settings.configuration.new.title" = "新しい%1$@構成";
-"Settings.configuration.new.description" = "新しい %1$@ 構成の説明";
+"Settings.configuration.new.description" = "新しい %1$@構成の説明";
 "Settings.configuration.legend.name" = "名前";
 "Settings.configuration.legend.type" = "タイプ";
 "Settings.configuration.legend.enabled" = "有効";
-"Settings.configuration.empty.text" = "設定を選択して続行...";
-"Settings.configuration.preconfigured.title" = "設定済みのチップ";
+"Settings.configuration.empty.text" = "続行する設定を選択...";
+"Settings.configuration.preconfigured.title" = "設定済みのTip";
 "Settings.configuration.preconfigured.add" = "%1$@を追加";
-"Settings.configuration.programmable.title" = "プログラム可能なチップ";
-"Settings.configuration.programmable.explanation" = "お好きなプログラミング言語を使用して、選択されたテキストに基づいてチップを提供する独自のカスタムスクリプトを記述できます。カスタムスクリプトは以下の場所に配置する必要があります";
+"Settings.configuration.programmable.title" = "プログラム可能なTip";
+"Settings.configuration.programmable.explanation" = "お好きなプログラミング言語を使用して、選択されたテキストに基づいてTipを提供する独自のカスタムスクリプトを記述できます。カスタムスクリプトは以下の場所に配置する必要があります";
 "Settings.configuration.programmable.copy" = "クリップボードにコピー";
-"Settings.configuration.programmable.doesntExist" = "カスタムスクリプトは存在しません。チップをプログラムしたい場合は作成してください。または、スクリプトフォルダを選択して、提供されているスクリプトをスターターとしてインストールすることもできます。";
+"Settings.configuration.programmable.doesntExist" = "カスタムスクリプトは存在しません。Tipをプログラムしたい場合は作成してください。または、スクリプトフォルダを選択して、提供されているスクリプトをスターターとしてインストールすることもできます。";
 "Settings.configuration.programmable.install" = "カスタムスクリプトの例をインストールするにはここをクリック";
 "Settings.configuration.programmable.openFolderAndInstall" = "カスタムスクリプトの例をインストールするには、ここをクリックしてスクリプトフォルダを開きます";
-"Settings.configuration.programmable.nonExecutable" = "カスタムスクリプトは実行できません。以下のコマンドを使用して実行可能権限を追加してください";
+"Settings.configuration.programmable.nonExecutable" = "カスタムスクリプトは実行できません。以下のコマンドを使用して実行可能権限を追加してください:";
 "Settings.configuration.programmable.recheck" = "再チェック";
 "Settings.configuration.programmable.edit" = "スクリプトをエディタで開く";
 "Settings.configuration.programmable.log" = "ログを表示";
@@ -64,49 +63,47 @@
 "Settings.configuration.detail.label" = "表示ラベル";
 "Settings.configuration.detail.label.explanation" = "Tipの表示方法を設定します。**{input}** はハイライトされたテキストを表し、**{output}** は実行結果です...";
 "Settings.configuration.detail.openFolder" = "スクリプトフォルダを開く";
-"Settings.configuration.detail.openFolder.explanation" = "実行のチップが正しく動作するためには、下のボタンからアプリケーションスクリプトフォルダへの書き込み権限を与える必要があります。";
-"Settings.configuration.detail.alert.success.message" = "スクリプト可能なテキストをハイライトし、再度tipを実行してみてください。";
+"Settings.configuration.detail.openFolder.explanation" = "実行のTipが正しく動作するためには、下のボタンからアプリケーションスクリプトフォルダへの書き込み権限を与える必要があります。";
+"Settings.configuration.detail.alert.success.message" = "スクリプト可能なテキストをハイライトし、再度Tipを実行してみてください。";
 "Settings.configuration.detail.alert.error.message" = "%1$@フォルダを選択する必要があります。";
-"Settings.configuration.detail.match.style.every" = "全て";
+"Settings.configuration.detail.match.style.every" = "全てのテクスト";
 "Settings.configuration.detail.match.style.startWith" = "皮切りに";
 "Settings.configuration.detail.match.style.contains" = "含む";
 
-/* 設定 - 購入 */
+/* Settings - Purchase */
 "Settings.purchase.free.name" = "永久無料";
-"Settings.purchase.free.feature" = "お好きなだけチッププロバイダーを設定できます。ただし、ツールチップの上位3つのみ有効です。";
+"Settings.purchase.free.feature" = "お好きなだけTipプロバイダーを設定できます。ただし、Tooltipの上位3つのみ有効です。";
 "Settings.purchase.trial.name" = "30日間無料トライアル";
-"Settings.purchase.trial.feature" = "無料トライアルを開始してから30日間、すべてのチップが有効になります。";
+"Settings.purchase.trial.feature" = "無料トライアルを開始してから30日間、すべてのTipが有効になります。";
 "Settings.purchase.trial.description" = "トライアルの延長をご希望の場合は、[support@programmabletooltip.com](mailto:support@programmabletooltip.com)までメールにてご連絡ください。";
-"Settings.purchase.trial.purchase.title" = "30日間の無料トライアルを開始するにはここをクリックしてください。";
+"Settings.purchase.trial.purchase.title" = "30日間の無料トライアルを開始するにはここをクリックしてください";
 "Settings.purchase.trial.valid" = "30日間無料トライアルは%1$@で終了します。";
 "Settings.purchase.trial.ended" = "30日間無料トライアルは%1$@で終了しました。";
-"Settings.purchase.pro.name" = "%1$@Professional One-Time Purchase";
-"Settings.purchase.pro.feature" = "すべてのチップが有効です。";
-"Settings.purchase.pro.description" = "購入は、同じAppleアカウントのすべてのマシンに適用されます。";
+"Settings.purchase.pro.name" = "%1$@Professional 1回限りの購入";
+"Settings.purchase.pro.feature" = "すべてのTipが有効です。";
+"Settings.purchase.pro.description" = "購入は、同じAppleアカウントのすべての機器に適用されます。";
 "Settings.purchase.pro.purchase.title" = "ご購入はこちら";
-"Settings.purchase.trial.pro.purchased" = "おめでとう! Professional One-Time Purchase を購入しました。";
-"Settings.purchase.pro.description" = "問題が発生した場合は、質問を持っている。";
-"Settings.purchase.footnote" = "問題が発生した場合、質問がある場合、または改善のアイデアがある場合は、[support@programmabletooltip.com](mailto:support@programmabletooltip.com) まで遠慮なくメールしてください。";
-"Settings.purchase.error.cannot.verified" = "パーケースの確認ができません。後で再試行してください。";
-"Settings.purchase.trial.error.cannot.payment"="あなたのAppleアカウントでは30日間のトライアルを開始できません。";
+"Settings.purchase.trial.pro.purchased" = "おめでとう! Professional1回限りの購入が完了しました。";
+"Settings.purchase.footnote" = "問題が発生した場合や質問がある場合、または改善のアイデアがある場合、遠慮なくメールください。[support@programmabletooltip.com](mailto:support@programmabletooltip.com) ";
+"Settings.purchase.error.cannot.verified" = "購入の確認ができません。 後でもう一度お試しくださいませ。";
+"Settings.purchase.trial.error.cannot.payment" = "あなたのAppleアカウントは、30日間のトライアルを開始することができません。";
 "Settings.purchase.pro.error.cannot.payment" = "あなたのAppleアカウントでは購入できません。";
-"Settings.purchase.success" = "%1$@で購入しました。ありがとうございました。";
+"Settings.purchase.success" = "%1$@に購入しました。ありがとうございました。";
 
-/* メニュー */
+/* Menu */
 "Menu.item.help" = "ヘルプ＆ドキュメント";
 "Menu.item.hide" = "このメニューを隠す";
 "Menu.item.settings" = "設定";
 "Menu.item.log" = "ログを表示";
 "Menu.item.quit" = "終了";
-
-/* ログ */
-"Log.execution.title" = "最後のカスタムスクリプト実行";
+/* Log */
+"Log.execution.title" = "直前のカスタムスクリプト実行";
 "Log.execution.command" = "コマンド:";
-"Log.execution.viewfull" = "フル表示";
+"Log.execution.viewfull" = "全体表示";
 "Log.execution.empty" = "空";
-"Log.execution.no.log" = "ログウィンドウが開かれてから実行されていません。ツールチップを有効にしてください。";
+"Log.execution.no.log" = "ログウィンドウが開かれてから実行されていません。Tooltipを有効にしてください。";
 "Log.title" = "受信ログ";
-"Log.no.log" = "受信ログはありません。受信ログを見るにはツールチップを有効にしてください。";
+"Log.no.log" = "受信ログはありません。受信ログを見るにはTooltipを有効にしてください。";
 "Log.type" = "ログの種類： ";
 "Log.type.all" = "All";
 "Log.type.debug" = "Debug";
@@ -115,12 +112,12 @@
 "Log.action.update" = "強制リロード";
 "Log.action.clear" = "クリア";
 
-/* ティッパー */
-"Tipper.no.tips" = "チップなし。設定でチップをカスタマイズできます。";
+/* Tipper */
+"Tipper.no.tips" = "Tipなし。設定でTipをカスタマイズできます。";
 "Tipper.no.permission" = "スクリプトフォルダへの書き込み権限がありません。設定を開き、スクリプトフォルダへのアクセスを許可してください。";
 "Tipper.execution.error.nooutput" = "カスタムスクリプトの実行に出力がありません。";
 "Tipper.execution.error.timedout" = "カスタムスクリプトの実行がタイムアウトしました。制限時間は15秒です。再試行してください。";
 "Tipper.execution.error.unknown" = "カスタムスクリプトの実行でエラー %1$@ が発生しました。ログを開いてデバッグしてください。";
-"Tipper.execution.error.chmod.permission" = "%1$@ は実行可能ではありません。chmod 755してください。";
+"Tipper.execution.error.chmod.permission" = "%1$@ は実行可能ではありません。chmod 755実行してください。";
 "Tipper.execution.error.debug" = "エラーが発生しました。ログを開いてデバッグしてください。";
 "Tipper.execution.error.malformed" = "プロバイダスクリプトから返された JSON が不正です。ログを開いてデバッグしてください。";

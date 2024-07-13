@@ -65,7 +65,7 @@
 "Settings.configuration.detail.openFolder" = "Open script folder";
 "Settings.configuration.detail.openFolder.explanation" = "For execute tip to work properly, you must give the write access to the application script folder from button below";
 "Settings.configuration.detail.alert.success.message" = "Try to highlight scriptable text and run tip again";
-"Settings.configuration.detail.alert.error.message" = "You must select the folder %1$@";
+"Settings.configuration.detail.alert.error.message" = "You must select the script folder %1$@";
 "Settings.configuration.detail.match.style.every" = "Every Text";
 "Settings.configuration.detail.match.style.startWith" = "Start With";
 "Settings.configuration.detail.match.style.contains" = "Contains";
@@ -85,7 +85,7 @@
 "Settings.purchase.pro.purchase.title" = "Click here to buy";
 "Settings.purchase.trial.pro.purchased" = "You have purchased Professional One-Time Purchase - Enjoy!";
 "Settings.purchase.footnote" = "If you encounter an issue, have a question, or have an idea for improvement, please don't hesitate to email us at [support@programmabletooltip.com](mailto:support@programmabletooltip.com)";
-"Settings.purchase.error.cannot.verified" = "Purcase cannot verified. Please try again, later.";
+"Settings.purchase.error.cannot.verified" = "Purchase cannot be verified. Please try again, later.";
 "Settings.purchase.trial.error.cannot.payment" = "Your Apple account isn't allowed to start a 30-day trial.";
 "Settings.purchase.pro.error.cannot.payment" = "Your Apple account isn't allowed to make a purchase.";
 "Settings.purchase.success" = "Purchased on %1$@. Thank you for your support!";

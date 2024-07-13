@@ -261,7 +261,7 @@ struct Configuration: Codable, Equatable, Identifiable {
         )
     }
 
-    func copy(matches: Configuration.Match? = nil, command: String? = nil, label: String? = nil) -> Configuration {
+    func copy(command: String? = nil, label: String? = nil) -> Configuration {
         let detail = details
         let newDetail = Configuration.Detail(
             id: self.id,
