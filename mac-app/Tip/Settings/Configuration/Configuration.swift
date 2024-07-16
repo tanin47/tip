@@ -39,7 +39,7 @@ struct Configuration: Codable, Equatable, Identifiable {
         init(
             id: String,
             command: String? = "{input}",
-            label: String = "{output}"
+            label: String
         ) {
             self.id = id
             self.command = command
@@ -250,7 +250,7 @@ struct Configuration: Codable, Equatable, Identifiable {
         matches: Match? = nil,
         detailsInJson: String? = nil
     ) -> Configuration {
-        return Configuration(
+        var newConfiguration = Configuration(
             id: self.id,
             name: name ?? self.name,
             description: description ?? self.description,
@@ -259,6 +259,11 @@ struct Configuration: Codable, Equatable, Identifiable {
             matches: matches ?? self.matches,
             detailsInJson: detailsInJson ?? self.detailsInJson
         )
+
+        if let name {
+            newConfiguration = newConfiguration.copy(label: name)
+        }
+        return newConfiguration
     }
 
     func copy(command: String? = nil, label: String? = nil) -> Configuration {
@@ -306,7 +311,11 @@ extension Configuration {
         type = configurationSelectedType.rawValue
         isEnabled = false
         matches = .everyText(Match.EveryTextMatching())
-        let detail = Detail(id: _id)
+        let detail = Detail(
+            id: _id,
+            command: configurationSelectedType == .url ? "https://www.google.com/search?q={input}" : "{output}",
+            label: name
+        )
         detailsInJson = String(data: try! JSONEncoder().encode(detail), encoding: .utf8) ?? ""
     }
 }

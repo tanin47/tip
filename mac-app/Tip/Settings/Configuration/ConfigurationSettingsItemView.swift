@@ -98,6 +98,9 @@ struct ConfigurationSettingsItemView: View {
                         selectedConfiguration,
                         onUpdateConfigurationListener: { configuration in
                             presenter.update(newConfiguration: configuration)
+                        },
+                        onRemoveConfigurationListener: { id in
+                            presenter.deleteConfiguration(for: id)
                         }
                     )
                 } else {

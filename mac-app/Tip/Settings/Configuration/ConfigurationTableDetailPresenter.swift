@@ -16,6 +16,20 @@ class ConfigurationTableDetailPresenter: ObservableObject {
     }
     private let onUpdateConfigurationListener: (Configuration) -> Void
 
+    var titleEditing: Binding<String> {
+        Binding(
+            get: {
+                self.configuration.name
+            },
+            set: { value in
+                if value != self.configuration.name {
+                    self.configuration = self.configuration.copy(name: value)
+                    self.saveNewConfiguration()
+                }
+            }
+        )
+    }
+
     var descriptionEditing: Binding<String> {
         Binding(
             get: {

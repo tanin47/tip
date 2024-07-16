@@ -13,20 +13,43 @@ struct ConfigurationTableDetailView: View {
     @State
     private var shouldShowErrorAlert: Bool = false
 
-    init(_ configuration: Configuration, onUpdateConfigurationListener: @escaping (Configuration) -> Void) {
+    private let onRemoveConfigurationListener: (Configuration.ID) -> Void
+
+    init(
+        _ configuration: Configuration,
+        onUpdateConfigurationListener: @escaping (Configuration) -> Void,
+        onRemoveConfigurationListener: @escaping (Configuration.ID) -> Void
+    ) {
         self.presenter = ConfigurationTableDetailPresenter(
             configuration: configuration,
             onUpdateConfigurationListener: onUpdateConfigurationListener
         )
+
+        self.onRemoveConfigurationListener = onRemoveConfigurationListener
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading) {
+                HStack {
+                    Spacer()
+
+                    Button(action: {
+                        onRemoveConfigurationListener(presenter.configuration.id)
+                    }) {
+                        Image(systemName: "trash")
+                        Text(R.string.localizable.commonDelete())
+                            .padding([.vertical], 4)
+                    }
+                    .disabled(presenter.configuration.isBuiltInConfig)
+                }
+                .padding([.top], 8)
+
                 HStack(spacing: 8) {
                     Image(systemName: presenter.configuration.icon)
 
-                    Text(presenter.configuration.name)
+                    TextField("", text: presenter.titleEditing)
+                        .border(.gray)
                 }
                 .font(.headline)
                 .padding([.top], 8)
@@ -35,25 +58,6 @@ struct ConfigurationTableDetailView: View {
                 Divider()
 
                 VStack(alignment: .leading, spacing: 8) {
-
-                    Text(R.string.localizable.settingsConfigurationDetailDescription())
-                        .font(.body)
-                        .bold()
-
-                    if presenter.configuration.isBuiltInConfig {
-                        Text(presenter.descriptionEditing.wrappedValue)
-                            .font(.callout)
-                    } else {
-                        TextField(
-                            "",
-                            text: presenter.descriptionEditing
-                        )
-                        .lineLimit(5)
-                        .border(.gray)
-                    }
-
-                    Divider()
-
                     if !presenter.configuration.isBuiltInConfig {
                         if presenter.matchStyle.wrappedValue != .none {
                             Text(R.string.localizable.settingsConfigurationDetailMatch())
@@ -97,23 +101,6 @@ struct ConfigurationTableDetailView: View {
                         .border(.gray)
 
                         Text(LocalizedStringKey(R.string.localizable.settingsConfigurationDetailCommandExplanation()))
-                            .font(.footnote)
-                            .padding([.vertical], 4)
-                    }
-
-                    if !presenter.configuration.isBuiltInConfig {
-                        Text(R.string.localizable.settingsConfigurationDetailLabel())
-                            .font(.body)
-                            .bold()
-
-                        TextField(
-                            "",
-                            text: presenter.labelEditing
-                        )
-                        .lineLimit(1)
-                        .border(.gray)
-
-                        Text(LocalizedStringKey(R.string.localizable.settingsConfigurationDetailLabelExplanation()))
                             .font(.footnote)
                             .padding([.vertical], 4)
                     }
