@@ -111,10 +111,6 @@ final class TipDatabase {
                             matches: .everyText(Configuration.Match.EveryTextMatching()),
                             detailsInJson: #"""
                                 {
-                                    "matches": {
-                                      "every": {
-                                      }
-                                    },
                                     "command": "length",
                                     "label": "Text length: {output}"
                                 }
