@@ -1,5 +1,6 @@
 import OSLog
 import RswiftResources
+import Settings
 import StoreHelper
 import SwiftUI
 
@@ -18,23 +19,6 @@ class TipAppDelegate: NSObject {
         var statusItem = NSStatusBar.system.statusItem(withLength: CGFloat(NSStatusItem.variableLength))
         statusItem.isVisible = true
         return statusItem
-    }()
-
-    private lazy var settingsPresenter: SettingsPresenter = SettingsPresenter()
-
-    private lazy var settingsWindow: NSWindow = {
-        let window = NSWindow(
-            contentRect: NSRect.zero,
-            styleMask: [.titled, .closable, .fullSizeContentView],
-            backing: .buffered,
-            defer: false
-        )
-        window.title = R.string.localizable.settingsTitle()
-        window.isReleasedWhenClosed = false
-        let contentView = SettingsView(settingsPresenter)
-        window.contentView = NSHostingView(rootView: contentView)
-        window.delegate = self
-        return window
     }()
 
     private lazy var logWindow: NSWindow = {
@@ -66,6 +50,23 @@ class TipAppDelegate: NSObject {
         return window
     }()
 
+    private lazy var panes: [SettingsPane] = [
+        GeneralSettingsViewController(),
+        ConfigurationSettingsViewController(TipDatabase()),
+        PurchaseSettingsViewController(TipAppDelegate.storeHelper),
+    ]
+
+    private lazy var settingsWindowController = {
+        let windowController = SettingsWindowController(
+            panes: self.panes,
+            style: .toolbarItems,
+            animated: true,
+            hidesToolbarForSingleItem: false
+        )
+        windowController.window?.delegate = self
+        return windowController
+    }()
+
     private let logger = Logger(subsystem: "tanin.tip", category: "TipAppDelegate")
     private let tipDatabase = TipDatabase()
 
@@ -82,11 +83,6 @@ class TipAppDelegate: NSObject {
     }
 
     @objc
-    func windowClosing(_ notification: NSNotification) {
-
-    }
-
-    @objc
     func openLog() {
         showWindow(logWindow)
     }
@@ -99,16 +95,13 @@ class TipAppDelegate: NSObject {
 
     @objc
     func openSettingsItemFromMenuItem() {
-        showWindow(settingsWindow)
+        settingsWindowController.show()
     }
 
     @objc
     func openSettingsItem(_ notification: NSNotification) {
-        let tab = notification.userInfo?["tab"] as? SettingsView.Tab
-        if let tab {
-            settingsPresenter.select(tab: tab)
-        }
-        showWindow(settingsWindow)
+        let tab = notification.userInfo?["tab"] as? AppSettings.PaneIdentifier
+        settingsWindowController.show(pane: tab)
     }
 
     @objc
@@ -171,11 +164,11 @@ extension TipAppDelegate: NSMenuDelegate {
 extension TipAppDelegate: NSWindowDelegate {
 
     func windowWillClose(_ notification: Notification) {
-        var isSettingsVisible = settingsWindow.isVisible
+        var isSettingsVisible = settingsWindowController.window?.isVisible ?? false
         var isLogVisible = logWindow.isVisible
 
         if let obj = notification.object as? NSWindow {
-            if obj == settingsWindow {
+            if obj == settingsWindowController.window {
                 isSettingsVisible = false
             } else if obj == logWindow {
                 isLogVisible = false
@@ -233,8 +226,7 @@ extension TipAppDelegate: NSApplicationDelegate {
             object: nil
         )
 
-        // DEV-TIPS: Uncomment the below line for testing.
-        //        showWindow(settingsWindow)
+        settingsWindowController.show()
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {

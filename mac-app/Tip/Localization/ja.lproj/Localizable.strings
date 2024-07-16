@@ -72,7 +72,7 @@
 
 /* Settings - Purchase */
 "Settings.purchase.free.name" = "永久無料";
-"Settings.purchase.free.feature" = "お好きなだけTipプロバイダーを設定できます。ただし、Tooltipの上位3つのみ有効です。";
+"Settings.purchase.free.feature" = "お好きなだけTipプロバイダーを設定できます。ただし、Tooltipの上位のみ有効です。";
 "Settings.purchase.trial.name" = "30日間無料トライアル";
 "Settings.purchase.trial.feature" = "無料トライアルを開始してから30日間、すべてのTipが有効になります。";
 "Settings.purchase.trial.description" = "トライアルの延長をご希望の場合は、[support@programmabletooltip.com](mailto:support@programmabletooltip.com)までメールにてご連絡ください。";

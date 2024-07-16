@@ -2,6 +2,7 @@ import Carbon.HIToolbox
 import Combine
 import Foundation
 import OSLog
+import Settings
 import StoreHelper
 import SwiftUI
 
@@ -193,7 +194,7 @@ class TipTableViewPresenter: ObservableObject {
                 name: TipAppDelegate.Constants.OpenSettingsNotification,
                 object: nil,
                 userInfo: [
-                    "tab": SettingsView.Tab.Buy
+                    "tab": AppSettings.PaneIdentifier.Purchase
                 ]
             )
             return

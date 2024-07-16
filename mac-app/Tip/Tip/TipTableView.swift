@@ -1,4 +1,5 @@
 import Combine
+import Settings
 import StoreHelper
 import SwiftUI
 
@@ -146,7 +147,7 @@ struct TipSpecialNoticeView: View {
                         name: TipAppDelegate.Constants.OpenSettingsNotification,
                         object: nil,
                         userInfo: [
-                            "tab": SettingsView.Tab.Configuration
+                            "tab": AppSettings.PaneIdentifier.Configuration
                         ]
                     )
                 }) {

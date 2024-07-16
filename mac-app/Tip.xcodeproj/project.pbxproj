@@ -48,13 +48,12 @@
 		FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */; };
 		FA8877E82BE35391004AAF38 /* TipHandlers.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877E72BE35391004AAF38 /* TipHandlers.swift */; };
 		FA8877EA2BE3EA6A004AAF38 /* ConfigurationSettingsItemPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877E92BE3EA6A004AAF38 /* ConfigurationSettingsItemPresenter.swift */; };
-		FA936DEF2BCB9518006D7329 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DEE2BCB9518006D7329 /* SettingsView.swift */; };
 		FA936DFA2BDBE0E3006D7329 /* TipRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DF92BDBE0E3006D7329 /* TipRow.swift */; };
 		FA936DFD2BDCC25B006D7329 /* TipTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DFC2BDCC25B006D7329 /* TipTableView.swift */; };
 		FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DFE2BDCC268006D7329 /* TipTablePresenter.swift */; };
-		FAA602FA2C3846B800114A13 /* SettingsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA602F92C3846B800114A13 /* SettingsPresenter.swift */; };
 		FAA603032C39773C00114A13 /* GeneralSettingsItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA603022C39773C00114A13 /* GeneralSettingsItemView.swift */; };
 		FAA603112C3A7C7200114A13 /* GeneralSettingsItemPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA603102C3A7C7200114A13 /* GeneralSettingsItemPresenter.swift */; };
+		FABF72A72C4560AD005D5907 /* Settings in Frameworks */ = {isa = PBXBuildFile; productRef = FABF72A62C4560AD005D5907 /* Settings */; };
 		FADF19A22C3FB5F50002EDC6 /* Async+Timeout.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADF19A12C3FB5F50002EDC6 /* Async+Timeout.swift */; };
 		FAEC476A2C303D2B006CB680 /* EmptyTipConstructor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEC47692C303D2B006CB680 /* EmptyTipConstructor.swift */; };
 		FAEC476D2C303DB5006CB680 /* TextTipConstructor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEC476C2C303DB5006CB680 /* TextTipConstructor.swift */; };
@@ -129,11 +128,9 @@
 		FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTableViewController.swift; sourceTree = "<group>"; };
 		FA8877E72BE35391004AAF38 /* TipHandlers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipHandlers.swift; sourceTree = "<group>"; };
 		FA8877E92BE3EA6A004AAF38 /* ConfigurationSettingsItemPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationSettingsItemPresenter.swift; sourceTree = "<group>"; };
-		FA936DEE2BCB9518006D7329 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		FA936DF92BDBE0E3006D7329 /* TipRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipRow.swift; sourceTree = "<group>"; };
 		FA936DFC2BDCC25B006D7329 /* TipTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTableView.swift; sourceTree = "<group>"; };
 		FA936DFE2BDCC268006D7329 /* TipTablePresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTablePresenter.swift; sourceTree = "<group>"; };
-		FAA602F92C3846B800114A13 /* SettingsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPresenter.swift; sourceTree = "<group>"; };
 		FAA603022C39773C00114A13 /* GeneralSettingsItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsItemView.swift; sourceTree = "<group>"; };
 		FAA603102C3A7C7200114A13 /* GeneralSettingsItemPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsItemPresenter.swift; sourceTree = "<group>"; };
 		FADF19A12C3FB5F50002EDC6 /* Async+Timeout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Async+Timeout.swift"; sourceTree = "<group>"; };
@@ -163,6 +160,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FA0A30052C19816A0090447C /* SQLite in Frameworks */,
+				FABF72A72C4560AD005D5907 /* Settings in Frameworks */,
 				F39CD5E42C16F730004321CB /* StoreHelper in Frameworks */,
 				FA7D74022C116EDE00D92D49 /* RswiftLibrary in Frameworks */,
 			);
@@ -362,8 +360,6 @@
 		FAEFB1842BD75DA8001EF7A1 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
-				FA936DEE2BCB9518006D7329 /* SettingsView.swift */,
-				FAA602F92C3846B800114A13 /* SettingsPresenter.swift */,
 				FA0A2FEE2C16A8420090447C /* Configuration */,
 				FAA602FC2C3846C500114A13 /* General */,
 				FA0A30142C205EE40090447C /* Purchase */,
@@ -410,6 +406,7 @@
 				FA7D74012C116EDE00D92D49 /* RswiftLibrary */,
 				F39CD5E32C16F730004321CB /* StoreHelper */,
 				FA0A30042C19816A0090447C /* SQLite */,
+				FABF72A62C4560AD005D5907 /* Settings */,
 			);
 			productName = test2;
 			productReference = F300997423B8159D0000B9E3 /* Tip.app */;
@@ -468,6 +465,7 @@
 				FA7D74002C116EDE00D92D49 /* XCRemoteSwiftPackageReference "R" */,
 				F39CD5E22C16F730004321CB /* XCRemoteSwiftPackageReference "StoreHelper" */,
 				FA0A30032C19816A0090447C /* XCRemoteSwiftPackageReference "SQLite" */,
+				FABF72A52C4560AC005D5907 /* XCRemoteSwiftPackageReference "Settings" */,
 			);
 			productRefGroup = F300997523B8159D0000B9E3 /* Products */;
 			projectDirPath = "";
@@ -549,7 +547,6 @@
 				FAEFB1802BD54F55001EF7A1 /* TipApp.swift in Sources */,
 				FAEFB1872BD75DC9001EF7A1 /* LogView.swift in Sources */,
 				FA0A30172C205EFA0090447C /* PurchaseView.swift in Sources */,
-				FA936DEF2BCB9518006D7329 /* SettingsView.swift in Sources */,
 				FAF4A17D2C283B220083700F /* TipConstructable.swift in Sources */,
 				FAEC47852C352B45006CB680 /* ConfigurationTableDetailPresenter.swift in Sources */,
 				FA7D73EB2C10A23600D92D49 /* URLTipHandler.swift in Sources */,
@@ -558,7 +555,6 @@
 				FAA603112C3A7C7200114A13 /* GeneralSettingsItemPresenter.swift in Sources */,
 				FAEC47822C3437BF006CB680 /* Codable+Ignored.swift in Sources */,
 				F389E49E2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift in Sources */,
-				FAA602FA2C3846B800114A13 /* SettingsPresenter.swift in Sources */,
 				FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */,
 				FAEC476D2C303DB5006CB680 /* TextTipConstructor.swift in Sources */,
 				FA0A2FF12C16C5070090447C /* ConfigurationPopoverRow.swift in Sources */,
@@ -899,6 +895,14 @@
 				minimumVersion = 7.5.0;
 			};
 		};
+		FABF72A52C4560AC005D5907 /* XCRemoteSwiftPackageReference "Settings" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/Settings";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.1.1;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -921,6 +925,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = FA7D74002C116EDE00D92D49 /* XCRemoteSwiftPackageReference "R" */;
 			productName = "plugin:RswiftGenerateInternalResources";
+		};
+		FABF72A62C4560AD005D5907 /* Settings */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FABF72A52C4560AC005D5907 /* XCRemoteSwiftPackageReference "Settings" */;
+			productName = Settings;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

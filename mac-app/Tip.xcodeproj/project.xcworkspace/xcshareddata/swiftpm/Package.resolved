@@ -1,5 +1,5 @@
 {
-  "originHash" : "3736d69bb62afdd65f184d5bdecfbbe916269f3304239a9406d9e69af8869976",
+  "originHash" : "f1bd122c49612a8a643ed55f24d0f1713d38ceca9ce66e44acff5f2a99523c38",
   "pins" : [
     {
       "identity" : "r.swift",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "384eab88d1a0b98ac96f4819e50a4308ecd5359f",
         "version" : "7.5.0"
+      }
+    },
+    {
+      "identity" : "settings",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/sindresorhus/Settings",
+      "state" : {
+        "revision" : "879ea83a7bbc6dbebf62bed8c547f090146372a6",
+        "version" : "3.1.1"
       }
     },
     {

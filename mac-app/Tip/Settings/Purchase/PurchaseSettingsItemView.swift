@@ -1,6 +1,20 @@
 import RswiftResources
+import Settings
 import StoreHelper
 import SwiftUI
+
+let PurchaseSettingsViewController: (StoreHelper) -> SettingsPane = { storeHelper in
+
+    let paneView = AppSettings.Pane(
+        identifier: .Purchase,
+        title: "Purchase",
+        toolbarIcon: NSImage(systemSymbolName: "cart", accessibilityDescription: nil)!
+    ) {
+        PurchaseSettingsItemView(storeHelper)
+    }
+
+    return Settings.PaneHostingController(pane: paneView)
+}
 
 struct PurchaseSettingsItemView: View {
 
@@ -146,13 +160,12 @@ struct PurchaseSettingsItemView: View {
             .border(.gray)
 
             Spacer()
+                .frame(height: 16)
 
             Text(LocalizedStringKey(R.string.localizable.settingsPurchaseFootnote()))
                 .lineSpacing(5.0)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
-
-            Spacer()
         }
         .padding()
         .task {

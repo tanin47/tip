@@ -1,4 +1,18 @@
+import Settings
 import SwiftUI
+
+let ConfigurationSettingsViewController: (TipDatabase) -> SettingsPane = { database in
+
+    let paneView = AppSettings.Pane(
+        identifier: .Configuration,
+        title: "Configuration",
+        toolbarIcon: NSImage(systemSymbolName: "info.circle", accessibilityDescription: nil)!
+    ) {
+        ConfigurationSettingsItemView(database)
+    }
+
+    return paneView.asSettingsPane()
+}
 
 struct ConfigurationSettingsItemView: View {
 
@@ -14,8 +28,8 @@ struct ConfigurationSettingsItemView: View {
     @State
     private var shouldShowCreatedNewConfigurationPopup = false
 
-    init(_ presenter: ConfigurationSettingsItemPresenter) {
-        self.presenter = presenter
+    init(_ database: TipDatabase) {
+        self.presenter = ConfigurationSettingsItemPresenter(database: database)
     }
 
     var body: some View {
@@ -77,7 +91,7 @@ struct ConfigurationSettingsItemView: View {
                         presenter.deleteConfiguration(for: id)
                     }
                 )
-                .frame(minWidth: 370)
+                .frame(minWidth: 380)
 
                 if let selectedConfiguration = presenter.selectedConfiguration {
                     ConfigurationTableDetailView(
@@ -134,6 +148,7 @@ struct ConfigurationSettingsItemView: View {
                 }
             }
         }
+        .frame(height: 600)
         .padding()
     }
 

@@ -30,11 +30,11 @@
 "Settings.general.keyboard.shortcuts.services" = "2. Click on **Services** on the left menu.";
 "Settings.general.keyboard.shortcuts.services.text" = "3. Expand the **Text** section.";
 "Settings.general.keyboard.shortcuts.services.configure" = "4. Configure the shortcut for: **Programmable Tooltip: Open the tooltip**";
-"Settings.general.test.title" = "Test the tooltip";
+"Settings.general.test.title" = "Test the Tooltip";
 "Settings.general.test.select.text" = "1. Select the text in the below textbox.";
 "Settings.general.test.placeholder" = "Write any text...";
-"Settings.general.test.open.shortcut" = "2. Open the tooltip by pressing the shortcut that you previously set.";
-"Settings.general.test.open.explanation" = "Alternatively, you can use right-click, choose **Services**, and choose: **Programmable Tooltip: Open the tooltip**.";
+"Settings.general.test.open.shortcut" = "2. Open the Tooltip by pressing the shortcut that you previously set.";
+"Settings.general.test.open.explanation" = "Alternatively, you can use right-click, choose **Services**, and choose: **Programmable Tooltip: Open the Tooltip**.";
 "Settings.general.test.success.message" = "Congratulations! You have activated your Programmable Tooltip.\nPlease go to the Configuration tab to configure your tips.";
 
 /* Settings - Configuration */
@@ -72,7 +72,7 @@
 
 /* Settings - Purchase */
 "Settings.purchase.free.name" = "Free Forever";
-"Settings.purchase.free.feature" = "You are welcome to setup as many tip providers as you'd like. However, only the top 3 tips in the tooltip are enabled.";
+"Settings.purchase.free.feature" = "You are welcome to setup as many tip providers as you'd like. However, only the top tips in the Tooltip are enabled.";
 "Settings.purchase.trial.name" = "30-day free trial";
 "Settings.purchase.trial.feature" = "All tips are enabled for 30 days after you start the free trial.";
 "Settings.purchase.trial.description" = "If you would like to extend your trial, please email [support@programmabletooltip.com](mailto:support@programmabletooltip.com).";
@@ -102,9 +102,9 @@
 "Log.execution.command" = "Command:";
 "Log.execution.viewfull" = "View full";
 "Log.execution.empty" = "Empty";
-"Log.execution.no.log" = "No execution has happened since the log window has been opened. Please try activitating tooltip.";
+"Log.execution.no.log" = "No execution has happened since the log window has been opened. Please try activitating Tooltip.";
 "Log.title" = "Incoming Logs";
-"Log.no.log" = "No incoming logs. Please activate tooltips to see incoming logs.";
+"Log.no.log" = "No incoming logs. Please activate Tooltip to see incoming logs.";
 "Log.type" = "Log type: ";
 "Log.type.all" = "All";
 "Log.type.debug" = "Debug";

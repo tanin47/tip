@@ -1,6 +1,20 @@
 import Foundation
 import RswiftResources
+import Settings
 import SwiftUI
+
+let GeneralSettingsViewController: () -> SettingsPane = {
+
+    let paneView = AppSettings.Pane(
+        identifier: .General,
+        title: "General",
+        toolbarIcon: NSImage(systemSymbolName: "gearshape", accessibilityDescription: nil)!
+    ) {
+        GeneralSettingsItemView()
+    }
+
+    return Settings.PaneHostingController(pane: paneView)
+}
 
 struct GeneralSettingsItemView: View {
 
@@ -10,8 +24,8 @@ struct GeneralSettingsItemView: View {
     @State
     var tipEditingValue: String = R.string.localizable.settingsGeneralStartingWords()
 
-    init(_ presenter: GeneralSettingsItemPresenter) {
-        self.presenter = presenter
+    init() {
+        self.presenter = GeneralSettingsItemPresenter()
     }
 
     var body: some View {
@@ -63,12 +77,14 @@ struct GeneralSettingsItemView: View {
                         icon: { Image(systemName: "checkmark.circle.fill") }
                     )
                     .foregroundColor(.green)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
 
             Spacer()
+                .frame(height: 16)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(width: 650, height: 450)
         .padding()
         .onAppear {
             presenter.register()
