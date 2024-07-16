@@ -66,7 +66,7 @@ final class TipDatabase {
 
             // insert pre-defined value if not exist
             if try db.scalar(config.count) == 0 {
-                // TODO: Add basic configuration into DB as a starter, maybe Text Length, Unix Timestamp, and open Google
+                logger.info("Bootstrapping the initial tips.")
                 try db.run(
                     config.insertMany([
                         Configuration(
@@ -77,9 +77,7 @@ final class TipDatabase {
                             isEnabled: true,
                             matches: .regex(
                                 Configuration.Match.RegexMatching(
-                                    #"""
-                                        \d{10}
-                                    """#.trimmingCharacters(in: .whitespacesAndNewlines)
+                                    #"\d[\d,\.]*"#
                                 )
                             ),
                             detailsInJson: #"""

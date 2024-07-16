@@ -70,7 +70,7 @@ struct ConfigurationTableDetailView: View {
                         } else if presenter.configuration.id == Configuration.Constants.default3 {
                             R.string.localizable.configurationExplanationTextLength()
                         } else {
-                            R.string.localizable.configurationExplanationError()
+                            fatalError("Unable to find the explanation.")
                         }
 
                     Text(explanation)

@@ -52,7 +52,14 @@ extension Configuration {
     }
 
     fileprivate func createDefault1Tip(for input: String) -> [Tip] {
-        guard let timeInDouble = Double(input) else { return [] }
+        guard var timeInDouble = Double(input.replacingOccurrences(of: ",", with: "")) else {
+            return []
+        }
+
+        if timeInDouble > 1_000_000_000_000 {
+            timeInDouble = timeInDouble / 1000
+        }
+
         let date = Date(timeIntervalSince1970: timeInDouble)
         let valueInCurrent = Formatter.current.string(from: date)
         let valueInUTC = Formatter.utc.string(from: date)

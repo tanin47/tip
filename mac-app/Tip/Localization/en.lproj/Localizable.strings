@@ -18,7 +18,6 @@
 "Configuration.explanation.url" = "Open a specific URL based on the selected text. The matching rule and the destination URL are configurable.";
 "Configuration.explanation.unixTimestamp" = "Convert a UNIX timestamp into a human-readable date.";
 "Configuration.explanation.textLength" = "Calculate the number of characters of the selected text.";
-"Configuration.explanation.error" = "An error occurred. Please report it to support@programmabletooltip.com.";
 
 /* Configuration */
 "Configuration.command.description.url" = "Destination URL";
