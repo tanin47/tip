@@ -42,11 +42,12 @@ struct ConfigurationTableView: View {
                 of: Configuration.self,
                 selection: selection,
                 columns: {
-                    TableColumn(R.string.localizable.settingsConfigurationLegendName()) { configuration in
+                    TableColumn(
+                        Text(R.string.localizable.settingsConfigurationLegendName())
+                            .foregroundColor(.primary)
+                    ) { configuration in
                         HStack(alignment: .center) {
                             Image(systemName: configuration.icon)
-                                .frame(width: 20, height: 20)
-                                .padding([.horizontal], 4)
 
                             if let editingId = editing.wrappedValue, editingId == configuration.id {
                                 TextField(
@@ -64,25 +65,36 @@ struct ConfigurationTableView: View {
                             }
                         }
                     }
-                    .width(220)
+                    .width(180)
 
                     TableColumn(
-                        R.string.localizable.settingsConfigurationLegendType(),
-                        value: \.typeName
-                    )
-                    .width(50)
-
-                    TableColumn(R.string.localizable.settingsConfigurationLegendEnabled()) { configuration in
-                        Toggle(
-                            "",
-                            isOn: Binding(
-                                get: { configuration.isEnabled },
-                                set: { checked in
-                                    onCheckChangedListener(configuration, checked)
-                                }
-                            )
+                        Text(
+                            R.string.localizable.settingsConfigurationLegendType()
                         )
-                        .toggleStyle(.checkbox)
+                        .foregroundColor(.primary)
+                    ) { configuration in
+                        HStack(alignment: .center) {
+                            Text(configuration.typeName)
+                        }
+                    }
+                    .width(30)
+
+                    TableColumn(
+                        Text(R.string.localizable.settingsConfigurationLegendEnabled())
+                            .foregroundColor(.primary)
+                    ) { configuration in
+                        HStack(alignment: .center) {
+                            Toggle(
+                                "",
+                                isOn: Binding(
+                                    get: { configuration.isEnabled },
+                                    set: { checked in
+                                        onCheckChangedListener(configuration, checked)
+                                    }
+                                )
+                            )
+                            .toggleStyle(.checkbox)
+                        }
                     }
                     .width(50)
                 },

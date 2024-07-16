@@ -46,7 +46,7 @@
 "Settings.configuration.legend.enabled" = "有効";
 "Settings.configuration.empty.text" = "続行する設定を選択...";
 "Settings.configuration.preconfigured.title" = "設定済みのTip";
-"Settings.configuration.preconfigured.add" = "%1$@を追加";
+"Settings.configuration.preconfigured.add" = "設定済みのTipを追加";
 "Settings.configuration.programmable.title" = "プログラム可能なTip";
 "Settings.configuration.programmable.explanation" = "お好きなプログラミング言語を使用して、選択されたテキストに基づいてTipを提供する独自のカスタムスクリプトを記述できます。カスタムスクリプトは以下の場所に配置する必要があります";
 "Settings.configuration.programmable.copy" = "クリップボードにコピー";

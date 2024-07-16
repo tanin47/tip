@@ -90,7 +90,7 @@ final class TipDatabase {
                         ),
                         Configuration(
                             id: Configuration.Constants.default2,
-                            name: "Open with URL",
+                            name: "Search with Google",
                             description: "Tip to open the hightlighted text with Google",
                             type: 2,
                             isEnabled: true,

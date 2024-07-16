@@ -35,7 +35,7 @@ struct PurchaseSettingsItemView: View {
                 if let versionNumber = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String,
                     let versionBuild = Bundle.main.infoDictionary?["CFBundleVersion"]
                 {
-                    Text("\(versionNumber) (\(versionBuild))")
+                    Text("\(versionNumber) (\(versionBuild as? String ?? ""))")
                         .font(.title)
                         .onTapGesture {
                             let pboard = NSPasteboard.general
@@ -55,6 +55,9 @@ struct PurchaseSettingsItemView: View {
                     .bold()
 
                 Text(R.string.localizable.settingsPurchaseFreeFeature())
+                    .lineSpacing(5.0)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
@@ -179,6 +182,7 @@ struct PurchaseSettingsItemView: View {
                 }
             }
         }
+        .frame(width: 600)
     }
 
     @ViewBuilder

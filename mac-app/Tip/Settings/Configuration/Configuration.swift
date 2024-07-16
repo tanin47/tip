@@ -12,9 +12,9 @@ struct Configuration: Codable, Equatable, Identifiable {
     )
 
     enum Constants {
-        static let default1 = "default_1"
-        static let default2 = "default_2"
-        static let default3 = "default_3"
+        static let default1 = "default_1"  // Unix timestamp, built-in
+        static let default2 = "open_google_url"  // not built-in. It is simply an initial tip to serve as an example.
+        static let default3 = "default_3"  // Text length, built-in
         static let default4 = "default_4"
     }
 
@@ -38,7 +38,7 @@ struct Configuration: Codable, Equatable, Identifiable {
 
         init(
             id: String,
-            command: String? = "{input}",
+            command: String? = "https://google.com/search?q={input}",
             label: String
         ) {
             self.id = id

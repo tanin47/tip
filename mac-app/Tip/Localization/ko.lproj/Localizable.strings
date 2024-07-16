@@ -46,7 +46,7 @@
 "Settings.configuration.legend.enabled" = "유효";
 "Settings.configuration.empty.text" = "사용할 구성 선택...";
 "Settings.configuration.preconfigured.title" = "미리 구성된 Tip";
-"Settings.configuration.preconfigured.add" = "%1$@을(를) 추가";
+"Settings.configuration.preconfigured.add" = "미리 구성된 Tip을(를) 추가";
 "Settings.configuration.programmable.title" = "프로그래밍 가능한 Tip";
 "Settings.configuration.programmable.explanation" = "좋아하는 프로그래밍 언어를 사용하여 선택한 텍스트를 기반으로 Tip을 제공하는 사용자 지정 스크립트를 작성할 수 있습니다. 사용자 지정 스크립트는 다음 위치에 있어야 합니다;";
 "Settings.configuration.programmable.copy" = "클립보드로 복사";

@@ -12,8 +12,16 @@
 "Common.open.settings" = "Open Settings";
 "Common.show.log" = "Show log";
 
+"Configuration.name.title" = "Name";
+
+"Configuration.explanation.title" = "Explanation";
+"Configuration.explanation.url" = "Open a specific URL based on the selected text. The matching rule and the destination URL are configurable.";
+"Configuration.explanation.unixTimestamp" = "Convert a UNIX timestamp into a human-readable date.";
+"Configuration.explanation.textLength" = "Calculate the number of characters of the selected text.";
+"Configuration.explanation.error" = "An error occurred. Please report it to support@programmabletooltip.com.";
+
 /* Configuration */
-"Configuration.command.description.url" = "URL to open";
+"Configuration.command.description.url" = "Destination URL";
 "Configuration.command.description.execute" = "Run by interpreter";
 
 /* Settings */
@@ -46,7 +54,7 @@
 "Settings.configuration.legend.enabled" = "Enabled";
 "Settings.configuration.empty.text" = "Select a configuration to continue...";
 "Settings.configuration.preconfigured.title" = "Pre-configured tips";
-"Settings.configuration.preconfigured.add" = "Add %1$@";
+"Settings.configuration.preconfigured.add" = "Add a pre-configured tip";
 "Settings.configuration.programmable.title" = "Programmable tips";
 "Settings.configuration.programmable.explanation" = "Using your favorite programming language, you can write your own custom script that provides tips based on the selected text. Your custom script must locate at the following location:";
 "Settings.configuration.programmable.copy" = "Copy to Clipboard";
@@ -59,7 +67,7 @@
 "Settings.configuration.programmable.log" = "Show log";
 "Settings.configuration.detail.description" = "Description";
 "Settings.configuration.detail.match" = "Match Rule";
-"Settings.configuration.detail.command.explanation" = "Configure how Tip is executed, **{input}** represents the hightlighted text...";
+"Settings.configuration.detail.command.explanation" = "Use **{input}** to represent the selected text.";
 "Settings.configuration.detail.label" = "Shown Label";
 "Settings.configuration.detail.label.explanation" = "Configure how Tip is shown, **{input}** represents the hightlighted text, **{output}** is the result of execution...";
 "Settings.configuration.detail.openFolder" = "Open script folder";

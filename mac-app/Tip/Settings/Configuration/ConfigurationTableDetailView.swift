@@ -31,29 +31,49 @@ struct ConfigurationTableDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading) {
-                HStack {
-                    Spacer()
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(R.string.localizable.configurationNameTitle())
+                        .bold()
 
-                    Button(action: {
-                        onRemoveConfigurationListener(presenter.configuration.id)
-                    }) {
-                        Image(systemName: "trash")
-                        Text(R.string.localizable.commonDelete())
-                            .padding([.vertical], 4)
+                    if presenter.configuration.isBuiltInConfig {
+                        Text(presenter.titleEditing.wrappedValue)
+                    } else {
+                        HStack(spacing: 4) {
+                            TextField("", text: presenter.titleEditing)
+                                .border(.gray)
+                                .disabled(presenter.configuration.isBuiltInConfig)
+
+                            Button(action: {
+                                onRemoveConfigurationListener(presenter.configuration.id)
+                            }) {
+                                Image(systemName: "trash")
+                            }
+                        }
                     }
-                    .disabled(presenter.configuration.isBuiltInConfig)
                 }
-                .padding([.top], 8)
 
-                HStack(spacing: 8) {
-                    Image(systemName: presenter.configuration.icon)
+                Divider()
 
-                    TextField("", text: presenter.titleEditing)
-                        .border(.gray)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(R.string.localizable.configurationExplanationTitle())
+                        .bold()
+
+                    let explanation =
+                        if presenter.configuration.typeName == "URL" {
+                            R.string.localizable.configurationExplanationUrl()
+                        } else if presenter.configuration.id == Configuration.Constants.default1 {
+                            R.string.localizable.configurationExplanationUnixTimestamp()
+                        } else if presenter.configuration.id == Configuration.Constants.default3 {
+                            R.string.localizable.configurationExplanationTextLength()
+                        } else {
+                            R.string.localizable.configurationExplanationError()
+                        }
+
+                    Text(explanation)
+                        .lineSpacing(5.0)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .font(.headline)
-                .padding([.top], 8)
-                .padding([.vertical], 12)
 
                 Divider()
 
@@ -64,7 +84,7 @@ struct ConfigurationTableDetailView: View {
                                 .font(.body)
                                 .bold()
 
-                            Picker("", selection: presenter.matchStyle) {
+                            Picker(selection: presenter.matchStyle, label: EmptyView()) {
                                 ForEach(
                                     MatchStyle.allCases,
                                     content: { style in
@@ -75,6 +95,7 @@ struct ConfigurationTableDetailView: View {
                             }
                             .pickerStyle(.menu)
                             .padding([.vertical], 4)
+                            .padding([.horizontal], 0)
                         }
 
                         if presenter.matchStyle.wrappedValue.needsEditText {
@@ -158,7 +179,7 @@ struct ConfigurationTableDetailView: View {
                     }
                 }
             }
-            .padding([.horizontal], 16)
+            .padding([.all], 16)
         }
     }
 }

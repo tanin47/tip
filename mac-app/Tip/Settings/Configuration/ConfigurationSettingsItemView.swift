@@ -49,9 +49,7 @@ struct ConfigurationSettingsItemView: View {
                             .font(.caption2)
 
                         Text(
-                            R.string.localizable.settingsConfigurationPreconfiguredAdd(
-                                R.string.localizable.settingsConfigurationPreconfiguredTitle()
-                            )
+                            R.string.localizable.settingsConfigurationPreconfiguredAdd()
                         )
                     }
                 }
@@ -91,7 +89,7 @@ struct ConfigurationSettingsItemView: View {
                         presenter.deleteConfiguration(for: id)
                     }
                 )
-                .frame(minWidth: 380)
+                .frame(minWidth: 335)
 
                 if let selectedConfiguration = presenter.selectedConfiguration {
                     ConfigurationTableDetailView(
@@ -151,7 +149,7 @@ struct ConfigurationSettingsItemView: View {
                 }
             }
         }
-        .frame(height: 600)
+        .frame(width: 700, height: 450)
         .padding()
     }
 

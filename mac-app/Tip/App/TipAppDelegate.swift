@@ -225,8 +225,6 @@ extension TipAppDelegate: NSApplicationDelegate {
             name: TipAppDelegate.Constants.OpenLogNotification,
             object: nil
         )
-
-        settingsWindowController.show()
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {

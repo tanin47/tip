@@ -67,6 +67,9 @@ struct GeneralSettingsItemView: View {
 
                 Text(R.string.localizable.settingsGeneralTestOpenShortcut())
                 Text(LocalizedStringKey(R.string.localizable.settingsGeneralTestOpenExplanation()))
+                    .lineSpacing(5.0)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 if presenter.hasFirstTipEnabled {
                     Label(
@@ -84,7 +87,7 @@ struct GeneralSettingsItemView: View {
             Spacer()
                 .frame(height: 16)
         }
-        .frame(width: 650, height: 450)
+        .frame(width: 600)
         .padding()
         .onAppear {
             presenter.register()
