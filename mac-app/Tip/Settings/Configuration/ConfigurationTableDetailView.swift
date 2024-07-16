@@ -32,23 +32,27 @@ struct ConfigurationTableDetailView: View {
         ScrollView {
             VStack(alignment: .leading) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(R.string.localizable.configurationNameTitle())
-                        .bold()
+                    HStack(spacing: 4) {
+                        Text(R.string.localizable.configurationNameTitle())
+                            .bold()
 
-                    if presenter.configuration.isBuiltInConfig {
-                        Text(presenter.titleEditing.wrappedValue)
-                    } else {
-                        HStack(spacing: 4) {
-                            TextField("", text: presenter.titleEditing)
-                                .border(.gray)
-                                .disabled(presenter.configuration.isBuiltInConfig)
+                        Spacer()
 
+                        if !presenter.configuration.isBuiltInConfig {
                             Button(action: {
                                 onRemoveConfigurationListener(presenter.configuration.id)
                             }) {
                                 Image(systemName: "trash")
                             }
                         }
+                    }
+
+                    if presenter.configuration.isBuiltInConfig {
+                        Text(presenter.titleEditing.wrappedValue)
+                    } else {
+                        TextField("", text: presenter.titleEditing)
+                            .border(.gray)
+                            .disabled(presenter.configuration.isBuiltInConfig)
                     }
                 }
 

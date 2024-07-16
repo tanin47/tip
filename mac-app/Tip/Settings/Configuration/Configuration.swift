@@ -38,7 +38,7 @@ struct Configuration: Codable, Equatable, Identifiable {
 
         init(
             id: String,
-            command: String? = "https://google.com/search?q={input}",
+            command: String? = "{input}",
             label: String
         ) {
             self.id = id
