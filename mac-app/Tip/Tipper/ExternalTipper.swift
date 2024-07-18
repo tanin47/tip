@@ -99,7 +99,14 @@ class ExternalTipper: BaseTipper {
 
             logger.info("Run: \(task.scriptURL.path, privacy: .public) with args: \(args, privacy: .public)")
 
-            try await task.execute(withArguments: args)
+            var error: Error? = nil
+
+            do {
+                try await task.execute(withArguments: args)
+            } catch let executeError {
+                error = executeError
+            }
+
             let outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
             let errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
 
@@ -112,10 +119,8 @@ class ExternalTipper: BaseTipper {
             let stderr = String(data: errorData, encoding: .utf8)!
             try! stderr.write(to: stderrFile, atomically: false, encoding: .utf8)
 
-            #if DEBUG
-                logger.info("stdout: \(stdout, privacy: .public)")
-                logger.info("stderr: \(stderr, privacy: .public)")
-            #endif
+            logger.info("stdout: \(stdout, privacy: .public)")
+            logger.info("stderr: \(stderr, privacy: .public)")
 
             NotificationCenter.default.post(
                 name: Constants.TipperExecutedNotification,
@@ -131,6 +136,10 @@ class ExternalTipper: BaseTipper {
                     )
                 ]
             )
+
+            if error != nil {
+                throw error!
+            }
 
             if outputData.isEmpty {
                 throw ExternalTipperError.unixExecutionError("Output Data is empty")
