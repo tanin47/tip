@@ -141,12 +141,7 @@ struct PurchaseSettingsItemView: View {
 
                             Spacer()
 
-                            Button(R.string.localizable.settingsPurchaseProRestoreTitle()) {
-                                Task {
-                                    try? await AppStore.sync()
-                                }
-                            }
-                            .controlSize(.large)
+                            RestoreButton()
                         }
                     },
                     purchasedSuccessSlotBuilder: { transaction in
