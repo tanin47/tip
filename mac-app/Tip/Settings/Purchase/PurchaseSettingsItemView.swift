@@ -1,6 +1,7 @@
 import RswiftResources
 import Settings
 import StoreHelper
+import StoreKit
 import SwiftUI
 
 let PurchaseSettingsViewController: (StoreHelper) -> SettingsPane = { storeHelper in
@@ -29,7 +30,7 @@ struct PurchaseSettingsItemView: View {
         VStack(alignment: .leading) {
             HStack(alignment: .firstTextBaseline) {
                 Text(R.string.localizable.appName)
-                    .font(.title)
+                    .font(.title2)
                     .bold()
 
                 if let versionNumber = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String,
@@ -51,7 +52,7 @@ struct PurchaseSettingsItemView: View {
 
             VStack(alignment: .leading, spacing: 12.0) {
                 Text(R.string.localizable.settingsPurchaseFreeName())
-                    .font(.title)
+                    .font(.title2)
                     .bold()
 
                 Text(R.string.localizable.settingsPurchaseFreeFeature())
@@ -65,7 +66,7 @@ struct PurchaseSettingsItemView: View {
 
             VStack(alignment: .leading, spacing: 12.0) {
                 Text(R.string.localizable.settingsPurchaseTrialName())
-                    .font(.title)
+                    .font(.title2)
                     .bold()
 
                 Text(R.string.localizable.settingsPurchaseTrialFeature())
@@ -120,7 +121,7 @@ struct PurchaseSettingsItemView: View {
 
             VStack(alignment: .leading, spacing: 12.0) {
                 Text(R.string.localizable.settingsPurchaseProName(presenter.professionalPrice))
-                    .font(.title)
+                    .font(.title2)
                     .bold()
 
                 Text(R.string.localizable.settingsPurchaseProFeature())
@@ -129,13 +130,24 @@ struct PurchaseSettingsItemView: View {
                 PurchaseView(
                     purchase: presenter.professional,
                     purchaseSlotBuilder: { purchase in
-                        Button(R.string.localizable.settingsPurchaseProPurchaseTitle()) {
-                            Task {
-                                if Task.isCancelled { return }
-                                await presenter.purchase(purchase.product)
+                        HStack {
+                            Button(R.string.localizable.settingsPurchaseProPurchaseTitle()) {
+                                Task {
+                                    if Task.isCancelled { return }
+                                    await presenter.purchase(purchase.product)
+                                }
                             }
+                            .modifier(ProfessionalButtonModifier())
+
+                            Spacer()
+
+                            Button(R.string.localizable.settingsPurchaseProRestoreTitle()) {
+                                Task {
+                                    try? await AppStore.sync()
+                                }
+                            }
+                            .controlSize(.large)
                         }
-                        .modifier(ProfessionalButtonModifier())
                     },
                     purchasedSuccessSlotBuilder: { transaction in
                         Text(R.string.localizable.settingsPurchaseSuccess(transaction.purchaseDate.formatted()))

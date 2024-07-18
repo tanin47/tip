@@ -88,6 +88,7 @@
 "Settings.purchase.pro.feature" = "All tips are enabled.";
 "Settings.purchase.pro.description" = "The purchase is applicable for all your machines under the same Apple account.";
 "Settings.purchase.pro.purchase.title" = "Click here to buy";
+"Settings.purchase.pro.restore.title" = "Restore your purchase";
 "Settings.purchase.trial.pro.purchased" = "You have purchased Professional One-Time Purchase - Enjoy!";
 "Settings.purchase.footnote" = "If you encounter an issue, have a question, or have an idea for improvement, please don't hesitate to email us at [support@programmabletooltip.com](mailto:support@programmabletooltip.com)";
 "Settings.purchase.error.cannot.verified" = "Purchase cannot be verified. Please try again, later.";
