@@ -1,5 +1,4 @@
 import AppKit
-import Combine
 import OSLog
 
 protocol TipReceiverListener {
@@ -14,9 +13,9 @@ class TipReceiver {
     private var tipper: Tipper
     private var currentApplication: NSRunningApplication?
     private let listener: TipReceiverListener
+    private var task: Task<Void, Error>?
 
     private let logger = Logger(subsystem: "tanin.tip", category: "TipReceiver")
-    private var cancellable: AnyCancellable?
 
     init(tipper: Tipper, listener: TipReceiverListener) {
         self.tipper = tipper
@@ -58,13 +57,13 @@ class TipReceiver {
     }
 
     func activateTip(with args: [String], continuous: Bool = false) {
-        if let cancellable {
-            cancellable.cancel()
+        if let task {
+            task.cancel()
         }
 
         tipper.continuous = continuous
         listener.onTipProcessStarted()
-        Task {
+        task = Task {
             if Task.isCancelled { return }
             let tips = await tipper.activateTip(with: args)
             await MainActor.run {
@@ -83,6 +82,5 @@ class TipReceiver {
     deinit {
         NSWorkspace.shared.notificationCenter
             .removeObserver(self, name: NSWorkspace.didActivateApplicationNotification, object: nil)
-        cancellable?.cancel()
     }
 }

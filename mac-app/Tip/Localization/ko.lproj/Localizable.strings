@@ -15,6 +15,11 @@
 /* Configuration */
 "Configuration.command.description.url" = "URL 열기";
 "Configuration.command.description.execute" = "앱실행";
+"Configuration.name.title" = "이름";
+"Configuration.explanation.title" = "설명";
+"Configuration.explanation.url" = "선택한 텍스트를 기반으로 특정 URL을 엽니다. 일치하는 규칙과 대상 URL은 구성할 수 있습니다";
+"Configuration.explanation.unixTimestamp" = "UNIX 타임스탬프를 사람이 읽을 수 있는 날짜로 변환..";
+"Configuration.explanation.textLength" = "선택한 텍스트의 문자 수를 계산합니다";
 
 /* Settings */
 "Settings.title" = "설정";
@@ -72,7 +77,7 @@
 
 /* Settings - Purchase */
 "Settings.purchase.free.name" = "평생 무료";
-"Settings.purchase.free.feature" = "원하는 만큼 Tip제공자를 설정할 수 있습니다. 단, Tooltip의 상위 Tip만 활성화됩니다.";
+"Settings.purchase.free.feature" = "원하는 만큼 Tip제공자를 설정할 수 있습니다. 단, Tooltip의 상위 2개 Tip만 활성화됩니다.";
 "Settings.purchase.trial.name" = "30일 무료 평가판";
 "Settings.purchase.trial.feature" = "무료 평가판을 시작한 후 30일 동안 모든 Tip이 활성화됩니다.";
 "Settings.purchase.trial.description" = "평가판을 연장하려면 다음의 주소로 이메일을 보내주십시오.  [support@programmabletooltip.com](mailto:support@programmabletooltip.com)";

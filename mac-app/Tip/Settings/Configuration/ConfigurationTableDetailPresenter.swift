@@ -1,4 +1,3 @@
-import Combine
 import Foundation
 import OSLog
 import SwiftUI
@@ -101,8 +100,6 @@ class ConfigurationTableDetailPresenter: ObservableObject {
     }
 
     private let logger = Logger(subsystem: "tanin.tip", category: "ConfigurationTableDetailPresenter")
-
-    private var cancellable: AnyCancellable?
 
     init(configuration: Configuration, onUpdateConfigurationListener: @escaping (Configuration) -> Void) {
         self.configuration = configuration

@@ -12,16 +12,14 @@
 "Common.open.settings" = "Open Settings";
 "Common.show.log" = "Show log";
 
+/* Configuration */
+"Configuration.command.description.url" = "Destination URL";
+"Configuration.command.description.execute" = "Run by interpreter";
 "Configuration.name.title" = "Name";
-
 "Configuration.explanation.title" = "Explanation";
 "Configuration.explanation.url" = "Open a specific URL based on the selected text. The matching rule and the destination URL are configurable.";
 "Configuration.explanation.unixTimestamp" = "Convert a UNIX timestamp into a human-readable date.";
 "Configuration.explanation.textLength" = "Calculate the number of characters of the selected text.";
-
-/* Configuration */
-"Configuration.command.description.url" = "Destination URL";
-"Configuration.command.description.execute" = "Run by interpreter";
 
 /* Settings */
 "Settings.title" = "Settings";
@@ -79,7 +77,7 @@
 
 /* Settings - Purchase */
 "Settings.purchase.free.name" = "Free Forever";
-"Settings.purchase.free.feature" = "You are welcome to setup as many tip providers as you'd like. However, only the top tips in the Tooltip are enabled.";
+"Settings.purchase.free.feature" = "You are welcome to setup as many tip providers as you'd like. However, only the top 2 tips in the Tooltip are enabled.";
 "Settings.purchase.trial.name" = "30-day free trial";
 "Settings.purchase.trial.feature" = "All tips are enabled for 30 days after you start the free trial.";
 "Settings.purchase.trial.description" = "If you would like to extend your trial, please email [support@programmabletooltip.com](mailto:support@programmabletooltip.com).";

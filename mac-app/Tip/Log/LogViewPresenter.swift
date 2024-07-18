@@ -1,4 +1,3 @@
-import Combine
 import Foundation
 import OSLog
 import SwiftUI
@@ -45,13 +44,13 @@ class LogViewPresenter: ObservableObject {
         )
     }
 
-    private var cancellable: Set<AnyCancellable> = []
     private var timer: Timer?
+    private var task: Task<Void, Error>?
     private var timeMarker = Date()
 
     init() {
-        self.timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in
-            self.updateLog()
+        self.timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+            self?.updateLog()
         }
         self.timer?.fire()
         RunLoop.main.add(self.timer!, forMode: RunLoop.Mode.default)
@@ -80,39 +79,26 @@ class LogViewPresenter: ObservableObject {
     }
 
     func updateLog() {
-        loadLogEntries(for: timeMarker)
-            .receive(on: RunLoop.main)
-            .sink { completion in
-                // Do nothing on completion
-            } receiveValue: { [weak self] newEntries in
+        if let task {
+            task.cancel()
+        }
+
+        task = Task {
+            if Task.isCancelled { return }
+            let newEntries = try await getLogEntries(for: timeMarker)
+            await MainActor.run {
                 guard !newEntries.isEmpty else { return }
-                guard let self else { return }
 
                 if !newEntries.isEmpty && newEntries.count != logMessages.count {
                     logMessages = newEntries.map { LogEntry(entry: $0) }
                 }
-            }
-            .store(in: &cancellable)
-    }
 
-    private func loadLogEntries(for date: Date) -> Future<[OSLogEntryLog], Error> {
-        return Future { promise in
-            DispatchQueue.global(qos: .default).async {
-                do {
-                    let logEntries = try self.getLogEntries(for: date)
-                    DispatchQueue.main.async {
-                        promise(.success(logEntries))
-                    }
-                } catch {
-                    DispatchQueue.main.async {
-                        promise(.failure(error))
-                    }
-                }
+                timeMarker = Date()
             }
         }
     }
 
-    func getLogEntries(for date: Date) throws -> [OSLogEntryLog] {
+    private func getLogEntries(for date: Date) async throws -> [OSLogEntryLog] {
         let logStore = try OSLogStore(scope: .currentProcessIdentifier)
         let timeAgo = logStore.position(date: date)
         let allEntries = try logStore.getEntries(at: timeAgo)
@@ -131,6 +117,7 @@ class LogViewPresenter: ObservableObject {
     }
 
     deinit {
+        timer = nil
         NotificationCenter.default.removeObserver(self)
     }
 }

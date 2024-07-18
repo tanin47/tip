@@ -1,11 +1,8 @@
-import Combine
 import OSLog
 import RswiftResources
 import SwiftUI
 
 struct LogView: View {
-    @Namespace
-    private var bottomId
 
     @ObservedObject
     private var presenter: LogViewPresenter = LogViewPresenter()
@@ -115,7 +112,7 @@ struct LogView: View {
                                     .foregroundColor(.black)
                                     .frame(maxWidth: .infinity)
                             } else {
-                                ForEach(presenter.filteredLogMessages) { item in
+                                ForEach(Array(presenter.filteredLogMessages.enumerated()), id: \.offset) { idx, item in
                                     let log = item.entry
                                     Text(
                                         "**\(formatter.string(from: log.date)):** \(log.composedMessage)"
@@ -125,17 +122,14 @@ struct LogView: View {
                                     .fixedSize(horizontal: false, vertical: true)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .textSelection(.enabled)
+                                    .id(idx)
                                 }
                             }
                         }
-
-                        Divider()
-                            .foregroundColor(.clear)
-                            .id(bottomId)
                     }
                     .padding([.all], 1)
                     .onReceive(presenter.$filteredLogMessages) { items in
-                        reader.scrollTo(bottomId)
+                        reader.scrollTo(items.endIndex)
                     }
                 }
                 .background(.gray)

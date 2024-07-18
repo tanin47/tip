@@ -1,4 +1,3 @@
-import Combine
 import RswiftResources
 import SwiftUI
 
@@ -59,9 +58,6 @@ struct ConfigurationTableDetailView: View {
                 Divider()
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(R.string.localizable.configurationExplanationTitle())
-                        .bold()
-
                     let explanation =
                         if presenter.configuration.typeName == "URL" {
                             R.string.localizable.configurationExplanationUrl()
@@ -72,6 +68,9 @@ struct ConfigurationTableDetailView: View {
                         } else {
                             fatalError("Unable to find the explanation.")
                         }
+
+                    Text(R.string.localizable.configurationExplanationTitle())
+                        .bold()
 
                     Text(explanation)
                         .lineSpacing(5.0)

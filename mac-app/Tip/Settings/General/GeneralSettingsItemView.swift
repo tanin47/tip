@@ -80,12 +80,12 @@ struct GeneralSettingsItemView: View {
                         icon: { Image(systemName: "checkmark.circle.fill") }
                     )
                     .foregroundColor(.green)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .lineSpacing(5.0)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding([.vertical], 8)
                 }
             }
-
-            Spacer()
-                .frame(height: 16)
         }
         .frame(width: 600)
         .padding()
