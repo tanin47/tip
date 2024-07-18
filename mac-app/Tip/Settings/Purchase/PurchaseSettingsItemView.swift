@@ -7,13 +7,13 @@ let PurchaseSettingsViewController: (StoreHelper) -> SettingsPane = { storeHelpe
 
     let paneView = AppSettings.Pane(
         identifier: .Purchase,
-        title: "Purchase",
+        title: R.string.localizable.settingsPurchaseHeading(),
         toolbarIcon: NSImage(systemSymbolName: "cart", accessibilityDescription: nil)!
     ) {
         PurchaseSettingsItemView(storeHelper)
     }
 
-    return Settings.PaneHostingController(pane: paneView)
+    return paneView.asSettingsPane()
 }
 
 struct PurchaseSettingsItemView: View {

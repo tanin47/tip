@@ -7,13 +7,13 @@ let GeneralSettingsViewController: () -> SettingsPane = {
 
     let paneView = AppSettings.Pane(
         identifier: .General,
-        title: "General",
+        title: R.string.localizable.settingsGeneralHeading(),
         toolbarIcon: NSImage(systemSymbolName: "gearshape", accessibilityDescription: nil)!
     ) {
         GeneralSettingsItemView()
     }
 
-    return Settings.PaneHostingController(pane: paneView)
+    return paneView.asSettingsPane()
 }
 
 struct GeneralSettingsItemView: View {

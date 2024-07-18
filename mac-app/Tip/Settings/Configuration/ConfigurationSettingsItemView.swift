@@ -5,7 +5,7 @@ let ConfigurationSettingsViewController: (TipDatabase) -> SettingsPane = { datab
 
     let paneView = AppSettings.Pane(
         identifier: .Configuration,
-        title: "Configuration",
+        title: R.string.localizable.settingsConfigurationHeading(),
         toolbarIcon: NSImage(systemSymbolName: "info.circle", accessibilityDescription: nil)!
     ) {
         ConfigurationSettingsItemView(database)
