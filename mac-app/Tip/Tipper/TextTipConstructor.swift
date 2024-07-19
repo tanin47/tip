@@ -63,6 +63,11 @@ extension Configuration {
         let date = Date(timeIntervalSince1970: timeInDouble)
         let valueInCurrent = Formatter.current.string(from: date)
         let valueInUTC = Formatter.utc.string(from: date)
+
+        if valueInUTC == "" || valueInCurrent == "" {  // The number is likely too large.
+            return []
+        }
+
         return [
             Tip(type: .text, label: valueInUTC, value: input, args: nil),
             Tip(type: .text, label: valueInCurrent, value: input, args: nil),

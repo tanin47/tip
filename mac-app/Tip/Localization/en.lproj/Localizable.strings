@@ -40,22 +40,22 @@
 "Settings.general.test.placeholder" = "Write any text...";
 "Settings.general.test.open.shortcut" = "2. Open the Tooltip by pressing the shortcut that you previously set.";
 "Settings.general.test.open.explanation" = "Alternatively, you can use right-click, choose **Services**, and choose: **Programmable Tooltip: Open the Tooltip**.";
-"Settings.general.test.success.message" = "Congratulations! You have activated your Programmable Tooltip.\nPlease go to the Configuration tab to configure your tips.";
+"Settings.general.test.success.message" = "Congratulations! You have activated your Programmable Tooltip.\nPlease go to the Configuration tab to configure your Tips.";
 
 /* Settings - Configuration */
-"Settings.configuration.create.title" = "Create %1$@ configuration";
-"Settings.configuration.new.title" = "New %1$@ configuration";
+"Settings.configuration.create.title" = "Add new Open URL";
+"Settings.configuration.new.title" = "Open URL";
 "Settings.configuration.new.description" = "New %1$@ description";
 "Settings.configuration.legend.name" = "Name";
 "Settings.configuration.legend.type" = "Type";
 "Settings.configuration.legend.enabled" = "Enabled";
 "Settings.configuration.empty.text" = "Select a configuration to continue...";
-"Settings.configuration.preconfigured.title" = "Pre-configured tips";
-"Settings.configuration.preconfigured.add" = "Add a pre-configured tip";
-"Settings.configuration.programmable.title" = "Programmable tips";
-"Settings.configuration.programmable.explanation" = "Using your favorite programming language, you can write your own custom script that provides tips based on the selected text. Your custom script must locate at the following location:";
+"Settings.configuration.preconfigured.title" = "Pre-configured Tips";
+"Settings.configuration.preconfigured.add" = "Add a pre-configured Tip";
+"Settings.configuration.programmable.title" = "Programmable Tips";
+"Settings.configuration.programmable.explanation" = "You can write your own custom script that provides Tips based on the selected text. Your custom script must be at the following location:";
 "Settings.configuration.programmable.copy" = "Copy to Clipboard";
-"Settings.configuration.programmable.doesntExist" = "The custom script doesn't exist. Create one if you want to program your tips. Or you can install a provided script as starter by selecting script folder from button below";
+"Settings.configuration.programmable.doesntExist" = "The custom script doesn't exist. Create one if you want to program your Tips. Or you can install a provided script as starter by selecting script folder from button below";
 "Settings.configuration.programmable.install" = "Click here to install an example custom script";
 "Settings.configuration.programmable.openFolderAndInstall" = "Click here to open the script folder to install an example custom script";
 "Settings.configuration.programmable.nonExecutable" = "The custom script is not executable. Please add the executable permission using the command below:";
@@ -68,8 +68,8 @@
 "Settings.configuration.detail.label" = "Shown Label";
 "Settings.configuration.detail.label.explanation" = "Configure how Tip is shown, **{input}** represents the hightlighted text, **{output}** is the result of execution...";
 "Settings.configuration.detail.openFolder" = "Open script folder";
-"Settings.configuration.detail.openFolder.explanation" = "For execute tip to work properly, you must give the write access to the application script folder from button below";
-"Settings.configuration.detail.alert.success.message" = "Try to highlight scriptable text and run tip again";
+"Settings.configuration.detail.openFolder.explanation" = "For execute Tip to work properly, you must give the write access to the application script folder from button below";
+"Settings.configuration.detail.alert.success.message" = "Try to highlight scriptable text and run Tip again";
 "Settings.configuration.detail.alert.error.message" = "You must select the script folder %1$@";
 "Settings.configuration.detail.match.style.every" = "Every Text";
 "Settings.configuration.detail.match.style.startWith" = "Start With";
@@ -77,15 +77,15 @@
 
 /* Settings - Purchase */
 "Settings.purchase.free.name" = "Free Forever";
-"Settings.purchase.free.feature" = "You are welcome to setup as many tip providers as you'd like. However, only the top 2 tips in the Tooltip are enabled.";
+"Settings.purchase.free.feature" = "You are welcome to setup as many Tips as you'd like. However, only the top 2 Tips in the Tooltip are enabled.";
 "Settings.purchase.trial.name" = "30-day free trial";
-"Settings.purchase.trial.feature" = "All tips are enabled for 30 days after you start the free trial.";
+"Settings.purchase.trial.feature" = "All Tips are enabled for 30 days after you start the free trial.";
 "Settings.purchase.trial.description" = "If you would like to extend your trial, please email [support@programmabletooltip.com](mailto:support@programmabletooltip.com).";
 "Settings.purchase.trial.purchase.title" = "Click here to start the 30-day free trial";
 "Settings.purchase.trial.valid" = "The 30-day free trial will end on %1$@";
 "Settings.purchase.trial.ended" = "The 30-day free trial has previously ended on %1$@";
 "Settings.purchase.pro.name" = "%1$@Professional One-Time Purchase";
-"Settings.purchase.pro.feature" = "All tips are enabled.";
+"Settings.purchase.pro.feature" = "All Tips are enabled.";
 "Settings.purchase.pro.description" = "The purchase is applicable for all your machines under the same Apple account.";
 "Settings.purchase.pro.purchase.title" = "Click here to buy";
 "Settings.purchase.pro.restore.title" = "Restore your purchase";
@@ -121,7 +121,7 @@
 "Log.action.clear" = "Clear";
 
 /* Tipper */
-"Tipper.no.tips" = "No tips. You can customize your tips in Settings.";
+"Tipper.no.tips" = "No Tips. You can customize your Tips in Settings.";
 "Tipper.no.permission" = "No permission to write into the script folder, open Settings and give access to the script folder.";
 "Tipper.execution.error.nooutput" = "The custom script's execution has no output";
 "Tipper.execution.error.timedout" = "The custom script's execution has timed out. The limit is 15s. Please try again...";
