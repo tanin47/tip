@@ -9,7 +9,7 @@ struct HandleResult {
 }
 
 protocol TipHandler {
-    func handle(for tip: Tip) -> AnyPublisher<HandleResult, Error>
+    func handle(for tip: Tip) -> AsyncStream<HandleResult>
 
     func shouldHandle(_ tip: Tip) -> Bool
 }

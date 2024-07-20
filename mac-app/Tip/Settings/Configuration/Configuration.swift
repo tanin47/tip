@@ -305,8 +305,9 @@ extension Configuration {
 
     init(for configurationSelectedType: ConfigurationSelectedType) {
         let _id = UUID().uuidString
+
         id = _id
-        name = R.string.localizable.settingsConfigurationNewTitle(configurationSelectedType.name)
+        name = configurationSelectedType.defaultName
         description = R.string.localizable.settingsConfigurationNewDescription(configurationSelectedType.name)
         type = configurationSelectedType.rawValue
         isEnabled = false

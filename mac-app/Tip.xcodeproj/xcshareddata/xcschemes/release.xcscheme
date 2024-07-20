@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "F300997323B8159D0000B9E3"
-               BuildableName = "Tip.app"
+               BuildableName = "Progammable Tooltip.app"
                BlueprintName = "Tip"
                ReferencedContainer = "container:Tip.xcodeproj">
             </BuildableReference>
@@ -45,7 +45,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "F300997323B8159D0000B9E3"
-            BuildableName = "Tip.app"
+            BuildableName = "Progammable Tooltip.app"
             BlueprintName = "Tip"
             ReferencedContainer = "container:Tip.xcodeproj">
          </BuildableReference>
@@ -65,7 +65,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "F300997323B8159D0000B9E3"
-            BuildableName = "Tip.app"
+            BuildableName = "Progammable Tooltip.app"
             BlueprintName = "Tip"
             ReferencedContainer = "container:Tip.xcodeproj">
          </BuildableReference>

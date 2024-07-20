@@ -6,15 +6,17 @@ class URLTipHandler: TipHandler {
         return tip.type == .url
     }
 
-    func handle(for tip: Tip) -> AnyPublisher<HandleResult, Error> {
-        let _url = URL(string: tip.value ?? "")
+    func handle(for tip: Tip) -> AsyncStream<HandleResult> {
+        return AsyncStream { cont in
+            guard let url = URL(string: tip.value ?? "") else {
+                cont.yield(HandleResult(handled: false, iconName: "exclamationmark.triangle"))
+                cont.finish()
+                return
+            }
 
-        guard let url = _url else {
-            return Just(HandleResult(handled: false, iconName: nil)).setFailureType(to: Error.self)
-                .eraseToAnyPublisher()
+            let result = NSWorkspace.shared.open(url)
+            cont.yield(HandleResult(handled: result, iconName: "checkmark.rectangle.portrait"))
+            cont.finish()
         }
-        return Just(NSWorkspace.shared.open(url)).map { result in
-            HandleResult(handled: result, iconName: nil)
-        }.setFailureType(to: Error.self).eraseToAnyPublisher()
     }
 }

@@ -207,24 +207,24 @@ class TipTableViewPresenter: ObservableObject {
         }
 
         actionState = .loading
-        let publisher = handler.handle(for: tip)
-        publisher.receive(on: DispatchQueue.main)
-            .sink(
-                receiveCompletion: { _ in },
-                receiveValue: { [weak self] value in
-                    guard let self else { return }
-                    if let icon = value.iconName {
+
+        Task {
+            if Task.isCancelled { return }
+            for await handledResult in handler.handle(for: tip) {
+
+                await MainActor.run {
+                    if let icon = handledResult.iconName {
                         self.actionState = .done(imageSystemName: icon)
                     } else {
                         self.actionState = .done(imageSystemName: tip.type.imageSystemName)
                     }
 
-                    if value.handled {
+                    if handledResult.handled {
                         self.onDismissListener()
                     }
                 }
-            )
-            .store(in: &cancellable)
+            }
+        }
     }
 
     private func calculateSize(for string: NSString, font: NSFont) -> CGSize {

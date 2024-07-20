@@ -15,17 +15,14 @@ class ExecuteTipHandler: TipHandler {
         return tip.type == .execute
     }
 
-    func handle(for tip: Tip) -> AnyPublisher<HandleResult, any Error> {
-        return Publishers.Concatenate(
-            prefix: Just(HandleResult(handled: false, iconName: "checkmark.circle.fill")),
-            suffix: Just(
-                tipReceiver.activateTip(with: tip.args ?? [], continuous: true)
-            ).map {
-                HandleResult(handled: false, iconName: "checkmark.circle.fill")
-            }
-        )
-        .setFailureType(to: Error.self)
-        .subscribe(on: queue)
-        .eraseToAnyPublisher()
+    func handle(for tip: Tip) -> AsyncStream<HandleResult> {
+        return AsyncStream { cont in
+            cont.yield(HandleResult(handled: false, iconName: "checkmark.circle.fill"))
+
+            tipReceiver.activateTip(with: tip.args ?? [], continuous: true)
+
+            cont.yield(HandleResult(handled: true, iconName: "checkmark.circle.fill"))
+            cont.finish()
+        }
     }
 }

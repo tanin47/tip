@@ -43,8 +43,8 @@
 "Settings.general.test.success.message" = "おめでとうございます！プログラム可能なTooltipを有効にしました。";
 
 /* Settings - Configuration */
-"Settings.configuration.create.title" = "%1$@設定を作成します";
-"Settings.configuration.new.title" = "新しい%1$@構成";
+"Settings.configuration.create.URL.title" = "Add new Open URL";
+"Settings.configuration.new.URL.title" = "Open URL";
 "Settings.configuration.new.description" = "新しい %1$@構成の説明";
 "Settings.configuration.legend.name" = "名前";
 "Settings.configuration.legend.type" = "タイプ";
@@ -88,8 +88,8 @@
 "Settings.purchase.pro.feature" = "すべてのTipが有効です。";
 "Settings.purchase.pro.description" = "購入は、同じAppleアカウントのすべての機器に適用されます。";
 "Settings.purchase.pro.purchase.title" = "ご購入はこちら";
-"Settings.purchase.pro.restore.title" = "Restore your purchase";
-"Settings.purchase.pro.restore.done" = "Restored";
+"Settings.purchase.pro.restore.title" = "購入の復元";
+"Settings.purchase.pro.restore.done" = "復元されました";
 "Settings.purchase.trial.pro.purchased" = "おめでとう! Professional1回限りの購入が完了しました。";
 "Settings.purchase.footnote" = "問題が発生した場合や質問がある場合、または改善のアイデアがある場合、遠慮なくメールください。[support@programmabletooltip.com](mailto:support@programmabletooltip.com) ";
 "Settings.purchase.error.cannot.verified" = "購入の確認ができません。 後でもう一度お試しくださいませ。";

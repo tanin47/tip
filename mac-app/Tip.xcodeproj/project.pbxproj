@@ -85,7 +85,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		F300997423B8159D0000B9E3 /* Tip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F300997423B8159D0000B9E3 /* Progammable Tooltip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Progammable Tooltip.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F300997F23B8159D0000B9E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F300998223B8159D0000B9E3 /* tip.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = tip.entitlements; sourceTree = "<group>"; };
 		F300999223B8159E0000B9E3 /* TipUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TipUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -191,7 +191,7 @@
 		F300997523B8159D0000B9E3 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F300997423B8159D0000B9E3 /* Tip.app */,
+				F300997423B8159D0000B9E3 /* Progammable Tooltip.app */,
 				F300999223B8159E0000B9E3 /* TipUITests.xctest */,
 			);
 			name = Products;
@@ -412,7 +412,7 @@
 				FABF72A62C4560AD005D5907 /* Settings */,
 			);
 			productName = test2;
-			productReference = F300997423B8159D0000B9E3 /* Tip.app */;
+			productReference = F300997423B8159D0000B9E3 /* Progammable Tooltip.app */;
 			productType = "com.apple.product-type.application";
 		};
 		F300999123B8159E0000B9E3 /* TipUITests */ = {
@@ -759,7 +759,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
 				OTHER_SWIFT_FLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = tanin.tip;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = "Progammable Tooltip";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -787,7 +787,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
 				PRODUCT_BUNDLE_IDENTIFIER = tanin.tip;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = "Progammable Tooltip";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;

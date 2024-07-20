@@ -93,6 +93,7 @@ struct ConfigurationTableView: View {
                                 )
                             )
                             .toggleStyle(.checkbox)
+                            .padding([.bottom], 4)
                         }
                     }
                     .width(50)
@@ -154,6 +155,17 @@ enum ConfigurationSelectedType: Int, CaseIterable, Identifiable {
             return "Text"
         case .url:
             return "URL"
+        }
+    }
+
+    var defaultName: String {
+        switch self {
+        case .execute:
+            return ""
+        case .url:
+            return R.string.localizable.settingsConfigurationNewURLTitle()
+        default:
+            fatalError("Do not support creating these types yet")
         }
     }
 

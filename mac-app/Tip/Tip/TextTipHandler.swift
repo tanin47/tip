@@ -6,14 +6,19 @@ class TextTipHandler: TipHandler {
         return tip.type == .text
     }
 
-    func handle(for tip: Tip) -> AnyPublisher<HandleResult, Error> {
-        if let value = tip.value, !value.isEmpty {
+    func handle(for tip: Tip) -> AsyncStream<HandleResult> {
+        return AsyncStream { cont in
+            guard let value = tip.value, !value.isEmpty else {
+                cont.yield(HandleResult(handled: false, iconName: "exclamationmark.triangle"))
+                cont.finish()
+                return
+            }
+
             let pboard = NSPasteboard.general
             pboard.clearContents()
             pboard.setString(value, forType: .string)
+            cont.yield(HandleResult(handled: true, iconName: "checkmark.rectangle.portrait"))
+            cont.finish()
         }
-        return Just(HandleResult(handled: true, iconName: "checkmark.rectangle.portrait"))
-            .setFailureType(to: Error.self)
-            .eraseToAnyPublisher()
     }
 }

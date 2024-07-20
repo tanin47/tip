@@ -16,7 +16,7 @@ struct ConfigurationPopoverRow: View {
 
     var body: some View {
         HStack {
-            Text(R.string.localizable.settingsConfigurationCreateTitle(type.name))
+            Text(R.string.localizable.settingsConfigurationCreateURLTitle())
                 .tipItemFont()
                 .padding([.vertical], 6)
                 .padding([.horizontal], 8)

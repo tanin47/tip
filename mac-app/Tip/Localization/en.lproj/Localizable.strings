@@ -43,8 +43,8 @@
 "Settings.general.test.success.message" = "Congratulations! You have activated your Programmable Tooltip.\nPlease go to the Configuration tab to configure your Tips.";
 
 /* Settings - Configuration */
-"Settings.configuration.create.title" = "Add new Open URL";
-"Settings.configuration.new.title" = "Open URL";
+"Settings.configuration.create.URL.title" = "Add new Open URL";
+"Settings.configuration.new.URL.title" = "Open URL";
 "Settings.configuration.new.description" = "New %1$@ description";
 "Settings.configuration.legend.name" = "Name";
 "Settings.configuration.legend.type" = "Type";

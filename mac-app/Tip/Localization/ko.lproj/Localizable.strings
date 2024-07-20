@@ -43,8 +43,8 @@
 "Settings.general.test.success.message" = "축하합니다! 프로그래밍 가능한 Tooltip이 활성화되었습니다.\nConfiguration(구성) 탭으로 이동하여 Tip을 구성하십시오.";
 
 /* Settings - Configuration */
-"Settings.configuration.create.title" = "%1$@ 설정 생성";
-"Settings.configuration.new.title" = "새%1$@ 구성";
+"Settings.configuration.create.URL.title" = "Add new Open URL";
+"Settings.configuration.new.URL.title" = "Open URL";
 "Settings.configuration.new.description" = "새 %1$@ 구성의 설명";
 "Settings.configuration.legend.name" = "이름";
 "Settings.configuration.legend.type" = "타입";
@@ -88,8 +88,8 @@
 "Settings.purchase.pro.feature" = "모든 Tip이 활성화되었습니다.";
 "Settings.purchase.pro.description" = "구매는 동일한 Apple 계정에 있는 모든 기기에 적용됩니다.";
 "Settings.purchase.pro.purchase.title" = "구매하려면 여기를 클릭하십시오";
-"Settings.purchase.pro.restore.title" = "Restore your purchase";
-"Settings.purchase.pro.restore.done" = "Restored";
+"Settings.purchase.pro.restore.title" = "구매 복원";
+"Settings.purchase.pro.restore.done" = "복원되었습니다";
 "Settings.purchase.trial.pro.purchased" = "축하합니다! Professional 일회성 구매를 완료하였습니다.";
 "Settings.purchase.footnote" = "문제가 발생하거나 질문및 개선할 아이디어가 있는 경우 주저하지 마시고 다음주소로 이메일을 보내주십시오. [support@programmabletooltip.com ](support@programmabletooltip.com)";
 "Settings.purchase.error.cannot.verified" = "구매를 확인할 수 없습니다. 나중에 다시 시도하십시오.";
