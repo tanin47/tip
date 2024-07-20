@@ -95,11 +95,13 @@ class TipAppDelegate: NSObject {
 
     @objc
     func openSettingsItemFromMenuItem() {
+        NSApp.setActivationPolicy(.regular)
         settingsWindowController.show()
     }
 
     @objc
     func openSettingsItem(_ notification: NSNotification) {
+        NSApp.setActivationPolicy(.regular)
         let tab = notification.userInfo?["tab"] as? AppSettings.PaneIdentifier
         settingsWindowController.show(pane: tab)
     }
