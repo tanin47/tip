@@ -14,19 +14,22 @@ struct TipRow: View {
     private let tip: Tip
     private let actionState: ActionState
     private let onTapListener: () -> Void
+    private let onHoverListener: (Bool) -> Void
 
     init(
         focus: Bool = false,
         locked: Bool = false,
         actionState: ActionState,
         tip: Tip,
-        onTapListener: @escaping () -> Void
+        onTapListener: @escaping () -> Void,
+        onHoverListener: @escaping (Bool) -> Void
     ) {
         self.focus = focus
         self.locked = locked
         self.actionState = actionState
         self.tip = tip
         self.onTapListener = onTapListener
+        self.onHoverListener = onHoverListener
     }
 
     var body: some View {
@@ -77,6 +80,9 @@ struct TipRow: View {
         .focused($isFocused)
         .onReceive(Just(focus)) { focus in
             isFocused = focus
+        }
+        .onHover { onHover in
+            onHoverListener(onHover)
         }
         .frame(maxWidth: .infinity)
     }

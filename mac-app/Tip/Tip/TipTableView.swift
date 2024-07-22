@@ -36,6 +36,11 @@ struct TipTableView: View {
                                     onTapListener: {
                                         presenter.selectedIndex = idx
                                         presenter.committedIndex = idx
+                                    },
+                                    onHoverListener: { isHovering in
+                                        if isHovering {
+                                            presenter.selectedIndex = idx
+                                        }
                                     }
                                 )
                                 .id(idx)
