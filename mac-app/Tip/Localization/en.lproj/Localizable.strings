@@ -1,6 +1,9 @@
 /* App */
 "App.name" = "Programmable Tooltip";
 
+/* Delegate */
+"PurchaseTransaction.purchased.message" = "Congratulations! You have redeemed code.";
+
 /* Common */
 "Common.loading" = "Loading...";
 "Common.edit" = "Edit";

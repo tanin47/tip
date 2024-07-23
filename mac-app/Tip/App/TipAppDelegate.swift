@@ -2,6 +2,7 @@ import OSLog
 import RswiftResources
 import Settings
 import StoreHelper
+import StoreKit
 import SwiftUI
 
 class TipAppDelegate: NSObject {
@@ -107,6 +108,11 @@ class TipAppDelegate: NSObject {
     }
 
     @objc
+    func openPurchaseSettingsItem() {
+        settingsWindowController.show(pane: .Purchase)
+    }
+
+    @objc
     func terminate() {
         NSApp.terminate(nil)
     }
@@ -203,6 +209,8 @@ extension TipAppDelegate: NSApplicationDelegate {
         if ProcessInfo.processInfo.isUITesting {
             customForTest()
         }
+
+        registerPaymentQueue()
 
         Task {
             TipAppDelegate.storeHelper.start()
@@ -304,6 +312,10 @@ extension TipAppDelegate: NSApplicationDelegate {
 
         statusItem.menu = menu
     }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        SKPaymentQueue.default().remove(self)
+    }
 }
 
 extension TipAppDelegate: TipReceiverListener {
@@ -340,5 +352,39 @@ extension TipAppDelegate: TipReceiverListener {
 extension ProcessInfo {
     var isUITesting: Bool {
         return arguments.contains("TestInput")
+    }
+}
+
+extension TipAppDelegate: SKPaymentTransactionObserver {
+    func paymentQueue(_ queue: SKPaymentQueue, updatedTransactions transactions: [SKPaymentTransaction]) {
+        for transaction in transactions {
+
+            switch transaction.transactionState {
+            case SKPaymentTransactionState.purchased:
+                let alert = NSAlert()
+                alert.messageText = R.string.localizable.purchaseTransactionPurchasedMessage()
+                alert.alertStyle = .warning
+                let okButton = alert.addButton(withTitle: R.string.localizable.commonOk())
+                okButton.target = self
+                okButton.action = #selector(openPurchaseSettingsItem)
+                alert.runModal()
+                logger.info("PaymentTransaction purchased: \(transaction)")
+                break
+            case SKPaymentTransactionState.restored:
+                SKPaymentQueue.default().finishTransaction(transaction)
+                break
+            case SKPaymentTransactionState.failed:
+                SKPaymentQueue.default().finishTransaction(transaction)
+                logger.info("PaymentTransaction failed: \(transaction)")
+                break
+            default:
+                break
+            }
+        }
+    }
+
+    func registerPaymentQueue() {
+        SKPaymentQueue.default().add(self)
+        SKPaymentQueue.default().restoreCompletedTransactions()
     }
 }
