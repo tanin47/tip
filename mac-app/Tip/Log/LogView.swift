@@ -114,23 +114,21 @@ struct LogView: View {
                             } else {
                                 ForEach(Array(presenter.filteredLogMessages.enumerated()), id: \.offset) { idx, item in
                                     let log = item.entry
-                                    Text(
-                                        "**\(formatter.string(from: log.date)):** \(log.composedMessage)"
-                                    )
-                                    .font(.system(size: 10, design: .monospaced))
-                                    .foregroundColor(.black)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .textSelection(.enabled)
-                                    .id(idx)
+                                    Text("**\(formatter.string(from: log.date)):** \(log.composedMessage)")
+                                        .font(.system(size: 10, design: .monospaced))
+                                        .foregroundColor(.black)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .textSelection(.enabled)
+                                        .id(idx)
                                 }
                             }
                         }
                     }
-                    .padding([.all], 1)
-                    .onReceive(presenter.$filteredLogMessages) { items in
-                        reader.scrollTo(items.endIndex)
+                    .onReceive(presenter.logMessageDidChanged) { _ in
+                        reader.scrollTo(presenter.filteredLogMessages.endIndex, anchor: .center)
                     }
+                    .padding([.all], 1)
                 }
                 .background(.gray)
 

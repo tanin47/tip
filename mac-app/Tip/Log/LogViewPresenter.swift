@@ -1,8 +1,9 @@
+import Combine
 import Foundation
 import OSLog
 import SwiftUI
 
-struct LogEntry: Identifiable {
+struct LogEntry: Identifiable, Equatable {
     let id: UUID = UUID()
 
     let entry: OSLogEntryLog
@@ -18,14 +19,19 @@ struct LogEntry: Identifiable {
 
 class LogViewPresenter: ObservableObject {
 
+    static private let predicate = NSPredicate(format: "subsystem BEGINSWITH \"tanin.tip\"")
+
     @Published
     private(set) var tipperExecutedInfo: ExternalTipper.TipperExecutedInfo?
+
+    let logMessageDidChanged: CurrentValueSubject<Void, Never> = CurrentValueSubject(())
 
     @Published
     var filteredLogMessages: [LogEntry] = []
     private var logMessages: [LogEntry] = [] {
         didSet {
             self.filterLog(for: _filteredLevel)
+            logMessageDidChanged.send(())
         }
     }
 
@@ -49,11 +55,13 @@ class LogViewPresenter: ObservableObject {
     private var timeMarker = Date()
 
     init() {
-        self.timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+        let timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
             self?.updateLog()
         }
-        self.timer?.fire()
-        RunLoop.main.add(self.timer!, forMode: RunLoop.Mode.default)
+
+        timer.fire()
+        RunLoop.current.add(timer, forMode: .common)
+        self.timer = timer
 
         NotificationCenter.default.addObserver(
             forName: ExternalTipper.Constants.TipperExecutedNotification,
@@ -101,11 +109,8 @@ class LogViewPresenter: ObservableObject {
     private func getLogEntries(for date: Date) async throws -> [OSLogEntryLog] {
         let logStore = try OSLogStore(scope: .currentProcessIdentifier)
         let timeAgo = logStore.position(date: date)
-        let allEntries = try logStore.getEntries(at: timeAgo)
-        return
-            allEntries
-            .compactMap { $0 as? OSLogEntryLog }
-            .filter { $0.subsystem == Bundle.main.bundleIdentifier! }
+        let allEntries = try logStore.getEntries(at: timeAgo, matching: LogViewPresenter.predicate)
+        return allEntries.compactMap { $0 as? OSLogEntryLog }
     }
 
     private func updateTipperExecutedInfo(_ notification: Notification) {
