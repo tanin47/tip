@@ -22,8 +22,19 @@ struct PurchaseSettingsItemView: View {
     @ObservedObject
     private var presenter: PurchaseSettingsItemPresenter
 
+    @State
+    private var shouldDiscountSheetPresented: Bool = false
+
     init(_ storeHelper: StoreHelper) {
-        self.presenter = PurchaseSettingsItemPresenter(storeHelper: storeHelper)
+        self.presenter = PurchaseSettingsItemPresenter(
+            storeHelper: storeHelper,
+            onDiscountKeyValidatedSuccess: {
+                // reload product with one more option for Personal
+            },
+            onDiscountKeyValidatedFailure: {
+                // show error message or do nothing
+            }
+        )
     }
 
     var body: some View {
@@ -120,15 +131,61 @@ struct PurchaseSettingsItemView: View {
             .border(.gray)
 
             VStack(alignment: .leading, spacing: 12.0) {
-                Text(R.string.localizable.settingsPurchaseProName(presenter.professionalPrice))
-                    .font(.title2)
-                    .bold()
+                HStack {
+                    if presenter.isPersonalProductEnabled {
+                        Text(
+                            LocalizedStringKey(
+                                R.string.localizable.settingsPurchasePersonalName(
+                                    presenter.professionalPrice,
+                                    presenter.personalPrice
+                                )
+                            )
+                        )
+                        .font(.title2)
+                        .bold()
+                    } else {
+                        Text(R.string.localizable.settingsPurchaseProName(presenter.professionalPrice))
+                            .font(.title2)
+                            .bold()
+
+                        Button("Have a discount code?") {
+                            presenter.resetEditing()
+                            shouldDiscountSheetPresented = true
+                        }
+                        .controlSize(.large)
+                        .sheet(isPresented: $shouldDiscountSheetPresented, onDismiss: {}) {
+                            VStack(spacing: 8) {
+                                Text("Enter your email and discount key")
+                                    .font(.title2)
+                                    .bold()
+
+                                TextField("", text: presenter.emailEditing, prompt: Text("Email").font(.caption))
+
+                                TextField(
+                                    "",
+                                    text: presenter.discountKeyEditing,
+                                    prompt: Text("Key").font(.caption),
+                                    axis: .vertical
+                                )
+                                .frame(height: 56)
+                                .lineLimit(5)
+
+                                Button("Validate") {
+                                    presenter.validate()
+                                    shouldDiscountSheetPresented = false
+                                }
+                                .controlSize(.large)
+                            }
+                            .padding()
+                        }
+                    }
+                }
 
                 Text(R.string.localizable.settingsPurchaseProFeature())
                 Text(R.string.localizable.settingsPurchaseProDescription())
 
                 PurchaseView(
-                    purchase: presenter.professional,
+                    purchase: (presenter.isPersonalProductEnabled) ? presenter.personal : presenter.professional,
                     purchaseSlotBuilder: { purchase in
                         HStack {
                             Button(R.string.localizable.settingsPurchaseProPurchaseTitle()) {

@@ -87,7 +87,8 @@
 "Settings.purchase.trial.purchase.title" = "30日間の無料トライアルを開始するにはここをクリックしてください";
 "Settings.purchase.trial.valid" = "30日間無料トライアルは%1$@で終了します。";
 "Settings.purchase.trial.ended" = "30日間無料トライアルは%1$@で終了しました。";
-"Settings.purchase.pro.name" = "%1$@Professional 1回限りの購入";
+"Settings.purchase.pro.name" = "%1$@ Professional 1回限りの購入";
+"Settings.purchase.personal.name" = "~%1$@~ %2$@ Personal One-Time Purchase";
 "Settings.purchase.pro.feature" = "すべてのTipが有効です。";
 "Settings.purchase.pro.description" = "購入は、同じAppleアカウントのすべての機器に適用されます。";
 "Settings.purchase.pro.purchase.title" = "ご購入はこちら";

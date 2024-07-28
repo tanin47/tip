@@ -87,7 +87,8 @@
 "Settings.purchase.trial.purchase.title" = "Click here to start the 30-day free trial";
 "Settings.purchase.trial.valid" = "The 30-day free trial will end on %1$@";
 "Settings.purchase.trial.ended" = "The 30-day free trial has previously ended on %1$@";
-"Settings.purchase.pro.name" = "%1$@Professional One-Time Purchase";
+"Settings.purchase.pro.name" = "%1$@ Professional One-Time Purchase";
+"Settings.purchase.personal.name" = "~%1$@~ %2$@ Personal One-Time Purchase";
 "Settings.purchase.pro.feature" = "All Tips are enabled.";
 "Settings.purchase.pro.description" = "The purchase is applicable for all your machines under the same Apple account.";
 "Settings.purchase.pro.purchase.title" = "Click here to buy";

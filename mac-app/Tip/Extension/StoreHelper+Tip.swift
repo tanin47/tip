@@ -8,6 +8,7 @@ extension StoreHelper {
         static let trial = "trial"
         static let trialValidityInDay = 30
         static let professional = "professional"
+        static let personal = "personal"
 
         static func trialEndDate(from date: Date) -> Date {
             return Calendar.current.date(
@@ -24,6 +25,10 @@ extension StoreHelper {
 
     func setupProfessionalProduct() async -> (Product?, PurchaseState, PurchaseInfo?) {
         return await setupProduct(for: Products.professional)
+    }
+
+    func setupPersonalProduct() async -> (Product?, PurchaseState, PurchaseInfo?) {
+        return await setupProduct(for: Products.personal)
     }
 
     func isProductValid() async -> Bool {

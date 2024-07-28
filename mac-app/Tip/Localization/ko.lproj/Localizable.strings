@@ -87,7 +87,8 @@
 "Settings.purchase.trial.purchase.title" = "30일 무료 평가판을 시작하려면 여기를 클릭하십시오";
 "Settings.purchase.trial.valid" = "30일 무료 평가판은 %1$@에 종료됩니다.";
 "Settings.purchase.trial.ended" = "이전 %1$@에 30일간의 무료 평가판이 종료되었습니다.";
-"Settings.purchase.pro.name" = "%1$@Professional 일회성 구매";
+"Settings.purchase.pro.name" = "%1$@ Professional 일회성 구매";
+"Settings.purchase.personal.name" = "~%1$@~ %2$@ Personal One-Time Purchase";
 "Settings.purchase.pro.feature" = "모든 Tip이 활성화되었습니다.";
 "Settings.purchase.pro.description" = "구매는 동일한 Apple 계정에 있는 모든 기기에 적용됩니다.";
 "Settings.purchase.pro.purchase.title" = "구매하려면 여기를 클릭하십시오";
