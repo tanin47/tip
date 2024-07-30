@@ -19,4 +19,5 @@ print(KeyConstants.privateKey)
 
 let messageDigest = SHA256.hash(data: email.data(using: .utf8)!)
 let signature = try! KeyConstants.privateKey.signature(for: messageDigest)
-print(signature.derRepresentation.base64EncodedString())
+let code = signature.derRepresentation.base64EncodedString()
+print(code, terminator: "")

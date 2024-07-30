@@ -100,6 +100,11 @@
 "Settings.purchase.trial.error.cannot.payment" = "あなたのAppleアカウントは、30日間のトライアルを開始することができません。";
 "Settings.purchase.pro.error.cannot.payment" = "あなたのAppleアカウントでは購入できません。";
 "Settings.purchase.success" = "%1$@に購入しました。ありがとうございました。";
+"Settings.purchase.discount" = "Have a discount key?";
+"Settings.purchase.discount.title" = "Enter your Email and discount key";
+"Settings.purchase.discount.email" = "Email";
+"Settings.purchase.discount.key" = "Dicount Key";
+"Settings.purchase.discount.validate" = "Validate";
 
 /* Menu */
 "Menu.item.help" = "ヘルプ＆ドキュメント";

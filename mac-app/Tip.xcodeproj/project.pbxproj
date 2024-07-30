@@ -214,11 +214,10 @@
 				FA936DFB2BDBE0E8006D7329 /* Tip */,
 				F300998223B8159D0000B9E3 /* tip.entitlements */,
 				FA1760562C0CAAC1004F526E /* Tipper */,
-				FA1760592C0DC7A8004F526E /* Tip.swift */,
 				FA7D74092C119B8300D92D49 /* Localization */,
-				F39CD5E52C16F847004321CB /* Products.plist */,
 				FAEC47792C318C5D006CB680 /* Script */,
 				F3EEDF972C3F89CC00281DE0 /* Tip.storekit */,
+				F39CD5E52C16F847004321CB /* Products.plist */,
 			);
 			path = Tip;
 			sourceTree = "<group>";
@@ -323,6 +322,7 @@
 		FA936DFB2BDBE0E8006D7329 /* Tip */ = {
 			isa = PBXGroup;
 			children = (
+				FA1760592C0DC7A8004F526E /* Tip.swift */,
 				FA8877E72BE35391004AAF38 /* TipHandlers.swift */,
 				FA7D73EE2C10A27400D92D49 /* ExecuteTipHandler.swift */,
 				FA7D73EC2C10A25600D92D49 /* TextTipHandler.swift */,

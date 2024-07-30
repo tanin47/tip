@@ -5,6 +5,21 @@
   ],
   "products" : [
     {
+      "displayPrice" : "19.99",
+      "familyShareable" : false,
+      "internalID" : "6575382733",
+      "localizations" : [
+        {
+          "description" : "Similar to Professional Product with discount",
+          "displayName" : "Personal",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "personal",
+      "referenceName" : "personal",
+      "type" : "NonConsumable"
+    },
+    {
       "displayPrice" : "39.99",
       "familyShareable" : false,
       "internalID" : "6503656773",
@@ -39,7 +54,7 @@
     "_applicationInternalID" : "1495732622",
     "_developerTeamID" : "S6482XAL5E",
     "_failTransactionsEnabled" : false,
-    "_lastSynchronizedDate" : 742531363.77529597,
+    "_lastSynchronizedDate" : 744032723.57609701,
     "_locale" : "en_US",
     "_storefront" : "USA",
     "_storeKitErrors" : [

@@ -5,10 +5,10 @@ import StoreKit
 extension StoreHelper {
 
     enum Products {
-        static let trial = "trial"
+        static let trial: ProductId = "trial"
         static let trialValidityInDay = 30
-        static let professional = "professional"
-        static let personal = "personal"
+        static let professional: ProductId = "professional"
+        static let personal: ProductId = "personal"
 
         static func trialEndDate(from date: Date) -> Date {
             return Calendar.current.date(
@@ -34,19 +34,40 @@ extension StoreHelper {
     func isProductValid() async -> Bool {
         let trialValid = await trialProductValid()
         let professionalValid = await professionalProductValid()
-        return trialValid || professionalValid
+        let personalValid = await personalProductValid()
+        return trialValid || professionalValid || personalValid
     }
 
-    func trialProductValid() async -> Bool {
+    func hasBoughtProduct() async -> Bool {
+        let professionalValid = await professionalProductValid()
+        let personalValid = await personalProductValid()
+        #if DEBUG
+            let override = UserDefaults.standard.bool(forKey: "personal_discount_button_enabled")
+            return if override {
+                false
+            } else {
+                professionalValid || personalValid
+            }
+        #endif
+        return professionalValid || personalValid
+    }
+
+    private func trialProductValid() async -> Bool {
         guard let info = await getLastestTransaction(for: Products.trial) else { return false }
         let trialEndDate = Products.trialEndDate(from: info.purchaseDate)
         let currentDate = Date()
         return (trialEndDate - currentDate) > 0
     }
 
-    func professionalProductValid() async -> Bool {
+    private func professionalProductValid() async -> Bool {
         guard (await getLastestTransaction(for: Products.professional)) != nil else { return false }
         let isPurchased = (try? await isPurchased(productId: Products.professional)) ?? false
+        return isPurchased
+    }
+
+    private func personalProductValid() async -> Bool {
+        guard (await getLastestTransaction(for: Products.personal)) != nil else { return false }
+        let isPurchased = (try? await isPurchased(productId: Products.personal)) ?? false
         return isPurchased
     }
 

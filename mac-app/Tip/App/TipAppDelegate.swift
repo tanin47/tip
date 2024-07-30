@@ -122,6 +122,11 @@ class TipAppDelegate: NSObject {
         tipDatabase.delete(Configuration.table)
     }
 
+    @objc
+    func enableDiscountButton() {
+        UserDefaults.standard.setValue(true, forKey: "personal_discount_button_enabled")
+    }
+
     private func showWindow(_ window: NSWindow) {
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
@@ -308,6 +313,8 @@ extension TipAppDelegate: NSApplicationDelegate {
         #if DEBUG
             menu.addItem(NSMenuItem.separator())
             menu.addItem(withTitle: "Delete Database", action: #selector(deleteDatabase), keyEquivalent: "")
+
+            menu.addItem(withTitle: "Enable Discount", action: #selector(enableDiscountButton), keyEquivalent: "")
         #endif
 
         statusItem.menu = menu

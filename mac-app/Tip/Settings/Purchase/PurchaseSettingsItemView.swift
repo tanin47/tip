@@ -26,15 +26,7 @@ struct PurchaseSettingsItemView: View {
     private var shouldDiscountSheetPresented: Bool = false
 
     init(_ storeHelper: StoreHelper) {
-        self.presenter = PurchaseSettingsItemPresenter(
-            storeHelper: storeHelper,
-            onDiscountKeyValidatedSuccess: {
-                // reload product with one more option for Personal
-            },
-            onDiscountKeyValidatedFailure: {
-                // show error message or do nothing
-            }
-        )
+        self.presenter = PurchaseSettingsItemPresenter(storeHelper: storeHelper)
     }
 
     var body: some View {
@@ -136,47 +128,66 @@ struct PurchaseSettingsItemView: View {
                         Text(
                             LocalizedStringKey(
                                 R.string.localizable.settingsPurchasePersonalName(
-                                    presenter.professionalPrice,
-                                    presenter.personalPrice
+                                    presenter.getDisplayPrice(for: StoreHelper.Products.professional),
+                                    presenter.getDisplayPrice(for: StoreHelper.Products.personal)
                                 )
                             )
                         )
                         .font(.title2)
                         .bold()
                     } else {
-                        Text(R.string.localizable.settingsPurchaseProName(presenter.professionalPrice))
-                            .font(.title2)
-                            .bold()
+                        Text(
+                            R.string.localizable.settingsPurchaseProName(
+                                presenter.getDisplayPrice(for: StoreHelper.Products.professional)
+                            )
+                        )
+                        .font(.title2)
+                        .bold()
 
-                        Button("Have a discount code?") {
-                            presenter.resetEditing()
-                            shouldDiscountSheetPresented = true
-                        }
-                        .controlSize(.large)
-                        .sheet(isPresented: $shouldDiscountSheetPresented, onDismiss: {}) {
-                            VStack(spacing: 8) {
-                                Text("Enter your email and discount key")
-                                    .font(.title2)
-                                    .bold()
-
-                                TextField("", text: presenter.emailEditing, prompt: Text("Email").font(.caption))
-
-                                TextField(
-                                    "",
-                                    text: presenter.discountKeyEditing,
-                                    prompt: Text("Key").font(.caption),
-                                    axis: .vertical
-                                )
-                                .frame(height: 56)
-                                .lineLimit(5)
-
-                                Button("Validate") {
-                                    presenter.validate()
-                                    shouldDiscountSheetPresented = false
-                                }
-                                .controlSize(.large)
+                        if presenter.shouldShowDicountButton {
+                            Button(R.string.localizable.settingsPurchaseDiscount()) {
+                                presenter.resetEditing()
+                                shouldDiscountSheetPresented = true
                             }
-                            .padding()
+                            .controlSize(.large)
+                            .sheet(
+                                isPresented: $shouldDiscountSheetPresented,
+                                onDismiss: {
+
+                                }
+                            ) {
+                                VStack(spacing: 8) {
+                                    Text(R.string.localizable.settingsPurchaseDiscountTitle())
+                                        .font(.title2)
+                                        .bold()
+
+                                    TextField(
+                                        "",
+                                        text: presenter.emailEditing,
+                                        prompt: Text(R.string.localizable.settingsPurchaseDiscountEmail()).font(
+                                            .caption
+                                        )
+                                    )
+                                    .border(.gray)
+
+                                    TextField(
+                                        "",
+                                        text: presenter.discountKeyEditing,
+                                        prompt: Text(R.string.localizable.settingsPurchaseDiscountKey()).font(.caption),
+                                        axis: .vertical
+                                    )
+                                    .border(.gray)
+                                    .frame(height: 60)
+                                    .lineLimit(2...4)
+
+                                    Button(R.string.localizable.settingsPurchaseDiscountValidate()) {
+                                        presenter.validate()
+                                        shouldDiscountSheetPresented = false
+                                    }
+                                    .controlSize(.large)
+                                }
+                                .padding()
+                            }
                         }
                     }
                 }

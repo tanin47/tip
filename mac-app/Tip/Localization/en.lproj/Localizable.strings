@@ -100,6 +100,11 @@
 "Settings.purchase.trial.error.cannot.payment" = "Your Apple account isn't allowed to start a 30-day trial.";
 "Settings.purchase.pro.error.cannot.payment" = "Your Apple account isn't allowed to make a purchase.";
 "Settings.purchase.success" = "Purchased on %1$@. Thank you for your support!";
+"Settings.purchase.discount" = "Have a discount key?";
+"Settings.purchase.discount.title" = "Enter your Email and discount key";
+"Settings.purchase.discount.email" = "Email";
+"Settings.purchase.discount.key" = "Dicount Key";
+"Settings.purchase.discount.validate" = "Validate";
 
 /* Menu */
 "Menu.item.help" = "Help & Documentation";

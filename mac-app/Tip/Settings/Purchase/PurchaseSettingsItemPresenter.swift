@@ -27,9 +27,10 @@ class PurchaseSettingsItemPresenter: ObservableObject {
     private(set) var personal: Purchase = Purchase(product: nil, purchaseState: .unknown, purchaseInfo: nil)
     @Published
     private(set) var purchasedProducts = [ProductId]()
-
     @Published
     private(set) var isPersonalProductEnabled = false
+    @Published
+    private(set) var shouldShowDicountButton = false
 
     private var email: String = ""
     var emailEditing: Binding<String> {
@@ -55,37 +56,8 @@ class PurchaseSettingsItemPresenter: ObservableObject {
         )
     }
 
-    var professionalPrice: String {
-        let price: String
-        if let product = professional.product {
-            price = product.displayPrice
-        } else {
-            price = ""
-        }
-        return price
-    }
-
-    var personalPrice: String {
-        let price: String
-        if let product = personal.product {
-            price = product.displayPrice
-        } else {
-            price = "$19.99"
-        }
-        return price
-    }
-
-    private let onDiscountKeyValidatedSuccess: () -> Void
-    private let onDiscountKeyValidatedFailure: () -> Void
-
-    init(
-        storeHelper: StoreHelper,
-        onDiscountKeyValidatedSuccess: @escaping () -> Void,
-        onDiscountKeyValidatedFailure: @escaping () -> Void
-    ) {
+    init(storeHelper: StoreHelper) {
         self.storeHelper = storeHelper
-        self.onDiscountKeyValidatedSuccess = onDiscountKeyValidatedSuccess
-        self.onDiscountKeyValidatedFailure = onDiscountKeyValidatedFailure
 
         storeHelper.$purchasedProducts
             .assign(to: &$purchasedProducts)
@@ -106,6 +78,7 @@ class PurchaseSettingsItemPresenter: ObservableObject {
         let (trialProduct, trialState, trialInfo) = await storeHelper.setupTrialProduct()
         let (professionalProduct, professionalState, professionalInfo) = await storeHelper.setupProfessionalProduct()
         let (personalProduct, personalState, personalInfo) = await storeHelper.setupPersonalProduct()
+        let boughtProduct = await storeHelper.hasBoughtProduct()
 
         await MainActor.run {
             trial = Purchase(product: trialProduct, purchaseState: trialState, purchaseInfo: trialInfo)
@@ -115,6 +88,7 @@ class PurchaseSettingsItemPresenter: ObservableObject {
                 purchaseInfo: professionalInfo
             )
             personal = Purchase(product: personalProduct, purchaseState: personalState, purchaseInfo: personalInfo)
+            shouldShowDicountButton = !boughtProduct
             self.objectWillChange.send()
         }
     }
@@ -124,16 +98,7 @@ class PurchaseSettingsItemPresenter: ObservableObject {
         let info = await storeHelper.purchaseInfo(for: id)
 
         await MainActor.run {
-            if id == StoreHelper.Products.trial {
-                trial = Purchase(product: trial.product, purchaseState: trial.purchaseState, purchaseInfo: info)
-            } else if id == StoreHelper.Products.professional {
-                professional = Purchase(
-                    product: professional.product,
-                    purchaseState: professional.purchaseState,
-                    purchaseInfo: info
-                )
-            }
-            self.objectWillChange.send()
+            updatePurchase(for: id, purchaseInfo: info)
         }
     }
 
@@ -144,23 +109,10 @@ class PurchaseSettingsItemPresenter: ObservableObject {
         let id = product.id
         if let result {
             await MainActor.run {
-                if id == StoreHelper.Products.trial {
-                    trial = Purchase(
-                        product: trial.product,
-                        purchaseState: result.purchaseState,
-                        purchaseInfo: trial.purchaseInfo
-                    )
-                } else if id == StoreHelper.Products.professional {
-                    professional = Purchase(
-                        product: professional.product,
-                        purchaseState: result.purchaseState,
-                        purchaseInfo: professional.purchaseInfo
-                    )
-                }
-                self.objectWillChange.send()
+                updatePurchase(for: id, purchaseState: result.purchaseState)
             }
         } else {
-            await loadPurchaseInfo(for: product.id)
+            await loadPurchaseInfo(for: id)
         }
     }
 
@@ -170,10 +122,8 @@ class PurchaseSettingsItemPresenter: ObservableObject {
     }
 
     func validate() {
-        let validateFailureAndReport = {
-            self.isPersonalProductEnabled = false
-            self.onDiscountKeyValidatedFailure()
-        }
+        let validateFailureAndReport = { self.isPersonalProductEnabled = false }
+        let validateSuccessAndReloadPurchase = { self.isPersonalProductEnabled = true }
 
         let messageDigest = SHA256.hash(data: email.data(using: .utf8)!)
         guard let discountKeyInBase64 = Data(base64Encoded: discountKey, options: .ignoreUnknownCharacters) else {
@@ -186,10 +136,52 @@ class PurchaseSettingsItemPresenter: ObservableObject {
         }
         if KeyConstants.publicKey.isValidSignature(signature, for: messageDigest) {
             isPersonalProductEnabled = true
-            self.onDiscountKeyValidatedSuccess()
+            validateSuccessAndReloadPurchase()
         } else {
             validateFailureAndReport()
         }
+    }
+
+    func getDisplayPrice(for productId: ProductId) -> String {
+        let price: String
+        let product = (productId == StoreHelper.Products.professional) ? professional.product : personal.product
+        if let product = product {
+            price = product.displayPrice
+        } else {
+            price = ""
+        }
+        return price
+    }
+
+    private func updatePurchase(
+        for id: ProductId,
+        purchaseState: PurchaseState? = nil,
+        purchaseInfo: PurchaseInfo? = nil
+    ) {
+        switch id {
+        case StoreHelper.Products.trial:
+            trial = Purchase(
+                product: trial.product,
+                purchaseState: purchaseState ?? trial.purchaseState,
+                purchaseInfo: purchaseInfo ?? trial.purchaseInfo
+            )
+        case StoreHelper.Products.professional:
+            professional = Purchase(
+                product: professional.product,
+                purchaseState: purchaseState ?? professional.purchaseState,
+                purchaseInfo: purchaseInfo ?? professional.purchaseInfo
+            )
+        case StoreHelper.Products.personal:
+            personal = Purchase(
+                product: personal.product,
+                purchaseState: purchaseState ?? personal.purchaseState,
+                purchaseInfo: purchaseInfo ?? personal.purchaseInfo
+            )
+        default:
+            fatalError("Should not reach here \(id)")
+        }
+
+        self.objectWillChange.send()
     }
 
     deinit {
