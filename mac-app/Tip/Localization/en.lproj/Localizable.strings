@@ -82,15 +82,13 @@
 "Settings.purchase.free.name" = "Free Forever";
 "Settings.purchase.free.feature" = "You are welcome to setup as many Tips as you'd like. However, only the top 2 Tips in the Tooltip are enabled.";
 "Settings.purchase.trial.name" = "30-day free trial";
-"Settings.purchase.trial.feature" = "All Tips are enabled for 30 days after you start the free trial.";
-"Settings.purchase.trial.description" = "If you would like to extend your trial, please email [support@programmabletooltip.com](mailto:support@programmabletooltip.com).";
+"Settings.purchase.trial.description" = "All Tips are enabled for 30 days after you start the free trial. If you would like to extend your trial, please email us.";
 "Settings.purchase.trial.purchase.title" = "Click here to start the 30-day free trial";
 "Settings.purchase.trial.valid" = "The 30-day free trial will end on %1$@";
 "Settings.purchase.trial.ended" = "The 30-day free trial has previously ended on %1$@";
 "Settings.purchase.pro.name" = "%1$@ Professional One-Time Purchase";
 "Settings.purchase.personal.name" = "~%1$@~ %2$@ Personal One-Time Purchase";
-"Settings.purchase.pro.feature" = "All Tips are enabled.";
-"Settings.purchase.pro.description" = "The purchase is applicable for all your machines under the same Apple account.";
+"Settings.purchase.pro.description" = "All Tips are enabled. The purchase is applicable for all your machines under the same Apple account. Please check if you can reimburse software cost at your workplace. If you cannot, please email us for a discount code.";
 "Settings.purchase.pro.purchase.title" = "Click here to buy";
 "Settings.purchase.pro.restore.title" = "Restore your purchase";
 "Settings.purchase.pro.restore.done" = "Restored";
@@ -100,11 +98,12 @@
 "Settings.purchase.trial.error.cannot.payment" = "Your Apple account isn't allowed to start a 30-day trial.";
 "Settings.purchase.pro.error.cannot.payment" = "Your Apple account isn't allowed to make a purchase.";
 "Settings.purchase.success" = "Purchased on %1$@. Thank you for your support!";
-"Settings.purchase.discount" = "Have a discount key?";
-"Settings.purchase.discount.title" = "Enter your Email and discount key";
-"Settings.purchase.discount.email" = "Email";
-"Settings.purchase.discount.key" = "Dicount Key";
-"Settings.purchase.discount.validate" = "Validate";
+"Settings.purchase.discount" = "Enter a discount code";
+"Settings.purchase.discount.title" = "Enter your discount code";
+"Settings.purchase.discount.email" = "Your email";
+"Settings.purchase.discount.key" = "Your discount code";
+"Settings.purchase.discount.validate" = "Submit";
+"Settings.purchase.discount.close" = "Close";
 
 /* Menu */
 "Menu.item.help" = "Help & Documentation";
@@ -118,9 +117,9 @@
 "Log.execution.command" = "Command:";
 "Log.execution.viewfull" = "View full";
 "Log.execution.empty" = "Empty";
-"Log.execution.no.log" = "No execution has happened since the log window has been opened. Please try activitating Tooltip.";
+"Log.execution.no.log" = "No execution has happened since the log window has been opened. Please try activitating the tooltip.";
 "Log.title" = "Incoming Logs";
-"Log.no.log" = "No incoming logs. Please activate Tooltip to see incoming logs.";
+"Log.no.log" = "No incoming logs. Please activate the tooltip to see incoming logs.";
 "Log.type" = "Log type: ";
 "Log.type.all" = "All";
 "Log.type.debug" = "Debug";

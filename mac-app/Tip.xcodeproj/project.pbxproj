@@ -10,6 +10,7 @@
 		F30099B323B870780000B9E3 /* RobotoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */; };
 		F30099B523B8707B0000B9E3 /* RobotoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */; };
 		F303507F2C493BBC0015400C /* RestoreButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F303507E2C493BBC0015400C /* RestoreButton.swift */; };
+		F30D9C7E2C5B938000823ED8 /* Shake.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30D9C7D2C5B938000823ED8 /* Shake.swift */; };
 		F318018423D417F7000E17A5 /* good_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F318018223D415A4000E17A5 /* good_provider.rb */; };
 		F33EDCFB23DE262600114AFB /* unexecutable_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F33EDCFA23DE262600114AFB /* unexecutable_provider.rb */; };
 		F33EDCFD23DE287200114AFB /* error_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F33EDCFC23DE287200114AFB /* error_provider.rb */; };
@@ -91,6 +92,7 @@
 		F300999223B8159E0000B9E3 /* TipUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TipUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "RobotoMono-Regular.ttf"; sourceTree = "<group>"; };
 		F303507E2C493BBC0015400C /* RestoreButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestoreButton.swift; sourceTree = "<group>"; };
+		F30D9C7D2C5B938000823ED8 /* Shake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shake.swift; sourceTree = "<group>"; };
 		F318018223D415A4000E17A5 /* good_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = good_provider.rb; sourceTree = "<group>"; };
 		F33EDCFA23DE262600114AFB /* unexecutable_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = unexecutable_provider.rb; sourceTree = "<group>"; };
 		F33EDCFC23DE287200114AFB /* error_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = error_provider.rb; sourceTree = "<group>"; };
@@ -315,6 +317,7 @@
 				FAEC47812C3437BF006CB680 /* Codable+Ignored.swift */,
 				FAF107BE2C3BB79200D03801 /* StoreHelper+Tip.swift */,
 				FADF19A12C3FB5F50002EDC6 /* Async+Timeout.swift */,
+				F30D9C7D2C5B938000823ED8 /* Shake.swift */,
 			);
 			path = Extension;
 			sourceTree = "<group>";
@@ -555,6 +558,7 @@
 				FAF4A17D2C283B220083700F /* TipConstructable.swift in Sources */,
 				FAEC47852C352B45006CB680 /* ConfigurationTableDetailPresenter.swift in Sources */,
 				FA7D73EB2C10A23600D92D49 /* URLTipHandler.swift in Sources */,
+				F30D9C7E2C5B938000823ED8 /* Shake.swift in Sources */,
 				FA09B63F2BED12F500291988 /* ConfigurationSettingsItemView.swift in Sources */,
 				FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */,
 				FAA603112C3A7C7200114A13 /* GeneralSettingsItemPresenter.swift in Sources */,

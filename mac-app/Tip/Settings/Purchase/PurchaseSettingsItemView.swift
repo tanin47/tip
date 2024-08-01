@@ -25,6 +25,9 @@ struct PurchaseSettingsItemView: View {
     @State
     private var shouldDiscountSheetPresented: Bool = false
 
+    @State
+    private var discountCodeAttempts: Int = 1
+
     init(_ storeHelper: StoreHelper) {
         self.presenter = PurchaseSettingsItemPresenter(storeHelper: storeHelper)
     }
@@ -72,8 +75,10 @@ struct PurchaseSettingsItemView: View {
                     .font(.title2)
                     .bold()
 
-                Text(R.string.localizable.settingsPurchaseTrialFeature())
                 Text(LocalizedStringKey(R.string.localizable.settingsPurchaseTrialDescription()))
+                    .lineSpacing(5.0)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 PurchaseView(
                     purchase: presenter.trial,
@@ -149,7 +154,7 @@ struct PurchaseSettingsItemView: View {
                                 presenter.resetEditing()
                                 shouldDiscountSheetPresented = true
                             }
-                            .controlSize(.large)
+                            .controlSize(.small)
                             .sheet(
                                 isPresented: $shouldDiscountSheetPresented,
                                 onDismiss: {
@@ -180,11 +185,28 @@ struct PurchaseSettingsItemView: View {
                                     .frame(height: 60)
                                     .lineLimit(2...4)
 
-                                    Button(R.string.localizable.settingsPurchaseDiscountValidate()) {
-                                        presenter.validate()
-                                        shouldDiscountSheetPresented = false
+                                    HStack(alignment: .center, spacing: 8) {
+                                        Button(R.string.localizable.settingsPurchaseDiscountValidate()) {
+                                            print("Validate")
+                                            if presenter.validate() {
+                                                shouldDiscountSheetPresented = false
+                                            } else {
+                                                print("fail")
+                                                withAnimation(.default) {
+                                                    discountCodeAttempts += 1
+                                                }
+                                            }
+                                        }
+                                        .controlSize(.large)
+                                        .buttonStyle(.borderedProminent)
+                                        .modifier(Shake(animatableData: CGFloat(discountCodeAttempts)))
+
+                                        Button(R.string.localizable.settingsPurchaseDiscountClose()) {
+                                            shouldDiscountSheetPresented = false
+                                        }
+                                        .controlSize(.large)
+
                                     }
-                                    .controlSize(.large)
                                 }
                                 .padding()
                             }
@@ -192,8 +214,10 @@ struct PurchaseSettingsItemView: View {
                     }
                 }
 
-                Text(R.string.localizable.settingsPurchaseProFeature())
                 Text(R.string.localizable.settingsPurchaseProDescription())
+                    .lineSpacing(5.0)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 PurchaseView(
                     purchase: (presenter.isPersonalProductEnabled) ? presenter.personal : presenter.professional,

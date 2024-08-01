@@ -121,24 +121,26 @@ class PurchaseSettingsItemPresenter: ObservableObject {
         discountKeyEditing.wrappedValue = ""
     }
 
-    func validate() {
+    func validate() -> Bool {
         let validateFailureAndReport = { self.isPersonalProductEnabled = false }
         let validateSuccessAndReloadPurchase = { self.isPersonalProductEnabled = true }
 
         let messageDigest = SHA256.hash(data: email.data(using: .utf8)!)
         guard let discountKeyInBase64 = Data(base64Encoded: discountKey, options: .ignoreUnknownCharacters) else {
             validateFailureAndReport()
-            return
+            return false
         }
         guard let signature = try? P256.Signing.ECDSASignature(derRepresentation: discountKeyInBase64) else {
             validateFailureAndReport()
-            return
+            return false
         }
         if KeyConstants.publicKey.isValidSignature(signature, for: messageDigest) {
             isPersonalProductEnabled = true
             validateSuccessAndReloadPurchase()
+            return true
         } else {
             validateFailureAndReport()
+            return false
         }
     }
 

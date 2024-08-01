@@ -100,12 +100,12 @@
 "Settings.purchase.trial.error.cannot.payment" = "이 Apple 계정은 30일 평가판을 시작할 수 없습니다.";
 "Settings.purchase.pro.error.cannot.payment" = "이 Apple 계정으로 구매할 수 없습니다.";
 "Settings.purchase.success" = "%1$@에 구입했습니다. 성원에 감사드립니다!";
-"Settings.purchase.discount" = "Enter your Email and discount key";
-"Settings.purchase.discount" = "Have a discount key?";
-"Settings.purchase.discount.title" = "Enter your Email and discount key";
-"Settings.purchase.discount.email" = "Email";
-"Settings.purchase.discount.key" = "Dicount Key";
-"Settings.purchase.discount.validate" = "Validate";
+"Settings.purchase.discount" = "Enter a discount code";
+"Settings.purchase.discount.title" = "Enter your discount code";
+"Settings.purchase.discount.email" = "Your email";
+"Settings.purchase.discount.key" = "Your discount code";
+"Settings.purchase.discount.validate" = "Submit";
+"Settings.purchase.discount.close" = "Close";
 
 /* Menu */
 "Menu.item.help" = "도움말 및 설명서";
