@@ -83,8 +83,10 @@ struct PurchaseSettingsItemView: View {
                 PurchaseView(
                     purchase: presenter.trial,
                     purchaseSlotBuilder: { purchase in
-                        if presenter.professional.purchaseState == .purchased {
-                            Text(R.string.localizable.settingsPurchaseTrialProPurchased())
+                        if presenter.professional.purchaseState == .purchased
+                            || presenter.personal.purchaseState == .purchased
+                        {
+                            Text(R.string.localizable.settingsPurchaseTrialPurchased())
                                 .foregroundColor(.green)
                         } else {
                             Button(R.string.localizable.settingsPurchaseTrialPurchaseTitle()) {
@@ -129,7 +131,7 @@ struct PurchaseSettingsItemView: View {
 
             VStack(alignment: .leading, spacing: 12.0) {
                 HStack {
-                    if presenter.isPersonalProductEnabled {
+                    if presenter.isPersonalProductEnabled || presenter.personal.purchaseState == .purchased {
                         Text(
                             LocalizedStringKey(
                                 R.string.localizable.settingsPurchasePersonalName(
@@ -218,7 +220,8 @@ struct PurchaseSettingsItemView: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 PurchaseView(
-                    purchase: (presenter.isPersonalProductEnabled) ? presenter.personal : presenter.professional,
+                    purchase: (presenter.isPersonalProductEnabled || presenter.personal.purchaseState == .purchased)
+                        ? presenter.personal : presenter.professional,
                     purchaseSlotBuilder: { purchase in
                         HStack {
                             Button(R.string.localizable.settingsPurchaseProPurchaseTitle()) {

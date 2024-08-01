@@ -94,7 +94,7 @@
 "Settings.purchase.pro.purchase.title" = "구매하려면 여기를 클릭하십시오";
 "Settings.purchase.pro.restore.title" = "구매 복원";
 "Settings.purchase.pro.restore.done" = "복원되었습니다";
-"Settings.purchase.trial.pro.purchased" = "축하합니다! Professional 일회성 구매를 완료하였습니다.";
+"Settings.purchase.trial.purchased" = "축하합니다! Professional 일회성 구매를 완료하였습니다.";
 "Settings.purchase.footnote" = "문제가 발생하거나 질문및 개선할 아이디어가 있는 경우 주저하지 마시고 다음주소로 이메일을 보내주십시오. [support@programmabletooltip.com ](support@programmabletooltip.com)";
 "Settings.purchase.error.cannot.verified" = "구매를 확인할 수 없습니다. 나중에 다시 시도하십시오.";
 "Settings.purchase.trial.error.cannot.payment" = "이 Apple 계정은 30일 평가판을 시작할 수 없습니다.";

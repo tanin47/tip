@@ -92,7 +92,7 @@
 "Settings.purchase.pro.purchase.title" = "Click here to buy";
 "Settings.purchase.pro.restore.title" = "Restore your purchase";
 "Settings.purchase.pro.restore.done" = "Restored";
-"Settings.purchase.trial.pro.purchased" = "You have purchased Professional One-Time Purchase - Enjoy!";
+"Settings.purchase.trial.purchased" = "You have purchased - Enjoy!";
 "Settings.purchase.footnote" = "If you encounter an issue, have a question, or have an idea for improvement, please don't hesitate to email us at [support@programmabletooltip.com](mailto:support@programmabletooltip.com)";
 "Settings.purchase.error.cannot.verified" = "Purchase cannot be verified. Please try again, later.";
 "Settings.purchase.trial.error.cannot.payment" = "Your Apple account isn't allowed to start a 30-day trial.";

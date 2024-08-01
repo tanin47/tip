@@ -92,7 +92,7 @@
 "Settings.purchase.pro.purchase.title" = "ご購入はこちら";
 "Settings.purchase.pro.restore.title" = "購入の復元";
 "Settings.purchase.pro.restore.done" = "復元されました";
-"Settings.purchase.trial.pro.purchased" = "おめでとう! Professional1回限りの購入が完了しました。";
+"Settings.purchase.trial.purchased" = "おめでとう! Professional1回限りの購入が完了しました。";
 "Settings.purchase.footnote" = "問題が発生した場合や質問がある場合、または改善のアイデアがある場合、遠慮なくメールください。[support@programmabletooltip.com](mailto:support@programmabletooltip.com) ";
 "Settings.purchase.error.cannot.verified" = "購入の確認ができません。 後でもう一度お試しくださいませ。";
 "Settings.purchase.trial.error.cannot.payment" = "あなたのAppleアカウントは、30日間のトライアルを開始することができません。";
