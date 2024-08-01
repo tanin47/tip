@@ -187,11 +187,9 @@ struct PurchaseSettingsItemView: View {
 
                                     HStack(alignment: .center, spacing: 8) {
                                         Button(R.string.localizable.settingsPurchaseDiscountValidate()) {
-                                            print("Validate")
                                             if presenter.validate() {
                                                 shouldDiscountSheetPresented = false
                                             } else {
-                                                print("fail")
                                                 withAnimation(.default) {
                                                     discountCodeAttempts += 1
                                                 }
