@@ -61,7 +61,7 @@ struct ConfigurationSettingsItemView: View {
                         VStack(alignment: .leading) {
                             ForEach(ConfigurationSelectedType.supportedConfiguration) { type in
                                 ConfigurationPopoverRow(
-                                    type: type,
+                                    configurationType: type,
                                     onTapListener: {
                                         presenter.addDefaultConfiguration(for: type)
                                         shouldShowCreatedNewConfigurationPopup = false

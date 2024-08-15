@@ -48,7 +48,9 @@
 
 /* Settings - Configuration */
 "Settings.configuration.create.URL.title" = "Add new Open URL";
+"Settings.configuration.create.Execute.title" = "Add new bash snippet";
 "Settings.configuration.new.URL.title" = "Open URL";
+"Settings.configuration.new.execute.title" = "Execute bash snippet";
 "Settings.configuration.new.description" = "新しい %1$@構成の説明";
 "Settings.configuration.legend.name" = "名前";
 "Settings.configuration.legend.type" = "タイプ";

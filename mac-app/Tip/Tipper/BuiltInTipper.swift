@@ -46,7 +46,7 @@ final class BuiltInTipper: BaseTipper {
                     continuous: continuous
                 )
             default:
-                fatalError("Doesn't support current configuration for Built-in Tipper \(configuration.typeName)")
+                fatalError("Doesn't support current configuration for Built-in Tipper \(configuration)")
             }
 
             if constructor.matches() {

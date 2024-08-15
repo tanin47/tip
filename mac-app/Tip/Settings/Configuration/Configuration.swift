@@ -166,36 +166,23 @@ struct Configuration: Codable, Equatable, Identifiable {
                 self.value = Value(value: text)
             }
         }
-
     }
 
     var icon: String {
-        if type == 1 {
+        switch type {
+        case 1:  // text
             return "doc.on.doc"
-        } else if type == 2 {
+        case 2:  // url
             return "rectangle.portrait.and.arrow.forward"
-        } else if type == 4 {
+        case 4:  // execute
             return "play.circle"
-        } else {
-            return ""
+        default:
+            fatalError("Unsupported type \(type)")
         }
     }
 
     var details: Configuration.Detail {
         return try! JSONDecoder().decode(Configuration.Detail.self, from: detailsInJson.data(using: .utf8)!)
-    }
-
-    var typeName: String {
-        switch type {
-        case 1:
-            return "Text"
-        case 2:
-            return "URL"
-        case 4:
-            return "EXE"
-        default:
-            fatalError("Unsupported type \(type)")
-        }
     }
 
     var isBuiltInConfig: Bool {
@@ -213,7 +200,7 @@ struct Configuration: Codable, Equatable, Identifiable {
             return nil
         case 2:  // url
             return R.string.localizable.configurationCommandDescriptionUrl()
-        case 4:
+        case 4:  // execute
             return R.string.localizable.configurationCommandDescriptionExecute()
         default:
             fatalError("Unsupported type \(type)")
@@ -319,17 +306,27 @@ extension Configuration {
         matches = .everyText(Match.EveryTextMatching())
         let detail = Detail(
             id: _id,
-            command: configurationSelectedType == .url ? "https://www.google.com/search?q={input}" : "{output}",
+            command: Configuration.defaultCommand(for: configurationSelectedType),
             label: name
         )
         detailsInJson = String(data: try! JSONEncoder().encode(detail), encoding: .utf8) ?? ""
+    }
+
+    private static func defaultCommand(for configurationSelectedType: ConfigurationSelectedType) -> String {
+        return if configurationSelectedType == .url {
+            "https://www.google.com/search?q={input}"
+        } else if configurationSelectedType == .execute {
+            "curl -v {input}"
+        } else {
+            "{input}"
+        }
     }
 }
 
 extension Configuration {
 
     var explanation: String? {
-        return if self.typeName == "URL" {
+        return if self.type == 2 {
             R.string.localizable.configurationExplanationUrl()
         } else if self.id == Configuration.Constants.default1 {
             R.string.localizable.configurationExplanationUnixTimestamp()

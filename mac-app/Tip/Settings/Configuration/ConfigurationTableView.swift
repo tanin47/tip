@@ -67,18 +67,6 @@ struct ConfigurationTableView: View {
                     .width(180)
 
                     TableColumn(
-                        Text(
-                            R.string.localizable.settingsConfigurationLegendType()
-                        )
-                        .foregroundColor(.primary)
-                    ) { configuration in
-                        HStack(alignment: .center) {
-                            Text(configuration.typeName)
-                        }
-                    }
-                    .width(30)
-
-                    TableColumn(
                         Text(R.string.localizable.settingsConfigurationLegendEnabled())
                             .foregroundColor(.primary)
                     ) { configuration in
@@ -161,7 +149,7 @@ enum ConfigurationSelectedType: Int, CaseIterable, Identifiable {
     var defaultName: String {
         switch self {
         case .execute:
-            return ""
+            return R.string.localizable.settingsConfigurationNewExecuteTitle()
         case .url:
             return R.string.localizable.settingsConfigurationNewURLTitle()
         default:
@@ -169,8 +157,7 @@ enum ConfigurationSelectedType: Int, CaseIterable, Identifiable {
         }
     }
 
-    // TODO: We decided to launch v1 with URL for creating new configuration
     static var supportedConfiguration: [ConfigurationSelectedType] {
-        return [.url]
+        return [.url, .execute]
     }
 }

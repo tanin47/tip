@@ -13,13 +13,6 @@ struct ExecuteTipConstructor: TipConstructable {
     internal let configuration: Configuration
     internal let continuous: Bool
 
-    private let path = try! FileManager.default.url(
-        for: .applicationScriptsDirectory,
-        in: .userDomainMask,
-        appropriateFor: nil,
-        create: true
-    )
-
     private let logger = Logger(subsystem: "tanin.tip", category: "ExecuteTipConstructor")
 
     init(input: String, args: [String]?, bundleID: String, configuration: Configuration, continuous: Bool) {
@@ -113,7 +106,7 @@ struct ExecuteTipConstructor: TipConstructable {
     }
 
     private func writeToFile(with content: String, by executable: String) -> URL? {
-        let scriptPath = path
+        let scriptPath = ExternalTipper.Constants.ScriptDir
         guard scriptPath.startAccessingSecurityScopedResource() else { return nil }
 
         if !FileManager.default.fileExists(atPath: scriptPath.path) {

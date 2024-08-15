@@ -116,7 +116,7 @@ final class TipDatabase {
                         ),
                         Configuration(
                             id: Configuration.Constants.default4,
-                            name: "Execute bash script",
+                            name: "Execute bash snippet",
                             description: "Tip to execute hightlighted text as bash script",
                             type: 4,
                             isEnabled: true,
