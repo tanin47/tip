@@ -62,9 +62,13 @@ class TipReceiver {
         }
 
         tipper.continuous = continuous
-        listener.onTipProcessStarted()
         task = Task {
             if Task.isCancelled { return }
+
+            await MainActor.run {
+                listener.onTipProcessStarted()
+            }
+
             let tips = await tipper.activateTip(with: args)
             await MainActor.run {
                 self.logger.info("Parsed tips: \(tips, privacy: .public)")
