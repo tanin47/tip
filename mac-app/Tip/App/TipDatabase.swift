@@ -114,21 +114,20 @@ final class TipDatabase {
                                 }
                                 """#.trimmingCharacters(in: .whitespacesAndNewlines)
                         ),
-                        // TODO: We decided to launch v1 with no Execute Tip
-                        //                        Configuration(
-                        //                            id: Configuration.Constants.default4,
-                        //                            name: "Execute text as a script",
-                        //                            description: "Tip to execute hightlighted text as script with #!",
-                        //                            type: 4,
-                        //                            isEnabled: true,
-                        //                            matches: .everyText(Configuration.Match.EveryTextMatching()),
-                        //                            detailsInJson: #"""
-                        //                                {
-                        //                                    "command": "/bin/bash",
-                        //                                    "label": "Execute as script\n\n{input}\n"
-                        //                                }
-                        //                                """#.trimmingCharacters(in: .whitespacesAndNewlines)
-                        //                        ),
+                        Configuration(
+                            id: Configuration.Constants.default4,
+                            name: "Execute bash script",
+                            description: "Tip to execute hightlighted text as bash script",
+                            type: 4,
+                            isEnabled: true,
+                            matches: .everyText(Configuration.Match.EveryTextMatching()),
+                            detailsInJson: #"""
+                                {
+                                    "command": "curl -v {input}",
+                                    "label": "Execute bash script: \n\n{output}\n"
+                                }
+                                """#.trimmingCharacters(in: .whitespacesAndNewlines)
+                        ),
                     ])
                 )
             }

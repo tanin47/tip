@@ -3,6 +3,10 @@ import OSLog
 
 struct ExecuteTipConstructor: TipConstructable {
 
+    enum Constants {
+        static let bashExecutable = "/bin/bash"
+    }
+
     internal let input: String
     internal let args: [String]?
     internal let bundleID: String
@@ -27,11 +31,22 @@ struct ExecuteTipConstructor: TipConstructable {
     }
 
     func createTip() -> [Tip] {
-        guard let binCommand = configuration.details.command else { return [] }
+        guard let command = configuration.details.command else { return [] }
+
+        let content = command.replacingOccurrences(
+            of: "{input}",
+            with: input
+        )
 
         if continuous {
-            guard let file = writeToFile(with: input, command: binCommand) else {
-                return [Tip.openSettings(label: R.string.localizable.tipperNoPermission(), args: args)]
+            guard let file = writeToFile(with: content, by: Constants.bashExecutable) else {
+                return [
+                    Tip.openSettings(
+                        label: R.string.localizable.tipperNoPermission(),
+                        value: configuration.id,
+                        args: args
+                    )
+                ]
             }
 
             do {
@@ -71,7 +86,12 @@ struct ExecuteTipConstructor: TipConstructable {
                         if outputData.isEmpty {
                             return [Tip.openLog(label: R.string.localizable.tipperExecutionErrorNooutput(), args: args)]
                         } else {
-                            return [Tip(type: .text, label: outputData, value: outputData, args: args)]
+                            let truncatedOutputData = String(
+                                outputData[
+                                    outputData.startIndex...outputData.index(outputData.startIndex, offsetBy: 200)
+                                ]
+                            )
+                            return [Tip(type: .text, label: truncatedOutputData, value: outputData, args: args)]
                         }
                     } else {
                         return []
@@ -88,11 +108,11 @@ struct ExecuteTipConstructor: TipConstructable {
                 ]
             }
         } else {
-            return [Tip(type: .execute, label: convertIntoTipLabel(for: input), value: input, args: args)]
+            return [Tip(type: .execute, label: convertIntoTipLabel(for: input, and: content), value: input, args: args)]
         }
     }
 
-    private func writeToFile(with content: String, command: String) -> URL? {
+    private func writeToFile(with content: String, by executable: String) -> URL? {
         let scriptPath = path
         guard scriptPath.startAccessingSecurityScopedResource() else { return nil }
 
@@ -113,7 +133,7 @@ struct ExecuteTipConstructor: TipConstructable {
 
         var content = content
         if !content.starts(with: "#!/") {
-            content = "#!\(command)\n\n" + content
+            content = "#!\(executable)\n\n" + content
         }
 
         if !FileManager.default.createFile(

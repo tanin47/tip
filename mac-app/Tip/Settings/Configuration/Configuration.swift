@@ -15,7 +15,7 @@ struct Configuration: Codable, Equatable, Identifiable {
         static let default1 = "default_1"  // Unix timestamp, built-in
         static let default2 = "open_google_url"  // not built-in. It is simply an initial tip to serve as an example.
         static let default3 = "default_3"  // Text length, built-in
-        static let default4 = "default_4"
+        static let default4 = "execute_bash"
     }
 
     let id: String
@@ -187,19 +187,24 @@ struct Configuration: Codable, Equatable, Identifiable {
 
     var typeName: String {
         switch type {
-        case 1:  // text
+        case 1:
             return "Text"
-        case 2:  // url
+        case 2:
             return "URL"
         case 4:
-            return "Execute"
+            return "EXE"
         default:
             fatalError("Unsupported type \(type)")
         }
     }
 
     var isBuiltInConfig: Bool {
-        return id.contains("default")
+        return [
+            Configuration.Constants.default1,
+            Configuration.Constants.default2,
+            Configuration.Constants.default3,
+            Configuration.Constants.default4,
+        ].contains(id)
     }
 
     var commandDescription: String? {
@@ -318,5 +323,22 @@ extension Configuration {
             label: name
         )
         detailsInJson = String(data: try! JSONEncoder().encode(detail), encoding: .utf8) ?? ""
+    }
+}
+
+extension Configuration {
+
+    var explanation: String? {
+        return if self.typeName == "URL" {
+            R.string.localizable.configurationExplanationUrl()
+        } else if self.id == Configuration.Constants.default1 {
+            R.string.localizable.configurationExplanationUnixTimestamp()
+        } else if self.id == Configuration.Constants.default3 {
+            R.string.localizable.configurationExplanationTextLength()
+        } else if self.id == Configuration.Constants.default4 {
+            R.string.localizable.configurationExplanationBashScript()
+        } else {
+            nil
+        }
     }
 }

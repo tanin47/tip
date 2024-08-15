@@ -57,25 +57,16 @@ struct ConfigurationTableDetailView: View {
 
                 Divider()
 
-                VStack(alignment: .leading, spacing: 8) {
-                    let explanation =
-                        if presenter.configuration.typeName == "URL" {
-                            R.string.localizable.configurationExplanationUrl()
-                        } else if presenter.configuration.id == Configuration.Constants.default1 {
-                            R.string.localizable.configurationExplanationUnixTimestamp()
-                        } else if presenter.configuration.id == Configuration.Constants.default3 {
-                            R.string.localizable.configurationExplanationTextLength()
-                        } else {
-                            fatalError("Unable to find the explanation.")
-                        }
+                if let explanation = presenter.configuration.explanation {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(R.string.localizable.configurationExplanationTitle())
+                            .bold()
 
-                    Text(R.string.localizable.configurationExplanationTitle())
-                        .bold()
-
-                    Text(explanation)
-                        .lineSpacing(5.0)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
+                        Text(explanation)
+                            .lineSpacing(5.0)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
 
                 Divider()
@@ -130,7 +121,7 @@ struct ConfigurationTableDetailView: View {
                     }
 
                     if presenter.shouldAskForScriptDirPermission {
-                        HStack(spacing: 4) {
+                        VStack(alignment: .leading, spacing: 4) {
                             Text(R.string.localizable.settingsConfigurationDetailOpenFolderExplanation())
                                 .foregroundColor(.orange)
                                 .multilineTextAlignment(.leading)
@@ -156,6 +147,7 @@ struct ConfigurationTableDetailView: View {
                             isPresented: $shouldShowPermissionAlert,
                             actions: {
                                 Button(R.string.localizable.commonOk()) {
+                                    presenter.updateDirPermission()
                                 }
                             },
                             message: {

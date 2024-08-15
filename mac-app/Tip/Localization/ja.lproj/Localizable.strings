@@ -17,12 +17,13 @@
 
 /* Configuration */
 "Configuration.command.description.url" = "開くURL";
-"Configuration.command.description.execute" = "インタプリタによる実行";
+"Configuration.command.description.execute" = "Script";
 "Configuration.name.title" = "名前";
 "Configuration.explanation.title" = "解説";
 "Configuration.explanation.url" = "選択したテキストに基づいて特定のURLを開く。マッチルールと宛先URLは設定可能です。";
 "Configuration.explanation.unixTimestamp" = "UNIXタイムスタンプを簡単に読めるテクストに変換する。";
 "Configuration.explanation.textLength" = "選択したテキストの文字数をカウントする。";
+"Configuration.explanation.bashScript" = "Execute a selected text with the configured script in bash command.";
 
 /* Settings */
 "Settings.title" = "設定";

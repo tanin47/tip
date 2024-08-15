@@ -17,12 +17,13 @@
 
 /* Configuration */
 "Configuration.command.description.url" = "URL 열기";
-"Configuration.command.description.execute" = "앱실행";
+"Configuration.command.description.execute" = "Script";
 "Configuration.name.title" = "이름";
 "Configuration.explanation.title" = "설명";
 "Configuration.explanation.url" = "선택한 텍스트를 기반으로 특정 URL을 엽니다. 일치하는 규칙과 대상 URL은 구성할 수 있습니다";
 "Configuration.explanation.unixTimestamp" = "UNIX 타임스탬프를 사람이 읽을 수 있는 날짜로 변환..";
 "Configuration.explanation.textLength" = "선택한 텍스트의 문자 수를 계산합니다";
+"Configuration.explanation.bashScript" = "Execute a selected text with the configured script in bash command.";
 
 /* Settings */
 "Settings.title" = "설정";
@@ -82,15 +83,13 @@
 "Settings.purchase.free.name" = "평생 무료";
 "Settings.purchase.free.feature" = "원하는 만큼 Tip제공자를 설정할 수 있습니다. 단, Tooltip의 상위 2개 Tip만 활성화됩니다.";
 "Settings.purchase.trial.name" = "30일 무료 평가판";
-"Settings.purchase.trial.feature" = "무료 평가판을 시작한 후 30일 동안 모든 Tip이 활성화됩니다.";
-"Settings.purchase.trial.description" = "평가판을 연장하려면 다음의 주소로 이메일을 보내주십시오.  [support@programmabletooltip.com](mailto:support@programmabletooltip.com)";
+"Settings.purchase.trial.description" = "무료 평가판을 시작한 후 30일 동안 모든 Tip이 활성화됩니다. 평가판을 연장하려면 다음의 주소로 이메일을 보내주십시오.  [support@programmabletooltip.com](mailto:support@programmabletooltip.com)";
 "Settings.purchase.trial.purchase.title" = "30일 무료 평가판을 시작하려면 여기를 클릭하십시오";
 "Settings.purchase.trial.valid" = "30일 무료 평가판은 %1$@에 종료됩니다.";
 "Settings.purchase.trial.ended" = "이전 %1$@에 30일간의 무료 평가판이 종료되었습니다.";
 "Settings.purchase.pro.name" = "%1$@ Professional 일회성 구매";
 "Settings.purchase.personal.name" = "~%1$@~ %2$@ Personal One-Time Purchase";
-"Settings.purchase.pro.feature" = "모든 Tip이 활성화되었습니다.";
-"Settings.purchase.pro.description" = "구매는 동일한 Apple 계정에 있는 모든 기기에 적용됩니다.";
+"Settings.purchase.pro.description" = "모든 Tip이 활성화되었습니다. 구매는 동일한 Apple 계정에 있는 모든 기기에 적용됩니다.";
 "Settings.purchase.pro.purchase.title" = "구매하려면 여기를 클릭하십시오";
 "Settings.purchase.pro.restore.title" = "구매 복원";
 "Settings.purchase.pro.restore.done" = "복원되었습니다";

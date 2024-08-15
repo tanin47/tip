@@ -395,3 +395,5 @@ extension TipAppDelegate: SKPaymentTransactionObserver {
         SKPaymentQueue.default().restoreCompletedTransactions()
     }
 }
+
+// https://www.example.com

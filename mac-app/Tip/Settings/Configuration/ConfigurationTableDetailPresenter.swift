@@ -115,4 +115,8 @@ class ConfigurationTableDetailPresenter: ObservableObject {
         logger.info("Save new Configuration: \(String(describing: self.configuration))")
         onUpdateConfigurationListener(configuration)
     }
+
+    func updateDirPermission() {
+        shouldAskForScriptDirPermission = false
+    }
 }

@@ -62,6 +62,7 @@ class TipReceiver {
         }
 
         tipper.continuous = continuous
+
         task = Task {
             if Task.isCancelled { return }
 
