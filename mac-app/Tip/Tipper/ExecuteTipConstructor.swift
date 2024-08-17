@@ -87,7 +87,12 @@ struct ExecuteTipConstructor: TipConstructable {
                     }
 
                     let outputData = maybeOutputData!
-                    let truncatedOutputData = String(outputData.prefix(200))
+                    let truncatedOutputData =
+                        if outputData.count >= 200 {
+                            "\(String(outputData.prefix(197)))..."
+                        } else {
+                            outputData
+                        }
 
                     return [Tip(type: .text, label: truncatedOutputData, value: outputData)]
 
