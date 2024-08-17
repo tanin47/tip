@@ -50,7 +50,7 @@
 "Settings.configuration.create.URL.title" = "Add new Open URL";
 "Settings.configuration.create.execute.title" = "Add new bash snippet";
 "Settings.configuration.new.URL.title" = "Open URL";
-"Settings.configuration.new.execute.title" = "Execute bash snippet";
+"Settings.configuration.new.execute.title" = "Execute bash";
 "Settings.configuration.new.description" = "새 %1$@ 구성의 설명";
 "Settings.configuration.legend.name" = "이름";
 "Settings.configuration.legend.type" = "타입";

@@ -116,14 +116,14 @@ final class TipDatabase {
                         ),
                         Configuration(
                             id: Configuration.Constants.default4,
-                            name: "Execute bash snippet",
+                            name: "Execute bash",
                             description: "Tip to execute hightlighted text as bash script",
                             type: 4,
                             isEnabled: true,
                             matches: .everyText(Configuration.Match.EveryTextMatching()),
                             detailsInJson: #"""
                                 {
-                                    "command": "curl -v {input}",
+                                    "command": "echo \"test {input}\"",
                                     "label": "Execute bash script: \n\n{output}\n"
                                 }
                                 """#.trimmingCharacters(in: .whitespacesAndNewlines)

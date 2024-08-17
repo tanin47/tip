@@ -42,6 +42,10 @@ struct ExecuteTipConstructor: TipConstructable {
                 ]
             }
 
+            defer {
+                try? FileManager.default.removeItem(at: file)
+            }
+
             do {
                 let task = try NSUserUnixTask(url: file)
                 let errorPipe = Pipe()
@@ -74,29 +78,26 @@ struct ExecuteTipConstructor: TipConstructable {
                 let result = dispatcher.wait(timeout: .distantFuture)
                 switch result {
                 case .success:
-                    let outputData = String(data: outputData, encoding: .utf8)
-                    if let outputData {
-                        if outputData.isEmpty {
-                            return [Tip.openLog(label: R.string.localizable.tipperExecutionErrorNooutput(), args: args)]
-                        } else {
-                            let truncatedOutputData = String(
-                                outputData[
-                                    outputData.startIndex...outputData.index(outputData.startIndex, offsetBy: 200)
-                                ]
-                            )
-                            return [Tip(type: .text, label: truncatedOutputData, value: outputData, args: args)]
-                        }
-                    } else {
-                        return []
+                    let maybeOutputData = String(data: outputData, encoding: .utf8)?.trimmingCharacters(
+                        in: .whitespacesAndNewlines
+                    )
+
+                    if maybeOutputData == nil || maybeOutputData!.isEmpty {
+                        return [Tip(type: .text, label: "<empty>", value: "<empty>")]
                     }
+
+                    let outputData = maybeOutputData!
+                    let truncatedOutputData = String(outputData.prefix(200))
+
+                    return [Tip(type: .text, label: truncatedOutputData, value: outputData)]
+
                 case .timedOut:
-                    return [Tip.openLog(label: R.string.localizable.tipperExecutionErrorTimedout(), args: args)]
+                    return [Tip.openLog(label: R.string.localizable.tipperExecutionErrorTimedout())]
                 }
             } catch {
                 return [
                     Tip.openLog(
-                        label: R.string.localizable.tipperExecutionErrorUnknown(error.localizedDescription),
-                        args: args
+                        label: R.string.localizable.tipperExecutionErrorUnknown(error.localizedDescription)
                     )
                 ]
             }
