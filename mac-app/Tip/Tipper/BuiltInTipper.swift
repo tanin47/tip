@@ -66,10 +66,9 @@ final class BuiltInTipper: BaseTipper {
         } else if self.continuous && tips.isEmpty {
             return []
         } else {
-            return [Tip.openSettings(label: R.string.localizable.tipperNoTips())]
+            return []
         }
     }
-
 }
 
 extension NSRegularExpression {

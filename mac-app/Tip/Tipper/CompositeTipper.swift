@@ -9,13 +9,18 @@ final class CompositeTipper: BaseTipper {
 
         builtInTipper.continuous = continuous
         externalTipper.continuous = continuous
-        tips.append(contentsOf: await builtInTipper.makeTip(with: args))
-        tips.append(contentsOf: await externalTipper.makeTip(with: args))
+        let builtinTipperResults = await builtInTipper.makeTip(with: args)
+        let externalTipperResults: [Tip]
+        if continuous {
+            externalTipperResults = []
+        } else {
+            externalTipperResults = await externalTipper.makeTip(with: args)
+        }
+        tips.append(contentsOf: builtinTipperResults)
+        tips.append(contentsOf: externalTipperResults)
 
         if tips.isEmpty {
-            return [
-                Tip(type: .specialNotice, label: R.string.localizable.tipperNoTips(), specialNoticeCta: .openSettings)
-            ]
+            return [Tip.openSettings(label: R.string.localizable.tipperNoTips())]
         }
 
         for tip in tips {

@@ -278,13 +278,13 @@ extension Configuration {
     static let table = SQLite.Table("configuration")
 
     enum Row {
-        static let id = Expression<String>("id")
-        static let name = Expression<String>("name")
-        static let description = Expression<String>("description")
-        static let type = Expression<Int>("type")
-        static let enabled = Expression<Bool>("enabled")
-        static let matches = Expression<String>("matches")
-        static let details = Expression<String>("details")
+        static let id = SQLite.Expression<String>("id")
+        static let name = SQLite.Expression<String>("name")
+        static let description = SQLite.Expression<String>("description")
+        static let type = SQLite.Expression<Int>("type")
+        static let enabled = SQLite.Expression<Bool>("enabled")
+        static let matches = SQLite.Expression<String>("matches")
+        static let details = SQLite.Expression<String>("details")
     }
 
     static func filter(for type: ConfigurationSelectedType) -> Table {
