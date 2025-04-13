@@ -88,7 +88,8 @@ class PurchaseSettingsItemPresenter: ObservableObject {
                 purchaseInfo: professionalInfo
             )
             personal = Purchase(product: personalProduct, purchaseState: personalState, purchaseInfo: personalInfo)
-            shouldShowDicountButton = !boughtProduct
+            // Avoid showing the discount button per the latest apple review.
+            //            shouldShowDicountButton = !boughtProduct
             self.objectWillChange.send()
         }
     }
