@@ -1,5 +1,4 @@
 import Settings
-import StoreHelper
 import SwiftUI
 
 @main
@@ -14,18 +13,6 @@ struct TipApp: App {
                 .frame(width: 0, height: 0)
         }
         .environment(\.db, TipDatabase())
-        .environment(\.storeHelper, TipAppDelegate.storeHelper)
-    }
-}
-
-struct StoreHelperKey: EnvironmentKey {
-    static var defaultValue: StoreHelper = TipAppDelegate.storeHelper
-}
-
-extension EnvironmentValues {
-    var storeHelper: StoreHelper {
-        get { self[StoreHelperKey.self] }
-        set { self[StoreHelperKey.self] = newValue }
     }
 }
 

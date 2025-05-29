@@ -13,6 +13,16 @@ enum KeyConstants {
             -----END PRIVATE KEY-----
             """
     )
+
+    // public key in the client
+    static let publicKey = try! P256.Signing.PublicKey(
+        pemRepresentation: """
+            -----BEGIN PUBLIC KEY-----
+            MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEFOFv3A3EBP7KSoZK5c8Bcxyp3C4g
+            ek3gYEG5vafZOAIDRTFTG1RIG+AzbyNIavFL4fTBOrKrRTlPwvBqChPhUA==
+            -----END PUBLIC KEY-----
+            """
+    )
 }
 
 print(KeyConstants.privateKey)
@@ -21,3 +31,19 @@ let messageDigest = SHA256.hash(data: email.data(using: .utf8)!)
 let signature = try! KeyConstants.privateKey.signature(for: messageDigest)
 let code = signature.derRepresentation.base64EncodedString()
 print(code, terminator: "")
+print("\n")
+
+// Test
+if let discountKeyInBase64 = Data(base64Encoded: code, options: .ignoreUnknownCharacters) {
+    if let signature = try? P256.Signing.ECDSASignature(derRepresentation: discountKeyInBase64) {
+        if KeyConstants.publicKey.isValidSignature(signature, for: messageDigest) {
+            print("--Validate success")
+        } else {
+            print("--Validate failure")
+        }
+    } else {
+        print("Error generate signature")
+    }
+} else {
+    print("Error base64Encoded")
+}

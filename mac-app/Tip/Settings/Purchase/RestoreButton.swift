@@ -1,14 +1,4 @@
-//
-//  RestoreButton.swift
-//  Tip
-//
-//  Created by Tanin on 7/18/24.
-//  Copyright © 2024 Tanin Na Nakorn. All rights reserved.
-//
-
 import Foundation
-import StoreHelper
-import StoreKit
 import SwiftUI
 
 struct RestoreButton: View {
@@ -18,6 +8,8 @@ struct RestoreButton: View {
 
     @State
     var done: Bool = false
+
+    var onClick: () -> Void
 
     var body: some View {
         HStack(alignment: .center, spacing: 4) {
@@ -34,16 +26,8 @@ struct RestoreButton: View {
 
                 Button(R.string.localizable.settingsPurchaseProRestoreTitle()) {
                     done = false
-                    loading = true
-                    Task {
-                        do {
-                            try await AppStore.sync()
-                            done = true
-                        } catch let error {
-                            // Do nothing. Too lazy.
-                        }
-                        loading = false
-                    }
+
+                    onClick()
                 }
                 .controlSize(.large)
                 .disabled(loading)

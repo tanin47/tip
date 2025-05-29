@@ -1,23 +1,24 @@
 import RswiftResources
 import Settings
-import StoreHelper
-import StoreKit
 import SwiftUI
 
-let PurchaseSettingsViewController: (StoreHelper) -> SettingsPane = { storeHelper in
+let PurchaseSettingsViewController: () -> SettingsPane = {
 
     let paneView = AppSettings.Pane(
         identifier: .Purchase,
         title: R.string.localizable.settingsPurchaseHeading(),
         toolbarIcon: NSImage(systemSymbolName: "cart", accessibilityDescription: nil)!
     ) {
-        PurchaseSettingsItemView(storeHelper)
+        PurchaseSettingsItemView()
     }
 
     return paneView.asSettingsPane()
 }
 
 struct PurchaseSettingsItemView: View {
+
+    @Environment(\.openURL)
+    var openURL
 
     @ObservedObject
     private var presenter: PurchaseSettingsItemPresenter
@@ -26,13 +27,16 @@ struct PurchaseSettingsItemView: View {
     private var shouldDiscountSheetPresented: Bool = false
 
     @State
+    private var shouldClaimPurchaseSheetPresented: Bool = false
+
+    @State
     private var discountCodeAttempts: Int = 1
 
     @State
     private var shake: Bool = false
 
-    init(_ storeHelper: StoreHelper) {
-        self.presenter = PurchaseSettingsItemPresenter(storeHelper: storeHelper)
+    init() {
+        self.presenter = PurchaseSettingsItemPresenter()
     }
 
     var body: some View {
@@ -83,50 +87,30 @@ struct PurchaseSettingsItemView: View {
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
 
-                PurchaseView(
-                    purchase: presenter.trial,
-                    purchaseSlotBuilder: { purchase in
-                        if presenter.professional.purchaseState == .purchased
-                            || presenter.personal.purchaseState == .purchased
-                        {
+                if presenter.trial.enabled {
+                    PurchaseView(product: presenter.trial) { product in
+                        if product.purchased {
                             Text(R.string.localizable.settingsPurchaseTrialPurchased())
                                 .foregroundColor(.green)
                         } else {
                             Button(R.string.localizable.settingsPurchaseTrialPurchaseTitle()) {
-                                Task {
-                                    if Task.isCancelled { return }
-                                    await presenter.purchase(purchase.product)
-                                }
+                                presenter.purchaseTrial()
                             }
                             .modifier(TrialButtonModifier())
                         }
-                    },
-                    purchasedSuccessSlotBuilder: { transaction in
-                        let trialEndDate = StoreHelper.Products.trialEndDate(from: transaction.purchaseDate)
-                        let currentDate = Date()
-                        if trialEndDate - currentDate > 0 {
-                            Text(R.string.localizable.settingsPurchaseTrialValid(trialEndDate.formatted()))
-                                .foregroundStyle(.green)
-                        } else {
-                            Text(R.string.localizable.settingsPurchaseTrialEnded(trialEndDate.formatted()))
-                                .foregroundStyle(.red)
-                        }
-                    },
-                    purchasedCannotVerifiedSlotBuilder: { purchase in
-                        createPurchasedCannotVerifiedView(
-                            with: R.string.localizable.settingsPurchaseErrorCannotVerified()
-                        ) {
-                            Task {
-                                if Task.isCancelled { return }
-                                await presenter.loadPurchaseInfo(for: purchase.product?.id)
+                    } purchasedSuccessSlotBuilder: { product in
+                        if let purchasedDate = product.purchasedDate {
+                            let trialEndDate = Product.trialEndDate(from: purchasedDate)
+                            if Product.isTrialValid(from: purchasedDate) {
+                                Text(R.string.localizable.settingsPurchaseTrialValid(trialEndDate.formatted()))
+                                    .foregroundStyle(.green)
+                            } else {
+                                Text(R.string.localizable.settingsPurchaseTrialEnded(trialEndDate.formatted()))
+                                    .foregroundStyle(.red)
                             }
                         }
-                    },
-                    cannotMakePaymentsSlotBuilder: {
-                        Text(R.string.localizable.settingsPurchaseTrialErrorCannotPayment())
-                            .foregroundStyle(.gray)
                     }
-                )
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
@@ -134,22 +118,17 @@ struct PurchaseSettingsItemView: View {
 
             VStack(alignment: .leading, spacing: 12.0) {
                 HStack {
-                    if presenter.isPersonalProductEnabled || presenter.personal.purchaseState == .purchased {
+                    if presenter.isPersonalProductEnabled {
                         Text(
                             LocalizedStringKey(
-                                R.string.localizable.settingsPurchasePersonalName(
-                                    presenter.getDisplayPrice(for: StoreHelper.Products.professional),
-                                    presenter.getDisplayPrice(for: StoreHelper.Products.personal)
-                                )
+                                R.string.localizable.settingsPurchasePersonalName("", "")
                             )
                         )
                         .font(.title2)
                         .bold()
                     } else {
                         Text(
-                            R.string.localizable.settingsPurchaseProName(
-                                presenter.getDisplayPrice(for: StoreHelper.Products.professional)
-                            )
+                            R.string.localizable.settingsPurchaseProName("")
                         )
                         .font(.title2)
                         .bold()
@@ -179,43 +158,40 @@ struct PurchaseSettingsItemView: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 PurchaseView(
-                    purchase: (presenter.isPersonalProductEnabled || presenter.personal.purchaseState == .purchased)
-                        ? presenter.personal : presenter.professional,
-                    purchaseSlotBuilder: { purchase in
-                        HStack {
-                            Button(R.string.localizable.settingsPurchaseProPurchaseTitle()) {
-                                Task {
-                                    if Task.isCancelled { return }
-                                    await presenter.purchase(purchase.product)
-                                }
+                    product: (presenter.isPersonalProductEnabled || presenter.personal.purchased)
+                        ? presenter.personal : presenter.professional
+                ) { product in
+                    HStack {
+                        Button(R.string.localizable.settingsPurchaseProPurchaseTitle()) {
+                            guard let url = product.link else {
+                                return
                             }
-                            .modifier(ProfessionalButtonModifier())
-
-                            Spacer()
-
-                            RestoreButton()
+                            openURL(url)
                         }
-                    },
-                    purchasedSuccessSlotBuilder: { transaction in
-                        Text(R.string.localizable.settingsPurchaseSuccess(transaction.purchaseDate.formatted()))
+                        .modifier(ProfessionalButtonModifier())
+
+                        Spacer()
+
+                        RestoreButton(onClick: {
+                            shouldClaimPurchaseSheetPresented = true
+                        })
+                        .sheet(
+                            isPresented: $shouldClaimPurchaseSheetPresented,
+                            onDismiss: {}
+                        ) {
+                            ClaimPurchaseInputSheet(
+                                presenter,
+                                shouldClaimPurchaseSheetPresented: $shouldClaimPurchaseSheetPresented
+                            )
+                        }
+                    }
+                } purchasedSuccessSlotBuilder: { product in
+                    if let purchasedDate = product.purchasedDate {
+                        Text(R.string.localizable.settingsPurchaseSuccess(purchasedDate.formatted()))
                             .bold()
                             .foregroundStyle(.green)
-                    },
-                    purchasedCannotVerifiedSlotBuilder: { purchase in
-                        createPurchasedCannotVerifiedView(
-                            with: R.string.localizable.settingsPurchaseErrorCannotVerified()
-                        ) {
-                            Task {
-                                if Task.isCancelled { return }
-                                await presenter.loadPurchaseInfo(for: purchase.product?.id)
-                            }
-                        }
-                    },
-                    cannotMakePaymentsSlotBuilder: {
-                        Text(R.string.localizable.settingsPurchaseProErrorCannotPayment())
-                            .foregroundStyle(.gray)
                     }
-                )
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
@@ -231,15 +207,7 @@ struct PurchaseSettingsItemView: View {
         }
         .padding()
         .task {
-            await presenter.setupProduct()
-        }
-        .onReceive(presenter.$purchasedProducts) { newProducts in
-            Task {
-                if Task.isCancelled { return }
-                for newProduct in newProducts {
-                    await self.presenter.loadPurchaseInfo(for: newProduct)
-                }
-            }
+            presenter.setupProduct()
         }
         .frame(width: 600)
     }
@@ -278,78 +246,5 @@ struct ProfessionalButtonModifier: ViewModifier {
         content
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-    }
-}
-
-struct DiscountInputSheet: View {
-
-    @ObservedObject
-    private var presenter: PurchaseSettingsItemPresenter
-
-    @State
-    private var shake: Bool = false
-
-    @Binding
-    private var shouldDiscountSheetPresented: Bool
-
-    init(_ presenter: PurchaseSettingsItemPresenter, shouldDiscountSheetPresented: Binding<Bool>) {
-        self.presenter = presenter
-        self._shouldDiscountSheetPresented = shouldDiscountSheetPresented
-    }
-
-    var body: some View {
-        VStack(spacing: 8) {
-            Text(R.string.localizable.settingsPurchaseDiscountTitle())
-                .font(.title2)
-                .bold()
-
-            TextField(
-                "",
-                text: presenter.emailEditing,
-                prompt: Text(R.string.localizable.settingsPurchaseDiscountEmail()).font(
-                    .caption
-                )
-            )
-            .border(.gray)
-
-            TextField(
-                "",
-                text: presenter.discountKeyEditing,
-                prompt: Text(R.string.localizable.settingsPurchaseDiscountKey()).font(.caption),
-                axis: .vertical
-            )
-            .border(.gray)
-            .frame(height: 60)
-            .lineLimit(2...4)
-
-            HStack(alignment: .center, spacing: 8) {
-                Button(R.string.localizable.settingsPurchaseDiscountValidate()) {
-                    if presenter.validate() {
-                        shouldDiscountSheetPresented = false
-                    } else {
-                        shake = true
-                        withAnimation(
-                            Animation.spring(
-                                response: 0.2,
-                                dampingFraction: 0.2,
-                                blendDuration: 0.2
-                            )
-                        ) {
-                            shake = false
-                        }
-                    }
-                }
-                .offset(x: shake ? 10 : 0)
-                .controlSize(.large)
-                .buttonStyle(.borderedProminent)
-
-                Button(R.string.localizable.settingsPurchaseDiscountClose()) {
-                    shouldDiscountSheetPresented = false
-                }
-                .controlSize(.large)
-
-            }
-        }
-        .padding()
     }
 }

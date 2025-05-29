@@ -1,7 +1,5 @@
 import CryptoKit
 import Foundation
-import StoreHelper
-import StoreKit
 import SwiftUI
 
 enum KeyConstants {
@@ -15,18 +13,54 @@ enum KeyConstants {
     )
 }
 
+enum Key {
+    static func validate(_ txt: String, with str: String) -> Bool {
+        let messageDigest = SHA256.hash(data: str.data(using: .utf8)!)
+        guard let txtInBase64 = Data(base64Encoded: txt, options: .ignoreUnknownCharacters) else {
+            return false
+        }
+        guard let signature = try? P256.Signing.ECDSASignature(derRepresentation: txtInBase64) else {
+            return false
+        }
+
+        if KeyConstants.publicKey.isValidSignature(signature, for: messageDigest) {
+            return true
+        } else {
+            return false
+        }
+    }
+}
+
 class PurchaseSettingsItemPresenter: ObservableObject {
 
-    let storeHelper: StoreHelper
+    enum Constants {
+        static let PayURL = URL(string: "https://programmabletooltip.com/pay")!
+    }
 
     @Published
-    private(set) var trial: Purchase = Purchase(product: nil, purchaseState: .unknown, purchaseInfo: nil)
+    private(set) var trial: Product = Product(
+        enabled: true,
+        purchased: false,
+        link: nil,
+        purchasedDate: UserDefaults.standard.object(forKey: Product.trialPurchasedDate) as? Date
+    )
+
     @Published
-    private(set) var professional: Purchase = Purchase(product: nil, purchaseState: .unknown, purchaseInfo: nil)
+    private(set) var professional: Product = Product(
+        enabled: true,
+        purchased: false,
+        link: Constants.PayURL,
+        purchasedDate: UserDefaults.standard.object(forKey: TipAppDelegate.Constants.ProductPurchasedDate) as? Date
+    )
+
     @Published
-    private(set) var personal: Purchase = Purchase(product: nil, purchaseState: .unknown, purchaseInfo: nil)
-    @Published
-    private(set) var purchasedProducts = [ProductId]()
+    private(set) var personal: Product = Product(
+        enabled: true,
+        purchased: false,
+        link: Constants.PayURL,
+        purchasedDate: UserDefaults.standard.object(forKey: TipAppDelegate.Constants.ProductPurchasedDate) as? Date
+    )
+
     @Published
     private(set) var isPersonalProductEnabled = false
     @Published
@@ -56,144 +90,143 @@ class PurchaseSettingsItemPresenter: ObservableObject {
         )
     }
 
-    init(storeHelper: StoreHelper) {
-        self.storeHelper = storeHelper
-
-        storeHelper.$purchasedProducts
-            .assign(to: &$purchasedProducts)
-
-        storeHelper.transactionNotification = { [weak self] notification, productId, transactionId in
-            guard let self else { return }
-
-            if notification == .transactionRevoked || notification == .transactionValidationFailure {
-                Task {
-                    if Task.isCancelled { return }
-                    await self.loadPurchaseInfo(for: productId)
-                }
+    private var claimKey: String = ""
+    var claimKeyEditing: Binding<String> {
+        Binding(
+            get: {
+                self.claimKey
+            },
+            set: { value in
+                self.claimKey = value
             }
-        }
+        )
     }
 
-    func setupProduct() async {
-        let (trialProduct, trialState, trialInfo) = await storeHelper.setupTrialProduct()
-        let (professionalProduct, professionalState, professionalInfo) = await storeHelper.setupProfessionalProduct()
-        let (personalProduct, personalState, personalInfo) = await storeHelper.setupPersonalProduct()
-        let boughtProduct = await storeHelper.hasBoughtProduct()
+    init() {
+    }
 
-        await MainActor.run {
-            trial = Purchase(product: trialProduct, purchaseState: trialState, purchaseInfo: trialInfo)
-            professional = Purchase(
-                product: professionalProduct,
-                purchaseState: professionalState,
-                purchaseInfo: professionalInfo
+    func setupProduct() {
+        // Check product validity
+        // 1. Product purchased validate with (ProductKey, UserEmail)
+        // 2. Trial has purchase but not purchased yet (ProductKey, UserEmail) not found or cannot validate
+        if let savedKey = UserDefaults.standard.string(forKey: TipAppDelegate.Constants.ProductKey),
+            let savedEmail = UserDefaults.standard.string(forKey: TipAppDelegate.Constants.UserEmail)
+        {
+
+            let result = Key.validate(savedKey, with: savedEmail)
+
+            personal = personal.copy(purchased: result)
+            professional = professional.copy(purchased: result)
+
+            if result {
+                trial = trial.copy(enabled: false)
+            }
+        } else if let trialPurchasedDate = UserDefaults.standard.object(forKey: Product.trialPurchasedDate) as? Date {
+            let isTrialValid = Product.isTrialValid(from: trialPurchasedDate)
+            trial = trial.copy(enabled: true, purchased: true)
+
+            NotificationCenter.default.post(
+                name: TipAppDelegate.Constants.PurchasedStateChangedNotification,
+                object: nil,
+                userInfo: ["purchase_state": isTrialValid]
             )
-            personal = Purchase(product: personalProduct, purchaseState: personalState, purchaseInfo: personalInfo)
-            // Avoid showing the discount button per the latest apple review.
-            //            shouldShowDicountButton = !boughtProduct
-            self.objectWillChange.send()
-        }
-    }
-
-    func loadPurchaseInfo(for id: ProductId?) async {
-        guard let id else { return }
-        let info = await storeHelper.purchaseInfo(for: id)
-
-        await MainActor.run {
-            updatePurchase(for: id, purchaseInfo: info)
-        }
-    }
-
-    func purchase(_ product: Product?) async {
-        guard let product else { return }
-
-        let result = try? await storeHelper.purchase(product)
-        let id = product.id
-        if let result {
-            await MainActor.run {
-                updatePurchase(for: id, purchaseState: result.purchaseState)
-            }
         } else {
-            await loadPurchaseInfo(for: id)
+            // Default case do nothing
         }
+    }
+
+    func purchaseTrial() {
+        let currentDate = Date()
+        UserDefaults.standard.set(currentDate, forKey: Product.trialPurchasedDate)
+
+        NotificationCenter.default.post(
+            name: TipAppDelegate.Constants.PurchasedStateChangedNotification,
+            object: nil
+        )
+
+        trial = trial.copy(purchased: true, purchasedDate: currentDate)
     }
 
     func resetEditing() {
         emailEditing.wrappedValue = ""
         discountKeyEditing.wrappedValue = ""
+        claimKeyEditing.wrappedValue = ""
     }
 
-    func validate() -> Bool {
+    func validatePersonalProduct() -> Bool {
         let validateFailureAndReport = { self.isPersonalProductEnabled = false }
         let validateSuccessAndReloadPurchase = { self.isPersonalProductEnabled = true }
 
-        let messageDigest = SHA256.hash(data: email.data(using: .utf8)!)
-        guard let discountKeyInBase64 = Data(base64Encoded: discountKey, options: .ignoreUnknownCharacters) else {
-            validateFailureAndReport()
-            return false
-        }
-        guard let signature = try? P256.Signing.ECDSASignature(derRepresentation: discountKeyInBase64) else {
-            validateFailureAndReport()
-            return false
-        }
-        if KeyConstants.publicKey.isValidSignature(signature, for: messageDigest) {
-            isPersonalProductEnabled = true
+        let result = Key.validate(discountKey, with: email)
+        if result {
             validateSuccessAndReloadPurchase()
+        } else {
+            validateFailureAndReport()
+        }
+        return result
+    }
+
+    func validatePurchase() -> Bool {
+        if Key.validate(claimKey, with: email) {
+            if isPersonalProductEnabled {
+                personal = personal.copy(purchased: true, purchasedDate: Date.now)
+            } else {
+                professional = professional.copy(purchased: true, purchasedDate: Date.now)
+            }
+
+            trial = trial.copy(enabled: false)
+
+            NotificationCenter.default.post(
+                name: TipAppDelegate.Constants.PurchasedStateChangedNotification,
+                object: ["purchase_state": true]
+            )
+
+            UserDefaults.standard.set(claimKey, forKey: TipAppDelegate.Constants.ProductKey)
+            UserDefaults.standard.set(email, forKey: TipAppDelegate.Constants.UserEmail)
+            UserDefaults.standard.set(Date.now, forKey: TipAppDelegate.Constants.ProductPurchasedDate)
+
             return true
         } else {
-            validateFailureAndReport()
             return false
         }
-    }
-
-    func getDisplayPrice(for productId: ProductId) -> String {
-        let price: String
-        let product = (productId == StoreHelper.Products.professional) ? professional.product : personal.product
-        if let product = product {
-            price = product.displayPrice
-        } else {
-            price = ""
-        }
-        return price
-    }
-
-    private func updatePurchase(
-        for id: ProductId,
-        purchaseState: PurchaseState? = nil,
-        purchaseInfo: PurchaseInfo? = nil
-    ) {
-        switch id {
-        case StoreHelper.Products.trial:
-            trial = Purchase(
-                product: trial.product,
-                purchaseState: purchaseState ?? trial.purchaseState,
-                purchaseInfo: purchaseInfo ?? trial.purchaseInfo
-            )
-        case StoreHelper.Products.professional:
-            professional = Purchase(
-                product: professional.product,
-                purchaseState: purchaseState ?? professional.purchaseState,
-                purchaseInfo: purchaseInfo ?? professional.purchaseInfo
-            )
-        case StoreHelper.Products.personal:
-            personal = Purchase(
-                product: personal.product,
-                purchaseState: purchaseState ?? personal.purchaseState,
-                purchaseInfo: purchaseInfo ?? personal.purchaseInfo
-            )
-        default:
-            fatalError("Should not reach here \(id)")
-        }
-
-        self.objectWillChange.send()
-    }
-
-    deinit {
-        storeHelper.transactionNotification = nil
     }
 }
 
-struct Purchase {
-    let product: Product?
-    let purchaseState: PurchaseState
-    let purchaseInfo: PurchaseInfo?
+struct Product {
+    static let trialValidityInDay = 30
+    static let trialPurchasedDate: String = "__trial_purchased_date"
+
+    let enabled: Bool
+    let purchased: Bool
+    let link: URL?
+    let purchasedDate: Date?
+
+    func copy(enabled: Bool? = nil, purchased: Bool? = nil, purchasedDate: Date? = nil) -> Product {
+        return Product(
+            enabled: enabled ?? self.enabled,
+            purchased: purchased ?? self.purchased,
+            link: self.link,
+            purchasedDate: purchasedDate ?? self.purchasedDate
+        )
+    }
+
+    static func trialEndDate(from date: Date) -> Date {
+        return Calendar.current.date(
+            byAdding: .day,
+            value: trialValidityInDay,
+            to: date
+        )!
+    }
+
+    static func isTrialValid(from date: Date) -> Bool {
+        let trialEndDate = Product.trialEndDate(from: date)
+        let currentDate = Date()
+        return trialEndDate - currentDate > 0
+    }
+}
+
+extension Date {
+    static func - (lhs: Date, rhs: Date) -> TimeInterval {
+        return lhs.timeIntervalSinceReferenceDate - rhs.timeIntervalSinceReferenceDate
+    }
 }

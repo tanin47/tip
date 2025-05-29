@@ -3,7 +3,6 @@ import Combine
 import Foundation
 import OSLog
 import Settings
-import StoreHelper
 import SwiftUI
 
 enum ActionState {
@@ -59,8 +58,6 @@ class TipTableViewPresenter: ObservableObject {
     private var onDismissListener: () -> Void
     private var eventMonitoring: Any?
     private var cancellable: Set<AnyCancellable> = []
-    @Published
-    private(set) var isPurchased: Bool = false
 
     private let logger = Logger(subsystem: "tanin.tip", category: "TipTableViewPresenter")
 
@@ -94,15 +91,8 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     func checkLockState(for idx: Int) -> Bool {
-        guard isPurchased else { return idx >= 2 }
-        return false
-    }
-
-    func updatePurchaseState(with storeHelper: StoreHelper) async {
-        let valid = await storeHelper.isProductValid()
-        await MainActor.run {
-            self.isPurchased = valid
-        }
+        guard !TipAppDelegate.isPurchased else { return false }
+        return idx >= 2
     }
 
     private func updateHandlers() {

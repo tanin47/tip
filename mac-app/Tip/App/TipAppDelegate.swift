@@ -1,8 +1,6 @@
 import OSLog
 import RswiftResources
 import Settings
-import StoreHelper
-import StoreKit
 import SwiftUI
 
 class TipAppDelegate: NSObject {
@@ -12,9 +10,13 @@ class TipAppDelegate: NSObject {
         static let PopoverShouldCloseNotification = NSNotification.Name("popoverShouldCloseNotification")
         static let OpenSettingsNotification = NSNotification.Name("openSettingsNotification")
         static let OpenLogNotification = NSNotification.Name("openLogNotification")
-    }
 
-    static let storeHelper: StoreHelper = StoreHelper()
+        static let PurchasedStateChangedNotification = NSNotification.Name("purchaseStateChanged")
+
+        static let ProductKey = "__key"
+        static let UserEmail = "__email"
+        static let ProductPurchasedDate = "__purchased_date"
+    }
 
     private lazy var statusItem: NSStatusItem = {
         var statusItem = NSStatusBar.system.statusItem(withLength: CGFloat(NSStatusItem.variableLength))
@@ -54,7 +56,7 @@ class TipAppDelegate: NSObject {
     private lazy var panes: [SettingsPane] = [
         GeneralSettingsViewController(),
         ConfigurationSettingsViewController(TipDatabase()),
-        PurchaseSettingsViewController(TipAppDelegate.storeHelper),
+        PurchaseSettingsViewController(),
     ]
 
     private lazy var settingsWindowController = {
@@ -78,9 +80,30 @@ class TipAppDelegate: NSObject {
 
     private var suppressStatusItemShowing: Int = 0
 
+    static var isPurchased: Bool = false
+
+    override init() {
+        if let savedKey = UserDefaults.standard.string(forKey: Constants.ProductKey),
+            let savedEmail = UserDefaults.standard.string(forKey: Constants.UserEmail)
+        {
+            TipAppDelegate.isPurchased = Key.validate(savedKey, with: savedEmail)
+        } else if let trialPurchasedDate = UserDefaults.standard.object(forKey: Product.trialPurchasedDate) as? Date {
+            TipAppDelegate.isPurchased = Product.isTrialValid(from: trialPurchasedDate)
+        }
+    }
+
     @objc
     func openHelpUrl() {
         NSWorkspace.shared.open(URL(string: "https://programmabletooltip.com/help")!)
+    }
+
+    @objc
+    func updatePurchaseState(_ notification: NSNotification) {
+        if let state = notification.userInfo?["purchase_state"] as? Bool {
+            TipAppDelegate.isPurchased = state
+        } else {
+            TipAppDelegate.isPurchased = true
+        }
     }
 
     @objc
@@ -125,6 +148,13 @@ class TipAppDelegate: NSObject {
     @objc
     func enableDiscountButton() {
         UserDefaults.standard.setValue(true, forKey: "personal_discount_button_enabled")
+    }
+
+    @objc
+    func deletePurchaseState() {
+        UserDefaults.standard.removeObject(forKey: Constants.ProductKey)
+        UserDefaults.standard.removeObject(forKey: Constants.UserEmail)
+        UserDefaults.standard.removeObject(forKey: Constants.ProductPurchasedDate)
     }
 
     private func showWindow(_ window: NSWindow) {
@@ -215,13 +245,6 @@ extension TipAppDelegate: NSApplicationDelegate {
             customForTest()
         }
 
-        registerPaymentQueue()
-
-        Task {
-            TipAppDelegate.storeHelper.start()
-            TipAppDelegate.storeHelper.refreshProductsFromAppStore()
-        }
-
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(hidePopover),
@@ -238,6 +261,12 @@ extension TipAppDelegate: NSApplicationDelegate {
             self,
             selector: #selector(openLog),
             name: TipAppDelegate.Constants.OpenLogNotification,
+            object: nil
+        )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(updatePurchaseState),
+            name: TipAppDelegate.Constants.PurchasedStateChangedNotification,
             object: nil
         )
     }
@@ -315,13 +344,14 @@ extension TipAppDelegate: NSApplicationDelegate {
             menu.addItem(withTitle: "Delete Database", action: #selector(deleteDatabase), keyEquivalent: "")
 
             menu.addItem(withTitle: "Enable Discount", action: #selector(enableDiscountButton), keyEquivalent: "")
+
+            menu.addItem(withTitle: "Delete Purchase State", action: #selector(deletePurchaseState), keyEquivalent: "")
         #endif
 
         statusItem.menu = menu
     }
 
     func applicationWillTerminate(_ notification: Notification) {
-        SKPaymentQueue.default().remove(self)
     }
 }
 
@@ -359,39 +389,5 @@ extension TipAppDelegate: TipReceiverListener {
 extension ProcessInfo {
     var isUITesting: Bool {
         return arguments.contains("TestInput")
-    }
-}
-
-extension TipAppDelegate: SKPaymentTransactionObserver {
-    func paymentQueue(_ queue: SKPaymentQueue, updatedTransactions transactions: [SKPaymentTransaction]) {
-        for transaction in transactions {
-
-            switch transaction.transactionState {
-            case SKPaymentTransactionState.purchased:
-                let alert = NSAlert()
-                alert.messageText = R.string.localizable.purchaseTransactionPurchasedMessage()
-                alert.alertStyle = .warning
-                let okButton = alert.addButton(withTitle: R.string.localizable.commonOk())
-                okButton.target = self
-                okButton.action = #selector(openPurchaseSettingsItem)
-                alert.runModal()
-                logger.info("PaymentTransaction purchased: \(transaction)")
-                break
-            case SKPaymentTransactionState.restored:
-                SKPaymentQueue.default().finishTransaction(transaction)
-                break
-            case SKPaymentTransactionState.failed:
-                SKPaymentQueue.default().finishTransaction(transaction)
-                logger.info("PaymentTransaction failed: \(transaction)")
-                break
-            default:
-                break
-            }
-        }
-    }
-
-    func registerPaymentQueue() {
-        SKPaymentQueue.default().add(self)
-        SKPaymentQueue.default().restoreCompletedTransactions()
     }
 }

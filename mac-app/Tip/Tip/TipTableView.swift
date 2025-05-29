@@ -1,11 +1,7 @@
 import Settings
-import StoreHelper
 import SwiftUI
 
 struct TipTableView: View {
-
-    @Environment(\.storeHelper)
-    private var storeHelper: StoreHelper
 
     @ObservedObject
     var presenter: TipTableViewPresenter
@@ -60,12 +56,6 @@ struct TipTableView: View {
                     height: presenter.sizeThatFits.height,
                     alignment: .topLeading
                 )
-                .onReceive(storeHelper.$purchasedProducts) { purchasedProductIds in
-                    Task {
-                        if Task.isCancelled { return }
-                        await presenter.updatePurchaseState(with: storeHelper)
-                    }
-                }
                 .onReceive(presenter.selectedIndexDidChanged) { newSelectedIndex in
                     reader.scrollTo(newSelectedIndex)
                 }

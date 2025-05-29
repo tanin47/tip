@@ -107,6 +107,8 @@
 "Settings.purchase.discount.key" = "Your discount code";
 "Settings.purchase.discount.validate" = "Submit";
 "Settings.purchase.discount.close" = "Close";
+"Settings.purchase.claim.title" = "Cliam your purchase";
+"Settings.purchase.claim.key" = "Your purchase key";
 
 /* Menu */
 "Menu.item.help" = "도움말 및 설명서";
