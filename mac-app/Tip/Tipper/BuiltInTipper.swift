@@ -1,3 +1,4 @@
+import Aptabase
 import Foundation
 import OSLog
 
@@ -60,6 +61,8 @@ final class BuiltInTipper: BaseTipper {
                 }
             }
         }
+
+        Aptabase.shared.trackEvent("tip_builtin_items", with: ["items": tips.count])
 
         if !tips.isEmpty {
             return tips

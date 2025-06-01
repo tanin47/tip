@@ -1,3 +1,4 @@
+import Aptabase
 import Combine
 import Foundation
 
@@ -16,6 +17,7 @@ class ExecuteTipHandler: TipHandler {
     }
 
     func handle(for tip: Tip) -> AsyncStream<HandleResult> {
+        Aptabase.shared.trackEvent("tip_execute_handler_invoked")
         return AsyncStream { cont in
             tipReceiver.activateTip(with: tip.args ?? [], continuous: true)
 

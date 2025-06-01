@@ -1,3 +1,4 @@
+import Aptabase
 import OSLog
 import RswiftResources
 import Settings
@@ -227,6 +228,9 @@ extension TipAppDelegate: NSWindowDelegate {
 
 extension TipAppDelegate: NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
+        Aptabase.shared.initialize(appKey: "A-US-0962746140")
+        Aptabase.shared.trackEvent("tip_started")
+
         tipReceiver = TipReceiver(tipper: self.tipper, listener: self)
         tipTableViewController = TipTableViewController(receiver: tipReceiver!)
 
@@ -361,6 +365,7 @@ extension TipAppDelegate: TipReceiverListener {
     }
 
     func onTipProcessStarted() {
+        Aptabase.shared.trackEvent("tip_process_started")
         let popover = NSPopover()
         popover.behavior = .transient
         popover.animates = true
@@ -374,6 +379,7 @@ extension TipAppDelegate: TipReceiverListener {
     }
 
     func onTipProcessEndedWithSuccess(from: TipReceiver, tips: [Tip]) {
+        Aptabase.shared.trackEvent("tip_process_succeeded", with: ["items": tips.count])
         if tips.isEmpty && tipper.continuous {
             tipper.continuous = false
             tipPopover?.close()
@@ -383,6 +389,7 @@ extension TipAppDelegate: TipReceiverListener {
     }
 
     func onTipProcessEndedWithFailure(error: any Error) {
+        Aptabase.shared.trackEvent("tip_process_failed")
     }
 }
 

@@ -1,4 +1,5 @@
 import AppKit
+import Aptabase
 import Combine
 
 class TextTipHandler: TipHandler {
@@ -7,6 +8,7 @@ class TextTipHandler: TipHandler {
     }
 
     func handle(for tip: Tip) -> AsyncStream<HandleResult> {
+        Aptabase.shared.trackEvent("tip_text_handler_invoked")
         return AsyncStream { cont in
             guard let value = tip.value, !value.isEmpty else {
                 cont.yield(HandleResult(handled: false, iconName: "exclamationmark.triangle"))

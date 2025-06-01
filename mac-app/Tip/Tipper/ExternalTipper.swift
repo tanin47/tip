@@ -1,3 +1,4 @@
+import Aptabase
 import Foundation
 import OSLog
 
@@ -62,8 +63,10 @@ class ExternalTipper: BaseTipper {
         do {
             let data = try await execute(args)
             let tips = try JSONDecoder().decode([Tip].self, from: data)
+            Aptabase.shared.trackEvent("tip_external_items", with: ["items": tips.count])
             return tips
         } catch let ExternalTipperError.unixExecutionError(message) {
+            Aptabase.shared.trackEvent("tip_external_unix_execution_error")
             logger.error("Error - ProviderInvalid: \(message, privacy: .public)")
             return [
                 Tip.openLog(label: R.string.localizable.tipperExecutionErrorUnknown(message), args: args)
@@ -73,11 +76,13 @@ class ExternalTipper: BaseTipper {
             DecodingError.typeMismatch,
             DecodingError.keyNotFound
         {
+            Aptabase.shared.trackEvent("tip_external_malformed_json_error")
             logger.error("Malformed JSON")
             return [
                 Tip.openLog(label: R.string.localizable.tipperExecutionErrorMalformed(), args: args)
             ]
         } catch {
+            Aptabase.shared.trackEvent("tip_external_generic_error")
             logger.error("Error - Generic Error: \(error.localizedDescription, privacy: .public)")
             return [
                 Tip.openLog(

@@ -1,4 +1,5 @@
 import AppKit
+import Aptabase
 import Combine
 
 class URLTipHandler: TipHandler {
@@ -7,6 +8,7 @@ class URLTipHandler: TipHandler {
     }
 
     func handle(for tip: Tip) -> AsyncStream<HandleResult> {
+        Aptabase.shared.trackEvent("tip_url_handler_invoked")
         return AsyncStream { cont in
             guard let url = URL(string: tip.value ?? "") else {
                 cont.yield(HandleResult(handled: false, iconName: "exclamationmark.triangle"))

@@ -1,7 +1,7 @@
 import Cocoa
 import CryptoKit
 
-let email = "ignasi35@gmail.com"
+let email = "someemail@something"
 
 enum KeyConstants {
     static let privateKey = try! P256.Signing.PrivateKey(
