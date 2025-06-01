@@ -228,7 +228,7 @@ extension TipAppDelegate: NSWindowDelegate {
 
 extension TipAppDelegate: NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
-        Aptabase.shared.initialize(appKey: "A-US-0962746140")
+        Aptabase.shared.initialize(appKey: "A-US-4306002659")
         Aptabase.shared.trackEvent("tip_started")
 
         tipReceiver = TipReceiver(tipper: self.tipper, listener: self)
