@@ -1,7 +1,7 @@
 import Cocoa
 import CryptoKit
 
-let email = "foo@foo.com"
+let email = "ignasi35@gmail.com"
 
 enum KeyConstants {
     static let privateKey = try! P256.Signing.PrivateKey(
@@ -30,6 +30,7 @@ print(KeyConstants.privateKey)
 let messageDigest = SHA256.hash(data: email.data(using: .utf8)!)
 let signature = try! KeyConstants.privateKey.signature(for: messageDigest)
 let code = signature.derRepresentation.base64EncodedString()
+print("Below is the key:\n")
 print(code, terminator: "")
 print("\n")
 
