@@ -82,7 +82,7 @@
 "Settings.configuration.detail.match.style.contains" = "Contains";
 
 /* Settings - Purchase */
-"Settings.purchase.free.name" = "Free Unlimited Evaluation";
+"Settings.purchase.free.name" = "Unlimited Free Evaluation";
 "Settings.purchase.free.feature" = "You are welcome to evaluate Programmable Tooltip for free without an expiration date. We want you to be able to make it work for you and your workflow at your own pace. Once you feel it will provide a long-term value to your life, please considering purchasing. Thank you.";
 "Settings.purchase.trial.name" = "30-day free trial";
 "Settings.purchase.trial.description" = "All Tips are enabled for 30 days after you start the free trial. If you would like to extend your trial, please email us.";
