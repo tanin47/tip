@@ -78,45 +78,6 @@ struct PurchaseSettingsItemView: View {
             .border(.gray)
 
             VStack(alignment: .leading, spacing: 12.0) {
-                Text(R.string.localizable.settingsPurchaseTrialName())
-                    .font(.title2)
-                    .bold()
-
-                Text(LocalizedStringKey(R.string.localizable.settingsPurchaseTrialDescription()))
-                    .lineSpacing(5.0)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-
-                if presenter.trial.enabled {
-                    PurchaseView(product: presenter.trial) { product in
-                        if product.purchased {
-                            Text(R.string.localizable.settingsPurchaseTrialPurchased())
-                                .foregroundColor(.green)
-                        } else {
-                            Button(R.string.localizable.settingsPurchaseTrialPurchaseTitle()) {
-                                presenter.purchaseTrial()
-                            }
-                            .modifier(TrialButtonModifier())
-                        }
-                    } purchasedSuccessSlotBuilder: { product in
-                        if let purchasedDate = product.purchasedDate {
-                            let trialEndDate = Product.trialEndDate(from: purchasedDate)
-                            if Product.isTrialValid(from: purchasedDate) {
-                                Text(R.string.localizable.settingsPurchaseTrialValid(trialEndDate.formatted()))
-                                    .foregroundStyle(.green)
-                            } else {
-                                Text(R.string.localizable.settingsPurchaseTrialEnded(trialEndDate.formatted()))
-                                    .foregroundStyle(.red)
-                            }
-                        }
-                    }
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
-            .border(.gray)
-
-            VStack(alignment: .leading, spacing: 12.0) {
                 HStack {
                     if presenter.isPersonalProductEnabled {
                         Text(

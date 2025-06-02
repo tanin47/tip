@@ -18,7 +18,6 @@
 		F37317042C329F5A001C401B /* Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = F37317032C329F59001C401B /* Helpers.swift */; };
 		F37DB94123D428C0002D799E /* FontAwesome-Solid.otf in Resources */ = {isa = PBXBuildFile; fileRef = F3E5B64A23BA846A002BEDD6 /* FontAwesome-Solid.otf */; };
 		F389E49E2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F389E49D2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift */; };
-		F39CD5E62C16F847004321CB /* Products.plist in Resources */ = {isa = PBXBuildFile; fileRef = F39CD5E52C16F847004321CB /* Products.plist */; };
 		F39D98B92481FF8A00BE2191 /* bundle_id_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F39D98B82481FF8A00BE2191 /* bundle_id_provider.rb */; };
 		F39D98BE248332E500BE2191 /* execute_empty_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F39D98BD248332E500BE2191 /* execute_empty_provider.rb */; };
 		F3A35D2D23D6301200982791 /* malformed_json_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F3A35D2C23D6301200982791 /* malformed_json_provider.rb */; };
@@ -99,7 +98,6 @@
 		F37317032C329F59001C401B /* Helpers.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Helpers.swift; sourceTree = "<group>"; };
 		F37DB94823D54CA9002D799E /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F389E49D2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseSettingsItemView.swift; sourceTree = "<group>"; };
-		F39CD5E52C16F847004321CB /* Products.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Products.plist; sourceTree = "<group>"; };
 		F39D98B82481FF8A00BE2191 /* bundle_id_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = bundle_id_provider.rb; sourceTree = "<group>"; };
 		F39D98BD248332E500BE2191 /* execute_empty_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = execute_empty_provider.rb; sourceTree = "<group>"; };
 		F3A35D2C23D6301200982791 /* malformed_json_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = malformed_json_provider.rb; sourceTree = "<group>"; };
@@ -107,7 +105,6 @@
 		F3A83AF02C35998B0051019E /* CompositeTipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositeTipper.swift; sourceTree = "<group>"; };
 		F3E5B64A23BA846A002BEDD6 /* FontAwesome-Solid.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "FontAwesome-Solid.otf"; sourceTree = "<group>"; };
 		F3EA2537246A528000B21837 /* auto_execute_url_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = auto_execute_url_provider.rb; sourceTree = "<group>"; };
-		F3EEDF972C3F89CC00281DE0 /* Tip.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Tip.storekit; sourceTree = "<group>"; };
 		FA09B63C2BEB51A800291988 /* Text+CustomFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Text+CustomFont.swift"; sourceTree = "<group>"; };
 		FA09B63E2BED12F500291988 /* ConfigurationSettingsItemView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ConfigurationSettingsItemView.swift; sourceTree = "<group>"; };
 		FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationTableView.swift; sourceTree = "<group>"; };
@@ -218,8 +215,6 @@
 				FA1760562C0CAAC1004F526E /* Tipper */,
 				FA7D74092C119B8300D92D49 /* Localization */,
 				FAEC47792C318C5D006CB680 /* Script */,
-				F3EEDF972C3F89CC00281DE0 /* Tip.storekit */,
-				F39CD5E52C16F847004321CB /* Products.plist */,
 			);
 			path = Tip;
 			sourceTree = "<group>";
@@ -494,7 +489,6 @@
 				F3E5B64B23BA846A002BEDD6 /* FontAwesome-Solid.otf in Resources */,
 				FAEC477B2C318CC3006CB680 /* provider.script in Resources */,
 				FA7D74102C11F56B00D92D49 /* Localizable.strings in Resources */,
-				F39CD5E62C16F847004321CB /* Products.plist in Resources */,
 				F33EDD0223DE99C600114AFB /* Assets.xcassets in Resources */,
 				F30099B323B870780000B9E3 /* RobotoMono-Regular.ttf in Resources */,
 			);

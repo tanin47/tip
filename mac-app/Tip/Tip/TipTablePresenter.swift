@@ -91,8 +91,9 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     func checkLockState(for idx: Int) -> Bool {
-        guard !TipAppDelegate.isPurchased else { return false }
-        return idx >= 2
+        return false  // Always unlocked
+        //        guard !TipAppDelegate.isPurchased else { return false }
+        //        return idx >= 2
     }
 
     private func updateHandlers() {

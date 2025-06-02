@@ -82,8 +82,8 @@
 "Settings.configuration.detail.match.style.contains" = "Contains";
 
 /* Settings - Purchase */
-"Settings.purchase.free.name" = "Free Forever";
-"Settings.purchase.free.feature" = "You are welcome to setup as many Tips as you'd like. However, only the top 2 Tips in the Tooltip are enabled.";
+"Settings.purchase.free.name" = "Free Unlimited Evaluation";
+"Settings.purchase.free.feature" = "You are welcome to evaluate Programmable Tooltip for free without an expiration date. We want you to be able to make it work for you and your workflow at your own pace. Once you feel it will provide a long-term value to your life, please considering purchasing. Thank you.";
 "Settings.purchase.trial.name" = "30-day free trial";
 "Settings.purchase.trial.description" = "All Tips are enabled for 30 days after you start the free trial. If you would like to extend your trial, please email us.";
 "Settings.purchase.trial.purchase.title" = "Click here to start the 30-day free trial";
@@ -91,9 +91,9 @@
 "Settings.purchase.trial.ended" = "The 30-day free trial has previously ended on %1$@";
 "Settings.purchase.pro.name" = "%1$@ Professional One-Time Purchase";
 "Settings.purchase.personal.name" = "~%1$@~ %2$@ Personal One-Time Purchase";
-"Settings.purchase.pro.description" = "All Tips are enabled. The purchase is applicable for all your machines under the same Apple account. Please check if you can reimburse software cost at your workplace. If you cannot, please email us for a discount code.";
+"Settings.purchase.pro.description" = "The purchase is applicable for all your machines. Please check if you can reimburse software cost at your workplace.";
 "Settings.purchase.pro.purchase.title" = "Click here to buy";
-"Settings.purchase.pro.restore.title" = "Restore your purchase";
+"Settings.purchase.pro.restore.title" = "Fill in your purchase key";
 "Settings.purchase.pro.restore.done" = "Restored";
 "Settings.purchase.trial.purchased" = "You have purchased - Enjoy!";
 "Settings.purchase.footnote" = "If you encounter an issue, have a question, or have an idea for improvement, please don't hesitate to email us at [support@programmabletooltip.com](mailto:support@programmabletooltip.com)";
