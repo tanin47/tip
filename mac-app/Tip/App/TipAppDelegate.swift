@@ -382,6 +382,7 @@ extension TipAppDelegate: TipReceiverListener {
         Aptabase.shared.trackEvent("tip_process_succeeded", with: ["items": tips.count])
         if tips.isEmpty && tipper.continuous {
             tipper.continuous = false
+            // TODO: Solve the flicker when using the execute tip that doesn't have futher items.
             tipPopover?.close()
         } else {
             tipTableViewController!.update(with: tips)

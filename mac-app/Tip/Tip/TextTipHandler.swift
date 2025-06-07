@@ -19,7 +19,7 @@ class TextTipHandler: TipHandler {
             let pboard = NSPasteboard.general
             pboard.clearContents()
             pboard.setString(value, forType: .string)
-            cont.yield(HandleResult(handled: true, iconName: "checkmark.rectangle.portrait"))
+            cont.yield(HandleResult(handled: false, iconName: "checkmark.rectangle.portrait"))
             cont.finish()
         }
     }

@@ -205,6 +205,9 @@ class TipTableViewPresenter: ObservableObject {
 
                 await MainActor.run {
                     if let icon = handledResult.iconName {
+                        // TODO: Using actionState isn't quite correct. It doesn't change the icon of the row. The icon follows the hovered row.
+                        // To reproduce, try clicking on a text tip to copy and move mouse to a different row.
+                        // The copied icon would follow the mouse cursor to the next row.
                         self.actionState = .done(imageSystemName: icon)
                     } else {
                         self.actionState = .done(imageSystemName: tip.type.imageSystemName)
