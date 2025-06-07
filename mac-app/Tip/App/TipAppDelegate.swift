@@ -156,6 +156,7 @@ class TipAppDelegate: NSObject {
         UserDefaults.standard.removeObject(forKey: Constants.ProductKey)
         UserDefaults.standard.removeObject(forKey: Constants.UserEmail)
         UserDefaults.standard.removeObject(forKey: Constants.ProductPurchasedDate)
+        UserDefaults.standard.removeObject(forKey: Product.trialPurchasedDate)
     }
 
     private func showWindow(_ window: NSWindow) {

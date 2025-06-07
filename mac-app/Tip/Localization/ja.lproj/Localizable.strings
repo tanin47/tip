@@ -83,7 +83,7 @@
 
 /* Settings - Purchase */
 "Settings.purchase.free.name" = "永久無料";
-"Settings.purchase.free.feature" = "お好きなだけTipプロバイダーを設定できます。ただし、Tooltipの２つの上位のみ有効です。";
+"Settings.purchase.free.feature" = "有効期限なしで無料でお試しいただけます。ご自身のペースで、ご自身のワークフローに合わせてお使いいただけるよう願っております。長期的な価値を感じていただければ、ぜひご購入をご検討ください。ありがとうございます。";
 "Settings.purchase.trial.name" = "30日間無料トライアル";
 "Settings.purchase.trial.description" = "無料トライアルを開始してから30日間、すべてのTipが有効になります。 トライアルの延長をご希望の場合は、[support@programmabletooltip.com](mailto:support@programmabletooltip.com)までメールにてご連絡ください。";
 "Settings.purchase.trial.purchase.title" = "30日間の無料トライアルを開始するにはここをクリックしてください";
@@ -141,3 +141,8 @@
 "Tipper.execution.error.chmod.permission" = "%1$@ は実行可能ではありません。chmod 755実行してください。";
 "Tipper.execution.error.debug" = "エラーが発生しました。ログを開いてデバッグしてください。";
 "Tipper.execution.error.malformed" = "プロバイダスクリプトから返された JSON が不正です。ログを開いてデバッグしてください。";
+
+/* Purchase Reminder */
+"Reminder.message" = "Hi there! Am I the most annoying dialog ever? If you don't wanna see this ever again, please consider supporting us by buying the app!";
+"Reminder.buy" = "How to buy";
+"Reminder.later" = "Later";

@@ -142,3 +142,8 @@
 "Tipper.execution.error.chmod.permission" = "%1$@ isn't executable. Please chmod 755.";
 "Tipper.execution.error.debug" = "An error occurred. Open Log to debug.";
 "Tipper.execution.error.malformed" = "Malformed JSON returned from the provider script. Open Log to debug.";
+
+/* Purchase Reminder */
+"Reminder.message" = "Hi there! Am I the most annoying dialog ever? If you don't wanna see this ever again, please consider supporting us by buying the app!";
+"Reminder.buy" = "How to buy";
+"Reminder.later" = "Later";

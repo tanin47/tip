@@ -1,3 +1,4 @@
+import Aptabase
 import Carbon.HIToolbox
 import Combine
 import Foundation
@@ -14,8 +15,10 @@ enum ActionState {
 class TipTableViewPresenter: ObservableObject {
 
     private enum Constants {
-        static let iconSize: CGFloat = 48
-        static let maxAllowWidth: CGFloat = 350
+        static let IconSize: CGFloat = 48
+        static let MaxAllowWidth: CGFloat = 350
+
+        static let ShowPurchaseReminderDialogDateKey = "__show_purchase_reminder_dialog_date"
     }
 
     @Published
@@ -42,9 +45,22 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     @Published
-    var sizeThatFits: CGSize = CGSize(width: Constants.maxAllowWidth, height: 100)
+    var sizeThatFits: CGSize = CGSize(width: Constants.MaxAllowWidth, height: 100)
     @Published
     var actionState: ActionState = .idle
+
+    @Published
+    private var _shouldShowPurchaseReminderDialog: Bool = false
+    var shouldShowPurchaseReminderDialog: Binding<Bool> {
+        Binding(
+            get: {
+                self._shouldShowPurchaseReminderDialog
+            },
+            set: { value in
+                self._shouldShowPurchaseReminderDialog = value
+            }
+        )
+    }
 
     var committedIndex = -1 {
         didSet {
@@ -88,6 +104,8 @@ class TipTableViewPresenter: ObservableObject {
     func update(with tipItems: [Tip]) {
         self.isLoading = false
         self.tips = tipItems
+
+        showPurchaseReminderDialogIfNeeded()
     }
 
     func checkLockState(for idx: Int) -> Bool {
@@ -116,7 +134,7 @@ class TipTableViewPresenter: ObservableObject {
 
     private func calculateSizeThatFits() {
         guard let tips else {
-            sizeThatFits = CGSize(width: Constants.maxAllowWidth, height: 100)
+            sizeThatFits = CGSize(width: Constants.MaxAllowWidth, height: 100)
             return
         }
 
@@ -140,8 +158,8 @@ class TipTableViewPresenter: ObservableObject {
         }
 
         let widthThatFits = tips.reduce(0) { accum, item in
-            let width = calculateSize(for: item.label as NSString, font: font).width + Constants.iconSize
-            return max(accum, min(width, Constants.maxAllowWidth))
+            let width = calculateSize(for: item.label as NSString, font: font).width + Constants.IconSize
+            return max(accum, min(width, Constants.MaxAllowWidth))
         }
 
         sizeThatFits = CGSize(width: widthThatFits, height: heightThatFits + 1)  // + 1 for border
@@ -235,10 +253,41 @@ class TipTableViewPresenter: ObservableObject {
         paragraphStyle.lineBreakMode = .byWordWrapping
 
         return string.boundingRect(
-            with: CGSize(width: Constants.maxAllowWidth, height: .infinity),
+            with: CGSize(width: Constants.MaxAllowWidth, height: .infinity),
             options: drawingOptions,
             attributes: textAttributes
         ).size
+    }
+
+    private func showPurchaseReminderDialogIfNeeded() {
+        guard !TipAppDelegate.isPurchased else { return }
+
+        if let showDate = UserDefaults.standard.object(forKey: Constants.ShowPurchaseReminderDialogDateKey) as? Date {
+            let todayDate = Date.now
+            if todayDate > showDate {
+                Aptabase.shared.trackEvent("tip_purchase_reminder_dialog_show")
+                _shouldShowPurchaseReminderDialog = true
+
+                let next2WeeksDate = Calendar.current.date(
+                    byAdding: .day,
+                    value: 14,
+                    to: todayDate
+                )!
+                setPurchaseReminderDialogShowDate(next2WeeksDate)
+            }
+        } else {
+            // First time, show dialog tomorrow
+            let tomorrowDate = Calendar.current.date(
+                byAdding: .day,
+                value: 1,
+                to: Date.now
+            )!
+            setPurchaseReminderDialogShowDate(tomorrowDate)
+        }
+    }
+
+    private func setPurchaseReminderDialogShowDate(_ date: Date) {
+        UserDefaults.standard.set(date, forKey: Constants.ShowPurchaseReminderDialogDateKey)
     }
 
     deinit {

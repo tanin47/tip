@@ -38,6 +38,7 @@
 		FA1760552C086803004F526E /* TipReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760542C086803004F526E /* TipReceiver.swift */; };
 		FA1760582C0CAAF1004F526E /* ExternalTipper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760572C0CAAF1004F526E /* ExternalTipper.swift */; };
 		FA17605A2C0DC7A8004F526E /* Tip.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760592C0DC7A8004F526E /* Tip.swift */; };
+		FA3B863F2DF42BCD00C4D402 /* PurchaseReminderDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA3B863E2DF42BCD00C4D402 /* PurchaseReminderDialog.swift */; };
 		FA5BC81E2DE7155B00591DF9 /* DiscountInputSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5BC81D2DE7155B00591DF9 /* DiscountInputSheet.swift */; };
 		FA5BC8212DE7158300591DF9 /* ClaimPurchaseInputSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5BC8202DE7158300591DF9 /* ClaimPurchaseInputSheet.swift */; };
 		FA7D73E72C0FFF0A00D92D49 /* Tipper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7D73E62C0FFF0A00D92D49 /* Tipper.swift */; };
@@ -119,6 +120,7 @@
 		FA1760572C0CAAF1004F526E /* ExternalTipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalTipper.swift; sourceTree = "<group>"; };
 		FA1760592C0DC7A8004F526E /* Tip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tip.swift; sourceTree = "<group>"; };
 		FA1AAF062C4244FA007757B6 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
+		FA3B863E2DF42BCD00C4D402 /* PurchaseReminderDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseReminderDialog.swift; sourceTree = "<group>"; };
 		FA5BC81D2DE7155B00591DF9 /* DiscountInputSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscountInputSheet.swift; sourceTree = "<group>"; };
 		FA5BC8202DE7158300591DF9 /* ClaimPurchaseInputSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaimPurchaseInputSheet.swift; sourceTree = "<group>"; };
 		FA7D73E62C0FFF0A00D92D49 /* Tipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tipper.swift; sourceTree = "<group>"; };
@@ -270,6 +272,7 @@
 				F389E49D2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift */,
 				FA0A30162C205EFA0090447C /* PurchaseView.swift */,
 				F303507E2C493BBC0015400C /* RestoreButton.swift */,
+				FA3B863E2DF42BCD00C4D402 /* PurchaseReminderDialog.swift */,
 			);
 			path = Purchase;
 			sourceTree = "<group>";
@@ -581,6 +584,7 @@
 				F37317042C329F5A001C401B /* Helpers.swift in Sources */,
 				FA8877E82BE35391004AAF38 /* TipHandlers.swift in Sources */,
 				FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */,
+				FA3B863F2DF42BCD00C4D402 /* PurchaseReminderDialog.swift in Sources */,
 				FAEC47702C303E09006CB680 /* URLTipConstructor.swift in Sources */,
 				FA8877EA2BE3EA6A004AAF38 /* ConfigurationSettingsItemPresenter.swift in Sources */,
 			);

@@ -60,6 +60,11 @@ struct TipTableView: View {
                     reader.scrollTo(newSelectedIndex)
                 }
             }
+            .sheet(
+                isPresented: presenter.shouldShowPurchaseReminderDialog
+            ) {
+                PurchaseReminderDialog(shouldDialogPresented: presenter.shouldShowPurchaseReminderDialog)
+            }
         }
     }
 }
