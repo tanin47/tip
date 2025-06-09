@@ -9,28 +9,13 @@ struct TipRow: View {
     @FocusState
     private var isFocused: Bool
 
-    private let focus: Bool
-    private let locked: Bool
-    private let tip: Tip
-    private let actionState: ActionState
-    private let onTapListener: () -> Void
-    private let onHoverListener: (Bool) -> Void
-
-    init(
-        focus: Bool = false,
-        locked: Bool = false,
-        actionState: ActionState,
-        tip: Tip,
-        onTapListener: @escaping () -> Void,
-        onHoverListener: @escaping (Bool) -> Void
-    ) {
-        self.focus = focus
-        self.locked = locked
-        self.actionState = actionState
-        self.tip = tip
-        self.onTapListener = onTapListener
-        self.onHoverListener = onHoverListener
-    }
+    let focus: Bool
+    let locked: Bool
+    let loading: Bool
+    let leadingImageSystemName: String
+    let label: String
+    let onTapListener: () -> Void
+    let onHoverListener: (Bool) -> Void
 
     var body: some View {
         Button(action: {
@@ -44,26 +29,20 @@ struct TipRow: View {
                         .frame(width: TipRow.IconWidth, height: TipRow.IconHeight)
                         .blur(radius: 1)
                 } else {
-                    switch actionState {
-                    case .idle:
-                        Image(systemName: tip.type.imageSystemName)
-                            .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
-                            .font(R.font.robotoMonoRegular(11))
-                            .frame(width: TipRow.IconWidth, height: TipRow.IconHeight)
-                    case .loading:
+                    if loading {
                         ProgressView()
                             .scaleEffect(0.4)
                             .tint(.white)
                             .frame(width: TipRow.IconWidth, height: TipRow.IconHeight)
-                    case let .done(imageSystemName):
-                        Image(systemName: imageSystemName)
+                    } else {
+                        Image(systemName: leadingImageSystemName)
                             .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
                             .font(R.font.robotoMonoRegular(11))
                             .frame(width: TipRow.IconWidth, height: TipRow.IconHeight)
                     }
                 }
 
-                Text(tip.label)
+                Text(label)
                     .tipItemFont()
                     .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
                     .fixedSize(horizontal: false, vertical: true)

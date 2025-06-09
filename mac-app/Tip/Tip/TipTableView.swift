@@ -27,8 +27,12 @@ struct TipTableView: View {
                                 TipRow(
                                     focus: idx == presenter.selectedIndex,
                                     locked: presenter.checkLockState(for: idx),
-                                    actionState: (idx == presenter.selectedIndex) ? presenter.actionState : .idle,
-                                    tip: tip,
+                                    loading: idx == presenter.selectedIndex && idx == presenter.committedIndex
+                                        ? presenter.actionState.isLoading : false,
+                                    leadingImageSystemName: idx == presenter.selectedIndex
+                                        && idx == presenter.committedIndex
+                                        ? presenter.actionState.imageSystemName : tip.type.imageSystemName,
+                                    label: tip.label,
                                     onTapListener: {
                                         presenter.selectedIndex = idx
                                         presenter.committedIndex = idx

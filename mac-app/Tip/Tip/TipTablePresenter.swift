@@ -10,6 +10,24 @@ enum ActionState {
     case idle
     case loading
     case done(imageSystemName: String)
+
+    var isLoading: Bool {
+        switch self {
+        case .idle, .done:
+            return false
+        case .loading:
+            return true
+        }
+    }
+
+    var imageSystemName: String {
+        switch self {
+        case let .done(imageSystemName: image):
+            return image
+        default:
+            return "info.circle"
+        }
+    }
 }
 
 class TipTableViewPresenter: ObservableObject {
