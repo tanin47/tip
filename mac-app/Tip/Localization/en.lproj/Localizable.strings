@@ -80,7 +80,7 @@
 "Settings.configuration.detail.match.style.every" = "Every Text";
 "Settings.configuration.detail.match.style.startWith" = "Start With";
 "Settings.configuration.detail.match.style.contains" = "Contains";
-"Settings.configuration.docs" = "[Click to learn what else you can do with Tooltip](https://programmabletooltip.com/help)";
+"Settings.configuration.docs" = "[Click to see the docs on how to set up your tooltip](https://programmabletooltip.com/help) -- If you encounter any difficulty setting it up, please don't hesitate to reach out. We are here to help at: support@programmabletooltip.com";
 
 /* Settings - Purchase */
 "Settings.purchase.free.name" = "Unlimited Free Evaluation";
