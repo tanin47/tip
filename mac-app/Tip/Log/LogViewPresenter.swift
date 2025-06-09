@@ -86,6 +86,23 @@ class LogViewPresenter: ObservableObject {
         filteredLogMessages = []
     }
 
+    func startTimer() {
+        if timer == nil {
+            let timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+                self?.updateLog()
+            }
+
+            timer.fire()
+            RunLoop.current.add(timer, forMode: .common)
+            self.timer = timer
+        }
+    }
+
+    func stopTimer() {
+        timer?.invalidate()
+        timer = nil
+    }
+
     func updateLog() {
         if let task {
             task.cancel()

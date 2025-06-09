@@ -77,9 +77,10 @@
 "Settings.configuration.detail.openFolder.explanation" = "実行のTipが正しく動作するためには、下のボタンからアプリケーションスクリプトフォルダへの書き込み権限を与える必要があります。";
 "Settings.configuration.detail.alert.success.message" = "スクリプト可能なテキストをハイライトし、再度Tipを実行してみてください。";
 "Settings.configuration.detail.alert.error.message" = "%1$@フォルダを選択する必要があります。";
-"Settings.configuration.detail.match.style.every" = "全てのテクスト";
+"Settings.configuration.detail.match.style.every" = "全てのテキスト";
 "Settings.configuration.detail.match.style.startWith" = "皮切りに";
 "Settings.configuration.detail.match.style.contains" = "含む";
+"Settings.configuration.docs" = "[Click to learn what else you can do with Tooltip](https://programmabletooltip.com/help)";
 
 /* Settings - Purchase */
 "Settings.purchase.free.name" = "永久無料";

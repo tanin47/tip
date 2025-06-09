@@ -80,6 +80,7 @@
 "Settings.configuration.detail.match.style.every" = "모든 텍스트";
 "Settings.configuration.detail.match.style.startWith" = "시작 위치";
 "Settings.configuration.detail.match.style.contains" = "포함";
+"Settings.configuration.docs" = "[Click to learn what else you can do with Tooltip](https://programmabletooltip.com/help)";
 
 /* Settings - Purchase */
 "Settings.purchase.free.name" = "평생 무료";

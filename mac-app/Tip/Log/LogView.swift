@@ -160,6 +160,12 @@ struct LogView: View {
         }
         .frame(width: 800, height: 600)
         .padding()
+        .onAppear {
+            presenter.startTimer()
+        }
+        .onDisappear {
+            presenter.stopTimer()
+        }
     }
 }
 

@@ -147,11 +147,6 @@ class TipAppDelegate: NSObject {
     }
 
     @objc
-    func enableDiscountButton() {
-        UserDefaults.standard.setValue(true, forKey: "personal_discount_button_enabled")
-    }
-
-    @objc
     func deletePurchaseState() {
         UserDefaults.standard.removeObject(forKey: Constants.ProductKey)
         UserDefaults.standard.removeObject(forKey: Constants.UserEmail)
@@ -347,8 +342,6 @@ extension TipAppDelegate: NSApplicationDelegate {
         #if DEBUG
             menu.addItem(NSMenuItem.separator())
             menu.addItem(withTitle: "Delete Database", action: #selector(deleteDatabase), keyEquivalent: "")
-
-            menu.addItem(withTitle: "Enable Discount", action: #selector(enableDiscountButton), keyEquivalent: "")
 
             menu.addItem(withTitle: "Delete Purchase State", action: #selector(deletePurchaseState), keyEquivalent: "")
         #endif

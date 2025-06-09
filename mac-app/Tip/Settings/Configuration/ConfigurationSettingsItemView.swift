@@ -110,6 +110,14 @@ struct ConfigurationSettingsItemView: View {
             }
             .border(.gray)
 
+            Text(
+                LocalizedStringKey(
+                    R.string.localizable.settingsConfigurationDocs()
+                )
+            )
+            .font(.callout)
+            .padding([.vertical], 4)
+
             Divider()
 
             VStack(alignment: .leading, spacing: 8) {
@@ -149,7 +157,7 @@ struct ConfigurationSettingsItemView: View {
                 }
             }
         }
-        .frame(width: 700, height: 450)
+        .frame(width: 700, height: 500)
         .padding()
     }
 
