@@ -17,14 +17,14 @@ extension TipConstructable {
         let match = configuration.matches
 
         switch match {
-        case let .regex(matching):
+        case .regex(let matching):
             let pattern = try! NSRegularExpression(pattern: matching.val)
             return pattern.matches(input)
         case .everyText(_):
             return true
-        case let .startWith(matching):
+        case .startWith(let matching):
             return input.startsWith(matching.val)
-        case let .contains(matching):
+        case .contains(let matching):
             return input.contains(matching.val)
         }
     }

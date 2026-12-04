@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  XCODE_PATH: /Applications/Xcode_27.2.app
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: xcode-27
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mac-app
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s "$XCODE_PATH"
+          xcodebuild -version
+
+      # Kept outside mac-app: the project's Run Script phase formats every *.swift path under it.
+      - name: Cache Swift packages
+        uses: actions/cache@v6
+        with:
+          path: .spm
+          key: spm-${{ runner.os }}-${{ hashFiles('mac-app/Tip.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+          restore-keys: spm-${{ runner.os }}-
+
+      # The scheme's Test pre-action does this too, but Xcode hides pre-action output; running it here
+      # surfaces any error.
+      - name: Install the UI test provider dispatcher
+        run: |
+          TipUITests/uitest_provider.sh install
+          ls -la ~/Library/Application\ Scripts/tanin.tip/
+
+      # The UI tests drive the app on screen. The debug scheme's Test pre-action swaps in a provider
+      # dispatcher (see DEVELOP.md). A failed test is retried once to absorb slow-runner timing.
+      - name: Build and run tests
+        run: |
+          xcodebuild test \
+            -scheme debug \
+            -destination 'platform=macOS' \
+            -clonedSourcePackagesDirPath ../.spm \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            -resultBundlePath TestResults.xcresult \
+            -retry-tests-on-failure \
+            -test-iterations 2 \
+            DEVELOPMENT_TEAM="" \
+            CODE_SIGN_IDENTITY="-"
+
+      - name: Show UI test provider state
+        if: failure()
+        run: |
+          ls -la ~/Library/Application\ Scripts/tanin.tip/ || true
+          ls -la ~/Library/Containers/tanin.tip.tipUITests.xctrunner/Data/tip-uitest/ || true
+          ~/Library/Application\ Scripts/tanin.tip/provider.script TestInput --bundle-identifier ci || true
+          TipUITests/uitest_provider.sh restore
+          echo "--- App logs from ExternalTipper:"
+          log show --last 30m --style compact --predicate 'subsystem == "tanin.tip" AND category == "ExternalTipper"' | tail -60 || true
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: TestResults
+          path: mac-app/TestResults.xcresult
+          retention-days: 14
+
+  format:
+    name: Format and lint
+    runs-on: xcode-27
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s "$XCODE_PATH"
+          xcrun swift-format --version
+
+      - name: Lint with swift-format
+        run: xcrun swift-format lint --configuration .swiftformat --recursive --strict --parallel mac-app
+
+      - name: Check formatting
+        run: |
+          xcrun swift-format format --configuration .swiftformat --recursive --in-place --parallel mac-app
+          if ! git diff --exit-code; then
+            echo "::error::Some files aren't formatted. Run the command from DEVELOP.md and commit the result."
+            exit 1
+          fi

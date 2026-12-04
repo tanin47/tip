@@ -112,7 +112,7 @@ struct ExecuteTipConstructor: TipConstructable {
     }
 
     private func writeToFile(with content: String, by executable: String) -> URL? {
-        let scriptPath = ExternalTipper.Constants.ScriptDir
+        let scriptPath = ExternalTipper.Constants.scriptDir
         guard scriptPath.startAccessingSecurityScopedResource() else { return nil }
 
         if !FileManager.default.fileExists(atPath: scriptPath.path) {

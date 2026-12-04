@@ -5,7 +5,7 @@ struct EmptyTipConstrutor: TipConstructable {
     let bundleID: String
     let configuration: Configuration
 
-    init(input: String = "", bundleID: String = "", configuration: Configuration = Configuration.Empty) {
+    init(input: String = "", bundleID: String = "", configuration: Configuration = Configuration.empty) {
         self.input = input
         self.bundleID = bundleID
         self.configuration = configuration

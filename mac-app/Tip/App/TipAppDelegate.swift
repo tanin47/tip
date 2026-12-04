@@ -7,10 +7,10 @@ import SwiftUI
 class TipAppDelegate: NSObject {
 
     enum Constants {
-        static let PopoverDidShowNotification = NSNotification.Name("popoverDidShowNotification")
-        static let PopoverShouldCloseNotification = NSNotification.Name("popoverShouldCloseNotification")
-        static let OpenSettingsNotification = NSNotification.Name("openSettingsNotification")
-        static let OpenLogNotification = NSNotification.Name("openLogNotification")
+        static let popoverDidShowNotification = NSNotification.Name("popoverDidShowNotification")
+        static let popoverShouldCloseNotification = NSNotification.Name("popoverShouldCloseNotification")
+        static let openSettingsNotification = NSNotification.Name("openSettingsNotification")
+        static let openLogNotification = NSNotification.Name("openLogNotification")
     }
 
     private lazy var statusItem: NSStatusItem = {
@@ -49,8 +49,8 @@ class TipAppDelegate: NSObject {
     }()
 
     private lazy var panes: [SettingsPane] = [
-        GeneralSettingsViewController(),
-        ConfigurationSettingsViewController(TipDatabase()),
+        generalSettingsViewController(),
+        configurationSettingsViewController(TipDatabase()),
     ]
 
     private lazy var settingsWindowController = {
@@ -207,19 +207,19 @@ extension TipAppDelegate: NSApplicationDelegate {
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(hidePopover),
-            name: TipAppDelegate.Constants.PopoverShouldCloseNotification,
+            name: TipAppDelegate.Constants.popoverShouldCloseNotification,
             object: nil
         )
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(openSettingsItem),
-            name: TipAppDelegate.Constants.OpenSettingsNotification,
+            name: TipAppDelegate.Constants.openSettingsNotification,
             object: nil
         )
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(openLog),
-            name: TipAppDelegate.Constants.OpenLogNotification,
+            name: TipAppDelegate.Constants.openLogNotification,
             object: nil
         )
     }

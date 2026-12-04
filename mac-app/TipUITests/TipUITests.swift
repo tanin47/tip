@@ -39,30 +39,28 @@ final class TipUITests: XCTestCase {
         launch(withName: "good_provider")
         XCTAssertEqual("Return TestInput", popovers.getLabel(rowIndex: 0))
         popovers.click(rowIndex: 0)
-        XCTAssertEqual("Return TestInput", pasteBoard.string(forType: .string))
+        assertPasteboard("Return TestInput")
     }
 
     func testFirstRowIsSelectedAsDefault() {
         launch(withName: "good_provider")
         XCTAssertEqual("Return TestInput", popovers.getLabel(rowIndex: 0))
         app.typeKey(XCUIKeyboardKey.`return`, modifierFlags: XCUIElement.KeyModifierFlags.init())
-        XCTAssertEqual("Return TestInput", pasteBoard.string(forType: .string))
+        assertPasteboard("Return TestInput")
     }
 
     func testGoodProviderClickingOnTextWithLabel() {
         launch(withName: "good_provider")
         XCTAssertEqual("{\n  \"input\": \"TestInput\",\n  \"other\": true\n}", popovers.getLabel(rowIndex: 1))
         popovers.click(rowIndex: 1)
-        XCTAssertEqual("Value TestInput", pasteBoard.string(forType: .string))
+        assertPasteboard("Value TestInput")
     }
 
     func testGoodProviderClickingOnURL() {
         launch(withName: "good_provider")
         XCTAssertEqual("Go to TestInput", popovers.getLabel(rowIndex: 2))
         popovers.click(rowIndex: 2)
-        // Opening the URL goes through Launch Services and comes back as an Apple event, so allow it a moment.
-        waitForPasteboard("tanintip://TestInput")
-        XCTAssertEqual("tanintip://TestInput", pasteBoard.string(forType: .string))
+        assertPasteboard("tanintip://TestInput")
     }
 
     func testGoodProviderClickingOnExecute() {
@@ -71,14 +69,12 @@ final class TipUITests: XCTestCase {
         XCTAssertEqual("Execute TestInput", popovers.getLabel(rowIndex: 3))
         popovers.click(rowIndex: 3)
 
-        Thread.sleep(forTimeInterval: 1)
-        XCTAssertEqual("Reexecute --execute test test2", popovers.getLabel(rowIndex: 1))
+        waitForRowLabel("Reexecute --execute test test2", rowIndex: 1)
         popovers.click(rowIndex: 1)
 
-        Thread.sleep(forTimeInterval: 1)
-        XCTAssertEqual("Result --execute reexecute", popovers.getLabel(rowIndex: 0))
+        waitForRowLabel("Result --execute reexecute", rowIndex: 0)
         popovers.click(rowIndex: 0)
-        XCTAssertEqual("Result --execute reexecute", pasteBoard.string(forType: .string))
+        assertPasteboard("Result --execute reexecute")
     }
 
     func testGoodProviderClickingOnExecuteEmpty() {
@@ -87,28 +83,19 @@ final class TipUITests: XCTestCase {
         XCTAssertEqual("Execute TestInput", popovers.getLabel(rowIndex: 0))
         popovers.click(rowIndex: 0)
 
-        Thread.sleep(forTimeInterval: 1)
-        XCTAssertEqual("from_execute:--execute_testempty", pasteBoard.string(forType: .string))
+        assertPasteboard("from_execute:--execute_testempty")
 
-        XCTAssertEqual(
-            XCTWaiter.wait(
-                for: [XCTKVOExpectation(keyPath: "exists", object: app.popovers.element, expectedValue: false)],
-                timeout: 3
-            ),
-            .completed
-        )
+        waitFor(app.popovers.element, "exists == false")
     }
 
     func testProviderAutoExecuteOnText() {
         launch(withName: "auto_execute_text_provider")
-        usleep(useconds_t(1000 * 1000))
-        XCTAssertEqual("Return Auto TestInput", pasteBoard.string(forType: .string))
+        assertPasteboard("Return Auto TestInput")
     }
 
     func testProviderAutoExecuteOnUrl() {
         launch(withName: "auto_execute_url_provider", expectPopover: false)
-        usleep(useconds_t(200 * 1000))
-        XCTAssertEqual("tanintip://auto-TestInput", pasteBoard.string(forType: .string))
+        assertPasteboard("tanintip://auto-TestInput")
     }
 
     func testNoProvider() throws {
@@ -152,10 +139,56 @@ final class TipUITests: XCTestCase {
         XCTAssertTrue(app.windows["Incoming Logs"].waitForExistence(timeout: 3))
     }
 
-    private func waitForPasteboard(_ expected: String, timeout: TimeInterval = 3) {
+    // Poll for the expected clipboard value instead of sleeping a fixed time, then assert it.
+    private func assertPasteboard(
+        _ expected: String,
+        timeout: TimeInterval = 3,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
         let deadline = Date().addingTimeInterval(timeout)
         while pasteBoard.string(forType: .string) != expected && Date() < deadline {
-            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+            RunLoop.current.run(until: Date().addingTimeInterval(0.05))
+        }
+        XCTAssertEqual(expected, pasteBoard.string(forType: .string), file: file, line: line)
+    }
+
+    // Poll every 50 ms. XCTNSPredicateExpectation only re-checks about once a second, which adds up to
+    // a second to every wait even when the condition is already true.
+    private func waitFor(
+        _ element: XCUIElement,
+        _ predicate: String,
+        timeout: TimeInterval = 3,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        waitUntil(NSPredicate(format: predicate), element, timeout: timeout, file: file, line: line)
+    }
+
+    private func waitForRowLabel(
+        _ expected: String,
+        rowIndex: Int,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        let row = popovers.scrollViews.buttons.element(boundBy: rowIndex)
+        waitUntil(NSPredicate(format: "label == %@", expected), row, timeout: 3, file: file, line: line)
+    }
+
+    private func waitUntil(
+        _ predicate: NSPredicate,
+        _ element: XCUIElement,
+        timeout: TimeInterval,
+        file: StaticString,
+        line: UInt
+    ) {
+        let deadline = Date().addingTimeInterval(timeout)
+        while !predicate.evaluate(with: element) {
+            guard Date() < deadline else {
+                XCTFail("Timed out waiting for \(predicate.predicateFormat)", file: file, line: line)
+                return
+            }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.05))
         }
     }
 
@@ -176,24 +209,11 @@ final class TipUITests: XCTestCase {
         app.launch()
         app.activate()
         if expectPopover {
-            XCTAssertEqual(
-                XCTWaiter.wait(
-                    for: [XCTKVOExpectation(keyPath: "exists", object: app.popovers.element, expectedValue: true)],
-                    timeout: 3
-                ),
-                .completed
-            )
+            // The first launch on a fresh CI machine can take several seconds.
+            waitFor(app.popovers.element, "exists == true", timeout: 10)
             // Wait for the provider to finish so the rows (not the loading placeholder) are on screen.
             let loading = app.popovers.staticTexts.matching(NSPredicate(format: "value == %@", "Loading...")).firstMatch
-            XCTAssertEqual(
-                XCTWaiter.wait(
-                    for: [
-                        XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: loading)
-                    ],
-                    timeout: 5
-                ),
-                .completed
-            )
+            waitFor(loading, "exists == false", timeout: 5)
         }
     }
 }
@@ -207,7 +227,7 @@ extension XCUIElementQuery {
     func click(rowIndex: Int = 0) {
         let row = row(rowIndex)
         XCTAssertTrue(row.waitForExistence(timeout: 3))
-        row.tap()
+        row.click()
     }
 
     func getLabel(rowIndex: Int = 0) -> String {
@@ -226,6 +246,6 @@ extension XCUIElementQuery {
     func clickNoticeButton() {
         let button = buttons.firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 3))
-        button.tap()
+        button.click()
     }
 }

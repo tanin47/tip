@@ -21,7 +21,7 @@ class TipTableViewController: NSViewController, NSPopoverDelegate {
             onDismissListener: {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
                     NotificationCenter.default.post(
-                        name: TipAppDelegate.Constants.PopoverShouldCloseNotification,
+                        name: TipAppDelegate.Constants.popoverShouldCloseNotification,
                         object: nil
                     )
                 }
@@ -51,7 +51,7 @@ class TipTableViewController: NSViewController, NSPopoverDelegate {
     }
 
     func popoverDidShow(_ notification: Notification) {
-        NotificationCenter.default.post(Notification(name: TipAppDelegate.Constants.PopoverDidShowNotification))
+        NotificationCenter.default.post(Notification(name: TipAppDelegate.Constants.popoverDidShowNotification))
     }
 
     func popoverWillClose(_ notification: Notification) {

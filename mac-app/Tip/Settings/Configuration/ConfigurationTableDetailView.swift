@@ -165,7 +165,7 @@ struct ConfigurationTableDetailView: View {
                             message: {
                                 Text(
                                     R.string.localizable.settingsConfigurationDetailAlertErrorMessage(
-                                        ExternalTipper.Constants.ScriptDir.path
+                                        ExternalTipper.Constants.scriptDir.path
                                     )
                                 )
                                 .font(.body)
@@ -243,13 +243,13 @@ extension Configuration {
 
     var matchValue: Configuration.Match.Value {
         switch matches {
-        case let .regex(value):
+        case .regex(let value):
             return value.value
-        case let .everyText(value):
+        case .everyText(let value):
             return value.value
-        case let .startWith(value):
+        case .startWith(let value):
             return value.value
-        case let .contains(value):
+        case .contains(let value):
             return value.value
         }
     }

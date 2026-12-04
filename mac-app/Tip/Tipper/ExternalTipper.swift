@@ -5,14 +5,14 @@ import OSLog
 class ExternalTipper: BaseTipper {
 
     enum Constants {
-        static let TipperExecutedNotification = NSNotification.Name("tipperExecutedNotification")
-        static let ScriptDir: URL = try! FileManager.default.url(
+        static let tipperExecutedNotification = NSNotification.Name("tipperExecutedNotification")
+        static let scriptDir: URL = try! FileManager.default.url(
             for: .applicationScriptsDirectory,
             in: .userDomainMask,
             appropriateFor: nil,
             create: true
         )
-        static let ProviderPath: URL = ScriptDir.appendingPathComponent("provider.script")
+        static let providerPath: URL = scriptDir.appendingPathComponent("provider.script")
     }
 
     struct TipperExecutedInfo {
@@ -45,16 +45,16 @@ class ExternalTipper: BaseTipper {
     private lazy var stderrFile = supportDir.appendingPathComponent("stderr.txt")
 
     override func makeTip(with args: [String]) async -> [Tip] {
-        if !FileManager.default.fileExists(atPath: Constants.ProviderPath.path) {
-            logger.error("Error - ProviderNotExistException: \(Constants.ProviderPath.path) doesn't exist. Do nothing.")
+        if !FileManager.default.fileExists(atPath: Constants.providerPath.path) {
+            logger.error("Error - ProviderNotExistException: \(Constants.providerPath.path) doesn't exist. Do nothing.")
             return []
         }
 
-        if !FileManager.default.isExecutableFile(atPath: Constants.ProviderPath.path) {
-            logger.error("Error - ProviderPermissionDenied: \(Constants.ProviderPath.path) isn't executable.")
+        if !FileManager.default.isExecutableFile(atPath: Constants.providerPath.path) {
+            logger.error("Error - ProviderPermissionDenied: \(Constants.providerPath.path) isn't executable.")
             return [
                 Tip.openSettings(
-                    label: R.string.localizable.tipperExecutionErrorChmodPermission(Constants.ProviderPath.path),
+                    label: R.string.localizable.tipperExecutionErrorChmodPermission(Constants.providerPath.path),
                     args: args
                 )
             ]
@@ -95,7 +95,7 @@ class ExternalTipper: BaseTipper {
 
     private func execute(_ args: [String]) async throws -> Data {
         do {
-            let task = try NSUserUnixTask(url: URL(fileURLWithPath: Constants.ProviderPath.path))
+            let task = try NSUserUnixTask(url: URL(fileURLWithPath: Constants.providerPath.path))
 
             let errorPipe = Pipe()
             let outputPipe = Pipe()
@@ -115,7 +115,7 @@ class ExternalTipper: BaseTipper {
             let outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
             let errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
 
-            let cmd = "\(Constants.ProviderPath.path) \(args.map { a in "\"\(a)\"" }.joined(separator: " "))"
+            let cmd = "\(Constants.providerPath.path) \(args.map { a in "\"\(a)\"" }.joined(separator: " "))"
             try! cmd.write(to: cmdFile, atomically: false, encoding: .utf8)
 
             let stdout = String(data: outputData, encoding: .utf8)!
@@ -128,7 +128,7 @@ class ExternalTipper: BaseTipper {
             logger.info("stderr: \(stderr, privacy: .public)")
 
             NotificationCenter.default.post(
-                name: Constants.TipperExecutedNotification,
+                name: Constants.tipperExecutedNotification,
                 object: nil,
                 userInfo: [
                     "tipperExecutedInfo": TipperExecutedInfo(
