@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  XCODE_PATH: /Applications/Xcode_27.2.app
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: xcode-27
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mac-app
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s "$XCODE_PATH"
+          xcodebuild -version
+
+      - name: Cache Swift packages
+        uses: actions/cache@v4
+        with:
+          path: mac-app/.spm
+          key: spm-${{ runner.os }}-${{ hashFiles('mac-app/Tip.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+          restore-keys: spm-${{ runner.os }}-
+
+      # The UI tests drive the app on screen. The debug scheme's Test pre-action swaps in a provider
+      # dispatcher (see DEVELOP.md). Retries absorb the occasional slow-runner timing failure.
+      - name: Build and run tests
+        run: |
+          xcodebuild test \
+            -scheme debug \
+            -destination 'platform=macOS' \
+            -clonedSourcePackagesDirPath .spm \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            -resultBundlePath TestResults.xcresult \
+            -retry-tests-on-failure \
+            -test-iterations 3 \
+            DEVELOPMENT_TEAM="" \
+            CODE_SIGN_IDENTITY="-"
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TestResults
+          path: mac-app/TestResults.xcresult
+          retention-days: 14
+
+  format:
+    name: Format and lint
+    runs-on: xcode-27
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s "$XCODE_PATH"
+          xcrun swift-format --version
+
+      - name: Lint with swift-format
+        run: xcrun swift-format lint --configuration .swiftformat --recursive --strict --parallel mac-app
+
+      - name: Check formatting
+        run: |
+          xcrun swift-format format --configuration .swiftformat --recursive --in-place --parallel mac-app
+          if ! git diff --exit-code; then
+            echo "::error::Some files aren't formatted. Run the command from DEVELOP.md and commit the result."
+            exit 1
+          fi
