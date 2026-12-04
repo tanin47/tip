@@ -40,6 +40,13 @@ jobs:
           key: spm-${{ runner.os }}-${{ hashFiles('mac-app/Tip.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
           restore-keys: spm-${{ runner.os }}-
 
+      # The scheme's Test pre-action does this too, but Xcode hides pre-action output; running it here
+      # surfaces any error.
+      - name: Install the UI test provider dispatcher
+        run: |
+          TipUITests/uitest_provider.sh install
+          ls -la ~/Library/Application\ Scripts/tanin.tip/
+
       # The UI tests drive the app on screen. The debug scheme's Test pre-action swaps in a provider
       # dispatcher (see DEVELOP.md). Retries absorb the occasional slow-runner timing failure.
       - name: Build and run tests
@@ -55,6 +62,16 @@ jobs:
             -test-iterations 3 \
             DEVELOPMENT_TEAM="" \
             CODE_SIGN_IDENTITY="-"
+
+      - name: Show UI test provider state
+        if: always()
+        run: |
+          ls -la ~/Library/Application\ Scripts/tanin.tip/ || true
+          ls -la ~/Library/Containers/tanin.tip.tipUITests.xctrunner/Data/tip-uitest/ || true
+          ~/Library/Application\ Scripts/tanin.tip/provider.script TestInput --bundle-identifier ci || true
+          TipUITests/uitest_provider.sh restore
+          echo "--- App logs from ExternalTipper:"
+          log show --last 30m --style compact --predicate 'subsystem == "tanin.tip" AND category == "ExternalTipper"' | tail -60 || true
 
       - name: Upload test results
         if: failure()

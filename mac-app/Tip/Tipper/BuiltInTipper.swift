@@ -17,6 +17,9 @@ final class BuiltInTipper: BaseTipper {
         // TODO: This hits DB every time we create tip, probably not the best but this will do for now
         configurations = database.query(Configuration.table) ?? []
 
+        // UI tests exercise the provider script only, so a fresh machine's default tips don't get in the way.
+        if ProcessInfo.processInfo.isUITesting { return [] }
+
         guard args.count > 2 else { return [] }
 
         let _configurations = configurations.filter { $0.isEnabled }
