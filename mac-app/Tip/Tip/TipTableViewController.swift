@@ -32,6 +32,7 @@ class TipTableViewController: NSViewController, NSPopoverDelegate {
 
     override func loadView() {
         view = NSHostingView(rootView: TipTableView(presenter: presenter))
+        view.identifier = TooltipPopoverCornerRadius.contentIdentifier
     }
 
     required init?(coder: NSCoder) {

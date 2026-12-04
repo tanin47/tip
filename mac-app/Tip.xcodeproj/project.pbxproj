@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		95817A509367FFF00300F69B /* TooltipPopoverCornerRadius.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419B46747ECB58F069DC9E56 /* TooltipPopoverCornerRadius.swift */; };
 		D51378E62DECF74300717602 /* Aptabase in Frameworks */ = {isa = PBXBuildFile; productRef = D51378E52DECF74300717602 /* Aptabase */; };
 		F30099B323B870780000B9E3 /* RobotoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */; };
 		F30099B523B8707B0000B9E3 /* RobotoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */; };
@@ -79,6 +80,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		419B46747ECB58F069DC9E56 /* TooltipPopoverCornerRadius.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TooltipPopoverCornerRadius.swift; sourceTree = "<group>"; };
 		F300997423B8159D0000B9E3 /* ProgrammableTooltip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProgrammableTooltip.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F300997F23B8159D0000B9E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F300998223B8159D0000B9E3 /* tip.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = tip.entitlements; sourceTree = "<group>"; };
@@ -288,6 +290,7 @@
 				FA09B63C2BEB51A800291988 /* Text+CustomFont.swift */,
 				FAEC47812C3437BF006CB680 /* Codable+Ignored.swift */,
 				FADF19A12C3FB5F50002EDC6 /* Async+Timeout.swift */,
+				419B46747ECB58F069DC9E56 /* TooltipPopoverCornerRadius.swift */,
 			);
 			path = Extension;
 			sourceTree = "<group>";
@@ -523,6 +526,7 @@
 				FA7D73EF2C10A27400D92D49 /* ExecuteTipHandler.swift in Sources */,
 				FA17605A2C0DC7A8004F526E /* Tip.swift in Sources */,
 				FADF19A22C3FB5F50002EDC6 /* Async+Timeout.swift in Sources */,
+				95817A509367FFF00300F69B /* TooltipPopoverCornerRadius.swift in Sources */,
 				FA1760552C086803004F526E /* TipReceiver.swift in Sources */,
 				FA936DFD2BDCC25B006D7329 /* TipTableView.swift in Sources */,
 				FA7D73ED2C10A25600D92D49 /* TextTipHandler.swift in Sources */,
