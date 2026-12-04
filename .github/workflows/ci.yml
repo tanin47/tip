@@ -32,10 +32,11 @@ jobs:
           sudo xcode-select -s "$XCODE_PATH"
           xcodebuild -version
 
+      # Kept outside mac-app: the project's Run Script phase formats every *.swift path under it.
       - name: Cache Swift packages
         uses: actions/cache@v4
         with:
-          path: mac-app/.spm
+          path: .spm
           key: spm-${{ runner.os }}-${{ hashFiles('mac-app/Tip.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
           restore-keys: spm-${{ runner.os }}-
 
@@ -46,7 +47,7 @@ jobs:
           xcodebuild test \
             -scheme debug \
             -destination 'platform=macOS' \
-            -clonedSourcePackagesDirPath .spm \
+            -clonedSourcePackagesDirPath ../.spm \
             -skipPackagePluginValidation \
             -skipMacroValidation \
             -resultBundlePath TestResults.xcresult \
