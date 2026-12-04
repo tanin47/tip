@@ -207,7 +207,7 @@ extension XCUIElementQuery {
     func click(rowIndex: Int = 0) {
         let row = row(rowIndex)
         XCTAssertTrue(row.waitForExistence(timeout: 3))
-        row.tap()
+        row.click()
     }
 
     func getLabel(rowIndex: Int = 0) -> String {
@@ -226,6 +226,6 @@ extension XCUIElementQuery {
     func clickNoticeButton() {
         let button = buttons.firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 3))
-        button.tap()
+        button.click()
     }
 }
