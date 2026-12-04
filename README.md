@@ -3,33 +3,53 @@
 
 [![License: MIT](https://img.shields.io/github/license/tanin47/tip)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/tanin47/tip)](https://github.com/tanin47/tip/releases)
+[![GitHub stars](https://img.shields.io/github/stars/tanin47/tip)](https://github.com/tanin47/tip/stargazers)
 ![macOS 15+](https://img.shields.io/badge/macOS-15%2B-blue)
 
-Programmable Tooltip (or Tip for short) is a free, open-source tooltip for macOS that works in any app. Select some text, press a shortcut, and a tooltip shows useful actions for that text: copy a converted value, open a URL, or run a command.
+**Select text in any Mac app, press a shortcut, and get instant actions for it.** Convert a timestamp, decode base64, open a JIRA ticket from its ID, or jump from a stack trace line to the file on GitHub, all without leaving the keyboard.
 
-You decide what shows up. Start with the built-in tips, or write a script in your favourite programming language to make your own.
+It's like PopClip, but you decide exactly what shows up, with no code or with a script in any language. And it's **free and open source**.
 
-I'm prone to [repetitive strain injury](https://www.nhs.uk/conditions/repetitive-strain-injury-rsi/) and [carpal tunnel syndrome](https://www.webmd.com/pain-management/carpal-tunnel/carpal-tunnel-syndrome). Tip cuts down on hand movement, which helps reduce the risk of injury. I'd love for you to try it!
+![Convert seconds since the epoch to a time and copy it](./readme/epoch-to-time.gif)
 
-Questions? Please don't hesitate to open [a GitHub issue](https://github.com/tanin47/tip/issues).
+[![Download from Mac App Store](./readme/download-button.svg)](https://apps.apple.com/us/app/programmable-tooltip/id1495732622?mt=12)
 
-[Examples](#examples) · [Installation](#installation) · [Usage](#usage) · [Make your own tips](#make-your-own-tips) · [Privacy](#privacy) · [Contributing](#contributing)
+Requires macOS 15 or later · Also available as a [direct download](https://github.com/tanin47/tip/releases) · Formerly *Universal Tip* · As featured on [Hacker News](https://news.ycombinator.com/item?id=22919843), [ifun.de](https://www.ifun.de/nerd-spielzeug-universal-tip-programmierbarer-tooltip-fuer-macos-152982/), and [AAPL Ch.](https://applech2.com/archives/post-90727.html?amp=1)
+
+[Why Tip](#why-tip) · [Examples](#examples) · [Installation](#installation) · [Usage](#usage) · [Make your own tips](#make-your-own-tips) · [Privacy](#privacy) · [FAQ](#faq)
+
+
+Why Tip
+--------
+
+* **Works everywhere**: Chrome, Terminal, Slack, your editor. If you can select text, Tip works there.
+* **No code needed**: add pre-configured tips with one click, or build your own from a URL template like `https://www.google.com/search?q={input}`.
+* **Fully programmable when you want it**: write a provider script in Ruby, Python, Bash, or any language to show exactly the actions you need.
+* **Private by design**: Tip runs in Apple's App Sandbox, asks for no extra permissions, and only ever sees the text you select. [More on privacy](#privacy).
+* **Free and open source**: MIT licensed. No subscription, no in-app purchase.
+
+Some things people use Tip for:
+
+* Convert a Unix timestamp like `1577733633` to a readable date
+* Encode or decode base64
+* Open a JIRA ticket, GitHub issue, or internal dashboard from an ID
+* Search Google, GitHub code, or a dictionary for the selected text
+* Open the file on GitHub from a stack trace line
+* Count the characters in a piece of text
+* Run any shell command on the selection, for example `curl -v {input}`
 
 
 Examples
 ---------
-
-### Convert seconds since the epoch to a readable time and copy it
-
-Tip used in Chrome. Try it on this number once you've installed Tip: `1577733633`
-
-![Convert seconds since the epoch to a time and copy it](./readme/epoch-to-time.gif)
 
 ### Search GitHub code for the selected text
 
 Tip used in Sublime Text.
 
 ![Open GitHub code search with the selected text](./readme/github-code-search.gif)
+
+<details>
+<summary><b>More examples</b>: open a file from a stack trace, open a JIRA ticket</summary>
 
 ### Open a file on GitHub from a stack trace line
 
@@ -43,23 +63,27 @@ Tip used in Terminal.
 
 ![Open JIRA with the selected text](./readme/open-jira.gif)
 
-These examples come from the [example provider script](./scripts/provider.script). You can make your own; the possibilities are endless!
+</details>
+
+These examples come from the [example provider script](./scripts/provider.script). Copy it, tweak it, and make it yours.
 
 
 Installation
 -------------
 
-1. Install Programmable Tooltip from the [Mac App Store](https://apps.apple.com/us/app/universal-tip/id1495732622), or download `ProgrammableTooltip.app` from [the latest release](https://github.com/tanin47/tip/releases) and move it to `/Applications`.
-
-   [![Download from Mac App Store](./readme/download-button.svg)](https://apps.apple.com/us/app/universal-tip/id1495732622)
-
+1. Install Programmable Tooltip from the [Mac App Store](https://apps.apple.com/us/app/programmable-tooltip/id1495732622?mt=12), or download `ProgrammableTooltip.app` from [the latest release](https://github.com/tanin47/tip/releases) and move it to `/Applications`.
 2. Open the app and go to **Settings > General**. It walks you through setting up the shortcut and lets you test the tooltip.
 
-If you prefer to set up the shortcut by hand:
+That's it. Select `1577733633` and press your shortcut to try it.
+
+<details>
+<summary>Set up the shortcut by hand</summary>
 
 1. Open **System Settings > Keyboard > Keyboard Shortcuts > Services**.
 2. Expand the **Text** section and turn on **Programmable Tooltip: Open the tooltip**.
 3. Optionally, double-click the shortcut to change it (the default is `Cmd + 7`).
+
+</details>
 
 
 Usage
@@ -76,16 +100,14 @@ An item can do one of three things:
 * **URL**: open the URL
 * **Execute**: run a command, which can show more items
 
-### Choosing a good shortcut
+<details>
+<summary>Tips for choosing a shortcut</summary>
 
-If [your shortcut doesn't include the Command key](https://apple.stackexchange.com/questions/260683/keyboard-shortcut-for-service-only-works-after-i-manually-run-the-service), you may need to activate Tip once from the menu (**application menu > Services > Programmable Tooltip: Open the tooltip**) before the shortcut works.
+The default shortcut is `Cmd + 7`. If you change it, keep the Command key in it: [shortcuts without the Command key](https://apple.stackexchange.com/questions/260683/keyboard-shortcut-for-service-only-works-after-i-manually-run-the-service) may only work after you activate Tip once from the menu (**application menu > Services > Programmable Tooltip: Open the tooltip**).
 
-I've found that `Cmd + F3` is a good shortcut, because I haven't found an app that uses it. My setup:
+I use `Cmd + F3`, because I haven't found an app that uses it. An extra mouse button and a 4-finger trackpad touch both send `Cmd + F3`, which I set up with [Noo.app](https://github.com/tanin47/noo).
 
-* An extra mouse button sends `Cmd + F3`
-* A 4-finger touch on the trackpad sends `Cmd + F3`
-
-I use [Noo.app](https://github.com/tanin47/noo) to configure my mouse buttons and trackpad.
+</details>
 
 
 Make your own tips
@@ -103,7 +125,18 @@ Each tip has a match rule (every text, starts with, or contains), so it only sho
 
 ### With code: a provider script
 
-For full control, write a provider script in any language. Tip runs it with the selected text and shows the items it prints as JSON.
+For full control, write a provider script in any language. Tip runs it with the selected text and shows the items it prints as JSON:
+
+```
+~/Library/Application\ Scripts/tanin.tip/provider.script [selected-text] --bundle-identifier [bundle-id-of-the-app-you-used-tip-in]
+```
+
+```json
+[
+  {"type": "text", "value": "Some text"},
+  {"type": "url", "label": "Go to JIRA", "value": "https://your-jira-url/JIRA-0001"}
+]
+```
 
 The easiest way to start is the button in **Settings > Configuration**, which installs an example script for you. You can also copy one of the examples by hand:
 
@@ -115,7 +148,7 @@ curl -o ~/Library/Application\ Scripts/tanin.tip/provider.script --create-dirs h
 chmod 755 ~/Library/Application\ Scripts/tanin.tip/provider.script
 ```
 
-See [PROVIDER.md](PROVIDER.md) for how to write a provider script and the JSON format.
+Tip combines your script's items with the tips from the Configuration tab. See [PROVIDER.md](PROVIDER.md) for the full JSON format.
 
 
 Privacy
@@ -124,7 +157,7 @@ Privacy
 Three macOS features let Tip keep a high degree of privacy: [App Sandbox](https://developer.apple.com/app-sandboxing/), [NSServices](https://developer.apple.com/design/human-interface-guidelines/macos/extensions/services/), and [NSUserUnixTask](https://developer.apple.com/documentation/foundation/nsuserunixtask?language=objc).
 
 1. Tip runs in the App Sandbox without asking for extra permissions. It can only read and write files in [a few predefined directories](https://developer.apple.com/library/archive/documentation/Security/Conceptual/AppSandboxDesignGuide/AppSandboxInDepth/AppSandboxInDepth.html) and can *only* execute (not write) files in `~/Library/Application\ Scripts/tanin.tip`. That's why the provider script lives there.
-2. Tip is a macOS Service. It doesn't (and can't) see the content of other apps. When you trigger Tip, macOS gives it only the selected text.
+2. Tip is a [macOS Service](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/SysServices/introduction.html#//apple_ref/doc/uid/10000101-SW1). It doesn't (and can't) see the content of other apps. When you trigger Tip, macOS gives it only the selected text.
 3. Tip uses NSUserUnixTask, which is meant for running user-supplied scripts and runs them outside the app's sandbox. That lets your provider script do much more.
 
 Great design by Apple. It's a huge win for privacy.
@@ -132,25 +165,40 @@ Great design by Apple. It's a huge win for privacy.
 Tip sends anonymous usage events (for example, "a tooltip was opened" and how many tips it showed) to [Aptabase](https://aptabase.com) so we can see how the app is used. It never sends the selected text, your provider script's output, or anything that identifies you. See [the privacy policy](PRIVACY_POLICY) for exactly what is sent.
 
 
-How it works
--------------
+Why I built this
+-----------------
 
-Tip is a [macOS Service](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/SysServices/introduction.html#//apple_ref/doc/uid/10000101-SW1). When you select text and press the shortcut, macOS sends the selected text to Tip. Tip then runs your provider script with the selected text as the first argument:
+I'm prone to [repetitive strain injury](https://www.nhs.uk/conditions/repetitive-strain-injury-rsi/) and [carpal tunnel syndrome](https://www.webmd.com/pain-management/carpal-tunnel/carpal-tunnel-syndrome). Tip cuts down on hand movement, which helps reduce the risk of injury. I'd love for you to try it!
 
-```
-~/Library/Application\ Scripts/tanin.tip/provider.script [selected-text] --bundle-identifier [bundle-id-of-the-app-you-used-tip-in]
-```
+Questions or ideas? Please don't hesitate to open [a GitHub issue](https://github.com/tanin47/tip/issues).
 
-The script decides which items to show and prints them as JSON:
 
-```json
-[
-  {"type": "text", "value": "Some text"},
-  {"type": "url", "label": "Go to JIRA", "value": "https://your-jira-url/JIRA-0001"}
-]
-```
+FAQ
+----
 
-Tip combines these items with the tips from the Configuration tab and shows the tooltip next to your mouse pointer.
+### Is it really free?
+
+Yes. Programmable Tooltip is free and open source under the [MIT license](LICENSE).
+
+### Do I need to know how to code?
+
+No. The Configuration tab lets you add pre-configured tips, URL templates, and shell commands without writing a script. A provider script is only needed if you want full control.
+
+### Is it the same app as Universal Tip?
+
+Yes. Universal Tip was renamed to Programmable Tooltip.
+
+### What does Tip mean?
+
+Tip is a Thai word that means magical and divine. It comes from the word *divya*, which exists in both Pali and Sanskrit.
+
+
+Press
+------
+
+* [Nerd-Spielzeug „Universal Tip“: Programmierbarer Tooltip für macOS](https://www.ifun.de/nerd-spielzeug-universal-tip-programmierbarer-tooltip-fuer-macos-152982/) (ifun.de)
+* [PopClipのように、macOSのツールチップにRubyでプログラム可能なアクションを表示することが出来る「Universal Tip」がリリース。](https://applech2.com/archives/post-90727.html?amp=1) (AAPL Ch.)
+* [Show HN: A programmable tooltip on Mac OS](https://news.ycombinator.com/item?id=22919843) (Hacker News)
 
 
 Contributing
@@ -163,26 +211,6 @@ Project layout:
 * `mac-app/`: the macOS app (Swift and SwiftUI)
 * `scripts/`: example provider scripts
 * `PROVIDER.md`: how to write a provider script
-
-
-Press
-------
-
-* [Nerd-Spielzeug „Universal Tip“: Programmierbarer Tooltip für macOS](https://www.ifun.de/nerd-spielzeug-universal-tip-programmierbarer-tooltip-fuer-macos-152982/) (ifun.de)
-* [PopClipのように、macOSのツールチップにRubyでプログラム可能なアクションを表示することが出来る「Universal Tip」がリリース。](https://applech2.com/archives/post-90727.html?amp=1) (AAPL Ch.)
-* [Show HN: A programmable tooltip on Mac OS](https://news.ycombinator.com/item?id=22919843) (Hacker News)
-
-
-FAQ
-----
-
-### What does Tip mean?
-
-Tip is a Thai word that means magical and divine. It comes from the word *divya*, which exists in both Pali and Sanskrit.
-
-### Is it really free?
-
-Yes. Programmable Tooltip is free and open source under the [MIT license](LICENSE).
 
 
 License
