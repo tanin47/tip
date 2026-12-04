@@ -1,7 +1,7 @@
 ![Programmable Tooltip icon](./readme/app-icon.png) Programmable Tooltip
 ==============
 
-[![License: GPL v3](https://img.shields.io/github/license/tanin47/tip)](LICENSE)
+[![License: MIT](https://img.shields.io/github/license/tanin47/tip)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/tanin47/tip)](https://github.com/tanin47/tip/releases)
 ![macOS 15+](https://img.shields.io/badge/macOS-15%2B-blue)
 
@@ -182,10 +182,10 @@ Tip is a Thai word that means magical and divine. It comes from the word *divya*
 
 ### Is it really free?
 
-Yes. Programmable Tooltip is free and open source under the [GPLv3 license](LICENSE).
+Yes. Programmable Tooltip is free and open source under the [MIT license](LICENSE).
 
 
 License
 --------
 
-[GNU General Public License v3.0](LICENSE)
+[MIT License](LICENSE)
