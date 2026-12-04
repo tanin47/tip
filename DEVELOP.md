@@ -1,0 +1,65 @@
+Develop
+========
+
+How to build Programmable Tooltip from source and run its tests.
+
+
+Requirements
+-------------
+
+* macOS 15 or later
+* Xcode 27.2 or later (accept the license once with `sudo xcodebuild -license accept`)
+* Ruby at `/usr/bin/ruby` (ships with macOS) for the UI tests
+
+
+Build
+------
+
+Open `mac-app/Tip.xcodeproj` in Xcode and run the **debug** scheme. Or build from the command line:
+
+```sh
+cd mac-app
+xcodebuild -scheme debug -skipPackagePluginValidation -skipMacroValidation build
+```
+
+`-skipPackagePluginValidation` is needed because [R.swift](https://github.com/mac-cain13/R.swift) runs as a Swift package build plugin. In Xcode, approve the plugin the first time it asks.
+
+### Code signing
+
+The project is set up with the maintainer's Apple team (`DEVELOPMENT_TEAM`). To build and run it yourself, either:
+
+* select your own team under **Signing & Capabilities** for the `Tip` target (don't commit that change), or
+* build without signing: add `CODE_SIGNING_ALLOWED=NO` to the `xcodebuild` command above.
+
+
+Test
+-----
+
+```sh
+cd mac-app
+xcodebuild -scheme debug -skipPackagePluginValidation -skipMacroValidation test
+```
+
+The UI tests launch the app and drive it on screen, so don't use the mouse or keyboard while they run.
+
+**Your provider script is swapped out while the tests run.** The app only runs `~/Library/Application Scripts/tanin.tip/provider.script`, and the sandboxed test runner can't write there. So the **debug** scheme's Test pre-action (`mac-app/TipUITests/uitest_provider.sh install`):
+
+1. moves your `provider.script` to `provider.script.uitest-backup`, and
+2. installs `uitest_provider_dispatcher.sh` as `provider.script`.
+
+Each test copies its own provider (`mac-app/TipUITests/*.rb`) into the test runner's container, and the dispatcher runs it. The Test post-action (`uitest_provider.sh restore`) puts your script back. If a run is interrupted, run this to restore it:
+
+```sh
+mac-app/TipUITests/uitest_provider.sh restore
+```
+
+The first time you run the tests from Xcode, macOS may ask whether Xcode can access data from other apps. Allow it, or the pre-action can't install the dispatcher and every test will show "No Tips".
+
+
+Debugging
+----------
+
+* Update the list of macOS Services after changing them in `Info.plist`: `/System/Library/CoreServices/pbs -update`
+* See the list of macOS Services: `/System/Library/CoreServices/pbs -dump`
+* See the UI tree in a UI test: `print(app.debugDescription)`, or print `.debugDescription` on any `XCUIElement` or `XCUIElementQuery`
+* See the app's logs: open **Show log** from the menu bar icon, or open Console.app and filter by the `tanin.tip` subsystem
