@@ -119,13 +119,13 @@ struct TipSpecialNoticeView: View {
 
     var body: some View {
         let textSize = getTextSize()
-        let labelSize = CGSize(width: textSize.width + TipRow.IconWidth, height: textSize.height)
+        let labelSize = CGSize(width: textSize.width + TipRow.iconWidth, height: textSize.height)
 
         VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Image(systemName: "exclamationmark.triangle")
                     .font(R.font.robotoMonoRegular(11))
-                    .frame(width: TipRow.IconWidth, height: TipRow.IconHeight)
+                    .frame(width: TipRow.iconWidth, height: TipRow.iconHeight)
 
                 Text(text)
                     .tipItemFont()
@@ -140,10 +140,10 @@ struct TipSpecialNoticeView: View {
                 EmptyView()
             case .openSettings:
                 Button(action: {
-                    let userInfo = ["tab": AppSettings.PaneIdentifier.Configuration]
+                    let userInfo = ["tab": AppSettings.PaneIdentifier.configuration]
 
                     NotificationCenter.default.post(
-                        name: TipAppDelegate.Constants.OpenSettingsNotification,
+                        name: TipAppDelegate.Constants.openSettingsNotification,
                         object: nil,
                         userInfo: userInfo
                     )
@@ -155,7 +155,7 @@ struct TipSpecialNoticeView: View {
             case .openLog:
                 Button(action: {
                     NotificationCenter.default.post(
-                        name: TipAppDelegate.Constants.OpenLogNotification,
+                        name: TipAppDelegate.Constants.openLogNotification,
                         object: nil
                     )
                 }) {

@@ -3,8 +3,8 @@ import SwiftUI
 
 struct TipRow: View {
 
-    static let IconWidth: CGFloat = 22
-    static let IconHeight: CGFloat = 16
+    static let iconWidth: CGFloat = 22
+    static let iconHeight: CGFloat = 16
 
     @FocusState
     private var isFocused: Bool
@@ -25,12 +25,12 @@ struct TipRow: View {
                     ProgressView()
                         .scaleEffect(0.4)
                         .tint(.white)
-                        .frame(width: TipRow.IconWidth, height: TipRow.IconHeight)
+                        .frame(width: TipRow.iconWidth, height: TipRow.iconHeight)
                 } else {
                     Image(systemName: leadingImageSystemName)
                         .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
                         .font(R.font.robotoMonoRegular(11))
-                        .frame(width: TipRow.IconWidth, height: TipRow.IconHeight)
+                        .frame(width: TipRow.iconWidth, height: TipRow.iconHeight)
                 }
 
                 Text(label)

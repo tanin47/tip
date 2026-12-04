@@ -64,7 +64,7 @@ class LogViewPresenter: ObservableObject {
         self.timer = timer
 
         NotificationCenter.default.addObserver(
-            forName: ExternalTipper.Constants.TipperExecutedNotification,
+            forName: ExternalTipper.Constants.tipperExecutedNotification,
             object: nil,
             queue: OperationQueue.main,
             using: { notification in

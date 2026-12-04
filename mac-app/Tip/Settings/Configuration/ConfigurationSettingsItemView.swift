@@ -1,10 +1,10 @@
 import Settings
 import SwiftUI
 
-let ConfigurationSettingsViewController: (TipDatabase) -> SettingsPane = { database in
+let configurationSettingsViewController: (TipDatabase) -> SettingsPane = { database in
 
     let paneView = AppSettings.Pane(
-        identifier: .Configuration,
+        identifier: .configuration,
         title: R.string.localizable.settingsConfigurationHeading(),
         toolbarIcon: NSImage(systemSymbolName: "info.circle", accessibilityDescription: nil)!
     ) {
@@ -131,14 +131,14 @@ struct ConfigurationSettingsItemView: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 HStack(spacing: 8) {
-                    Text(ExternalTipper.Constants.ProviderPath.path)
+                    Text(ExternalTipper.Constants.providerPath.path)
                         .font(.system(size: 12, design: .monospaced))
                         .textSelection(.enabled)
 
                     Button(R.string.localizable.settingsConfigurationProgrammableCopy()) {
                         NSPasteboard.general.clearContents()
                         NSPasteboard.general.setString(
-                            ExternalTipper.Constants.ProviderPath.path,
+                            ExternalTipper.Constants.providerPath.path,
                             forType: .string
                         )
                     }
@@ -148,7 +148,7 @@ struct ConfigurationSettingsItemView: View {
                 switch presenter.scriptingFileState {
                 case .unknown:
                     EmptyView()
-                case let .fileDoesntExist(hasPermission):
+                case .fileDoesntExist(let hasPermission):
                     viewForFileDoesntExist(hasPermission)
                 case .fileExistButNotExecutable:
                     viewForFileExistButNotExecutable()
@@ -172,7 +172,7 @@ struct ConfigurationSettingsItemView: View {
             if hasPermission {
                 Button(R.string.localizable.settingsConfigurationProgrammableInstall()) {
                     do {
-                        let url = ExternalTipper.Constants.ProviderPath
+                        let url = ExternalTipper.Constants.providerPath
                         guard url.startAccessingSecurityScopedResource(),
                             let providerURL = Bundle.main.url(
                                 forResource: "provider",
@@ -209,7 +209,7 @@ struct ConfigurationSettingsItemView: View {
 
                             do {
                                 try FileManager.default.createFile(
-                                    atPath: ExternalTipper.Constants.ProviderPath.path,
+                                    atPath: ExternalTipper.Constants.providerPath.path,
                                     contents: Data(contentsOf: providerURL),
                                     attributes: [FileAttributeKey.posixPermissions: NSNumber(value: 0o755)]
                                 )
@@ -245,7 +245,7 @@ struct ConfigurationSettingsItemView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 4) {
-                let cmd = "chmod 755 \(ExternalTipper.Constants.ProviderPath.path)"
+                let cmd = "chmod 755 \(ExternalTipper.Constants.providerPath.path)"
                 Text(cmd)
                     .font(.system(size: 12, design: .monospaced))
                     .foregroundColor(.red)
@@ -278,17 +278,17 @@ struct ConfigurationSettingsItemView: View {
 
     func viewForNormal() -> some View {
         HStack(spacing: 8) {
-            if FileManager.default.fileExists(atPath: ExternalTipper.Constants.ProviderPath.path) {
+            if FileManager.default.fileExists(atPath: ExternalTipper.Constants.providerPath.path) {
                 Button(R.string.localizable.settingsConfigurationProgrammableEdit()) {
                     Process.openTextEditor(
-                        URL(fileURLWithPath: ExternalTipper.Constants.ProviderPath.path)
+                        URL(fileURLWithPath: ExternalTipper.Constants.providerPath.path)
                     )
                 }
             }
 
             Button(R.string.localizable.settingsConfigurationProgrammableLog()) {
                 NotificationCenter.default.post(
-                    name: TipAppDelegate.Constants.OpenLogNotification,
+                    name: TipAppDelegate.Constants.openLogNotification,
                     object: nil
                 )
             }
@@ -304,15 +304,15 @@ extension View {
         onCancel: ((NSOpenPanel) -> Void)? = nil
     ) {
         let openPanel = NSOpenPanel()
-        openPanel.directoryURL = ExternalTipper.Constants.ScriptDir
+        openPanel.directoryURL = ExternalTipper.Constants.scriptDir
         openPanel.allowsMultipleSelection = false
         openPanel.canChooseDirectories = true
         openPanel.canCreateDirectories = false
         openPanel.canChooseFiles = false
         openPanel.begin { result in
             if result == .OK {
-                if openPanel.url == ExternalTipper.Constants.ScriptDir {
-                    handleURLReceivedFromOpenPanel(ExternalTipper.Constants.ScriptDir)
+                if openPanel.url == ExternalTipper.Constants.scriptDir {
+                    handleURLReceivedFromOpenPanel(ExternalTipper.Constants.scriptDir)
                     onResultOK(openPanel)
                 } else {
                     onError(openPanel)

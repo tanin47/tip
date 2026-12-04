@@ -20,7 +20,7 @@ enum ActionState {
 
     var imageSystemName: String {
         switch self {
-        case let .done(imageSystemName: image):
+        case .done(imageSystemName: let image):
             return image
         default:
             return "info.circle"
@@ -31,8 +31,8 @@ enum ActionState {
 class TipTableViewPresenter: ObservableObject {
 
     private enum Constants {
-        static let IconSize: CGFloat = 48
-        static let MaxAllowWidth: CGFloat = 350
+        static let iconSize: CGFloat = 48
+        static let maxAllowWidth: CGFloat = 350
     }
 
     @Published
@@ -59,7 +59,7 @@ class TipTableViewPresenter: ObservableObject {
     }
 
     @Published
-    var sizeThatFits: CGSize = CGSize(width: Constants.MaxAllowWidth, height: 100)
+    var sizeThatFits: CGSize = CGSize(width: Constants.maxAllowWidth, height: 100)
     @Published
     var actionState: ActionState = .idle
 
@@ -127,7 +127,7 @@ class TipTableViewPresenter: ObservableObject {
 
     private func calculateSizeThatFits() {
         guard let tips else {
-            sizeThatFits = CGSize(width: Constants.MaxAllowWidth, height: 100)
+            sizeThatFits = CGSize(width: Constants.maxAllowWidth, height: 100)
             return
         }
 
@@ -151,8 +151,8 @@ class TipTableViewPresenter: ObservableObject {
         }
 
         let widthThatFits = tips.reduce(0) { accum, item in
-            let width = calculateSize(for: item.label as NSString, font: font).width + Constants.IconSize
-            return max(accum, min(width, Constants.MaxAllowWidth))
+            let width = calculateSize(for: item.label as NSString, font: font).width + Constants.iconSize
+            return max(accum, min(width, Constants.maxAllowWidth))
         }
 
         sizeThatFits = CGSize(width: widthThatFits, height: heightThatFits + 1)  // + 1 for border
@@ -235,7 +235,7 @@ class TipTableViewPresenter: ObservableObject {
         paragraphStyle.lineBreakMode = .byWordWrapping
 
         return string.boundingRect(
-            with: CGSize(width: Constants.MaxAllowWidth, height: .infinity),
+            with: CGSize(width: Constants.maxAllowWidth, height: .infinity),
             options: drawingOptions,
             attributes: textAttributes
         ).size

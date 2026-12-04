@@ -15,7 +15,7 @@ class GeneralSettingsItemPresenter: ObservableObject {
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(popoverDidShow),
-            name: TipAppDelegate.Constants.PopoverDidShowNotification,
+            name: TipAppDelegate.Constants.popoverDidShowNotification,
             object: nil
         )
     }

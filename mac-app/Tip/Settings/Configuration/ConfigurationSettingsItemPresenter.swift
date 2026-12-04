@@ -125,8 +125,8 @@ class ConfigurationSettingsItemPresenter: ObservableObject {
     }
 
     func checkScriptingFileState() {
-        let providerPath = ExternalTipper.Constants.ProviderPath
-        let providerPathInString = ExternalTipper.Constants.ProviderPath.path
+        let providerPath = ExternalTipper.Constants.providerPath
+        let providerPathInString = ExternalTipper.Constants.providerPath.path
         if FileManager.default.fileExists(atPath: providerPathInString) {
             if FileManager.default.isExecutableFile(atPath: providerPathInString) {
                 scriptingFileState = .normal

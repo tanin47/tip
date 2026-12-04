@@ -2,7 +2,7 @@ import Foundation
 import SQLite
 
 struct Configuration: Codable, Equatable, Identifiable {
-    static let Empty = Configuration(
+    static let empty = Configuration(
         name: "",
         description: "",
         type: 0,
@@ -52,7 +52,7 @@ struct Configuration: Codable, Equatable, Identifiable {
         struct Value: Codable, Equatable {
             let value: String?
 
-            static let Empty = Value(value: nil)
+            static let empty = Value(value: nil)
         }
 
         case regex(RegexMatching)
@@ -92,13 +92,13 @@ struct Configuration: Codable, Equatable, Identifiable {
         func encode(to encoder: any Encoder) throws {
             var container = encoder.singleValueContainer()
             switch self {
-            case let .regex(matching):
+            case .regex(let matching):
                 try container.encode(matching)
-            case let .everyText(matching):
+            case .everyText(let matching):
                 try container.encode(matching)
-            case let .startWith(matching):
+            case .startWith(let matching):
                 try container.encode(matching)
-            case let .contains(matching):
+            case .contains(let matching):
                 try container.encode(matching)
             }
         }
@@ -131,7 +131,7 @@ struct Configuration: Codable, Equatable, Identifiable {
             }
 
             init() {
-                self.value = Value.Empty
+                self.value = Value.empty
             }
         }
 

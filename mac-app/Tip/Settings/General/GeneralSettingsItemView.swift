@@ -3,10 +3,10 @@ import RswiftResources
 import Settings
 import SwiftUI
 
-let GeneralSettingsViewController: () -> SettingsPane = {
+let generalSettingsViewController: () -> SettingsPane = {
 
     let paneView = AppSettings.Pane(
-        identifier: .General,
+        identifier: .general,
         title: R.string.localizable.settingsGeneralHeading(),
         toolbarIcon: NSImage(systemSymbolName: "gearshape", accessibilityDescription: nil)!
     ) {
