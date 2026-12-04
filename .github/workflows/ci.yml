@@ -48,7 +48,7 @@ jobs:
           ls -la ~/Library/Application\ Scripts/tanin.tip/
 
       # The UI tests drive the app on screen. The debug scheme's Test pre-action swaps in a provider
-      # dispatcher (see DEVELOP.md). Retries absorb the occasional slow-runner timing failure.
+      # dispatcher (see DEVELOP.md). A failed test is retried once to absorb slow-runner timing.
       - name: Build and run tests
         run: |
           xcodebuild test \
@@ -59,12 +59,12 @@ jobs:
             -skipMacroValidation \
             -resultBundlePath TestResults.xcresult \
             -retry-tests-on-failure \
-            -test-iterations 3 \
+            -test-iterations 2 \
             DEVELOPMENT_TEAM="" \
             CODE_SIGN_IDENTITY="-"
 
       - name: Show UI test provider state
-        if: always()
+        if: failure()
         run: |
           ls -la ~/Library/Application\ Scripts/tanin.tip/ || true
           ls -la ~/Library/Containers/tanin.tip.tipUITests.xctrunner/Data/tip-uitest/ || true

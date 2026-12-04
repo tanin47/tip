@@ -75,7 +75,7 @@ Continuous integration
 
 GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request and every push to `main`:
 
-* **Build and test**: builds the app and runs the UI tests on GitHub's `xcode-27` macOS runner with Xcode 27.2. Failed tests are retried up to 3 times. If the job fails, download the `TestResults` artifact and open it in Xcode to see what happened.
+* **Build and test**: builds the app and runs the UI tests on GitHub's `xcode-27` macOS runner with Xcode 27.2. A failed test is retried once. If the job fails, download the `TestResults` artifact and open it in Xcode to see what happened.
 * **Format and lint**: runs the two swift-format commands above and fails if the code has lint errors or isn't formatted.
 
 When you move to a new Xcode version, update `XCODE_PATH` and `runs-on` in the workflow.
