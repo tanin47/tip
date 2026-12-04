@@ -2,7 +2,6 @@
 "App.name" = "Programmable Tooltip";
 
 /* Delegate */
-"PurchaseTransaction.purchased.message" = "Congratulations! You have redeemed code.";
 
 /* Common */
 "Common.loading" = "読み込み中...";
@@ -29,7 +28,6 @@
 "Settings.title" = "設定";
 "Settings.general.heading" = "全般";
 "Settings.configuration.heading" = "構成";
-"Settings.purchase.heading" = "購入";
 
 /* Settings - General */
 "Settings.general.starting.words" = "東京　寿司　アニメ";
@@ -82,35 +80,6 @@
 "Settings.configuration.detail.match.style.contains" = "含む";
 "Settings.configuration.docs" = "[Click to learn what else you can do with Tooltip](https://programmabletooltip.com/help)";
 
-/* Settings - Purchase */
-"Settings.purchase.free.name" = "永久無料";
-"Settings.purchase.free.feature" = "有効期限なしで無料でお試しいただけます。ご自身のペースで、ご自身のワークフローに合わせてお使いいただけるよう願っております。長期的な価値を感じていただければ、ぜひご購入をご検討ください。ありがとうございます。";
-"Settings.purchase.trial.name" = "30日間無料トライアル";
-"Settings.purchase.trial.description" = "無料トライアルを開始してから30日間、すべてのTipが有効になります。 トライアルの延長をご希望の場合は、[support@programmabletooltip.com](mailto:support@programmabletooltip.com)までメールにてご連絡ください。";
-"Settings.purchase.trial.purchase.title" = "30日間の無料トライアルを開始するにはここをクリックしてください";
-"Settings.purchase.trial.valid" = "30日間無料トライアルは%1$@で終了します。";
-"Settings.purchase.trial.ended" = "30日間無料トライアルは%1$@で終了しました。";
-"Settings.purchase.pro.name" = "%1$@ Professional 1回限りの購入";
-"Settings.purchase.personal.name" = "~%1$@~ %2$@ Personal One-Time Purchase";
-"Settings.purchase.pro.description" = "すべてのTipが有効です。 購入は、同じAppleアカウントのすべての機器に適用されます。";
-"Settings.purchase.pro.purchase.title" = "ご購入はこちら";
-"Settings.purchase.pro.restore.title" = "購入の復元";
-"Settings.purchase.pro.restore.done" = "復元されました";
-"Settings.purchase.trial.purchased" = "おめでとう! Professional1回限りの購入が完了しました。";
-"Settings.purchase.footnote" = "問題が発生した場合や質問がある場合、または改善のアイデアがある場合、遠慮なくメールください。[support@programmabletooltip.com](mailto:support@programmabletooltip.com) ";
-"Settings.purchase.error.cannot.verified" = "購入の確認ができません。 後でもう一度お試しくださいませ。";
-"Settings.purchase.trial.error.cannot.payment" = "あなたのAppleアカウントは、30日間のトライアルを開始することができません。";
-"Settings.purchase.pro.error.cannot.payment" = "あなたのAppleアカウントでは購入できません。";
-"Settings.purchase.success" = "%1$@に購入しました。ありがとうございました。";
-"Settings.purchase.discount" = "Enter a discount code";
-"Settings.purchase.discount.title" = "Enter your discount code";
-"Settings.purchase.discount.email" = "Your email";
-"Settings.purchase.discount.key" = "Your discount code";
-"Settings.purchase.discount.validate" = "Submit";
-"Settings.purchase.discount.close" = "Close";
-"Settings.purchase.claim.title" = "Cliam your purchase";
-"Settings.purchase.claim.key" = "Your purchase key";
-
 /* Menu */
 "Menu.item.help" = "ヘルプ＆ドキュメント";
 "Menu.item.hide" = "このメニューを隠す";
@@ -143,7 +112,3 @@
 "Tipper.execution.error.debug" = "エラーが発生しました。ログを開いてデバッグしてください。";
 "Tipper.execution.error.malformed" = "プロバイダスクリプトから返された JSON が不正です。ログを開いてデバッグしてください。";
 
-/* Purchase Reminder */
-"Reminder.message" = "Hi there! Am I the most annoying dialog ever? If you don't wanna see this ever again, please consider supporting us by buying the app!";
-"Reminder.buy" = "How to buy";
-"Reminder.later" = "Later";

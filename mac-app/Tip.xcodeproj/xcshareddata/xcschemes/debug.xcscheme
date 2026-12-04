@@ -27,6 +27,42 @@
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
       shouldUseLaunchSchemeArgsEnv = "YES">
+      <PreActions>
+         <ExecutionAction
+            ActionType = "Xcode.IDEStandardExecutionActionsCore.ExecutionActionType.ShellScriptAction">
+            <ActionContent
+               title = "Install UI test provider"
+               scriptText = "&quot;${SRCROOT}/TipUITests/uitest_provider.sh&quot; install&#10;">
+               <EnvironmentBuildable>
+               <BuildableReference
+                  BuildableIdentifier = "primary"
+                  BlueprintIdentifier = "F300999123B8159E0000B9E3"
+                  BuildableName = "TipUITests.xctest"
+                  BlueprintName = "TipUITests"
+                  ReferencedContainer = "container:Tip.xcodeproj">
+               </BuildableReference>
+               </EnvironmentBuildable>
+            </ActionContent>
+         </ExecutionAction>
+      </PreActions>
+      <PostActions>
+         <ExecutionAction
+            ActionType = "Xcode.IDEStandardExecutionActionsCore.ExecutionActionType.ShellScriptAction">
+            <ActionContent
+               title = "Restore provider script"
+               scriptText = "&quot;${SRCROOT}/TipUITests/uitest_provider.sh&quot; restore&#10;">
+               <EnvironmentBuildable>
+               <BuildableReference
+                  BuildableIdentifier = "primary"
+                  BlueprintIdentifier = "F300999123B8159E0000B9E3"
+                  BuildableName = "TipUITests.xctest"
+                  BlueprintName = "TipUITests"
+                  ReferencedContainer = "container:Tip.xcodeproj">
+               </BuildableReference>
+               </EnvironmentBuildable>
+            </ActionContent>
+         </ExecutionAction>
+      </PostActions>
       <Testables>
          <TestableReference
             skipped = "NO">

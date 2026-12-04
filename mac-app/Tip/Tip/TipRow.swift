@@ -10,7 +10,6 @@ struct TipRow: View {
     private var isFocused: Bool
 
     let focus: Bool
-    let locked: Bool
     let loading: Bool
     let leadingImageSystemName: String
     let label: String
@@ -22,31 +21,22 @@ struct TipRow: View {
             onTapListener()
         }) {
             HStack(alignment: .firstTextBaseline, spacing: 2) {
-                if locked {
-                    Image(systemName: "lock")
+                if loading {
+                    ProgressView()
+                        .scaleEffect(0.4)
+                        .tint(.white)
+                        .frame(width: TipRow.IconWidth, height: TipRow.IconHeight)
+                } else {
+                    Image(systemName: leadingImageSystemName)
                         .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
                         .font(R.font.robotoMonoRegular(11))
                         .frame(width: TipRow.IconWidth, height: TipRow.IconHeight)
-                        .blur(radius: 1)
-                } else {
-                    if loading {
-                        ProgressView()
-                            .scaleEffect(0.4)
-                            .tint(.white)
-                            .frame(width: TipRow.IconWidth, height: TipRow.IconHeight)
-                    } else {
-                        Image(systemName: leadingImageSystemName)
-                            .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
-                            .font(R.font.robotoMonoRegular(11))
-                            .frame(width: TipRow.IconWidth, height: TipRow.IconHeight)
-                    }
                 }
 
                 Text(label)
                     .tipItemFont()
                     .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
                     .fixedSize(horizontal: false, vertical: true)
-                    .blur(radius: locked ? 2 : 0)
                     .padding([.vertical], 4)
                     .lineLimit(nil)
                     .frame(maxWidth: .infinity, alignment: .leading)

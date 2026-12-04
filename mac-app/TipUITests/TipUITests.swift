@@ -9,9 +9,16 @@ final class TipUITests: XCTestCase {
         return app.popovers
     }()
 
+    // The app only runs ~/Library/Application Scripts/tanin.tip/provider.script, and this sandboxed runner can't write
+    // there. The debug scheme's Test pre-action installs a dispatcher as provider.script, and the dispatcher runs the
+    // provider each test drops here, inside the runner's own container. See uitest_provider.sh.
+    static let selectedProvider = URL(fileURLWithPath: NSHomeDirectory())
+        .appendingPathComponent("tip-uitest/provider.rb")
+
     override func setUp() {
         pasteBoard.clearContents()
         pasteBoard.setString("", forType: .string)
+        try? FileManager.default.removeItem(at: Self.selectedProvider)
     }
 
     override func tearDown() {
@@ -53,6 +60,8 @@ final class TipUITests: XCTestCase {
         launch(withName: "good_provider")
         XCTAssertEqual("Go to TestInput", popovers.getLabel(rowIndex: 2))
         popovers.click(rowIndex: 2)
+        // Opening the URL goes through Launch Services and comes back as an Apple event, so allow it a moment.
+        waitForPasteboard("tanintip://TestInput")
         XCTAssertEqual("tanintip://TestInput", pasteBoard.string(forType: .string))
     }
 
@@ -102,75 +111,68 @@ final class TipUITests: XCTestCase {
         XCTAssertEqual("tanintip://auto-TestInput", pasteBoard.string(forType: .string))
     }
 
-    func testNoProvider() {
-        app.launchArguments = ["-test", "TestInput", "-provider", "/tmp/something-doesn-exist.rb"]
-        app.launch()
-        XCTAssertEqual(
-            "/tmp/something-doesn-exist.rb doesn't exist. Please make a provider script. Click to see instruction.",
-            popovers.getLabel(rowIndex: 0)
+    func testNoProvider() throws {
+        throw XCTSkip(
+            "The UI test dispatcher is always installed as provider.script, so a missing provider can't be simulated."
         )
-
-        popovers.click(rowIndex: 0)
-        usleep(useconds_t(200 * 1000))
-        XCTAssertEqual("OpenProviderInstruction", pasteBoard.string(forType: .string))
     }
 
     func testNoTip() {
         launch(withName: "empty_provider")
-        XCTAssertEqual(
-            "No tips. You can add tips through your provider script. Click to see the instruction.",
-            popovers.getLabel(rowIndex: 0)
-        )
+        XCTAssertEqual("No Tips. You can customize your Tips in Settings.", popovers.getNoticeLabel())
 
-        popovers.click(rowIndex: 0)
-        usleep(useconds_t(200 * 1000))
-        XCTAssertEqual("OpenProviderInstruction", pasteBoard.string(forType: .string))
+        popovers.clickNoticeButton()
+        XCTAssertTrue(app.windows["Configuration"].waitForExistence(timeout: 3))
     }
 
-    func testProviderUnexecutable() {
-        launch(withName: "unexecutable_provider")
-        let value = popovers.getLabel()
-        var message: String = ""
-        if let range = value.range(of: "/", options: .backwards) {
-            message = String(value[range.lowerBound...])
-        }
-
-        XCTAssertEqual(
-            "/unexecutable_provider.rb isn't executable. Please chmod 755.",
-            message
+    func testProviderUnexecutable() throws {
+        throw XCTSkip(
+            "The UI test dispatcher installed as provider.script is always executable, so this case can't be simulated."
         )
-
-        popovers.click()
-        usleep(useconds_t(200 * 1000))
-        XCTAssertEqual("None", pasteBoard.string(forType: .string))
     }
 
     func testProvideMalformedJson() {
         launch(withName: "malformed_json_provider")
         XCTAssertEqual(
-            "Malformed JSON returned from provider. Click to see logs in Console. You'll need to set the filter Process=Tip.",
-            popovers.getLabel()
+            "Malformed JSON returned from the provider script. Open Log to debug.",
+            popovers.getNoticeLabel()
         )
-        popovers.click()
-        usleep(useconds_t(200 * 1000))
-        XCTAssertEqual("OpenConsole", pasteBoard.string(forType: .string))
+
+        popovers.clickNoticeButton()
+        XCTAssertTrue(app.windows["Incoming Logs"].waitForExistence(timeout: 3))
     }
 
     func testErrorProvider() {
         launch(withName: "error_provider")
-        XCTAssertEqual(
-            "Error occurred. Click to see logs in Console. You'll need to set the filter Process=Tip.",
-            popovers.getLabel()
-        )
+        let label = popovers.getNoticeLabel()
+        XCTAssertTrue(label.hasPrefix("The custom script's execution has error"), label)
+        XCTAssertTrue(label.hasSuffix("Open Log to debug"), label)
 
-        popovers.click()
-        usleep(useconds_t(200 * 1000))
-        XCTAssertEqual("OpenConsole", pasteBoard.string(forType: .string))
+        popovers.clickNoticeButton()
+        XCTAssertTrue(app.windows["Incoming Logs"].waitForExistence(timeout: 3))
+    }
+
+    private func waitForPasteboard(_ expected: String, timeout: TimeInterval = 3) {
+        let deadline = Date().addingTimeInterval(timeout)
+        while pasteBoard.string(forType: .string) != expected && Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        }
+    }
+
+    private func installProvider(_ name: String) {
+        let fm = FileManager.default
+        let source = Bundle(for: type(of: self)).url(forResource: name, withExtension: "rb")!
+        try! fm.createDirectory(
+            at: Self.selectedProvider.deletingLastPathComponent(),
+            withIntermediateDirectories: true
+        )
+        try? fm.removeItem(at: Self.selectedProvider)
+        try! fm.copyItem(at: source, to: Self.selectedProvider)
     }
 
     private func launch(withName: String, expectPopover: Bool = true) {
-        let file = Bundle(for: type(of: self)).path(forResource: withName, ofType: "rb")
-        app.launchArguments = ["-test", "TestInput", "-provider", file!]
+        installProvider(withName)
+        app.launchArguments = ["-test", "TestInput"]
         app.launch()
         app.activate()
         if expectPopover {
@@ -181,20 +183,49 @@ final class TipUITests: XCTestCase {
                 ),
                 .completed
             )
+            // Wait for the provider to finish so the rows (not the loading placeholder) are on screen.
+            let loading = app.popovers.staticTexts.matching(NSPredicate(format: "value == %@", "Loading...")).firstMatch
+            XCTAssertEqual(
+                XCTWaiter.wait(
+                    for: [
+                        XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: loading)
+                    ],
+                    timeout: 5
+                ),
+                .completed
+            )
         }
     }
 }
 
 extension XCUIElementQuery {
+    // Each tip row is a SwiftUI Button whose accessibility label is the tip's text.
+    private func row(_ rowIndex: Int) -> XCUIElement {
+        return scrollViews.buttons.element(boundBy: rowIndex)
+    }
+
     func click(rowIndex: Int = 0) {
-        let row = staticTexts.element(boundBy: rowIndex)
+        let row = row(rowIndex)
         XCTAssertTrue(row.waitForExistence(timeout: 3))
         row.tap()
     }
 
     func getLabel(rowIndex: Int = 0) -> String {
-        let row = staticTexts.element(boundBy: rowIndex)
+        let row = row(rowIndex)
         XCTAssertTrue(row.waitForExistence(timeout: 3))
-        return row.value as! String
+        return row.label
+    }
+
+    // A special notice (error, no tips, etc.) is plain text with one call-to-action button below it.
+    func getNoticeLabel() -> String {
+        let text = staticTexts.element(boundBy: 0)
+        XCTAssertTrue(text.waitForExistence(timeout: 3))
+        return text.value as? String ?? ""
+    }
+
+    func clickNoticeButton() {
+        let button = buttons.firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 3))
+        button.tap()
     }
 }

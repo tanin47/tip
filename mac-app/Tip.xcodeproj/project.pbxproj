@@ -10,14 +10,12 @@
 		D51378E62DECF74300717602 /* Aptabase in Frameworks */ = {isa = PBXBuildFile; productRef = D51378E52DECF74300717602 /* Aptabase */; };
 		F30099B323B870780000B9E3 /* RobotoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */; };
 		F30099B523B8707B0000B9E3 /* RobotoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */; };
-		F303507F2C493BBC0015400C /* RestoreButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F303507E2C493BBC0015400C /* RestoreButton.swift */; };
 		F318018423D417F7000E17A5 /* good_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F318018223D415A4000E17A5 /* good_provider.rb */; };
 		F33EDCFB23DE262600114AFB /* unexecutable_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F33EDCFA23DE262600114AFB /* unexecutable_provider.rb */; };
 		F33EDCFD23DE287200114AFB /* error_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F33EDCFC23DE287200114AFB /* error_provider.rb */; };
 		F33EDD0223DE99C600114AFB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F33EDD0123DE99C600114AFB /* Assets.xcassets */; };
 		F37317042C329F5A001C401B /* Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = F37317032C329F59001C401B /* Helpers.swift */; };
 		F37DB94123D428C0002D799E /* FontAwesome-Solid.otf in Resources */ = {isa = PBXBuildFile; fileRef = F3E5B64A23BA846A002BEDD6 /* FontAwesome-Solid.otf */; };
-		F389E49E2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F389E49D2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift */; };
 		F39D98B92481FF8A00BE2191 /* bundle_id_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F39D98B82481FF8A00BE2191 /* bundle_id_provider.rb */; };
 		F39D98BE248332E500BE2191 /* execute_empty_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F39D98BD248332E500BE2191 /* execute_empty_provider.rb */; };
 		F3A35D2D23D6301200982791 /* malformed_json_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F3A35D2C23D6301200982791 /* malformed_json_provider.rb */; };
@@ -32,15 +30,11 @@
 		FA0A2FF42C16C6E90090447C /* Configuration.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A2FF32C16C6E90090447C /* Configuration.swift */; };
 		FA0A30052C19816A0090447C /* SQLite in Frameworks */ = {isa = PBXBuildFile; productRef = FA0A30042C19816A0090447C /* SQLite */; };
 		FA0A30082C1981B80090447C /* TipDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A30072C1981B80090447C /* TipDatabase.swift */; };
-		FA0A30172C205EFA0090447C /* PurchaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A30162C205EFA0090447C /* PurchaseView.swift */; };
 		FA0E180D23E6AD86006B4DD6 /* TipUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */; };
 		FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */; };
 		FA1760552C086803004F526E /* TipReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760542C086803004F526E /* TipReceiver.swift */; };
 		FA1760582C0CAAF1004F526E /* ExternalTipper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760572C0CAAF1004F526E /* ExternalTipper.swift */; };
 		FA17605A2C0DC7A8004F526E /* Tip.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1760592C0DC7A8004F526E /* Tip.swift */; };
-		FA3B863F2DF42BCD00C4D402 /* PurchaseReminderDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA3B863E2DF42BCD00C4D402 /* PurchaseReminderDialog.swift */; };
-		FA5BC81E2DE7155B00591DF9 /* DiscountInputSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5BC81D2DE7155B00591DF9 /* DiscountInputSheet.swift */; };
-		FA5BC8212DE7158300591DF9 /* ClaimPurchaseInputSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5BC8202DE7158300591DF9 /* ClaimPurchaseInputSheet.swift */; };
 		FA7D73E72C0FFF0A00D92D49 /* Tipper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7D73E62C0FFF0A00D92D49 /* Tipper.swift */; };
 		FA7D73EB2C10A23600D92D49 /* URLTipHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7D73EA2C10A23600D92D49 /* URLTipHandler.swift */; };
 		FA7D73ED2C10A25600D92D49 /* TextTipHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7D73EC2C10A25600D92D49 /* TextTipHandler.swift */; };
@@ -69,7 +63,6 @@
 		FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB1822BD5684C001EF7A1 /* TipAppDelegate.swift */; };
 		FAEFB1872BD75DC9001EF7A1 /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB1862BD75DC9001EF7A1 /* LogView.swift */; };
 		FAEFB1892BD7A3A7001EF7A1 /* LogViewPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEFB1882BD7A3A7001EF7A1 /* LogViewPresenter.swift */; };
-		FAF4A16C2C25A75B0083700F /* PurchaseSettingsItemPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAF4A16B2C25A75B0083700F /* PurchaseSettingsItemPresenter.swift */; };
 		FAF4A1732C26DAA90083700F /* BuiltInTipper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAF4A1722C26DAA90083700F /* BuiltInTipper.swift */; };
 		FAF4A17D2C283B220083700F /* TipConstructable.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAF4A17C2C283B220083700F /* TipConstructable.swift */; };
 		FE22B0F2246678C3008657DA /* auto_execute_text_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = FE22B0F1246678C3008657DA /* auto_execute_text_provider.rb */; };
@@ -91,14 +84,12 @@
 		F300998223B8159D0000B9E3 /* tip.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = tip.entitlements; sourceTree = "<group>"; };
 		F300999223B8159E0000B9E3 /* TipUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TipUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "RobotoMono-Regular.ttf"; sourceTree = "<group>"; };
-		F303507E2C493BBC0015400C /* RestoreButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestoreButton.swift; sourceTree = "<group>"; };
 		F318018223D415A4000E17A5 /* good_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = good_provider.rb; sourceTree = "<group>"; };
 		F33EDCFA23DE262600114AFB /* unexecutable_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = unexecutable_provider.rb; sourceTree = "<group>"; };
 		F33EDCFC23DE287200114AFB /* error_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = error_provider.rb; sourceTree = "<group>"; };
 		F33EDD0123DE99C600114AFB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F37317032C329F59001C401B /* Helpers.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Helpers.swift; sourceTree = "<group>"; };
 		F37DB94823D54CA9002D799E /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		F389E49D2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseSettingsItemView.swift; sourceTree = "<group>"; };
 		F39D98B82481FF8A00BE2191 /* bundle_id_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = bundle_id_provider.rb; sourceTree = "<group>"; };
 		F39D98BD248332E500BE2191 /* execute_empty_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = execute_empty_provider.rb; sourceTree = "<group>"; };
 		F3A35D2C23D6301200982791 /* malformed_json_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = malformed_json_provider.rb; sourceTree = "<group>"; };
@@ -112,7 +103,6 @@
 		FA0A2FF02C16C5070090447C /* ConfigurationPopoverRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationPopoverRow.swift; sourceTree = "<group>"; };
 		FA0A2FF32C16C6E90090447C /* Configuration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Configuration.swift; sourceTree = "<group>"; };
 		FA0A30072C1981B80090447C /* TipDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipDatabase.swift; sourceTree = "<group>"; };
-		FA0A30162C205EFA0090447C /* PurchaseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseView.swift; sourceTree = "<group>"; };
 		FA0E180723E6A7D3006B4DD6 /* TipUITests-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "TipUITests-Bridging-Header.h"; sourceTree = "<group>"; };
 		FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipUITests.swift; sourceTree = "<group>"; };
 		FA1760512BFB30AD004F526E /* ConfigurationTableDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationTableDetailView.swift; sourceTree = "<group>"; };
@@ -120,9 +110,6 @@
 		FA1760572C0CAAF1004F526E /* ExternalTipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalTipper.swift; sourceTree = "<group>"; };
 		FA1760592C0DC7A8004F526E /* Tip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tip.swift; sourceTree = "<group>"; };
 		FA1AAF062C4244FA007757B6 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
-		FA3B863E2DF42BCD00C4D402 /* PurchaseReminderDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseReminderDialog.swift; sourceTree = "<group>"; };
-		FA5BC81D2DE7155B00591DF9 /* DiscountInputSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscountInputSheet.swift; sourceTree = "<group>"; };
-		FA5BC8202DE7158300591DF9 /* ClaimPurchaseInputSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaimPurchaseInputSheet.swift; sourceTree = "<group>"; };
 		FA7D73E62C0FFF0A00D92D49 /* Tipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tipper.swift; sourceTree = "<group>"; };
 		FA7D73EA2C10A23600D92D49 /* URLTipHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLTipHandler.swift; sourceTree = "<group>"; };
 		FA7D73EC2C10A25600D92D49 /* TextTipHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextTipHandler.swift; sourceTree = "<group>"; };
@@ -152,7 +139,6 @@
 		FAEFB1862BD75DC9001EF7A1 /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
 		FAEFB1882BD7A3A7001EF7A1 /* LogViewPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewPresenter.swift; sourceTree = "<group>"; };
 		FAF107C32C3D802E00D03801 /* ci_post_clone.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = ci_post_clone.sh; sourceTree = "<group>"; };
-		FAF4A16B2C25A75B0083700F /* PurchaseSettingsItemPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseSettingsItemPresenter.swift; sourceTree = "<group>"; };
 		FAF4A1722C26DAA90083700F /* BuiltInTipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuiltInTipper.swift; sourceTree = "<group>"; };
 		FAF4A17C2C283B220083700F /* TipConstructable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipConstructable.swift; sourceTree = "<group>"; };
 		FE22B0F1246678C3008657DA /* auto_execute_text_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = auto_execute_text_provider.rb; sourceTree = "<group>"; };
@@ -263,20 +249,6 @@
 			path = Configuration;
 			sourceTree = "<group>";
 		};
-		FA0A30142C205EE40090447C /* Purchase */ = {
-			isa = PBXGroup;
-			children = (
-				FA5BC8202DE7158300591DF9 /* ClaimPurchaseInputSheet.swift */,
-				FA5BC81D2DE7155B00591DF9 /* DiscountInputSheet.swift */,
-				FAF4A16B2C25A75B0083700F /* PurchaseSettingsItemPresenter.swift */,
-				F389E49D2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift */,
-				FA0A30162C205EFA0090447C /* PurchaseView.swift */,
-				F303507E2C493BBC0015400C /* RestoreButton.swift */,
-				FA3B863E2DF42BCD00C4D402 /* PurchaseReminderDialog.swift */,
-			);
-			path = Purchase;
-			sourceTree = "<group>";
-		};
 		FA1760532C084DDA004F526E /* Service */ = {
 			isa = PBXGroup;
 			children = (
@@ -368,7 +340,6 @@
 			children = (
 				FA0A2FEE2C16A8420090447C /* Configuration */,
 				FAA602FC2C3846C500114A13 /* General */,
-				FA0A30142C205EE40090447C /* Purchase */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -545,7 +516,6 @@
 				FA8877DD2BDE759D004AAF38 /* UIColor+ColorScheme.swift in Sources */,
 				FAEFB1892BD7A3A7001EF7A1 /* LogViewPresenter.swift in Sources */,
 				FAEC476A2C303D2B006CB680 /* EmptyTipConstructor.swift in Sources */,
-				FA5BC8212DE7158300591DF9 /* ClaimPurchaseInputSheet.swift in Sources */,
 				FAEC47732C303E3C006CB680 /* ExecuteTipConstructor.swift in Sources */,
 				FA1760582C0CAAF1004F526E /* ExternalTipper.swift in Sources */,
 				FA09B6452BEDEF7C00291988 /* ConfigurationTableView.swift in Sources */,
@@ -553,7 +523,6 @@
 				FA09B63D2BEB51A800291988 /* Text+CustomFont.swift in Sources */,
 				FAEFB1802BD54F55001EF7A1 /* TipApp.swift in Sources */,
 				FAEFB1872BD75DC9001EF7A1 /* LogView.swift in Sources */,
-				FA0A30172C205EFA0090447C /* PurchaseView.swift in Sources */,
 				FAF4A17D2C283B220083700F /* TipConstructable.swift in Sources */,
 				FAEC47852C352B45006CB680 /* ConfigurationTableDetailPresenter.swift in Sources */,
 				FA7D73EB2C10A23600D92D49 /* URLTipHandler.swift in Sources */,
@@ -561,7 +530,6 @@
 				FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */,
 				FAA603112C3A7C7200114A13 /* GeneralSettingsItemPresenter.swift in Sources */,
 				FAEC47822C3437BF006CB680 /* Codable+Ignored.swift in Sources */,
-				F389E49E2C1ADBE400DB8448 /* PurchaseSettingsItemView.swift in Sources */,
 				FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */,
 				FAEC476D2C303DB5006CB680 /* TextTipConstructor.swift in Sources */,
 				FA0A2FF12C16C5070090447C /* ConfigurationPopoverRow.swift in Sources */,
@@ -570,21 +538,17 @@
 				FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */,
 				FA7D73E72C0FFF0A00D92D49 /* Tipper.swift in Sources */,
 				FA0A2FF42C16C6E90090447C /* Configuration.swift in Sources */,
-				FAF4A16C2C25A75B0083700F /* PurchaseSettingsItemPresenter.swift in Sources */,
 				FA0A30082C1981B80090447C /* TipDatabase.swift in Sources */,
 				FAA603032C39773C00114A13 /* GeneralSettingsItemView.swift in Sources */,
 				FA7D73EF2C10A27400D92D49 /* ExecuteTipHandler.swift in Sources */,
 				FA17605A2C0DC7A8004F526E /* Tip.swift in Sources */,
 				FADF19A22C3FB5F50002EDC6 /* Async+Timeout.swift in Sources */,
-				FA5BC81E2DE7155B00591DF9 /* DiscountInputSheet.swift in Sources */,
 				FA1760552C086803004F526E /* TipReceiver.swift in Sources */,
-				F303507F2C493BBC0015400C /* RestoreButton.swift in Sources */,
 				FA936DFD2BDCC25B006D7329 /* TipTableView.swift in Sources */,
 				FA7D73ED2C10A25600D92D49 /* TextTipHandler.swift in Sources */,
 				F37317042C329F5A001C401B /* Helpers.swift in Sources */,
 				FA8877E82BE35391004AAF38 /* TipHandlers.swift in Sources */,
 				FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */,
-				FA3B863F2DF42BCD00C4D402 /* PurchaseReminderDialog.swift in Sources */,
 				FAEC47702C303E09006CB680 /* URLTipConstructor.swift in Sources */,
 				FA8877EA2BE3EA6A004AAF38 /* ConfigurationSettingsItemPresenter.swift in Sources */,
 			);
@@ -823,7 +787,7 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				PRODUCT_BUNDLE_IDENTIFIER = tanin.tip.tipUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
@@ -849,7 +813,7 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				PRODUCT_BUNDLE_IDENTIFIER = tanin.tip.tipUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";

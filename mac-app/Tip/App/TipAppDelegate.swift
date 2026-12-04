@@ -11,12 +11,6 @@ class TipAppDelegate: NSObject {
         static let PopoverShouldCloseNotification = NSNotification.Name("popoverShouldCloseNotification")
         static let OpenSettingsNotification = NSNotification.Name("openSettingsNotification")
         static let OpenLogNotification = NSNotification.Name("openLogNotification")
-
-        static let PurchasedStateChangedNotification = NSNotification.Name("purchaseStateChanged")
-
-        static let ProductKey = "__key"
-        static let UserEmail = "__email"
-        static let ProductPurchasedDate = "__purchased_date"
     }
 
     private lazy var statusItem: NSStatusItem = {
@@ -57,7 +51,6 @@ class TipAppDelegate: NSObject {
     private lazy var panes: [SettingsPane] = [
         GeneralSettingsViewController(),
         ConfigurationSettingsViewController(TipDatabase()),
-        PurchaseSettingsViewController(),
     ]
 
     private lazy var settingsWindowController = {
@@ -81,30 +74,9 @@ class TipAppDelegate: NSObject {
 
     private var suppressStatusItemShowing: Int = 0
 
-    static var isPurchased: Bool = false
-
-    override init() {
-        if let savedKey = UserDefaults.standard.string(forKey: Constants.ProductKey),
-            let savedEmail = UserDefaults.standard.string(forKey: Constants.UserEmail)
-        {
-            TipAppDelegate.isPurchased = Key.validate(savedKey, with: savedEmail)
-        } else if let trialPurchasedDate = UserDefaults.standard.object(forKey: Product.trialPurchasedDate) as? Date {
-            TipAppDelegate.isPurchased = Product.isTrialValid(from: trialPurchasedDate)
-        }
-    }
-
     @objc
     func openHelpUrl() {
         NSWorkspace.shared.open(URL(string: "https://programmabletooltip.com/help")!)
-    }
-
-    @objc
-    func updatePurchaseState(_ notification: NSNotification) {
-        if let state = notification.userInfo?["purchase_state"] as? Bool {
-            TipAppDelegate.isPurchased = state
-        } else {
-            TipAppDelegate.isPurchased = true
-        }
     }
 
     @objc
@@ -132,11 +104,6 @@ class TipAppDelegate: NSObject {
     }
 
     @objc
-    func openPurchaseSettingsItem() {
-        settingsWindowController.show(pane: .Purchase)
-    }
-
-    @objc
     func terminate() {
         NSApp.terminate(nil)
     }
@@ -144,14 +111,6 @@ class TipAppDelegate: NSObject {
     @objc
     func deleteDatabase() {
         tipDatabase.delete(Configuration.table)
-    }
-
-    @objc
-    func deletePurchaseState() {
-        UserDefaults.standard.removeObject(forKey: Constants.ProductKey)
-        UserDefaults.standard.removeObject(forKey: Constants.UserEmail)
-        UserDefaults.standard.removeObject(forKey: Constants.ProductPurchasedDate)
-        UserDefaults.standard.removeObject(forKey: Product.trialPurchasedDate)
     }
 
     private func showWindow(_ window: NSWindow) {
@@ -263,12 +222,6 @@ extension TipAppDelegate: NSApplicationDelegate {
             name: TipAppDelegate.Constants.OpenLogNotification,
             object: nil
         )
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(updatePurchaseState),
-            name: TipAppDelegate.Constants.PurchasedStateChangedNotification,
-            object: nil
-        )
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
@@ -342,8 +295,6 @@ extension TipAppDelegate: NSApplicationDelegate {
         #if DEBUG
             menu.addItem(NSMenuItem.separator())
             menu.addItem(withTitle: "Delete Database", action: #selector(deleteDatabase), keyEquivalent: "")
-
-            menu.addItem(withTitle: "Delete Purchase State", action: #selector(deletePurchaseState), keyEquivalent: "")
         #endif
 
         statusItem.menu = menu

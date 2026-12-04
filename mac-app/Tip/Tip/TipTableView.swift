@@ -26,7 +26,6 @@ struct TipTableView: View {
                             ForEach(Array(tips.enumerated()), id: \.element.label) { idx, tip in
                                 TipRow(
                                     focus: idx == presenter.selectedIndex,
-                                    locked: presenter.checkLockState(for: idx),
                                     loading: idx == presenter.selectedIndex && idx == presenter.committedIndex
                                         ? presenter.actionState.isLoading : false,
                                     leadingImageSystemName: idx == presenter.selectedIndex
@@ -63,11 +62,6 @@ struct TipTableView: View {
                 .onReceive(presenter.selectedIndexDidChanged) { newSelectedIndex in
                     reader.scrollTo(newSelectedIndex)
                 }
-            }
-            .sheet(
-                isPresented: presenter.shouldShowPurchaseReminderDialog
-            ) {
-                PurchaseReminderDialog(shouldDialogPresented: presenter.shouldShowPurchaseReminderDialog)
             }
         }
     }

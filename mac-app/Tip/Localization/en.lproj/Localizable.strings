@@ -2,7 +2,6 @@
 "App.name" = "Programmable Tooltip";
 
 /* Delegate */
-"PurchaseTransaction.purchased.message" = "Congratulations! You have redeemed code.";
 
 /* Common */
 "Common.loading" = "Loading...";
@@ -29,7 +28,6 @@
 "Settings.title" = "Settings";
 "Settings.general.heading" = "General";
 "Settings.configuration.heading" = "Configuration";
-"Settings.purchase.heading" = "Buy";
 
 /* Settings - General */
 "Settings.general.starting.words" = "Phoenix Dragon Garuda";
@@ -82,35 +80,6 @@
 "Settings.configuration.detail.match.style.contains" = "Contains";
 "Settings.configuration.docs" = "[Click to see the docs on how to set up your tooltip](https://programmabletooltip.com/help) -- If you encounter any difficulty setting it up, please don't hesitate to reach out. We are here to help at: support@programmabletooltip.com";
 
-/* Settings - Purchase */
-"Settings.purchase.free.name" = "Unlimited Free Evaluation";
-"Settings.purchase.free.feature" = "You are welcome to evaluate Programmable Tooltip for free without an expiration date. We want you to be able to make it work for you and your workflow at your own pace. Once you feel it will provide a long-term value to your life, please considering purchasing. Thank you.";
-"Settings.purchase.trial.name" = "30-day free trial";
-"Settings.purchase.trial.description" = "All Tips are enabled for 30 days after you start the free trial. If you would like to extend your trial, please email us.";
-"Settings.purchase.trial.purchase.title" = "Click here to start the 30-day free trial";
-"Settings.purchase.trial.valid" = "The 30-day free trial will end on %1$@";
-"Settings.purchase.trial.ended" = "The 30-day free trial has previously ended on %1$@";
-"Settings.purchase.pro.name" = "%1$@ Professional One-Time Purchase";
-"Settings.purchase.personal.name" = "~%1$@~ %2$@ Personal One-Time Purchase";
-"Settings.purchase.pro.description" = "The purchase is applicable for all your machines. Please check if you can reimburse software cost at your workplace.";
-"Settings.purchase.pro.purchase.title" = "Click here to buy";
-"Settings.purchase.pro.restore.title" = "Fill in your purchase key";
-"Settings.purchase.pro.restore.done" = "Restored";
-"Settings.purchase.trial.purchased" = "You have purchased - Enjoy!";
-"Settings.purchase.footnote" = "If you encounter an issue, have a question, or have an idea for improvement, please don't hesitate to email us at [support@programmabletooltip.com](mailto:support@programmabletooltip.com)";
-"Settings.purchase.error.cannot.verified" = "Purchase cannot be verified. Please try again, later.";
-"Settings.purchase.trial.error.cannot.payment" = "Your Apple account isn't allowed to start a 30-day trial.";
-"Settings.purchase.pro.error.cannot.payment" = "Your Apple account isn't allowed to make a purchase.";
-"Settings.purchase.success" = "Purchased on %1$@. Thank you for your support!";
-"Settings.purchase.discount" = "Enter a discount code";
-"Settings.purchase.discount.title" = "Enter your discount code";
-"Settings.purchase.discount.email" = "Your email";
-"Settings.purchase.discount.key" = "Your discount code";
-"Settings.purchase.discount.validate" = "Submit";
-"Settings.purchase.discount.close" = "Close";
-"Settings.purchase.claim.title" = "Cliam your purchase";
-"Settings.purchase.claim.key" = "Your purchase key";
-
 /* Menu */
 "Menu.item.help" = "Help & Documentation";
 "Menu.item.hide" = "Hide this menu";
@@ -144,7 +113,3 @@
 "Tipper.execution.error.debug" = "An error occurred. Open Log to debug.";
 "Tipper.execution.error.malformed" = "Malformed JSON returned from the provider script. Open Log to debug.";
 
-/* Purchase Reminder */
-"Reminder.message" = "Hi there! Am I the most annoying dialog ever? If you don't wanna see this ever again, please consider supporting us by buying the app!";
-"Reminder.buy" = "How to buy";
-"Reminder.later" = "Later";

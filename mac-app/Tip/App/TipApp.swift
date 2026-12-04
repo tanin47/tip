@@ -19,5 +19,4 @@ struct TipApp: App {
 extension AppSettings.PaneIdentifier {
     static let General = Self(R.string.localizable.settingsGeneralHeading())
     static let Configuration = Self(R.string.localizable.settingsConfigurationHeading())
-    static let Purchase = Self(R.string.localizable.settingsPurchaseHeading())
 }
