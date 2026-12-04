@@ -1,18 +1,65 @@
 Privacy policy
 ===============
 
-Tip doesn't collect any information about you.
+Effective: December 4, 2026
+
+Programmable Tooltip (also known as Tip) never collects the text you select, the output of your provider script, your files, or anything that identifies you personally.
+
+To understand how the app is used and to find problems, the app sends anonymous usage events to [Aptabase](https://aptabase.com), a privacy-focused analytics service. This is the only data the app sends anywhere.
+
+
+What the app sends
+-------------------
+
+Each event contains:
+
+* The name of the event (see the list below) and, for some events, the number of tips that were shown
+* The app version and build number
+* The macOS version and the Mac model (for example, `MacBookPro18,3`)
+* Your system locale (for example, `en-US`)
+* Whether the app is a debug build
+* A random session ID that the app creates in memory and replaces after one hour of inactivity. It is never saved to disk and isn't linked to you or your Mac.
+* The time of the event
+
+The events are:
+
+* `tip_started`: the app launched
+* `tip_process_started`, `tip_process_succeeded` (with the number of tips), `tip_process_failed`: you opened a tooltip, and whether it worked
+* `tip_builtin_items`, `tip_external_items` (with the number of tips): how many tips your configuration or provider script returned
+* `tip_external_unix_execution_error`, `tip_external_malformed_json_error`, `tip_external_generic_error`: your provider script failed (only the kind of error, never its output)
+* `tip_text_handler_invoked`, `tip_url_handler_invoked`, `tip_execute_handler_invoked`: you chose a text, URL or execute tip
+
+The app does **not** send the selected text, tip labels or values, URLs, provider script output or errors, file paths, your name, email address, or any device identifier. You can check this in the source code: search for `trackEvent`.
+
+
+What Aptabase does with it
+---------------------------
+
+As described in [Aptabase's privacy policy](https://aptabase.com/legal/privacy):
+
+* Your IP address and user agent are processed in memory to create a pseudonymous identifier that changes every day, and are never stored
+* Aptabase doesn't collect device identifiers such as a device ID, hostname or hardware identifier
+* The data is stored in the United States
+* Aptabase keeps the data for up to 5 years
+
+Because the data can't be linked to you, we can't find or delete events sent from your Mac.
 
 
 What this policy covers
 ------------------------
 
-* The executable binary: Tip.app
+* The app: ProgrammableTooltip.app
 
 
 What this policy doesn't cover
 -------------------------------
 
-* The provider script. Please always review a downloaded provider script before using it.
-* Apple may collect usage and crash statistics, which are provided through [App Store Connect](https://developer.apple.com/app-store-connect/analytics/). 
+* Your provider script. It runs with your permissions and can do anything a program on your Mac can do. Always review a downloaded provider script before using it.
+* Websites you open from a tip or from the app's menu, such as programmabletooltip.com.
+* Apple may collect usage and crash statistics, which are provided through [App Store Connect](https://developer.apple.com/app-store-connect/analytics/).
 
+
+Questions
+----------
+
+Please open [a GitHub issue](https://github.com/tanin47/tiptool/issues).
