@@ -9,8 +9,9 @@ Make the provider script
 * Don't forget to `chmod 755 ~/Library/Application\ Scripts/tanin.tip/provider.script`
 * Use hard link, not symbolic link (i.e. `ln -s`), because Tip runs in [App Sandbox](https://developer.apple.com/app-sandboxing/) and can't follow a symbolic link to a file outside the predefined directory, which is `~/Library/Application\ Scripts/tanin.tip/`.
   * Some text editors write to temp file and rename. Be careful with the hard link not being updated.
+* Tip runs it as `provider.script [selected-text] --bundle-identifier [bundle-id-of-the-app-you-used-tip-in]`
 * Lastly, don't forget to enable Tip:
-  * Go to System Preferences > Keyboard > Shortcuts > Services > Scroll down to the "Text" section. You should see "Tip: open tips" under the "Text" section. Please make sure to check it.
+  * Open the app and follow **Settings > General**, or go to **System Settings > Keyboard > Keyboard Shortcuts > Services**, expand **Text**, and turn on **Programmable Tooltip: Open the tooltip**.
 
 
 Example
@@ -69,8 +70,9 @@ Happy programming!
 Debugging Tips
 ---------------
 
-* Try running `~/Library/Application\ Scripts/tanin.tip/provider.script [some-input] --bundle-id [some-bundle-id]` in Terminal to see if it works correctly
-* Open Console.app and set filter Process=Tip. The logs from Tip will show up.
+* Try running `~/Library/Application\ Scripts/tanin.tip/provider.script [some-input] --bundle-identifier [some-bundle-id]` in Terminal to see if it works correctly
+* Open **Show log** from Tip's menu bar icon to see the last command, its output and its errors
+* Or open Console.app and filter by the `tanin.tip` subsystem
 
 
 Examples of provider scripts
