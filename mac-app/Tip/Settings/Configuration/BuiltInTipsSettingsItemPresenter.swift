@@ -39,19 +39,6 @@ class BuiltInTipsSettingsItemPresenter: ObservableObject {
         )
     }
 
-    @Published
-    private(set) var editingConfiguration: Configuration.ID?
-    var editing: Binding<Configuration.ID?> {
-        Binding(
-            get: { self.editingConfiguration },
-            set: { value in
-                if value != self.editingConfiguration {
-                    self.editingConfiguration = value
-                }
-            }
-        )
-    }
-
     init(database: TipDatabase) {
         self.database = database
         reload()
@@ -60,19 +47,6 @@ class BuiltInTipsSettingsItemPresenter: ObservableObject {
     func update(configuration: Configuration, with isEnabled: Bool) {
         let id = configuration.id
         let newConfiguration = configuration.copy(isEnabled: isEnabled)
-        if let row = database.update(
-            Configuration.table,
-            value: newConfiguration,
-            configure: { _ in Configuration.filter(id: id) }
-        ) {
-            logger.trace("\(row) row(s) updated")
-            selectedConfiguration = reloadConfiguration(for: selection.wrappedValue)
-        }
-    }
-
-    func update(configuration: Configuration, with name: String) {
-        let id = configuration.id
-        let newConfiguration = configuration.copy(name: name)
         if let row = database.update(
             Configuration.table,
             value: newConfiguration,

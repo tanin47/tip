@@ -15,7 +15,7 @@ struct Configuration: Codable, Equatable, Identifiable {
         static let default1 = "default_1"  // Unix timestamp, built-in
         static let default2 = "open_google_url"  // not built-in. It is simply an initial tip to serve as an example.
         static let default3 = "default_3"  // Text length, built-in
-        static let default4 = "execute_bash"
+        static let default4 = "execute_bash"  // not built-in. It is simply an initial tip to serve as an example.
     }
 
     let id: String
@@ -188,16 +188,8 @@ struct Configuration: Codable, Equatable, Identifiable {
     var isBuiltInConfig: Bool {
         return [
             Configuration.Constants.default1,
-            Configuration.Constants.default2,
             Configuration.Constants.default3,
-            Configuration.Constants.default4,
         ].contains(id)
-    }
-
-    // The text built-ins (Unix timestamp, text length) keep an output template in their label, and renaming
-    // overwrites the label, so they can't be renamed.
-    var isRenamable: Bool {
-        return !isBuiltInConfig || id == Configuration.Constants.default4
     }
 
     var commandDescription: String? {
