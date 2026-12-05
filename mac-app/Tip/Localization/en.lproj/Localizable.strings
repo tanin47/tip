@@ -64,6 +64,10 @@
 "Settings.configuration.programmable.recheck" = "Recheck";
 "Settings.configuration.programmable.edit" = "Open the script in an editor";
 "Settings.configuration.programmable.log" = "Show log";
+"Settings.configuration.programmable.ai.title" = "Write it with an AI agent";
+"Settings.configuration.programmable.ai.explanation" = "Copy the instruction below and paste it into an AI agent such as Claude Code. Replace the part in square brackets with the Tips you want.";
+"Settings.configuration.programmable.ai.copy" = "Copy the instruction";
+"Settings.configuration.programmable.ai.copied" = "Copied";
 "Settings.configuration.detail.description" = "Description";
 "Settings.configuration.detail.match" = "Match Rule";
 "Settings.configuration.detail.command.explanation" = "Use **{input}** to represent the selected text.";

@@ -25,6 +25,9 @@ struct ProgrammableTipsSettingsItemView: View {
     @State
     private var shouldShowErrorAlert: Bool = false
 
+    @State
+    private var hasCopiedAiInstruction: Bool = false
+
     init() {
         self.presenter = ProgrammableTipsSettingsItemPresenter()
     }
@@ -65,6 +68,50 @@ struct ProgrammableTipsSettingsItemView: View {
                     viewForFileExistButNotExecutable()
                 case .normal:
                     viewForNormal()
+                }
+            }
+
+            Divider()
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text(R.string.localizable.settingsConfigurationProgrammableAiTitle())
+                    .font(.title)
+                    .bold()
+
+                Text(R.string.localizable.settingsConfigurationProgrammableAiExplanation())
+                    .multilineTextAlignment(.leading)
+                    .lineSpacing(5)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                ScrollView {
+                    Text(ProgrammableTipsSettingsItemPresenter.aiInstruction)
+                        .font(.system(size: 11, design: .monospaced))
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(8)
+                }
+                .frame(height: 130)
+                .border(.gray)
+
+                Button(action: {
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(
+                        ProgrammableTipsSettingsItemPresenter.aiInstruction,
+                        forType: .string
+                    )
+                    hasCopiedAiInstruction = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                        hasCopiedAiInstruction = false
+                    }
+                }) {
+                    HStack(spacing: 4) {
+                        Image(systemName: hasCopiedAiInstruction ? "checkmark" : "doc.on.doc")
+                        Text(
+                            hasCopiedAiInstruction
+                                ? R.string.localizable.settingsConfigurationProgrammableAiCopied()
+                                : R.string.localizable.settingsConfigurationProgrammableAiCopy()
+                        )
+                    }
                 }
             }
 
