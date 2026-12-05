@@ -124,7 +124,7 @@ final class TipDatabase {
                             detailsInJson: #"""
                                 {
                                     "command": "echo \"test {input}\"",
-                                    "label": "Execute bash script: \n\n{output}\n"
+                                    "label": "Execute bash"
                                 }
                                 """#.trimmingCharacters(in: .whitespacesAndNewlines)
                         ),

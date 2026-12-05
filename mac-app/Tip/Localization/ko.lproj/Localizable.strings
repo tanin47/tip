@@ -43,8 +43,8 @@
 "Settings.general.test.open.explanation" = "또는 마우스 오른쪽 버튼을 클릭하고 **서비스**를 선택한 후 **Programmable Tooltip: Open the tooltip**를 엽니다.";
 
 /* Settings - Configuration */
-"Settings.configuration.create.URL.title" = "Add new Open URL";
-"Settings.configuration.create.Execute.title" = "Add new bash snippet";
+"Settings.configuration.create.URL.title" = "Add: Open URL";
+"Settings.configuration.create.Execute.title" = "Add: Execute Bash";
 "Settings.configuration.new.URL.title" = "Open URL";
 "Settings.configuration.new.execute.title" = "Execute bash";
 "Settings.configuration.new.description" = "새 %1$@ 구성의 설명";

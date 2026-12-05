@@ -46,12 +46,11 @@ struct ConfigurationTableDetailView: View {
                         }
                     }
 
-                    if presenter.configuration.isBuiltInConfig {
-                        Text(presenter.titleEditing.wrappedValue)
-                    } else {
+                    if presenter.configuration.isRenamable {
                         TextField("", text: presenter.titleEditing)
                             .border(.gray)
-                            .disabled(presenter.configuration.isBuiltInConfig)
+                    } else {
+                        Text(presenter.titleEditing.wrappedValue)
                     }
                 }
 
