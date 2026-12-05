@@ -27,7 +27,6 @@
 /* Settings */
 "Settings.title" = "Settings";
 "Settings.general.heading" = "General";
-"Settings.configuration.heading" = "Configuration";
 
 /* Settings - General */
 "Settings.general.starting.words" = "Phoenix Dragon Garuda";
@@ -42,7 +41,7 @@
 "Settings.general.test.placeholder" = "Write any text...";
 "Settings.general.test.open.shortcut" = "2. Open the Tooltip by pressing the shortcut that you previously set.";
 "Settings.general.test.open.explanation" = "Alternatively, you can use right-click, choose **Services**, and choose: **Programmable Tooltip: Open the Tooltip**.";
-"Settings.general.test.success.message" = "Congratulations! You have activated your Programmable Tooltip.\nPlease go to the Configuration tab to configure your Tips.";
+"Settings.general.test.success.message" = "Congratulations! You have activated your Programmable Tooltip.\nPlease go to the Built-in Tips or Programmable Tips tab to configure your Tips.";
 
 /* Settings - Configuration */
 "Settings.configuration.create.URL.title" = "Add new Open URL";
@@ -54,8 +53,8 @@
 "Settings.configuration.legend.type" = "Type";
 "Settings.configuration.legend.enabled" = "Enabled";
 "Settings.configuration.empty.text" = "Select a configuration to continue...";
-"Settings.configuration.preconfigured.title" = "Pre-configured Tips";
-"Settings.configuration.preconfigured.add" = "Add a pre-configured Tip";
+"Settings.configuration.builtIn.title" = "Built-in Tips";
+"Settings.configuration.builtIn.add" = "Add a built-in Tip";
 "Settings.configuration.programmable.title" = "Programmable Tips";
 "Settings.configuration.programmable.explanation" = "You can write your own custom script that provides Tips based on the selected text. Your custom script must be at the following location:";
 "Settings.configuration.programmable.copy" = "Copy to Clipboard";

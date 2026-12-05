@@ -11,6 +11,7 @@ struct Tip: Codable, Hashable {
     enum SpecialNoticeCta: String, Codable {
         case none
         case openSettings
+        case openProgrammableTipsSettings
         case openLog
     }
 
@@ -80,5 +81,13 @@ extension Tip {
         args: [String]? = nil
     ) -> Tip {
         return Tip(type: .specialNotice, label: label, specialNoticeCta: .openSettings)
+    }
+
+    static func openProgrammableTipsSettings(
+        label: String,
+        value: String = "",
+        args: [String]? = nil
+    ) -> Tip {
+        return Tip(type: .specialNotice, label: label, specialNoticeCta: .openProgrammableTipsSettings)
     }
 }

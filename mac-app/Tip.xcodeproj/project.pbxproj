@@ -25,7 +25,7 @@
 		F3E5B64B23BA846A002BEDD6 /* FontAwesome-Solid.otf in Resources */ = {isa = PBXBuildFile; fileRef = F3E5B64A23BA846A002BEDD6 /* FontAwesome-Solid.otf */; };
 		F3EA2538246A528000B21837 /* auto_execute_url_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = F3EA2537246A528000B21837 /* auto_execute_url_provider.rb */; };
 		FA09B63D2BEB51A800291988 /* Text+CustomFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA09B63C2BEB51A800291988 /* Text+CustomFont.swift */; };
-		FA09B63F2BED12F500291988 /* ConfigurationSettingsItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA09B63E2BED12F500291988 /* ConfigurationSettingsItemView.swift */; };
+		FA09B63F2BED12F500291988 /* BuiltInTipsSettingsItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA09B63E2BED12F500291988 /* BuiltInTipsSettingsItemView.swift */; };
 		FA09B6452BEDEF7C00291988 /* ConfigurationTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */; };
 		FA0A2FF12C16C5070090447C /* ConfigurationPopoverRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A2FF02C16C5070090447C /* ConfigurationPopoverRow.swift */; };
 		FA0A2FF42C16C6E90090447C /* Configuration.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0A2FF32C16C6E90090447C /* Configuration.swift */; };
@@ -45,7 +45,7 @@
 		FA8877DD2BDE759D004AAF38 /* UIColor+ColorScheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */; };
 		FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */; };
 		FA8877E82BE35391004AAF38 /* TipHandlers.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877E72BE35391004AAF38 /* TipHandlers.swift */; };
-		FA8877EA2BE3EA6A004AAF38 /* ConfigurationSettingsItemPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877E92BE3EA6A004AAF38 /* ConfigurationSettingsItemPresenter.swift */; };
+		FA8877EA2BE3EA6A004AAF38 /* BuiltInTipsSettingsItemPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8877E92BE3EA6A004AAF38 /* BuiltInTipsSettingsItemPresenter.swift */; };
 		FA936DFA2BDBE0E3006D7329 /* TipRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DF92BDBE0E3006D7329 /* TipRow.swift */; };
 		FA936DFD2BDCC25B006D7329 /* TipTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DFC2BDCC25B006D7329 /* TipTableView.swift */; };
 		FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DFE2BDCC268006D7329 /* TipTablePresenter.swift */; };
@@ -67,6 +67,8 @@
 		FAF4A1732C26DAA90083700F /* BuiltInTipper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAF4A1722C26DAA90083700F /* BuiltInTipper.swift */; };
 		FAF4A17D2C283B220083700F /* TipConstructable.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAF4A17C2C283B220083700F /* TipConstructable.swift */; };
 		FE22B0F2246678C3008657DA /* auto_execute_text_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = FE22B0F1246678C3008657DA /* auto_execute_text_provider.rb */; };
+		C1A7B0022EE3000100A1B2C3 /* ProgrammableTipsSettingsItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A7B0012EE3000100A1B2C3 /* ProgrammableTipsSettingsItemView.swift */; };
+		C1A7B0042EE3000100A1B2C3 /* ProgrammableTipsSettingsItemPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A7B0032EE3000100A1B2C3 /* ProgrammableTipsSettingsItemPresenter.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -100,7 +102,7 @@
 		F3E5B64A23BA846A002BEDD6 /* FontAwesome-Solid.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "FontAwesome-Solid.otf"; sourceTree = "<group>"; };
 		F3EA2537246A528000B21837 /* auto_execute_url_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = auto_execute_url_provider.rb; sourceTree = "<group>"; };
 		FA09B63C2BEB51A800291988 /* Text+CustomFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Text+CustomFont.swift"; sourceTree = "<group>"; };
-		FA09B63E2BED12F500291988 /* ConfigurationSettingsItemView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ConfigurationSettingsItemView.swift; sourceTree = "<group>"; };
+		FA09B63E2BED12F500291988 /* BuiltInTipsSettingsItemView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BuiltInTipsSettingsItemView.swift; sourceTree = "<group>"; };
 		FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationTableView.swift; sourceTree = "<group>"; };
 		FA0A2FF02C16C5070090447C /* ConfigurationPopoverRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationPopoverRow.swift; sourceTree = "<group>"; };
 		FA0A2FF32C16C6E90090447C /* Configuration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Configuration.swift; sourceTree = "<group>"; };
@@ -120,7 +122,7 @@
 		FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+ColorScheme.swift"; sourceTree = "<group>"; };
 		FA8877DF2BE08FF1004AAF38 /* TipTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTableViewController.swift; sourceTree = "<group>"; };
 		FA8877E72BE35391004AAF38 /* TipHandlers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipHandlers.swift; sourceTree = "<group>"; };
-		FA8877E92BE3EA6A004AAF38 /* ConfigurationSettingsItemPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationSettingsItemPresenter.swift; sourceTree = "<group>"; };
+		FA8877E92BE3EA6A004AAF38 /* BuiltInTipsSettingsItemPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuiltInTipsSettingsItemPresenter.swift; sourceTree = "<group>"; };
 		FA936DF92BDBE0E3006D7329 /* TipRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipRow.swift; sourceTree = "<group>"; };
 		FA936DFC2BDCC25B006D7329 /* TipTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTableView.swift; sourceTree = "<group>"; };
 		FA936DFE2BDCC268006D7329 /* TipTablePresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTablePresenter.swift; sourceTree = "<group>"; };
@@ -144,6 +146,8 @@
 		FAF4A1722C26DAA90083700F /* BuiltInTipper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuiltInTipper.swift; sourceTree = "<group>"; };
 		FAF4A17C2C283B220083700F /* TipConstructable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipConstructable.swift; sourceTree = "<group>"; };
 		FE22B0F1246678C3008657DA /* auto_execute_text_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = auto_execute_text_provider.rb; sourceTree = "<group>"; };
+		C1A7B0012EE3000100A1B2C3 /* ProgrammableTipsSettingsItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgrammableTipsSettingsItemView.swift; sourceTree = "<group>"; };
+		C1A7B0032EE3000100A1B2C3 /* ProgrammableTipsSettingsItemPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgrammableTipsSettingsItemPresenter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -240,8 +244,8 @@
 		FA0A2FEE2C16A8420090447C /* Configuration */ = {
 			isa = PBXGroup;
 			children = (
-				FA09B63E2BED12F500291988 /* ConfigurationSettingsItemView.swift */,
-				FA8877E92BE3EA6A004AAF38 /* ConfigurationSettingsItemPresenter.swift */,
+				FA09B63E2BED12F500291988 /* BuiltInTipsSettingsItemView.swift */,
+				FA8877E92BE3EA6A004AAF38 /* BuiltInTipsSettingsItemPresenter.swift */,
 				FA0A2FF32C16C6E90090447C /* Configuration.swift */,
 				FA0A2FF02C16C5070090447C /* ConfigurationPopoverRow.swift */,
 				FA09B6442BEDEF7C00291988 /* ConfigurationTableView.swift */,
@@ -343,6 +347,7 @@
 			children = (
 				FA0A2FEE2C16A8420090447C /* Configuration */,
 				FAA602FC2C3846C500114A13 /* General */,
+				C1A7B0052EE3000100A1B2C3 /* Programmable */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -362,6 +367,15 @@
 				FAF107C32C3D802E00D03801 /* ci_post_clone.sh */,
 			);
 			path = ci_scripts;
+			sourceTree = "<group>";
+		};
+		C1A7B0052EE3000100A1B2C3 /* Programmable */ = {
+			isa = PBXGroup;
+			children = (
+				C1A7B0012EE3000100A1B2C3 /* ProgrammableTipsSettingsItemView.swift */,
+				C1A7B0032EE3000100A1B2C3 /* ProgrammableTipsSettingsItemPresenter.swift */,
+			);
+			path = Programmable;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -509,7 +523,9 @@
 				FAF4A17D2C283B220083700F /* TipConstructable.swift in Sources */,
 				FAEC47852C352B45006CB680 /* ConfigurationTableDetailPresenter.swift in Sources */,
 				FA7D73EB2C10A23600D92D49 /* URLTipHandler.swift in Sources */,
-				FA09B63F2BED12F500291988 /* ConfigurationSettingsItemView.swift in Sources */,
+				FA09B63F2BED12F500291988 /* BuiltInTipsSettingsItemView.swift in Sources */,
+				C1A7B0022EE3000100A1B2C3 /* ProgrammableTipsSettingsItemView.swift in Sources */,
+				C1A7B0042EE3000100A1B2C3 /* ProgrammableTipsSettingsItemPresenter.swift in Sources */,
 				FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */,
 				FAA603112C3A7C7200114A13 /* GeneralSettingsItemPresenter.swift in Sources */,
 				FAEC47822C3437BF006CB680 /* Codable+Ignored.swift in Sources */,
@@ -534,7 +550,7 @@
 				FA8877E82BE35391004AAF38 /* TipHandlers.swift in Sources */,
 				FA8877E02BE08FF1004AAF38 /* TipTableViewController.swift in Sources */,
 				FAEC47702C303E09006CB680 /* URLTipConstructor.swift in Sources */,
-				FA8877EA2BE3EA6A004AAF38 /* ConfigurationSettingsItemPresenter.swift in Sources */,
+				FA8877EA2BE3EA6A004AAF38 /* BuiltInTipsSettingsItemPresenter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

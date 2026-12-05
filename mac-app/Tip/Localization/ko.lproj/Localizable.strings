@@ -27,7 +27,6 @@
 /* Settings */
 "Settings.title" = "설정";
 "Settings.general.heading" = "일반";
-"Settings.configuration.heading" = "구성";
 
 /* Settings - General */
 "Settings.general.starting.words" = "서울 K-POP 맛집";
@@ -42,7 +41,7 @@
 "Settings.general.test.placeholder" = "임의의 텍스트 입력";
 "Settings.general.test.open.shortcut" = "2. 이전에 설정한 바로 가기를 눌러 Tooltip을 엽니다.";
 "Settings.general.test.open.explanation" = "또는 마우스 오른쪽 버튼을 클릭하고 **서비스**를 선택한 후 **Programmable Tooltip: Open the tooltip**를 엽니다.";
-"Settings.general.test.success.message" = "축하합니다! 프로그래밍 가능한 Tooltip이 활성화되었습니다.\nConfiguration(구성) 탭으로 이동하여 Tip을 구성하십시오.";
+"Settings.general.test.success.message" = "축하합니다! 프로그래밍 가능한 Tooltip이 활성화되었습니다.\n기본 제공 Tip 또는 프로그래밍 가능한 Tip 탭으로 이동하여 Tip을 구성하십시오.";
 
 /* Settings - Configuration */
 "Settings.configuration.create.URL.title" = "Add new Open URL";
@@ -54,8 +53,8 @@
 "Settings.configuration.legend.type" = "타입";
 "Settings.configuration.legend.enabled" = "유효";
 "Settings.configuration.empty.text" = "사용할 구성 선택...";
-"Settings.configuration.preconfigured.title" = "미리 구성된 Tip";
-"Settings.configuration.preconfigured.add" = "미리 구성된 Tip을(를) 추가";
+"Settings.configuration.builtIn.title" = "기본 제공 Tip";
+"Settings.configuration.builtIn.add" = "기본 제공 Tip 추가";
 "Settings.configuration.programmable.title" = "프로그래밍 가능한 Tip";
 "Settings.configuration.programmable.explanation" = "좋아하는 프로그래밍 언어를 사용하여 선택한 텍스트를 기반으로 Tip을 제공하는 사용자 지정 스크립트를 작성할 수 있습니다. 사용자 지정 스크립트는 다음 위치에 있어야 합니다;";
 "Settings.configuration.programmable.copy" = "클립보드로 복사";

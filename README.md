@@ -24,7 +24,7 @@ Why Tip
 --------
 
 * **Works everywhere**: Chrome, Terminal, Slack, your editor. If you can select text, Tip works there.
-* **No code needed**: add pre-configured tips with one click, or build your own from a URL template like `https://www.google.com/search?q={input}`.
+* **No code needed**: add built-in tips with one click, or build your own from a URL template like `https://www.google.com/search?q={input}`.
 * **Fully programmable when you want it**: write a provider script in Ruby, Python, Bash, or any language to show exactly the actions you need.
 * **Private by design**: Tip runs in Apple's App Sandbox, asks for no extra permissions, and only ever sees the text you select. [More on privacy](#privacy).
 * **Free and open source**: MIT licensed. No subscription, no in-app purchase.
@@ -114,11 +114,11 @@ I use `Cmd + F3`, because I haven't found an app that uses it. An extra mouse bu
 Make your own tips
 -------------------
 
-### Without code: the Configuration tab
+### Without code: the Built-in Tips tab
 
-Go to **Settings > Configuration** to add tips without writing a script:
+Go to **Settings > Built-in Tips** to add tips without writing a script:
 
-* **Pre-configured tips**: ready-made tips you can add with one click
+* **Built-in tips**: ready-made tips you can add with one click
 * **Open URL**: open a URL built from the selected text, for example `https://www.google.com/search?q={input}`
 * **Execute bash**: run a shell command with the selected text, for example `curl -v {input}`
 
@@ -139,7 +139,7 @@ For full control, write a provider script in any language. Tip runs it with the 
 ]
 ```
 
-The easiest way to start is the button in **Settings > Configuration**, which installs an example script for you. You can also copy one of the examples by hand:
+The easiest way to start is the button in **Settings > Programmable Tips**, which installs an example script for you. You can also copy one of the examples by hand:
 
 * [Ruby](./scripts/provider.script) (used in the examples above)
 * [Python](./scripts/provider.script.py)
@@ -149,7 +149,7 @@ curl -o ~/Library/Application\ Scripts/tanin.tip/provider.script --create-dirs h
 chmod 755 ~/Library/Application\ Scripts/tanin.tip/provider.script
 ```
 
-Tip combines your script's items with the tips from the Configuration tab. See [PROVIDER.md](PROVIDER.md) for the full JSON format.
+Tip combines your script's items with the tips from the Built-in Tips tab. See [PROVIDER.md](PROVIDER.md) for the full JSON format.
 
 
 Privacy
@@ -183,7 +183,7 @@ Yes. Programmable Tooltip is free and open source under the [MIT license](LICENS
 
 ### Do I need to know how to code?
 
-No. The Configuration tab lets you add pre-configured tips, URL templates, and shell commands without writing a script. A provider script is only needed if you want full control.
+No. The Built-in Tips tab lets you add built-in tips, URL templates, and shell commands without writing a script. A provider script is only needed if you want full control.
 
 ### Is it the same app as Universal Tip?
 

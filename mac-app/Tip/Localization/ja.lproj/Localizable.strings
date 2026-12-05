@@ -27,7 +27,6 @@
 /* Settings */
 "Settings.title" = "設定";
 "Settings.general.heading" = "全般";
-"Settings.configuration.heading" = "構成";
 
 /* Settings - General */
 "Settings.general.starting.words" = "東京　寿司　アニメ";
@@ -54,8 +53,8 @@
 "Settings.configuration.legend.type" = "タイプ";
 "Settings.configuration.legend.enabled" = "有効";
 "Settings.configuration.empty.text" = "続行する設定を選択...";
-"Settings.configuration.preconfigured.title" = "設定済みのTip";
-"Settings.configuration.preconfigured.add" = "設定済みのTipを追加";
+"Settings.configuration.builtIn.title" = "組み込みのTip";
+"Settings.configuration.builtIn.add" = "組み込みのTipを追加";
 "Settings.configuration.programmable.title" = "プログラム可能なTip";
 "Settings.configuration.programmable.explanation" = "お好きなプログラミング言語を使用して、選択されたテキストに基づいてTipを提供する独自のカスタムスクリプトを記述できます。カスタムスクリプトは以下の場所に配置する必要があります";
 "Settings.configuration.programmable.copy" = "クリップボードにコピー";
