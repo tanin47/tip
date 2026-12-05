@@ -163,7 +163,7 @@ Three macOS features let Tip keep a high degree of privacy: [App Sandbox](https:
 
 Great design by Apple. It's a huge win for privacy.
 
-Tip sends anonymous usage events (for example, "a tooltip was opened" and how many tips it showed) to [Aptabase](https://aptabase.com) so we can see how the app is used. It never sends the selected text, your provider script's output, or anything that identifies you. See [the privacy policy](PRIVACY_POLICY) for exactly what is sent.
+Official releases send anonymous usage events (for example, "a tooltip was opened" and how many tips it showed) to [Aptabase](https://aptabase.com) so we can see how the app is used. Builds from source send nothing unless built with an Aptabase app key. It never sends the selected text, your provider script's output, or anything that identifies you. See [the privacy policy](PRIVACY_POLICY) for exactly what is sent.
 
 
 Why I built this

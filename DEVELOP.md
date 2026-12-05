@@ -24,6 +24,16 @@ xcodebuild -scheme debug -skipPackagePluginValidation -skipMacroValidation build
 
 `-skipPackagePluginValidation` is needed because [R.swift](https://github.com/mac-cain13/R.swift) runs as a Swift package build plugin. In Xcode, approve the plugin the first time it asks.
 
+### Analytics
+
+The app sends anonymous usage events to [Aptabase](https://aptabase.com) only when it's built with an Aptabase app key. Without one, analytics are off and nothing is sent. To build with a key, set the `APTABASE_APP_KEY` environment variable:
+
+```sh
+APTABASE_APP_KEY=A-US-1234567890 xcodebuild -scheme debug -skipPackagePluginValidation -skipMacroValidation build
+```
+
+The key ends up in the app's `Info.plist` as `AptabaseAppKey`. Xcode only sees the variable when it's started from a shell where the variable is set; when building from the Xcode app, either launch Xcode that way, or pass the value as a build setting instead (`xcodebuild APTABASE_APP_KEY=A-US-1234567890 ...`).
+
 ### Code signing
 
 The project is set up with the maintainer's Apple team (`DEVELOPMENT_TEAM`). To build and run it yourself, either:

@@ -5,7 +5,9 @@ Effective: December 4, 2026
 
 Programmable Tooltip (also known as Tip) never collects the text you select, the output of your provider script, your files, or anything that identifies you personally.
 
-To understand how the app is used and to find problems, the app sends anonymous usage events to [Aptabase](https://aptabase.com), a privacy-focused analytics service. This is the only data the app sends anywhere.
+To understand how the app is used and to find problems, official releases of the app (from the Mac App Store or [GitHub Releases](https://github.com/tanin47/tip/releases)) send anonymous usage events to [Aptabase](https://aptabase.com), a privacy-focused analytics service. This is the only data the app sends anywhere.
+
+If you build the app yourself from source, it sends nothing, unless you provide your own Aptabase app key when building (see [DEVELOP.md](DEVELOP.md)).
 
 
 What the app sends
