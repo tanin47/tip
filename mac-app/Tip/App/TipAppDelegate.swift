@@ -183,7 +183,11 @@ extension TipAppDelegate: NSWindowDelegate {
 
 extension TipAppDelegate: NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
-        Aptabase.shared.initialize(appKey: "A-US-4306002659")
+        // Analytics are only sent by builds made with an Aptabase app key (the APTABASE_APP_KEY environment
+        // variable at build time). Without a key, Aptabase isn't initialized and every trackEvent call is a no-op.
+        if let appKey = Bundle.main.object(forInfoDictionaryKey: "AptabaseAppKey") as? String, !appKey.isEmpty {
+            Aptabase.shared.initialize(appKey: appKey)
+        }
         Aptabase.shared.trackEvent("tip_started")
 
         TooltipPopoverCornerRadius.install()
