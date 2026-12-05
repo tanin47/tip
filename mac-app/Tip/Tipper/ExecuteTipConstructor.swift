@@ -82,7 +82,9 @@ struct ExecuteTipConstructor: TipConstructable {
                 ]
             }
         } else {
-            return [Tip(type: .execute, label: convertIntoTipLabel(for: input, and: content), value: input, args: args)]
+            // Show the tip's name, not the command. The command only runs once the row is chosen.
+            let label = configuration.name.replacingOccurrences(of: "{input}", with: input)
+            return [Tip(type: .execute, label: label, value: input, args: args)]
         }
     }
 

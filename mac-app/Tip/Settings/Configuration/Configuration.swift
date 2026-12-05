@@ -194,6 +194,12 @@ struct Configuration: Codable, Equatable, Identifiable {
         ].contains(id)
     }
 
+    // The text built-ins (Unix timestamp, text length) keep an output template in their label, and renaming
+    // overwrites the label, so they can't be renamed.
+    var isRenamable: Bool {
+        return !isBuiltInConfig || id == Configuration.Constants.default4
+    }
+
     var commandDescription: String? {
         switch type {
         case 1:  // text

@@ -43,8 +43,8 @@
 "Settings.general.test.open.explanation" = "または、右クリックを使用し、**サービス**を選択し、選択することができます。：**Programmable Tooltip: Open the tooltip**";
 
 /* Settings - Configuration */
-"Settings.configuration.create.URL.title" = "Add new Open URL";
-"Settings.configuration.create.Execute.title" = "Add new bash snippet";
+"Settings.configuration.create.URL.title" = "Add: Open URL";
+"Settings.configuration.create.Execute.title" = "Add: Execute Bash";
 "Settings.configuration.new.URL.title" = "Open URL";
 "Settings.configuration.new.execute.title" = "Execute bash";
 "Settings.configuration.new.description" = "新しい %1$@構成の説明";
