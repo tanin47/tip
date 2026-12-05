@@ -50,7 +50,8 @@ class TipAppDelegate: NSObject {
 
     private lazy var panes: [SettingsPane] = [
         generalSettingsViewController(),
-        configurationSettingsViewController(TipDatabase()),
+        builtInTipsSettingsViewController(TipDatabase()),
+        programmableTipsSettingsViewController(),
     ]
 
     private lazy var settingsWindowController = {

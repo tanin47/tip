@@ -53,7 +53,7 @@ class ExternalTipper: BaseTipper {
         if !FileManager.default.isExecutableFile(atPath: Constants.providerPath.path) {
             logger.error("Error - ProviderPermissionDenied: \(Constants.providerPath.path) isn't executable.")
             return [
-                Tip.openSettings(
+                Tip.openProgrammableTipsSettings(
                     label: R.string.localizable.tipperExecutionErrorChmodPermission(Constants.providerPath.path),
                     args: args
                 )

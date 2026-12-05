@@ -138,9 +138,11 @@ struct TipSpecialNoticeView: View {
             switch cta {
             case .none:
                 EmptyView()
-            case .openSettings:
+            case .openSettings, .openProgrammableTipsSettings:
                 Button(action: {
-                    let userInfo = ["tab": AppSettings.PaneIdentifier.configuration]
+                    let tab: AppSettings.PaneIdentifier =
+                        cta == .openProgrammableTipsSettings ? .programmableTips : .builtInTips
+                    let userInfo = ["tab": tab]
 
                     NotificationCenter.default.post(
                         name: TipAppDelegate.Constants.openSettingsNotification,

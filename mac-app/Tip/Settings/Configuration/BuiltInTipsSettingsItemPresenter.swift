@@ -2,10 +2,10 @@ import Foundation
 import OSLog
 import SwiftUI
 
-class ConfigurationSettingsItemPresenter: ObservableObject {
+class BuiltInTipsSettingsItemPresenter: ObservableObject {
 
     private let database: TipDatabase
-    private let logger = Logger(subsystem: "tanin.tip", category: "ConfigurationSettingsPresenter")
+    private let logger = Logger(subsystem: "tanin.tip", category: "BuiltInTipsSettingsPresenter")
 
     @Published
     private(set) var filteredConfigurations: [Configuration] = []
@@ -52,20 +52,9 @@ class ConfigurationSettingsItemPresenter: ObservableObject {
         )
     }
 
-    @Published
-    private(set) var scriptingFileState: ScriptingFileState = .unknown
-
-    enum ScriptingFileState {
-        case unknown
-        case fileDoesntExist(hasPermission: Bool)
-        case fileExistButNotExecutable
-        case normal
-    }
-
     init(database: TipDatabase) {
         self.database = database
         reload()
-        checkScriptingFileState()
     }
 
     func update(configuration: Configuration, with isEnabled: Bool) {
@@ -122,22 +111,6 @@ class ConfigurationSettingsItemPresenter: ObservableObject {
         reload()
         guard let id else { return nil }
         return configurations.first(where: { $0.id == id })
-    }
-
-    func checkScriptingFileState() {
-        let providerPath = ExternalTipper.Constants.providerPath
-        let providerPathInString = ExternalTipper.Constants.providerPath.path
-        if FileManager.default.fileExists(atPath: providerPathInString) {
-            if FileManager.default.isExecutableFile(atPath: providerPathInString) {
-                scriptingFileState = .normal
-            } else {
-                scriptingFileState = .fileExistButNotExecutable
-            }
-        } else {
-            let hasPermission = providerPath.startAccessingSecurityScopedResource()
-            scriptingFileState = .fileDoesntExist(hasPermission: hasPermission)
-            providerPath.stopAccessingSecurityScopedResource()
-        }
     }
 
     private func reload() {
