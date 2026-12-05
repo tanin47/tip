@@ -50,10 +50,6 @@ class TipTableViewController: NSViewController, NSPopoverDelegate {
         presenter.isShown = true
     }
 
-    func popoverDidShow(_ notification: Notification) {
-        NotificationCenter.default.post(Notification(name: TipAppDelegate.Constants.popoverDidShowNotification))
-    }
-
     func popoverWillClose(_ notification: Notification) {
         presenter.isShown = false
     }

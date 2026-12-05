@@ -7,7 +7,6 @@ import SwiftUI
 class TipAppDelegate: NSObject {
 
     enum Constants {
-        static let popoverDidShowNotification = NSNotification.Name("popoverDidShowNotification")
         static let popoverShouldCloseNotification = NSNotification.Name("popoverShouldCloseNotification")
         static let openSettingsNotification = NSNotification.Name("openSettingsNotification")
         static let openLogNotification = NSNotification.Name("openLogNotification")

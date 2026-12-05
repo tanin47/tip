@@ -18,15 +18,8 @@ let generalSettingsViewController: () -> SettingsPane = {
 
 struct GeneralSettingsItemView: View {
 
-    @ObservedObject
-    private var presenter: GeneralSettingsItemPresenter
-
     @State
     var tipEditingValue: String = R.string.localizable.settingsGeneralStartingWords()
-
-    init() {
-        self.presenter = GeneralSettingsItemPresenter()
-    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 32) {
@@ -92,27 +85,9 @@ struct GeneralSettingsItemView: View {
                     .lineSpacing(5.0)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
-
-                if presenter.hasFirstTipEnabled {
-                    Label(
-                        title: {
-                            Text(R.string.localizable.settingsGeneralTestSuccessMessage())
-                                .lineSpacing(5)
-                        },
-                        icon: { Image(systemName: "checkmark.circle.fill") }
-                    )
-                    .foregroundColor(.green)
-                    .lineSpacing(5.0)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding([.vertical], 8)
-                }
             }
         }
         .frame(width: 600)
         .padding()
-        .onAppear {
-            presenter.register()
-        }
     }
 }
