@@ -853,7 +853,7 @@
 			repositoryURL = "https://github.com/stephencelis/SQLite.swift/";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.15.3;
+				minimumVersion = 0.17.0;
 			};
 		};
 		FA7D74002C116EDE00D92D49 /* XCRemoteSwiftPackageReference "R" */ = {
