@@ -1,6 +1,7 @@
 ![Programmable Tooltip icon](./readme/app-icon.png) Programmable Tooltip
 ==============
 
+[![CI](https://github.com/tanin47/tip/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tanin47/tip/actions/workflows/ci.yml?query=branch%3Amain)
 [![License: MIT](https://img.shields.io/github/license/tanin47/tip)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/tanin47/tip)](https://github.com/tanin47/tip/releases)
 [![GitHub stars](https://img.shields.io/github/stars/tanin47/tip)](https://github.com/tanin47/tip/stargazers)
