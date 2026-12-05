@@ -41,7 +41,6 @@
 "Settings.general.test.placeholder" = "임의의 텍스트 입력";
 "Settings.general.test.open.shortcut" = "2. 이전에 설정한 바로 가기를 눌러 Tooltip을 엽니다.";
 "Settings.general.test.open.explanation" = "또는 마우스 오른쪽 버튼을 클릭하고 **서비스**를 선택한 후 **Programmable Tooltip: Open the tooltip**를 엽니다.";
-"Settings.general.test.success.message" = "축하합니다! 프로그래밍 가능한 Tooltip이 활성화되었습니다.\n기본 제공 Tip 또는 프로그래밍 가능한 Tip 탭으로 이동하여 Tip을 구성하십시오.";
 
 /* Settings - Configuration */
 "Settings.configuration.create.URL.title" = "Add new Open URL";

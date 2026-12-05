@@ -50,7 +50,6 @@
 		FA936DFD2BDCC25B006D7329 /* TipTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DFC2BDCC25B006D7329 /* TipTableView.swift */; };
 		FA936DFF2BDCC268006D7329 /* TipTablePresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA936DFE2BDCC268006D7329 /* TipTablePresenter.swift */; };
 		FAA603032C39773C00114A13 /* GeneralSettingsItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA603022C39773C00114A13 /* GeneralSettingsItemView.swift */; };
-		FAA603112C3A7C7200114A13 /* GeneralSettingsItemPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA603102C3A7C7200114A13 /* GeneralSettingsItemPresenter.swift */; };
 		FABF72A72C4560AD005D5907 /* Settings in Frameworks */ = {isa = PBXBuildFile; productRef = FABF72A62C4560AD005D5907 /* Settings */; };
 		FADF19A22C3FB5F50002EDC6 /* Async+Timeout.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADF19A12C3FB5F50002EDC6 /* Async+Timeout.swift */; };
 		FAEC476A2C303D2B006CB680 /* EmptyTipConstructor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEC47692C303D2B006CB680 /* EmptyTipConstructor.swift */; };
@@ -127,7 +126,6 @@
 		FA936DFC2BDCC25B006D7329 /* TipTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTableView.swift; sourceTree = "<group>"; };
 		FA936DFE2BDCC268006D7329 /* TipTablePresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTablePresenter.swift; sourceTree = "<group>"; };
 		FAA603022C39773C00114A13 /* GeneralSettingsItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsItemView.swift; sourceTree = "<group>"; };
-		FAA603102C3A7C7200114A13 /* GeneralSettingsItemPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsItemPresenter.swift; sourceTree = "<group>"; };
 		FAAA31412C560CB900B2B388 /* TipPlayground.playground */ = {isa = PBXFileReference; lastKnownFileType = file.playground; path = TipPlayground.playground; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		FADF19A12C3FB5F50002EDC6 /* Async+Timeout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Async+Timeout.swift"; sourceTree = "<group>"; };
 		FADF43DE2C40E3D20029A218 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -319,7 +317,6 @@
 			isa = PBXGroup;
 			children = (
 				FAA603022C39773C00114A13 /* GeneralSettingsItemView.swift */,
-				FAA603102C3A7C7200114A13 /* GeneralSettingsItemPresenter.swift */,
 			);
 			path = General;
 			sourceTree = "<group>";
@@ -527,7 +524,6 @@
 				C1A7B0022EE3000100A1B2C3 /* ProgrammableTipsSettingsItemView.swift in Sources */,
 				C1A7B0042EE3000100A1B2C3 /* ProgrammableTipsSettingsItemPresenter.swift in Sources */,
 				FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */,
-				FAA603112C3A7C7200114A13 /* GeneralSettingsItemPresenter.swift in Sources */,
 				FAEC47822C3437BF006CB680 /* Codable+Ignored.swift in Sources */,
 				FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */,
 				FAEC476D2C303DB5006CB680 /* TextTipConstructor.swift in Sources */,

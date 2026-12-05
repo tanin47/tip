@@ -76,9 +76,11 @@ struct TipProgressView: View {
                 .padding([.trailing], 2)
 
             Text(R.string.localizable.commonLoading())
+                .fixedSize()
                 .padding([.trailing], 4)
         }
-        .padding([.all], 8)
+        .padding([.vertical], 8)
+        .padding([.horizontal], 16)
     }
 }
 
