@@ -1,0 +1,205 @@
+Write a provider script
+========================
+
+A provider script is a program you write that decides which tips Programmable Tooltip (Tip) shows for the selected text. Tip runs the script with the selected text, and the script prints the tips as JSON.
+
+This page is the full contract. It's written for people and for AI agents that are asked to write a provider script.
+
+
+Quick start
+------------
+
+1. Create the file `~/Library/Application Scripts/tanin.tip/provider.script`:
+
+    ```ruby
+    #!/usr/bin/env ruby
+
+    require 'json'
+    require 'cgi'
+
+    input = ARGV[0].to_s.strip
+
+    items = [
+      {type: 'text', value: "You selected: #{input}"},
+      {type: 'url', label: 'Search on Google', value: "https://google.com/search?q=#{CGI.escape(input)}"}
+    ]
+
+    puts items.to_json
+    ```
+
+2. Make it executable:
+
+    ```sh
+    chmod 755 ~/Library/Application\ Scripts/tanin.tip/provider.script
+    ```
+
+3. Try it in Terminal. It must print a JSON array:
+
+    ```sh
+    ~/Library/Application\ Scripts/tanin.tip/provider.script "hello" --bundle-identifier com.apple.Safari
+    ```
+
+4. Select some text in any app and open the tooltip (the default shortcut is `Cmd + 7`). If the tooltip doesn't open, turn it on in **Settings > General**, or in **System Settings > Keyboard > Keyboard Shortcuts > Services > Text > Programmable Tooltip: Open the tooltip**.
+
+![Example](./readme/example.png)
+
+You can also install an example script from **Settings > Programmable Tips**.
+
+
+The contract
+-------------
+
+### Where the script lives
+
+| | |
+|---|---|
+| Folder | `~/Library/Application Scripts/tanin.tip/` |
+| File name | `provider.script` (exactly this name, whatever the language) |
+| Permissions | executable, for example `chmod 755` |
+| Language | anything that can be executed: a script with a `#!` line, or a compiled binary |
+
+Tip runs in the [App Sandbox](https://developer.apple.com/app-sandboxing/) and is only allowed to execute files in that folder, so the script can't live anywhere else. The script itself runs outside the sandbox, as you, so it can read files, call other programs, and use the network.
+
+Tip runs the script again every time the tooltip opens. After you edit the script, you don't need to restart Tip.
+
+### How Tip runs it
+
+When you open the tooltip:
+
+```
+provider.script <selected-text> --bundle-identifier <bundle-id>
+```
+
+| Argument | Meaning |
+|---|---|
+| `<selected-text>` | The selected text, as one argument. It can contain spaces and newlines, and it isn't trimmed. |
+| `<bundle-id>` | The bundle identifier of the app you were using, for example `com.google.Chrome`. It can be an empty string. |
+
+When you pick an `execute` item (see below), Tip runs the script again with only that item's `args`:
+
+```
+provider.script <args...>
+```
+
+The script isn't started from your login shell, so your shell profile isn't loaded. If the script needs a program that isn't in a standard location, call it by its full path.
+
+### What the script must print
+
+The script prints one JSON array of items on stdout and exits with status 0. Tip shows the items in the order they're printed.
+
+```json
+[
+  {"type": "text", "value": "Some text"},
+  {"type": "url", "label": "Go to JIRA", "value": "https://your-jira-url/JIRA-0001"},
+  {"type": "execute", "label": "Run something", "args": ["--execute", "some-more-arg"]}
+]
+```
+
+| `type` | Required fields | Optional fields | When you pick it |
+|---|---|---|---|
+| `text` | `value` | `label` | Tip copies `value` to the clipboard. The tooltip stays open. |
+| `url` | `label`, `value` | `autoExecuteIfFirst` | Tip opens `value` and closes the tooltip. `value` can use any URL scheme that an app on your Mac handles, for example `https://` or `idea://`. |
+| `execute` | `label`, `args` | `autoExecuteIfFirst` | Tip runs `provider.script <args...>` and replaces the tooltip's items with what that run prints. If that run prints `[]`, the tooltip closes. |
+
+Fields:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `type` | string | `text`, `url` or `execute`. Any other value makes the whole output invalid. |
+| `label` | string | What the tooltip shows. For `text`, it defaults to `value`. |
+| `value` | string | The text to copy, or the URL to open. |
+| `args` | array of strings | The arguments for the second run of an `execute` item. |
+| `autoExecuteIfFirst` | boolean | If `true` and the item is the first one in the tooltip, Tip performs it right away instead of waiting for you to pick it. |
+
+Rules:
+
+* Print only the JSON array on stdout. Print debugging output on stderr; Tip shows it in its log.
+* Print `[]` when the script has nothing to offer. Printing nothing at all is an error.
+* The JSON must be valid. A trailing comma or an unknown `type` makes Tip show "Malformed JSON" instead of any tips.
+* Give each item a different `label`.
+* The script must finish within 15 seconds, or Tip shows a timed-out notice.
+* Encode the selected text before you put it in a URL.
+
+### How the items are shown
+
+Tip combines the script's items with the tips from **Settings > Built-in Tips**. Built-in tips come first, then the script's items. Because of that, `autoExecuteIfFirst` only takes effect when no built-in tip matches the selected text.
+
+If there are no items at all, the tooltip shows "No Tips". If the script fails, the tooltip shows only an error notice with a button to open the log.
+
+In the tooltip, the up and down arrow keys move the selection, Return picks the selected item, and Escape closes the tooltip.
+
+
+Execute items: do something, then show the result
+--------------------------------------------------
+
+An `execute` item lets the script do slow or side-effecting work only when you ask for it, and show the result in the tooltip. The script runs twice:
+
+1. The first run offers the item. It carries everything the second run needs in `args`, because the second run doesn't receive the selected text.
+2. The second run does the work and prints the items to show.
+
+```ruby
+#!/usr/bin/env ruby
+
+require 'json'
+
+if ARGV[0] == '--word-count'
+  # Second run: provider.script --word-count <selected-text>
+  count = ARGV[1].to_s.split.size
+  puts [{type: 'text', label: "#{count} words", value: count.to_s}].to_json
+else
+  # First run: provider.script <selected-text> --bundle-identifier <bundle-id>
+  input = ARGV[0].to_s
+  puts [{type: 'execute', label: 'Count words', args: ['--word-count', input]}].to_json
+end
+```
+
+Choose a first argument for the second run, like `--word-count` above, that the selected text is unlikely to be.
+
+
+If you're an AI agent
+----------------------
+
+When you're asked to write or change a provider script for someone:
+
+1. **Read the existing script first.** There is only one `provider.script`, and it serves every tip the person has. Add to it; don't replace what's there unless you're asked to.
+2. **Write the file** at `~/Library/Application Scripts/tanin.tip/provider.script` and make it executable with `chmod 755`. Create the folder if it doesn't exist. Use a real file or a hard link, not a symbolic link.
+3. **Prefer a language the person already has**, and use its standard library so nothing needs installing. Check that the interpreter exists before you rely on it, for example `/usr/bin/ruby` or `/usr/bin/python3`.
+4. **Test it from a shell**, with the same arguments Tip uses, for every kind of selection it should handle and at least one it should ignore:
+
+    ```sh
+    ~/Library/Application\ Scripts/tanin.tip/provider.script "some text" --bundle-identifier com.apple.Safari
+    ```
+
+    Check that the output is a valid JSON array, that each item has the fields its `type` requires, and that the script prints `[]` for text it doesn't handle. For an `execute` item, also run the second step with the item's `args`.
+5. **Say what you couldn't test.** A shell run doesn't show the tooltip, and it doesn't prove that a URL opens the right app. Ask the person to select some text and open the tooltip to confirm.
+6. **Mention anything the script sends elsewhere.** If the script sends the selected text to an online service, say which one.
+
+
+Things to watch out for
+------------------------
+
+* **Hard links, not symbolic links.** Tip can't follow a symbolic link (`ln -s`) to a file outside its script folder. If you keep the script somewhere else, use a hard link (`ln`). Some text editors save by writing a new file and renaming it, which breaks a hard link, so check that the linked file is still updated.
+* **The script isn't executable.** The tooltip shows a notice with the path and asks you to `chmod 755` it.
+* **The script doesn't exist.** Tip shows only the built-in tips, with no error.
+* **Inspect before you install.** A provider script runs with your permissions. Always read the source code of a script you didn't write before using it.
+
+
+Debugging
+----------
+
+* Run the script in Terminal with the same arguments Tip uses, and check that it prints a valid JSON array:
+
+    ```sh
+    ~/Library/Application\ Scripts/tanin.tip/provider.script "some text" --bundle-identifier com.apple.Safari
+    ```
+
+* Open **Show log** from Tip's menu bar icon to see the last command Tip ran, its stdout and its stderr.
+* Or open Console.app and filter by the `tanin.tip` subsystem.
+
+
+Examples of provider scripts
+-----------------------------
+
+* [Ruby](./scripts/provider.script)
+* [Python](./scripts/provider.script.py)
+* [Rust](https://github.com/hobofan/tippytap)

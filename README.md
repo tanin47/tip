@@ -149,7 +149,7 @@ curl -o ~/Library/Application\ Scripts/tanin.tip/provider.script --create-dirs h
 chmod 755 ~/Library/Application\ Scripts/tanin.tip/provider.script
 ```
 
-Tip combines your script's items with the tips from the Built-in Tips tab. See [PROVIDER.md](PROVIDER.md) for the full JSON format.
+Tip combines your script's items with the tips from the Built-in Tips tab. See [PROVIDER_SCRIPT.md](PROVIDER_SCRIPT.md) for the full JSON format.
 
 
 Privacy
@@ -211,7 +211,7 @@ Project layout:
 
 * `mac-app/`: the macOS app (Swift and SwiftUI)
 * `scripts/`: example provider scripts
-* `PROVIDER.md`: how to write a provider script
+* `PROVIDER_SCRIPT.md`: how to write a provider script
 
 
 License
