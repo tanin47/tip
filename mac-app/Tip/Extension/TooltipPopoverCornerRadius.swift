@@ -2,19 +2,16 @@ import AppKit
 import OSLog
 import ObjectiveC
 
-/// Makes the tooltip's corners less round than the macOS 26+ popover default (20 pt).
+/// Makes the corners of the app's popovers less round than the macOS 26+ popover default (20 pt).
 ///
 /// NSPopover has no public API for its corner radius. This replaces the private NSPopoverFrame method that builds
-/// the popover's shape (outline, glass and clipping) from a corner radius, and lowers the radius only for popovers
-/// that show the tooltip. Other popovers, such as the one in Settings, keep the system radius.
+/// the popover's shape (outline, glass and clipping) from a corner radius, and lowers the radius. It applies to
+/// every popover the app shows: the tooltip and the popover in Settings.
 ///
 /// If the private method is missing or its signature has changed in a future macOS, nothing is replaced and the
-/// tooltip keeps the system radius.
+/// popovers keep the system radius.
 enum TooltipPopoverCornerRadius {
     static let radius: CGFloat = 6
-
-    /// Set on the tooltip's content view so the replacement can tell the tooltip apart from other popovers.
-    static let contentIdentifier = NSUserInterfaceItemIdentifier("tanin.tip.tooltip")
 
     private static let logger = Logger(subsystem: "tanin.tip", category: "TooltipPopoverCornerRadius")
     private static let selector = NSSelectorFromString(
@@ -46,8 +43,6 @@ enum TooltipPopoverCornerRadius {
                 insetForAnchor,
                 areasOfInterest,
                 systemRadius in
-                let isTooltip = (frame as? NSView)?.subviews.contains { $0.identifier == contentIdentifier } ?? false
-                let cornerRadius = isTooltip ? min(radius, systemRadius) : systemRadius
                 return original(
                     frame,
                     selector,
@@ -56,13 +51,13 @@ enum TooltipPopoverCornerRadius {
                     anchorSize,
                     insetForAnchor,
                     areasOfInterest,
-                    cornerRadius
+                    min(radius, systemRadius)
                 )
             }
         method_setImplementation(method, imp_implementationWithBlock(replacement))
     }()
 
-    /// Call once at launch, before the first tooltip is shown.
+    /// Call once at launch, before the first popover is shown.
     static func install() {
         _ = installOnce
     }
