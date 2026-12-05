@@ -68,6 +68,10 @@
 		FE22B0F2246678C3008657DA /* auto_execute_text_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = FE22B0F1246678C3008657DA /* auto_execute_text_provider.rb */; };
 		C1A7B0022EE3000100A1B2C3 /* ProgrammableTipsSettingsItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A7B0012EE3000100A1B2C3 /* ProgrammableTipsSettingsItemView.swift */; };
 		C1A7B0042EE3000100A1B2C3 /* ProgrammableTipsSettingsItemPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A7B0032EE3000100A1B2C3 /* ProgrammableTipsSettingsItemPresenter.swift */; };
+		C1A7B0122EE3000100A1B2C3 /* ScriptRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A7B0112EE3000100A1B2C3 /* ScriptRunner.swift */; };
+		C1A7B0222EE3000100A1B2C3 /* large_output_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = C1A7B0212EE3000100A1B2C3 /* large_output_provider.rb */; };
+		C1A7B0242EE3000100A1B2C3 /* background_process_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = C1A7B0232EE3000100A1B2C3 /* background_process_provider.rb */; };
+		C1A7B0262EE3000100A1B2C3 /* slow_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = C1A7B0252EE3000100A1B2C3 /* slow_provider.rb */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -146,6 +150,10 @@
 		FE22B0F1246678C3008657DA /* auto_execute_text_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = auto_execute_text_provider.rb; sourceTree = "<group>"; };
 		C1A7B0012EE3000100A1B2C3 /* ProgrammableTipsSettingsItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgrammableTipsSettingsItemView.swift; sourceTree = "<group>"; };
 		C1A7B0032EE3000100A1B2C3 /* ProgrammableTipsSettingsItemPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgrammableTipsSettingsItemPresenter.swift; sourceTree = "<group>"; };
+		C1A7B0112EE3000100A1B2C3 /* ScriptRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptRunner.swift; sourceTree = "<group>"; };
+		C1A7B0212EE3000100A1B2C3 /* large_output_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = large_output_provider.rb; sourceTree = "<group>"; };
+		C1A7B0232EE3000100A1B2C3 /* background_process_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = background_process_provider.rb; sourceTree = "<group>"; };
+		C1A7B0252EE3000100A1B2C3 /* slow_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = slow_provider.rb; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -226,6 +234,9 @@
 				F3EA2537246A528000B21837 /* auto_execute_url_provider.rb */,
 				F39D98B82481FF8A00BE2191 /* bundle_id_provider.rb */,
 				F39D98BD248332E500BE2191 /* execute_empty_provider.rb */,
+				C1A7B0252EE3000100A1B2C3 /* slow_provider.rb */,
+				C1A7B0232EE3000100A1B2C3 /* background_process_provider.rb */,
+				C1A7B0212EE3000100A1B2C3 /* large_output_provider.rb */,
 			);
 			path = TipUITests;
 			sourceTree = "<group>";
@@ -272,6 +283,7 @@
 				FAEC476F2C303E09006CB680 /* URLTipConstructor.swift */,
 				FAF4A1722C26DAA90083700F /* BuiltInTipper.swift */,
 				FA1760572C0CAAF1004F526E /* ExternalTipper.swift */,
+				C1A7B0112EE3000100A1B2C3 /* ScriptRunner.swift */,
 				FA7D73E62C0FFF0A00D92D49 /* Tipper.swift */,
 			);
 			path = Tipper;
@@ -495,6 +507,9 @@
 				F39D98B92481FF8A00BE2191 /* bundle_id_provider.rb in Resources */,
 				FE22B0F2246678C3008657DA /* auto_execute_text_provider.rb in Resources */,
 				F39D98BE248332E500BE2191 /* execute_empty_provider.rb in Resources */,
+				C1A7B0262EE3000100A1B2C3 /* slow_provider.rb in Resources */,
+				C1A7B0242EE3000100A1B2C3 /* background_process_provider.rb in Resources */,
+				C1A7B0222EE3000100A1B2C3 /* large_output_provider.rb in Resources */,
 				F33EDCFB23DE262600114AFB /* unexecutable_provider.rb in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -512,6 +527,7 @@
 				FAEC476A2C303D2B006CB680 /* EmptyTipConstructor.swift in Sources */,
 				FAEC47732C303E3C006CB680 /* ExecuteTipConstructor.swift in Sources */,
 				FA1760582C0CAAF1004F526E /* ExternalTipper.swift in Sources */,
+				C1A7B0122EE3000100A1B2C3 /* ScriptRunner.swift in Sources */,
 				FA09B6452BEDEF7C00291988 /* ConfigurationTableView.swift in Sources */,
 				FAF4A1732C26DAA90083700F /* BuiltInTipper.swift in Sources */,
 				FA09B63D2BEB51A800291988 /* Text+CustomFont.swift in Sources */,

@@ -23,7 +23,7 @@ struct ExecuteTipConstructor: TipConstructable {
         self.continuous = continuous
     }
 
-    func createTip() -> [Tip] {
+    func createTip() async -> [Tip] {
         guard let command = configuration.details.command else { return [] }
 
         let content = command.replacingOccurrences(
@@ -47,58 +47,33 @@ struct ExecuteTipConstructor: TipConstructable {
             }
 
             do {
-                let task = try NSUserUnixTask(url: file)
-                let errorPipe = Pipe()
-                let outputPipe = Pipe()
-                task.standardOutput = outputPipe.fileHandleForWriting
-                task.standardError = errorPipe.fileHandleForWriting
-
-                let dispatcher = DispatchGroup()
-
-                var outputData = Data()
-                var errorData = Data()
-
-                dispatcher.enter()
-                task.execute(withArguments: args) { error in
-                    if let error {
-                        self.logger.error("Error: unixExecutionError \(error)")
-                    }
-
-                    errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
-                    outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
-                    #if DEBUG
-                        self.logOutputAndError(output: outputData, error: errorData)
-                    #endif
-                    if ProcessInfo.processInfo.isUITesting {
-                        self.logOutputAndError(output: outputData, error: errorData)
-                    }
-                    dispatcher.leave()
+                let result = try await ScriptRunner.run(file, arguments: args ?? [])
+                if let error = result.error {
+                    logger.error("Error: unixExecutionError \(error)")
                 }
 
-                let result = dispatcher.wait(timeout: .distantFuture)
-                switch result {
-                case .success:
-                    let maybeOutputData = String(data: outputData, encoding: .utf8)?.trimmingCharacters(
-                        in: .whitespacesAndNewlines
-                    )
+                #if DEBUG
+                    logOutputAndError(output: result.stdout, error: result.stderr)
+                #endif
+                if ProcessInfo.processInfo.isUITesting {
+                    logOutputAndError(output: result.stdout, error: result.stderr)
+                }
 
-                    if maybeOutputData == nil || maybeOutputData!.isEmpty {
-                        return [Tip(type: .text, label: "<empty>", value: "<empty>")]
+                let outputData = String(decoding: result.stdout, as: UTF8.self)
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+
+                if outputData.isEmpty {
+                    return [Tip(type: .text, label: "<empty>", value: "<empty>")]
+                }
+
+                let truncatedOutputData =
+                    if outputData.count >= 200 {
+                        "\(String(outputData.prefix(197)))..."
+                    } else {
+                        outputData
                     }
 
-                    let outputData = maybeOutputData!
-                    let truncatedOutputData =
-                        if outputData.count >= 200 {
-                            "\(String(outputData.prefix(197)))..."
-                        } else {
-                            outputData
-                        }
-
-                    return [Tip(type: .text, label: truncatedOutputData, value: outputData)]
-
-                case .timedOut:
-                    return [Tip.openLog(label: R.string.localizable.tipperExecutionErrorTimedout())]
-                }
+                return [Tip(type: .text, label: truncatedOutputData, value: outputData)]
             } catch {
                 return [
                     Tip.openLog(
@@ -149,7 +124,7 @@ struct ExecuteTipConstructor: TipConstructable {
     }
 
     private func logOutputAndError(output: Data, error: Data) {
-        logger.error("Error: \(String(data: error, encoding: .utf8) ?? "")")
-        logger.info("Info: \(String(data: output, encoding: .utf8) ?? "")")
+        logger.error("Error: \(String(decoding: error, as: UTF8.self))")
+        logger.info("Info: \(String(decoding: output, as: UTF8.self))")
     }
 }

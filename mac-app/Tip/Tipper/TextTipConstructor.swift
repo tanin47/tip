@@ -6,7 +6,7 @@ struct TextTipConstructor: TipConstructable {
     internal let bundleID: String
     internal let configuration: Configuration
 
-    func createTip() -> [Tip] {
+    func createTip() async -> [Tip] {
         // Special handling for Unix TimeStamp conversion
         if configuration.id == Configuration.Constants.default1 {
             return configuration.createDefault1Tip(for: input)

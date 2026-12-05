@@ -15,7 +15,7 @@ struct EmptyTipConstrutor: TipConstructable {
         return false
     }
 
-    func createTip() -> [Tip] {
+    func createTip() async -> [Tip] {
         return []
     }
 }

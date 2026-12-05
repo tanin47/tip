@@ -8,7 +8,7 @@ protocol TipConstructable {
     var configuration: Configuration { get }
 
     func matches() -> Bool
-    func createTip() -> [Tip]
+    func createTip() async -> [Tip]
 }
 
 extension TipConstructable {
