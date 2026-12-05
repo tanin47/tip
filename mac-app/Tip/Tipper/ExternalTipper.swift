@@ -95,33 +95,19 @@ class ExternalTipper: BaseTipper {
 
     private func execute(_ args: [String]) async throws -> Data {
         do {
-            let task = try NSUserUnixTask(url: URL(fileURLWithPath: Constants.providerPath.path))
+            logger.info("Run: \(Constants.providerPath.path, privacy: .public) with args: \(args, privacy: .public)")
 
-            let errorPipe = Pipe()
-            let outputPipe = Pipe()
-            task.standardOutput = outputPipe.fileHandleForWriting
-            task.standardError = errorPipe.fileHandleForWriting
-
-            logger.info("Run: \(task.scriptURL.path, privacy: .public) with args: \(args, privacy: .public)")
-
-            var error: Error? = nil
-
-            do {
-                try await task.execute(withArguments: args)
-            } catch let executeError {
-                error = executeError
-            }
-
-            let outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
-            let errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
+            let result = try await ScriptRunner.run(Constants.providerPath, arguments: args)
+            let outputData = result.stdout
+            let errorData = result.stderr
 
             let cmd = "\(Constants.providerPath.path) \(args.map { a in "\"\(a)\"" }.joined(separator: " "))"
             try! cmd.write(to: cmdFile, atomically: false, encoding: .utf8)
 
-            let stdout = String(data: outputData, encoding: .utf8)!
+            let stdout = String(decoding: outputData, as: UTF8.self)
             try! stdout.write(to: stdoutFile, atomically: false, encoding: .utf8)
 
-            let stderr = String(data: errorData, encoding: .utf8)!
+            let stderr = String(decoding: errorData, as: UTF8.self)
             try! stderr.write(to: stderrFile, atomically: false, encoding: .utf8)
 
             logger.info("stdout: \(stdout, privacy: .public)")
@@ -142,8 +128,8 @@ class ExternalTipper: BaseTipper {
                 ]
             )
 
-            if error != nil {
-                throw error!
+            if let error = result.error {
+                throw error
             }
 
             if outputData.isEmpty {

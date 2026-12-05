@@ -139,6 +139,26 @@ final class TipUITests: XCTestCase {
         XCTAssertTrue(app.windows["Incoming Logs"].waitForExistence(timeout: 3))
     }
 
+    func testLargeOutputProvider() {
+        launch(withName: "large_output_provider")
+        XCTAssertEqual("Large TestInput", popovers.getLabel(rowIndex: 0))
+        popovers.click(rowIndex: 0)
+        assertPasteboard(String(repeating: "x", count: 300_000))
+    }
+
+    func testProviderLeavingBackgroundProcess() {
+        launch(withName: "background_process_provider")
+        XCTAssertEqual("Background TestInput", popovers.getLabel(rowIndex: 0))
+    }
+
+    func testSlowProviderTimesOut() {
+        launch(withName: "slow_provider", extraArguments: ["-scriptTimeout", "1"])
+        XCTAssertEqual(
+            "The custom script's execution has timed out. The limit is 15s. Please try again...",
+            popovers.getNoticeLabel()
+        )
+    }
+
     // Poll for the expected clipboard value instead of sleeping a fixed time, then assert it.
     private func assertPasteboard(
         _ expected: String,
@@ -203,9 +223,9 @@ final class TipUITests: XCTestCase {
         try! fm.copyItem(at: source, to: Self.selectedProvider)
     }
 
-    private func launch(withName: String, expectPopover: Bool = true) {
+    private func launch(withName: String, expectPopover: Bool = true, extraArguments: [String] = []) {
         installProvider(withName)
-        app.launchArguments = ["-test", "TestInput"]
+        app.launchArguments = ["-test", "TestInput"] + extraArguments
         app.launch()
         app.activate()
         if expectPopover {
