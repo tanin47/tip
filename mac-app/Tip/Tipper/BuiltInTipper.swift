@@ -57,10 +57,10 @@ final class BuiltInTipper: BaseTipper {
                 // continuous is a result from script, we only do the ExecuteTip for script execution
                 if continuous {
                     if (constructor as? ExecuteTipConstructor) != nil {
-                        tips.append(contentsOf: constructor.createTip())
+                        tips.append(contentsOf: await constructor.createTip())
                     }
                 } else {
-                    tips.append(contentsOf: constructor.createTip())
+                    tips.append(contentsOf: await constructor.createTip())
                 }
             }
         }

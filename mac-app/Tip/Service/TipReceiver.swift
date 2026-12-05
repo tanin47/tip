@@ -71,6 +71,10 @@ class TipReceiver {
             }
 
             let tips = await tipper.activateTip(with: args)
+
+            // A newer activation has replaced this one. Don't let its late result overwrite the tooltip.
+            if Task.isCancelled { return }
+
             await MainActor.run {
                 self.logger.info("Parsed tips: \(tips, privacy: .public)")
                 listener.onTipProcessEndedWithSuccess(from: self, tips: tips)
