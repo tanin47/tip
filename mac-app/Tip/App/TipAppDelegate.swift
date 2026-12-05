@@ -176,9 +176,24 @@ extension TipAppDelegate: NSWindowDelegate {
         }
 
         if !isSettingsVisible && !isLogVisible {
+            #if DIRECT_DISTRIBUTION
+                // Sparkle's update window is still open. hideDockIconIfNoWindows() runs when it's done.
+                if AppUpdater.shared.isPresentingUpdate {
+                    return
+                }
+            #endif
             NSApp.setActivationPolicy(.accessory)
         }
     }
+
+    #if DIRECT_DISTRIBUTION
+        private func hideDockIconIfNoWindows() {
+            let isSettingsVisible = settingsWindowController.window?.isVisible ?? false
+            if !isSettingsVisible && !logWindow.isVisible {
+                NSApp.setActivationPolicy(.accessory)
+            }
+        }
+    #endif
 }
 
 extension TipAppDelegate: NSApplicationDelegate {
@@ -209,6 +224,13 @@ extension TipAppDelegate: NSApplicationDelegate {
         if ProcessInfo.processInfo.isUITesting {
             customForTest()
         }
+
+        #if DIRECT_DISTRIBUTION
+            AppUpdater.shared.onUpdateSessionFinished = { [weak self] in
+                self?.hideDockIconIfNoWindows()
+            }
+            AppUpdater.shared.start()
+        #endif
 
         NotificationCenter.default.addObserver(
             self,
@@ -289,6 +311,9 @@ extension TipAppDelegate: NSApplicationDelegate {
             action: #selector(hideStatusItem),
             keyEquivalent: "d"
         )
+        #if DIRECT_DISTRIBUTION
+            menu.addItem(AppUpdater.shared.makeCheckForUpdatesMenuItem())
+        #endif
         menu.addItem(NSMenuItem.separator())
         menu.addItem(
             withTitle: R.string.localizable.menuItemHelp(),

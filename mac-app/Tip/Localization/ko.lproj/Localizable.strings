@@ -41,6 +41,7 @@
 "Settings.general.test.placeholder" = "임의의 텍스트 입력";
 "Settings.general.test.open.shortcut" = "2. 이전에 설정한 바로 가기를 눌러 Tooltip을 엽니다.";
 "Settings.general.test.open.explanation" = "또는 마우스 오른쪽 버튼을 클릭하고 **서비스**를 선택한 후 **Programmable Tooltip: Open the tooltip**를 엽니다.";
+"Settings.general.updates.automatic" = "자동으로 업데이트 확인";
 
 /* Settings - Configuration */
 "Settings.configuration.create.URL.title" = "Add: Open URL";
@@ -87,6 +88,7 @@
 "Menu.item.hide" = "이 메뉴 숨김";
 "Menu.item.settings" = "설정";
 "Menu.item.log" = "로그표시";
+"Menu.item.check.for.updates" = "업데이트 확인…";
 "Menu.item.quit" = "종료";
 /* Log */
 "Log.execution.title" = "직전 사용자 지정 스크립트 실행";

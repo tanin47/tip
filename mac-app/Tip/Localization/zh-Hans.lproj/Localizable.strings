@@ -33,6 +33,7 @@
 "Settings.general.test.placeholder" = "Write any text...";
 "Settings.general.test.open.shortcut" = "1. Select the text in the below textbox.";
 "Settings.general.test.open.explanation" = "Alternatively, you can use right-click, choose **Services**, and choose: **Programmable Tooltip: Open the tooltip**.";
+"Settings.general.updates.automatic" = "自动检查更新";
 
 /* Settings - Configuration */
 "Settings.configuration.create.title" = "Create %1$@ configuration";
@@ -72,6 +73,7 @@
 "Menu.item.hide" = "Hide this menu";
 "Menu.item.settings" = "Settings...";
 "Menu.item.log" = "Show log";
+"Menu.item.check.for.updates" = "检查更新…";
 "Menu.item.quit" = "Quit";
 
 /* Log */
