@@ -15,24 +15,20 @@ struct ConfigurationPopoverRow: View {
     }
 
     var body: some View {
-        HStack {
+        Button(action: onTapListener) {
             Text(configurationType.title)
                 .tipItemFont()
-                .padding([.vertical], 6)
-                .padding([.horizontal], 8)
                 .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
-
-            Spacer()
+                .padding([.vertical], 6)
+                .padding([.horizontal], 10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
         }
-        .padding([.all], 0)
+        .buttonStyle(.plain)
         .background(focus ? Color.blue : Color.clear)
         .onHover { hovering in
             focus = hovering
         }
-        .onTapGesture {
-            onTapListener()
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

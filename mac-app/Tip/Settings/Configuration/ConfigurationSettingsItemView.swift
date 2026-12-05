@@ -58,7 +58,7 @@ struct ConfigurationSettingsItemView: View {
                     attachmentAnchor: .point(.bottom),
                     arrowEdge: .bottom,
                     content: {
-                        VStack(alignment: .leading) {
+                        VStack(alignment: .leading, spacing: 0) {
                             ForEach(ConfigurationSelectedType.supportedConfiguration) { type in
                                 ConfigurationPopoverRow(
                                     configurationType: type,
