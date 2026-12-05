@@ -42,6 +42,28 @@ The project is set up with the maintainer's Apple team (`DEVELOPMENT_TEAM`). To 
 * build without signing: add `CODE_SIGNING_ALLOWED=NO` to the `xcodebuild` command above.
 
 
+### App Store and direct-download builds
+
+The app ships in two ways, and the build configuration decides which one you get:
+
+| Configuration | Scheme | For | Updates |
+| --- | --- | --- | --- |
+| `Debug` | `debug` | Development and tests | None |
+| `Release` | `release` | The Mac App Store | By the App Store |
+| `ReleaseDirect` | `release-direct` | The download on GitHub Releases | By itself, with [Sparkle](https://sparkle-project.org) |
+
+The Mac App Store rejects apps that update themselves, so only `ReleaseDirect` contains Sparkle:
+
+* **Code**: updater code goes inside `#if DIRECT_DISTRIBUTION` (see `Tip/App/AppUpdater.swift`).
+* **Framework**: `Debug` and `Release` list Sparkle in `EXCLUDED_SOURCE_FILE_NAMES`, so they neither link nor embed it. `Sparkle.xcframework` there prevents linking, and `Sparkle.framework` prevents embedding; both are needed, or the app crashes at launch.
+* **Info.plist**: the **Add Sparkle keys to Info.plist** build phase adds `SUFeedURL`, `SUPublicEDKey` and `SUEnableInstallerLauncherService` from the `SPARKLE_*` build settings, which only `ReleaseDirect` defines.
+* **Entitlements**: `ReleaseDirect` uses `Tip/TipDirect.entitlements`, which lets the sandboxed app reach Sparkle's installer.
+
+If you add a build configuration, decide which kind it is and copy all four. `release/verify-distribution.sh <app> <app-store|direct>` checks a built app, and CI runs it on both release builds.
+
+A `ReleaseDirect` build that's only signed to run locally can't start: the hardened runtime refuses to load a framework that isn't signed by the same team. To try the updater, make a signed build with `SKIP_NOTARIZE=1 release/release-direct.sh` (see [Release](#release)).
+
+
 Test
 -----
 
@@ -87,8 +109,42 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request and every
 
 * **Build and test**: builds the app and runs the UI tests on GitHub's `xcode-27` macOS runner with Xcode 27.2. A failed test is retried once. If the job fails, download the `TestResults` artifact and open it in Xcode to see what happened.
 * **Format and lint**: runs the two swift-format commands above and fails if the code has lint errors or isn't formatted.
+* **App Store and direct builds**: builds the `release` and `release-direct` schemes and checks that only the direct build contains Sparkle.
 
 When you move to a new Xcode version, update `XCODE_PATH` and `runs-on` in the workflow.
+
+
+Release
+--------
+
+Bump `CFBundleShortVersionString` and `CFBundleVersion` in `mac-app/Tip/Info.plist` first. Both builds use the same numbers. Sparkle compares `CFBundleVersion`, so it must go up with every release.
+
+### Mac App Store
+
+Archive the `release` scheme and upload it to App Store Connect.
+
+### Direct download
+
+One-time setup on the Mac that makes releases:
+
+* A **Developer ID Application** certificate for the team in the keychain.
+* Credentials for notarization, stored as a keychain profile named `tip-notary`:
+  `xcrun notarytool store-credentials tip-notary --apple-id <your Apple ID> --team-id <your team ID>`
+* The private EdDSA key that signs updates, in the login keychain (the item is named "Private key for signing Sparkle updates"). Its public half is `SPARKLE_PUBLIC_ED_KEY` in the Xcode project. **Back it up**: without it, you can't publish an update that installed copies will accept. Export it with Sparkle's `generate_keys -x <file>` and import it on another Mac with `generate_keys -f <file>`.
+
+Then:
+
+```sh
+cd mac-app
+APTABASE_APP_KEY=A-US-1234567890 release/release-direct.sh
+```
+
+The script archives the `release-direct` scheme, signs it with Developer ID, notarizes it, and writes two files to `mac-app/build/direct/dist`:
+
+* `ProgrammableTooltip-<version>.zip`: the app
+* `appcast.xml`: the feed that tells installed copies about the new version, with the zip's EdDSA signature
+
+Publish both as assets of a GitHub release tagged `v<version>`; the script prints the `gh release create` command. The app reads `https://github.com/tanin47/tip/releases/latest/download/appcast.xml`, so the release must be the latest one (not a draft or a pre-release) and must have `appcast.xml`, or installed copies won't see it.
 
 
 Debugging

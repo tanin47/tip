@@ -41,6 +41,7 @@
 "Settings.general.test.placeholder" = "任意のテキストを書く...";
 "Settings.general.test.open.shortcut" = "２。ショートカットを押してTooltipを開く。";
 "Settings.general.test.open.explanation" = "または、右クリックを使用し、**サービス**を選択し、選択することができます。：**Programmable Tooltip: Open the tooltip**";
+"Settings.general.updates.automatic" = "アップデートを自動的に確認";
 
 /* Settings - Configuration */
 "Settings.configuration.create.URL.title" = "Add: Open URL";
@@ -87,6 +88,7 @@
 "Menu.item.hide" = "このメニューを隠す";
 "Menu.item.settings" = "設定";
 "Menu.item.log" = "ログを表示";
+"Menu.item.check.for.updates" = "アップデートを確認…";
 "Menu.item.quit" = "終了";
 /* Log */
 "Log.execution.title" = "直前のカスタムスクリプト実行";

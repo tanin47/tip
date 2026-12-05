@@ -72,6 +72,8 @@
 		C1A7B0222EE3000100A1B2C3 /* large_output_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = C1A7B0212EE3000100A1B2C3 /* large_output_provider.rb */; };
 		C1A7B0242EE3000100A1B2C3 /* background_process_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = C1A7B0232EE3000100A1B2C3 /* background_process_provider.rb */; };
 		C1A7B0262EE3000100A1B2C3 /* slow_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = C1A7B0252EE3000100A1B2C3 /* slow_provider.rb */; };
+		6BB5D9831A795589F56620D3 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 1D82C63214C29A16257FF2E0 /* Sparkle */; };
+		F0EC5EB566687E6DC5CEC0AC /* AppUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B293B164F362F16AEACDEF9 /* AppUpdater.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -154,6 +156,8 @@
 		C1A7B0212EE3000100A1B2C3 /* large_output_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = large_output_provider.rb; sourceTree = "<group>"; };
 		C1A7B0232EE3000100A1B2C3 /* background_process_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = background_process_provider.rb; sourceTree = "<group>"; };
 		C1A7B0252EE3000100A1B2C3 /* slow_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = slow_provider.rb; sourceTree = "<group>"; };
+		5B293B164F362F16AEACDEF9 /* AppUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdater.swift; sourceTree = "<group>"; };
+		3C1E0A6D9B7F4E21A5D8C0F2 /* TipDirect.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TipDirect.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -165,6 +169,7 @@
 				D51378E62DECF74300717602 /* Aptabase in Frameworks */,
 				FABF72A72C4560AD005D5907 /* Settings in Frameworks */,
 				FA7D74022C116EDE00D92D49 /* RswiftLibrary in Frameworks */,
+				6BB5D9831A795589F56620D3 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -212,6 +217,7 @@
 				FAEFB1842BD75DA8001EF7A1 /* Settings */,
 				FA936DFB2BDBE0E8006D7329 /* Tip */,
 				F300998223B8159D0000B9E3 /* tip.entitlements */,
+				3C1E0A6D9B7F4E21A5D8C0F2 /* TipDirect.entitlements */,
 				FA1760562C0CAAC1004F526E /* Tipper */,
 				FA7D74092C119B8300D92D49 /* Localization */,
 				FAEC47792C318C5D006CB680 /* Script */,
@@ -345,6 +351,7 @@
 			isa = PBXGroup;
 			children = (
 				FAEFB17F2BD54F55001EF7A1 /* TipApp.swift */,
+				5B293B164F362F16AEACDEF9 /* AppUpdater.swift */,
 				FAEFB1822BD5684C001EF7A1 /* TipAppDelegate.swift */,
 				FA0A30072C1981B80090447C /* TipDatabase.swift */,
 			);
@@ -397,6 +404,7 @@
 				F300997023B8159D0000B9E3 /* Sources */,
 				F300997123B8159D0000B9E3 /* Frameworks */,
 				F300997223B8159D0000B9E3 /* Resources */,
+				8E4B2F0C6A1D4937B5C9E7A3 /* Add Sparkle keys to Info.plist */,
 			);
 			buildRules = (
 			);
@@ -409,6 +417,7 @@
 				FA0A30042C19816A0090447C /* SQLite */,
 				FABF72A62C4560AD005D5907 /* Settings */,
 				D51378E52DECF74300717602 /* Aptabase */,
+				1D82C63214C29A16257FF2E0 /* Sparkle */,
 			);
 			productName = test2;
 			productReference = F300997423B8159D0000B9E3 /* ProgrammableTooltip.app */;
@@ -469,6 +478,7 @@
 				FA0A30032C19816A0090447C /* XCRemoteSwiftPackageReference "SQLite" */,
 				FABF72A52C4560AC005D5907 /* XCRemoteSwiftPackageReference "Settings" */,
 				D51378E42DECF74300717602 /* XCRemoteSwiftPackageReference "aptabase-swift" */,
+				927D24CB7B3FBF4B959CBF5D /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			productRefGroup = F300997523B8159D0000B9E3 /* Products */;
 			projectDirPath = "";
@@ -517,6 +527,29 @@
 /* End PBXResourcesBuildPhase section */
 
 
+/* Begin PBXShellScriptBuildPhase section */
+		8E4B2F0C6A1D4937B5C9E7A3 /* Add Sparkle keys to Info.plist */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Add Sparkle keys to Info.plist";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Sparkle reads its settings from Info.plist. Only the direct-download build (ReleaseDirect) defines\n# SPARKLE_PUBLIC_ED_KEY, so the App Store build's Info.plist never gets these keys.\nif [ -z \"${SPARKLE_PUBLIC_ED_KEY:-}\" ]; then\n  exit 0\nfi\n\nset -eu\nplist=\"$TARGET_BUILD_DIR/$INFOPLIST_PATH\"\nplutil -replace SUFeedURL -string \"$SPARKLE_FEED_URL\" \"$plist\"\nplutil -replace SUPublicEDKey -string \"$SPARKLE_PUBLIC_ED_KEY\" \"$plist\"\n# Required because the app is sandboxed: Sparkle installs the update through its XPC service.\nplutil -replace SUEnableInstallerLauncherService -bool YES \"$plist\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		F300997023B8159D0000B9E3 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -540,6 +573,7 @@
 				C1A7B0022EE3000100A1B2C3 /* ProgrammableTipsSettingsItemView.swift in Sources */,
 				C1A7B0042EE3000100A1B2C3 /* ProgrammableTipsSettingsItemPresenter.swift in Sources */,
 				FAEFB1832BD5684C001EF7A1 /* TipAppDelegate.swift in Sources */,
+				F0EC5EB566687E6DC5CEC0AC /* AppUpdater.swift in Sources */,
 				FAEC47822C3437BF006CB680 /* Codable+Ignored.swift in Sources */,
 				FA1760522BFB30AD004F526E /* ConfigurationTableDetailView.swift in Sources */,
 				FAEC476D2C303DB5006CB680 /* TextTipConstructor.swift in Sources */,
@@ -722,6 +756,63 @@
 			};
 			name = Release;
 		};
+		76E8D4849BCD9438D0AADBCE /* ReleaseDirect */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = Tip/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = ReleaseDirect;
+		};
 		F300999C23B8159E0000B9E3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -738,6 +829,10 @@
 				DEVELOPMENT_TEAM = S6482XAL5E;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_MODULE_VERIFIER = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = (
+					Sparkle.framework,
+					Sparkle.xcframework,
+				);
 				INFOPLIST_FILE = tip/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -770,6 +865,10 @@
 				DEVELOPMENT_TEAM = S6482XAL5E;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_MODULE_VERIFIER = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = (
+					Sparkle.framework,
+					Sparkle.xcframework,
+				);
 				INFOPLIST_FILE = tip/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -782,6 +881,38 @@
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
+		};
+		4867AD625D323F46F735ADA7 /* ReleaseDirect */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				BUNDLE_DISPLAY_NAME = Tip;
+				BUNDLE_URL_SCHEME = tanintip;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Tip/TipDirect.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = S6482XAL5E;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_MODULE_VERIFIER = YES;
+				INFOPLIST_FILE = tip/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++14";
+				PRODUCT_BUNDLE_IDENTIFIER = tanin.tip;
+				PRODUCT_NAME = ProgrammableTooltip;
+				SPARKLE_FEED_URL = "https://github.com/tanin47/tip/releases/latest/download/appcast.xml";
+				SPARKLE_PUBLIC_ED_KEY = "+ytXbpF4m+rD+yW3fEGZJlOEcPzG/+6JFfSxK3gsNMw=";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DIRECT_DISTRIBUTION;
+				SWIFT_VERSION = 5.0;
+			};
+			name = ReleaseDirect;
 		};
 		F30099A223B8159E0000B9E3 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -835,6 +966,31 @@
 			};
 			name = Release;
 		};
+		ACE03840A7C5909C0F76675C /* ReleaseDirect */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				GCC_PREPROCESSOR_DEFINITIONS = "";
+				INFOPLIST_FILE = TipUITests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = tanin.tip.tipUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "TipUITests/TipUITests-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = Tip;
+			};
+			name = ReleaseDirect;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -843,6 +999,7 @@
 			buildConfigurations = (
 				F300999923B8159E0000B9E3 /* Debug */,
 				F300999A23B8159E0000B9E3 /* Release */,
+				76E8D4849BCD9438D0AADBCE /* ReleaseDirect */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -852,6 +1009,7 @@
 			buildConfigurations = (
 				F300999C23B8159E0000B9E3 /* Debug */,
 				F300999D23B8159E0000B9E3 /* Release */,
+				4867AD625D323F46F735ADA7 /* ReleaseDirect */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -861,6 +1019,7 @@
 			buildConfigurations = (
 				F30099A223B8159E0000B9E3 /* Debug */,
 				F30099A323B8159E0000B9E3 /* Release */,
+				ACE03840A7C5909C0F76675C /* ReleaseDirect */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -900,6 +1059,14 @@
 				minimumVersion = 3.1.1;
 			};
 		};
+		927D24CB7B3FBF4B959CBF5D /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.10.1;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -927,6 +1094,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = FABF72A52C4560AC005D5907 /* XCRemoteSwiftPackageReference "Settings" */;
 			productName = Settings;
+		};
+		1D82C63214C29A16257FF2E0 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 927D24CB7B3FBF4B959CBF5D /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

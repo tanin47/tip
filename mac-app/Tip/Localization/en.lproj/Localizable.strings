@@ -41,6 +41,7 @@
 "Settings.general.test.placeholder" = "Write any text...";
 "Settings.general.test.open.shortcut" = "2. Open the Tooltip by pressing the shortcut that you previously set.";
 "Settings.general.test.open.explanation" = "Alternatively, you can use right-click, choose **Services**, and choose: **Programmable Tooltip: Open the Tooltip**.";
+"Settings.general.updates.automatic" = "Automatically check for updates";
 
 /* Settings - Configuration */
 "Settings.configuration.create.URL.title" = "Add: Open URL";
@@ -87,6 +88,7 @@
 "Menu.item.hide" = "Hide this menu";
 "Menu.item.settings" = "Settings";
 "Menu.item.log" = "Show log";
+"Menu.item.check.for.updates" = "Check for Updates…";
 "Menu.item.quit" = "Quit";
  
 /* Log */

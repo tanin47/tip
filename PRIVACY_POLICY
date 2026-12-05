@@ -1,11 +1,11 @@
 Privacy policy
 ===============
 
-Effective: December 4, 2026
+Effective: December 5, 2026
 
 Programmable Tooltip (also known as Tip) never collects the text you select, the output of your provider script, your files, or anything that identifies you personally.
 
-To understand how the app is used and to find problems, official releases of the app (from the Mac App Store or [GitHub Releases](https://github.com/tanin47/tip/releases)) send anonymous usage events to [Aptabase](https://aptabase.com), a privacy-focused analytics service. This is the only data the app sends anywhere.
+To understand how the app is used and to find problems, official releases of the app (from the Mac App Store or [GitHub Releases](https://github.com/tanin47/tip/releases)) send anonymous usage events to [Aptabase](https://aptabase.com), a privacy-focused analytics service. Apart from the update check described below, this is the only data the app sends anywhere.
 
 If you build the app yourself from source, it sends nothing, unless you provide your own Aptabase app key when building (see [DEVELOP.md](DEVELOP.md)).
 
@@ -45,6 +45,16 @@ As described in [Aptabase's privacy policy](https://aptabase.com/legal/privacy):
 * Aptabase keeps the data for up to 5 years
 
 Because the data can't be linked to you, we can't find or delete events sent from your Mac.
+
+
+Update checks
+--------------
+
+The version of the app from GitHub Releases updates itself. To do that, it downloads the list of releases, and the update itself, from GitHub. Like any website you visit, GitHub sees your IP address, and the request names the app and its version. The app doesn't send anything else with it. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) for how GitHub handles such requests.
+
+You can turn off the automatic check in **Settings > General**. The app then only checks when you choose **Check for Updates…** from the menu bar icon.
+
+The version from the Mac App Store doesn't check for updates; the App Store updates it.
 
 
 What this policy covers

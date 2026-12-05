@@ -2,3 +2,4 @@
 .DS_Store
 /.spm/
 mac-app/TestResults.xcresult/
+mac-app/build/

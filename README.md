@@ -72,7 +72,7 @@ These examples come from the [example provider script](./scripts/provider.script
 Installation
 -------------
 
-1. Install Programmable Tooltip from the [Mac App Store](https://apps.apple.com/us/app/programmable-tooltip/id1495732622?mt=12), or download `ProgrammableTooltip.app` from [the latest release](https://github.com/tanin47/tip/releases) and move it to `/Applications`.
+1. Install Programmable Tooltip from the [Mac App Store](https://apps.apple.com/us/app/programmable-tooltip/id1495732622?mt=12), or download `ProgrammableTooltip.app` from [the latest release](https://github.com/tanin47/tip/releases) and move it to `/Applications`. The App Store updates its version; the downloaded version updates itself.
 2. Open the app and go to **Settings > General**. It walks you through setting up the shortcut and lets you test the tooltip.
 
 That's it. Select `1577733633` and press your shortcut to try it.
@@ -163,7 +163,7 @@ Three macOS features let Tip keep a high degree of privacy: [App Sandbox](https:
 
 Great design by Apple. It's a huge win for privacy.
 
-Official releases send anonymous usage events (for example, "a tooltip was opened" and how many tips it showed) to [Aptabase](https://aptabase.com) so we can see how the app is used. Builds from source send nothing unless built with an Aptabase app key. It never sends the selected text, your provider script's output, or anything that identifies you. See [the privacy policy](PRIVACY_POLICY) for exactly what is sent.
+Official releases send anonymous usage events (for example, "a tooltip was opened" and how many tips it showed) to [Aptabase](https://aptabase.com) so we can see how the app is used. Builds from source send nothing unless built with an Aptabase app key. It never sends the selected text, your provider script's output, or anything that identifies you. The version from GitHub Releases also checks GitHub for updates. See [the privacy policy](PRIVACY_POLICY) for exactly what is sent.
 
 
 Why I built this
