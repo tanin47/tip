@@ -109,7 +109,7 @@ final class TipUITests: XCTestCase {
         XCTAssertEqual("No Tips. You can customize your Tips in Settings.", popovers.getNoticeLabel())
 
         popovers.clickNoticeButton()
-        XCTAssertTrue(app.windows["Configuration"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.windows["Built-in Tips"].waitForExistence(timeout: 3))
     }
 
     func testProviderUnexecutable() throws {
