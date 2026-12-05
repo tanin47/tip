@@ -64,6 +64,10 @@
 "Settings.configuration.programmable.recheck" = "再チェック";
 "Settings.configuration.programmable.edit" = "スクリプトをエディタで開く";
 "Settings.configuration.programmable.log" = "ログを表示";
+"Settings.configuration.programmable.ai.title" = "AIエージェントで作成する";
+"Settings.configuration.programmable.ai.explanation" = "下の指示をコピーして、Claude CodeなどのAIエージェントに貼り付けてください。角括弧の部分を、欲しいTipの説明に置き換えてください。";
+"Settings.configuration.programmable.ai.copy" = "指示をコピー";
+"Settings.configuration.programmable.ai.copied" = "コピーしました";
 "Settings.configuration.detail.description" = "説明";
 "Settings.configuration.detail.match" = "マッチルール";
 "Settings.configuration.detail.command.explanation" = "Tipの実行方法の設定、**{input}** はハイライトされたテキストを表します...";

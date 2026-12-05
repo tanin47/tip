@@ -64,6 +64,10 @@
 "Settings.configuration.programmable.recheck" = "다시 확인";
 "Settings.configuration.programmable.edit" = "편집기에서 스크립트를 엽니다";
 "Settings.configuration.programmable.log" = "로그 표시";
+"Settings.configuration.programmable.ai.title" = "AI 에이전트로 작성하기";
+"Settings.configuration.programmable.ai.explanation" = "아래 지시문을 복사하여 Claude Code 같은 AI 에이전트에 붙여넣으십시오. 대괄호 안의 내용을 원하는 Tip에 대한 설명으로 바꾸십시오.";
+"Settings.configuration.programmable.ai.copy" = "지시문 복사";
+"Settings.configuration.programmable.ai.copied" = "복사됨";
 "Settings.configuration.detail.description" = "설명";
 "Settings.configuration.detail.match" = "일치 규칙";
 "Settings.configuration.detail.command.explanation" = "Tip이 실행되는 방식을 구성합니다. **{input}** 는 강조 표시된 텍스트를 나타냅니다...";
