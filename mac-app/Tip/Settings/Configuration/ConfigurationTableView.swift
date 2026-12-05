@@ -7,32 +7,18 @@ struct ConfigurationTableView: View {
     private let configurations: [Configuration]
     private let selection: Binding<Configuration.ID?>
     private let selectedType: Binding<ConfigurationSelectedType>
-    private let editing: Binding<Configuration.ID?>
     private let onCheckChangedListener: (Configuration, Bool) -> Void
-    private let onUpdateConfigurationListener: (Configuration) -> Void
-    private let onRemoveConfigurationListener: (Configuration.ID) -> Void
-
-    @State
-    private var editingValue: String = ""
-    @FocusState
-    private var shouldNameTextFieldFocused: Bool
 
     init(
         configurations: [Configuration],
         selection: Binding<Configuration.ID?>,
         selectedType: Binding<ConfigurationSelectedType>,
-        editing: Binding<Configuration.ID?>,
-        onCheckChangedListener: @escaping (Configuration, Bool) -> Void,
-        onUpdateConfigurationListener: @escaping (Configuration) -> Void,
-        onRemoveConfigurationListener: @escaping (Configuration.ID) -> Void
+        onCheckChangedListener: @escaping (Configuration, Bool) -> Void
     ) {
         self.configurations = configurations
         self.selection = selection
         self.selectedType = selectedType
-        self.editing = editing
         self.onCheckChangedListener = onCheckChangedListener
-        self.onUpdateConfigurationListener = onUpdateConfigurationListener
-        self.onRemoveConfigurationListener = onRemoveConfigurationListener
     }
 
     var body: some View {
@@ -48,20 +34,8 @@ struct ConfigurationTableView: View {
                         HStack(alignment: .center) {
                             Image(systemName: configuration.icon)
 
-                            if let editingId = editing.wrappedValue, editingId == configuration.id {
-                                TextField(
-                                    "",
-                                    text: $editingValue,
-                                    onCommit: {
-                                        editing.wrappedValue = nil
-                                        onUpdateConfigurationListener(configuration.copy(name: editingValue))
-                                    }
-                                )
-                                .focused($shouldNameTextFieldFocused)
-                            } else {
-                                Text(configuration.name)
-                                    .font(.body)
-                            }
+                            Text(configuration.name)
+                                .font(.body)
                         }
                     }
                     .width(180)
@@ -92,33 +66,7 @@ struct ConfigurationTableView: View {
                     }
                 }
             )
-            .contextMenu {
-                if let selectedId = selection.wrappedValue,
-                    let configuration = configurations.first(where: { $0.id == selectedId })
-                {
-                    Button(action: {
-                        toggleEdit(at: selectedId)
-                    }) {
-                        Text(R.string.localizable.commonEdit())
-                        Image(systemName: "pencil")
-                    }
-
-                    Button(action: {
-                        onRemoveConfigurationListener(selectedId)
-                    }) {
-                        Text(R.string.localizable.commonDelete())
-                        Image(systemName: "trash")
-                    }
-                    .disabled(configuration.isBuiltInConfig)
-                }
-            }
         }
-    }
-
-    private func toggleEdit(at id: Configuration.ID) {
-        editing.wrappedValue = id
-        editingValue = configurations.first(where: { $0.id == id })?.name ?? ""
-        shouldNameTextFieldFocused.toggle()
     }
 }
 

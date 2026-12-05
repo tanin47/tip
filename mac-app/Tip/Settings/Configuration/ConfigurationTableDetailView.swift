@@ -41,16 +41,16 @@ struct ConfigurationTableDetailView: View {
                             Button(action: {
                                 onRemoveConfigurationListener(presenter.configuration.id)
                             }) {
-                                Image(systemName: "trash")
+                                Label(R.string.localizable.commonDelete(), systemImage: "trash")
                             }
                         }
                     }
 
-                    if presenter.configuration.isRenamable {
+                    if presenter.configuration.isBuiltInConfig {
+                        Text(presenter.titleEditing.wrappedValue)
+                    } else {
                         TextField("", text: presenter.titleEditing)
                             .border(.gray)
-                    } else {
-                        Text(presenter.titleEditing.wrappedValue)
                     }
                 }
 
