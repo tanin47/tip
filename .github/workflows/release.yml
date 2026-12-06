@@ -1,0 +1,85 @@
+name: Release
+
+# Builds the direct-download app for each architecture and attaches it to a GitHub release when the release is
+# published. See "Release" in DEVELOP.md for the secrets this needs.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+env:
+  XCODE_PATH: /Applications/Xcode_27.2.app
+
+jobs:
+  direct:
+    name: Direct download (${{ matrix.arch }})
+    runs-on: xcode-27
+    timeout-minutes: 60
+    strategy:
+      # One architecture failing shouldn't stop the other from being published.
+      fail-fast: false
+      matrix:
+        arch: [arm64, x64]
+    defaults:
+      run:
+        working-directory: mac-app
+    env:
+      KEYCHAIN_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s "$XCODE_PATH"
+          xcodebuild -version
+
+      - name: Skip the package plugin validation
+        run: ci_scripts/ci_post_clone.sh
+
+      - name: Import the Developer ID certificate
+        env:
+          CERTIFICATE_P12_BASE64: ${{ secrets.DEVELOPER_ID_CERTIFICATE_P12_BASE64 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/release.keychain-db"
+          echo "$CERTIFICATE_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$keychain"
+          security set-keychain-settings -lut 7200 "$keychain"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$keychain"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$CERTIFICATE_PASSWORD" \
+            -T /usr/bin/codesign -T /usr/bin/security
+          rm "$RUNNER_TEMP/certificate.p12"
+          # Lets codesign use the key without a prompt.
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASSWORD" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          security find-identity -v -p codesigning "$keychain"
+
+      - name: Build, sign, notarize and package
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          APTABASE_APP_KEY: ${{ secrets.APTABASE_APP_KEY }}
+          NOTARY_APPLE_ID: ${{ secrets.NOTARY_APPLE_ID }}
+          NOTARY_PASSWORD: ${{ secrets.NOTARY_PASSWORD }}
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          export SPARKLE_ED_KEY_FILE="$RUNNER_TEMP/sparkle-key"
+          printf '%s' "$SPARKLE_PRIVATE_KEY" > "$SPARKLE_ED_KEY_FILE"
+          release/release-direct.sh "${{ matrix.arch }}"
+
+      - name: Attach the files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$RELEASE_TAG" build/direct-${{ matrix.arch }}/dist/* --clobber
+
+      - name: Show the build logs
+        if: failure()
+        run: tail -100 build/direct-${{ matrix.arch }}/*.log || true
+
+      - name: Remove the keychain and the keys
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/release.keychain-db" || true
+          rm -f "$RUNNER_TEMP/sparkle-key" "$RUNNER_TEMP/certificate.p12"
