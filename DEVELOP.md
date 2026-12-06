@@ -111,9 +111,9 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request and every
 * **Format and lint**: runs the two swift-format commands above and fails if the code has lint errors or isn't formatted.
 * **App Store and direct builds**: builds the `release` and `release-direct` schemes and checks that only the direct build contains Sparkle.
 
-A separate workflow builds the direct download when a GitHub release is published (see [Release](#release)).
+Two more workflows publish releases: one builds the direct download when a GitHub release is published, and one uploads the App Store build to TestFlight when you run it (see [Release](#release)).
 
-When you move to a new Xcode version, update `XCODE_PATH` and `runs-on` in both workflows.
+When you move to a new Xcode version, update `XCODE_PATH` and `runs-on` in all three workflows.
 
 
 Release
@@ -123,7 +123,32 @@ Bump `CFBundleShortVersionString` and `CFBundleVersion` in `mac-app/Tip/Info.pli
 
 ### Mac App Store
 
-Archive the `release` scheme and upload it to App Store Connect.
+Push a tag `v<version>` (for example, `v4.0.0`; publishing the GitHub release for the direct download creates it), then run the **Publish to TestFlight** workflow (`.github/workflows/publish-testflight.yml`) from the Actions tab, selecting the tag or typing it in the **tag** field:
+
+```sh
+gh workflow run publish-testflight.yml -f tag=v4.0.0
+```
+
+The workflow runs `release/release-app-store.sh`, which archives the `release` scheme for Apple silicon and Intel, signs it for the App Store, and packages it as `ProgrammableTooltip.pkg`. The workflow then validates the package and uploads it to App Store Connect. Once Apple has processed it (usually 10 to 30 minutes), the build appears in TestFlight; submit it for review from App Store Connect.
+
+App Store Connect accepts each build number only once per version, so the workflow builds with `<CFBundleVersion>.<run number>.<attempt>` (for example, `400.12.1`) instead of the plain `CFBundleVersion`. The direct download keeps the plain one. The workflow fails if the tag isn't `v` followed by the app's version.
+
+To try it on your Mac without uploading anything, with the certificates below in your keychain:
+
+```sh
+cd mac-app
+PROVISIONING_PROFILE=~/Downloads/Tip_App_Store.provisionprofile release/release-app-store.sh
+```
+
+#### Secrets
+
+Besides `NOTARY_APPLE_ID`, `NOTARY_PASSWORD` and `APTABASE_APP_KEY` from the [direct download's secrets](#secrets-1), which it uses to upload and build in the same way, the workflow needs:
+
+| Secret | What it is |
+| --- | --- |
+| `APP_STORE_CERTIFICATES_P12_BASE64` | The **3rd Party Mac Developer Application** and **3rd Party Mac Developer Installer** certificates (Apple Developer calls them Mac App Distribution and Mac Installer Distribution) with their private keys. Select both in Keychain Access, export them together as one `.p12` file, then `base64 -i certificates.p12 \| gh secret set APP_STORE_CERTIFICATES_P12_BASE64` |
+| `APP_STORE_CERTIFICATES_PASSWORD` | The password you chose when exporting the `.p12` file |
+| `APP_STORE_PROVISIONING_PROFILE_BASE64` | A **Mac App Store Connect** distribution profile for `tanin.tip`, made under **Certificates, Identifiers & Profiles > Profiles** with the Mac App Distribution certificate. `base64 -i Tip_App_Store.provisionprofile \| gh secret set APP_STORE_PROVISIONING_PROFILE_BASE64`. Profiles expire after a year; make a new one and set the secret again |
 
 ### Direct download
 
