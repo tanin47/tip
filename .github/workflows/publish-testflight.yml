@@ -1,0 +1,98 @@
+name: Publish to TestFlight
+
+# Builds the Mac App Store package from a tag and uploads it to App Store Connect, where it shows up in
+# TestFlight once Apple has processed it. Run it from the Actions tab. See "Release" in DEVELOP.md for the
+# secrets this needs.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to build (for example, v4.0.0). Defaults to the selected tag.'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  XCODE_PATH: /Applications/Xcode_27.2.app
+
+jobs:
+  publish:
+    name: Publish to TestFlight
+    runs-on: xcode-27
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: mac-app
+    env:
+      KEYCHAIN_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s "$XCODE_PATH"
+          xcodebuild -version
+
+      - name: Skip the package plugin validation
+        run: ci_scripts/ci_post_clone.sh
+
+      - name: Import the App Store certificates
+        env:
+          CERTIFICATES_P12_BASE64: ${{ secrets.APP_STORE_CERTIFICATES_P12_BASE64 }}
+          CERTIFICATES_PASSWORD: ${{ secrets.APP_STORE_CERTIFICATES_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/app-store.keychain-db"
+          echo "$CERTIFICATES_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/certificates.p12"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$keychain"
+          security set-keychain-settings -lut 7200 "$keychain"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$keychain"
+          security import "$RUNNER_TEMP/certificates.p12" -k "$keychain" -P "$CERTIFICATES_PASSWORD" \
+            -T /usr/bin/codesign -T /usr/bin/productbuild -T /usr/bin/security
+          rm "$RUNNER_TEMP/certificates.p12"
+          # Lets codesign and productbuild use the keys without a prompt.
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASSWORD" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          security find-identity -v "$keychain"
+
+      - name: Build and sign the package
+        env:
+          PROVISIONING_PROFILE_BASE64: ${{ secrets.APP_STORE_PROVISIONING_PROFILE_BASE64 }}
+          APTABASE_APP_KEY: ${{ secrets.APTABASE_APP_KEY }}
+        run: |
+          export PROVISIONING_PROFILE="$RUNNER_TEMP/app-store.provisionprofile"
+          echo "$PROVISIONING_PROFILE_BASE64" | base64 --decode > "$PROVISIONING_PROFILE"
+          # App Store Connect accepts each build number once per version, so every run gets its own:
+          # <CFBundleVersion>.<run number>.<attempt>, for example 400.12.1.
+          export BUILD_NUMBER="$(plutil -extract CFBundleVersion raw Tip/Info.plist).$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT"
+          release/release-app-store.sh
+
+      - name: Validate the package
+        env:
+          APPLE_ID: ${{ secrets.NOTARY_APPLE_ID }}
+          APP_SPECIFIC_PASSWORD: ${{ secrets.NOTARY_PASSWORD }}
+        run: |
+          xcrun altool --validate-app build/app-store/export/ProgrammableTooltip.pkg \
+            -u "$APPLE_ID" -p @env:APP_SPECIFIC_PASSWORD
+
+      - name: Upload to App Store Connect
+        env:
+          APPLE_ID: ${{ secrets.NOTARY_APPLE_ID }}
+          APP_SPECIFIC_PASSWORD: ${{ secrets.NOTARY_PASSWORD }}
+        run: |
+          xcrun altool --upload-package build/app-store/export/ProgrammableTooltip.pkg \
+            -u "$APPLE_ID" -p @env:APP_SPECIFIC_PASSWORD
+
+      - name: Show the build logs
+        if: failure()
+        run: tail -100 build/app-store/*.log || true
+
+      - name: Remove the keychain and the profile
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/app-store.keychain-db" || true
+          rm -f "$RUNNER_TEMP/certificates.p12" "$RUNNER_TEMP/app-store.provisionprofile"
