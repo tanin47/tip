@@ -56,12 +56,12 @@ The Mac App Store rejects apps that update themselves, so only `ReleaseDirect` c
 
 * **Code**: updater code goes inside `#if DIRECT_DISTRIBUTION` (see `Tip/App/AppUpdater.swift`).
 * **Framework**: `Debug` and `Release` list Sparkle in `EXCLUDED_SOURCE_FILE_NAMES`, so they neither link nor embed it. `Sparkle.xcframework` there prevents linking, and `Sparkle.framework` prevents embedding; both are needed, or the app crashes at launch.
-* **Info.plist**: the **Add Sparkle keys to Info.plist** build phase adds `SUFeedURL`, `SUPublicEDKey` and `SUEnableInstallerLauncherService` from the `SPARKLE_*` build settings, which only `ReleaseDirect` defines.
+* **Info.plist**: the **Add Sparkle keys to Info.plist** build phase adds `SUPublicEDKey` (from the `SPARKLE_PUBLIC_ED_KEY` build setting, which only `ReleaseDirect` defines) and `SUEnableInstallerLauncherService`.
 * **Entitlements**: `ReleaseDirect` uses `Tip/TipDirect.entitlements`, which lets the sandboxed app reach Sparkle's installer.
 
 If you add a build configuration, decide which kind it is and copy all four. `release/verify-distribution.sh <app> <app-store|direct>` checks a built app, and CI runs it on both release builds.
 
-A `ReleaseDirect` build that's only signed to run locally can't start: the hardened runtime refuses to load a framework that isn't signed by the same team. To try the updater, make a signed build with `SKIP_NOTARIZE=1 release/release-direct.sh` (see [Release](#release)).
+A `ReleaseDirect` build that's only signed to run locally can't start: the hardened runtime refuses to load a framework that isn't signed by the same team. To try the updater, make a signed build with `SKIP_NOTARIZE=1 release/release-direct.sh arm64` (see [Release](#release)).
 
 
 Test
@@ -111,7 +111,9 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request and every
 * **Format and lint**: runs the two swift-format commands above and fails if the code has lint errors or isn't formatted.
 * **App Store and direct builds**: builds the `release` and `release-direct` schemes and checks that only the direct build contains Sparkle.
 
-When you move to a new Xcode version, update `XCODE_PATH` and `runs-on` in the workflow.
+A separate workflow builds the direct download when a GitHub release is published (see [Release](#release)).
+
+When you move to a new Xcode version, update `XCODE_PATH` and `runs-on` in both workflows.
 
 
 Release
@@ -125,27 +127,46 @@ Archive the `release` scheme and upload it to App Store Connect.
 
 ### Direct download
 
-One-time setup on the Mac that makes releases:
+Publish a GitHub release tagged `v<version>` (for example, `v4.0.0`):
 
-* A **Developer ID Application** certificate for the team in the keychain.
-* Credentials for notarization, stored as a keychain profile named `tip-notary`:
-  `xcrun notarytool store-credentials tip-notary --apple-id <your Apple ID> --team-id <your team ID>`
-* The private EdDSA key that signs updates, in the login keychain (the item is named "Private key for signing Sparkle updates"). Its public half is `SPARKLE_PUBLIC_ED_KEY` in the Xcode project. **Back it up**: without it, you can't publish an update that installed copies will accept. Export it with Sparkle's `generate_keys -x <file>` and import it on another Mac with `generate_keys -f <file>`.
+```sh
+gh release create v4.0.0 --title v4.0.0 --generate-notes
+```
 
-Then:
+The **Release** workflow (`.github/workflows/release.yml`) then runs `release/release-direct.sh` once for Apple silicon (`arm64`) and once for Intel (`x64`). Each run archives the `release-direct` scheme for that architecture, signs it with Developer ID, notarizes it, and attaches two files to the release:
+
+* `ProgrammableTooltip-<version>-<arch>.zip`: the app
+* `appcast-<arch>.xml`: the feed that tells installed copies of that architecture about the new version, with the zip's EdDSA signature
+
+The workflow fails if the tag isn't `v` followed by the app's version. If a run fails, fix the cause and re-run it from the Actions tab; it replaces the files it already attached.
+
+An installed copy reads `https://github.com/tanin47/tip/releases/latest/download/appcast-<arch>.xml`, so it only sees a release that is the latest one (not a draft or a pre-release) and has the files attached. Between publishing a release and the workflow finishing (about ten minutes), that URL doesn't exist, and **Check for Updates…** shows an error.
+
+#### Secrets
+
+The workflow needs these repository secrets (**Settings > Secrets and variables > Actions**, or `gh secret set <name>`):
+
+| Secret | What it is |
+| --- | --- |
+| `DEVELOPER_ID_CERTIFICATE_P12_BASE64` | The **Developer ID Application** certificate and its private key. Export it from Keychain Access as a `.p12` file, then `base64 -i certificate.p12 \| gh secret set DEVELOPER_ID_CERTIFICATE_P12_BASE64` |
+| `DEVELOPER_ID_CERTIFICATE_PASSWORD` | The password you chose when exporting the `.p12` file |
+| `NOTARY_APPLE_ID` | The Apple ID to notarize with |
+| `NOTARY_PASSWORD` | An [app-specific password](https://support.apple.com/102654) for that Apple ID |
+| `SPARKLE_PRIVATE_KEY` | The private EdDSA key that signs updates. `generate_keys -x key.txt && gh secret set SPARKLE_PRIVATE_KEY < key.txt && rm key.txt` |
+| `APTABASE_APP_KEY` | The analytics key (see [Analytics](#analytics)). Optional; without it the release sends no analytics |
+
+The private EdDSA key lives in the login keychain of the Mac that generated it (the item is named "Private key for signing Sparkle updates"), and its public half is `SPARKLE_PUBLIC_ED_KEY` in the Xcode project. **Back it up**: without it, you can't publish an update that installed copies will accept. `generate_keys` is one of Sparkle's tools; after a build, it's in `SourcePackages/artifacts/sparkle/Sparkle/bin` in the derived data folder.
+
+#### Building it on your Mac
+
+To try a release build without publishing anything:
 
 ```sh
 cd mac-app
-APTABASE_APP_KEY=A-US-1234567890 release/release-direct.sh
+SKIP_NOTARIZE=1 release/release-direct.sh arm64
 ```
 
-The script archives the `release-direct` scheme, signs it with Developer ID, notarizes it, and writes two files to `mac-app/build/direct/dist`:
-
-* `ProgrammableTooltip-<version>.zip`: the app
-* `appcast.xml`: the feed that tells installed copies about the new version, with the zip's EdDSA signature
-
-Publish both as assets of a GitHub release tagged `v<version>`; the script prints the `gh release create` command. The app reads `https://github.com/tanin47/tip/releases/latest/download/appcast.xml`, so the release must be the latest one (not a draft or a pre-release) and must have `appcast.xml`, or installed copies won't see it.
-
+It needs the Developer ID Application certificate and the private EdDSA key in your keychain, and writes the files to `mac-app/build/direct-arm64/dist`. Without `SKIP_NOTARIZE=1`, it also notarizes the app, using a keychain profile named `tip-notary` (`xcrun notarytool store-credentials tip-notary --apple-id <your Apple ID> --team-id <your team ID>`).
 
 Debugging
 ----------

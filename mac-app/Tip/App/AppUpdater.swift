@@ -18,7 +18,7 @@
 
         private lazy var controller = SPUStandardUpdaterController(
             startingUpdater: false,
-            updaterDelegate: nil,
+            updaterDelegate: self,
             userDriverDelegate: self
         )
 
@@ -39,6 +39,19 @@
             )
             item.target = controller
             return item
+        }
+    }
+
+    // Each release has one download per architecture, and each has its own feed, so that a Mac only ever
+    // downloads the build made for it. release/release-direct.sh generates the feeds with these names.
+    extension AppUpdater: SPUUpdaterDelegate {
+        func feedURLString(for updater: SPUUpdater) -> String? {
+            #if arch(arm64)
+                let arch = "arm64"
+            #else
+                let arch = "x64"
+            #endif
+            return "https://github.com/tanin47/tip/releases/latest/download/appcast-\(arch).xml"
         }
     }
 
