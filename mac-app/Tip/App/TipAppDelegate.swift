@@ -92,15 +92,30 @@ class TipAppDelegate: NSObject {
 
     @objc
     func openSettingsItemFromMenuItem() {
-        NSApp.setActivationPolicy(.regular)
-        settingsWindowController.show()
+        showSettings()
     }
 
     @objc
     func openSettingsItem(_ notification: NSNotification) {
-        NSApp.setActivationPolicy(.regular)
         let tab = notification.userInfo?["tab"] as? AppSettings.PaneIdentifier
-        settingsWindowController.show(pane: tab)
+        showSettings(pane: tab)
+    }
+
+    private func showSettings(pane: AppSettings.PaneIdentifier? = nil) {
+        NSApp.setActivationPolicy(.regular)
+        settingsWindowController.show(pane: pane)
+
+        // On macOS 14 and later, the Settings package activates the app with NSApp.activate(), which macOS ignores
+        // while another app is active. An already-open Settings window would then stay behind the other app's windows,
+        // so bring it to the front ourselves.
+        NSApp.unhide(nil)
+        NSApp.activate(ignoringOtherApps: true)
+        if let window = settingsWindowController.window {
+            if window.isMiniaturized {
+                window.deminiaturize(nil)
+            }
+            window.makeKeyAndOrderFront(nil)
+        }
     }
 
     @objc
