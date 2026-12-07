@@ -61,11 +61,8 @@ jobs:
 
       - name: Build and sign the package
         env:
-          PROVISIONING_PROFILE_BASE64: ${{ secrets.APP_STORE_PROVISIONING_PROFILE_BASE64 }}
           APTABASE_APP_KEY: ${{ secrets.APTABASE_APP_KEY }}
         run: |
-          export PROVISIONING_PROFILE="$RUNNER_TEMP/app-store.provisionprofile"
-          echo "$PROVISIONING_PROFILE_BASE64" | base64 --decode > "$PROVISIONING_PROFILE"
           # App Store Connect accepts each build number once per version, so every run gets its own:
           # <CFBundleVersion>.<run number>.<attempt>, for example 400.12.1.
           export BUILD_NUMBER="$(plutil -extract CFBundleVersion raw Tip/Info.plist).$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT"
@@ -91,8 +88,8 @@ jobs:
         if: failure()
         run: tail -100 build/app-store/*.log || true
 
-      - name: Remove the keychain and the profile
+      - name: Remove the keychain
         if: always()
         run: |
           security delete-keychain "$RUNNER_TEMP/app-store.keychain-db" || true
-          rm -f "$RUNNER_TEMP/certificates.p12" "$RUNNER_TEMP/app-store.provisionprofile"
+          rm -f "$RUNNER_TEMP/certificates.p12"

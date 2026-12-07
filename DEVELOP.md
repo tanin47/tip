@@ -137,8 +137,12 @@ To try it on your Mac without uploading anything, with the certificates below in
 
 ```sh
 cd mac-app
-PROVISIONING_PROFILE=~/Downloads/Tip_App_Store.provisionprofile release/release-app-store.sh
+release/release-app-store.sh
 ```
+
+#### Provisioning profile
+
+The build is signed with the Mac App Store provisioning profile in `mac-app/release/AppStore.provisionprofile`. It isn't secret: it holds no private key, and every App Store build ships a copy of it. Profiles expire after a year. To replace it, make a **Mac App Store Connect** distribution profile for `tanin.tip` with the Mac App Distribution certificate under **Certificates, Identifiers & Profiles > Profiles** on the Apple Developer website, download it, and commit it in place of the old one.
 
 #### Secrets
 
@@ -148,7 +152,6 @@ Besides `NOTARY_APPLE_ID`, `NOTARY_PASSWORD` and `APTABASE_APP_KEY` from the [di
 | --- | --- |
 | `APP_STORE_CERTIFICATES_P12_BASE64` | The **3rd Party Mac Developer Application** and **3rd Party Mac Developer Installer** certificates (Apple Developer calls them Mac App Distribution and Mac Installer Distribution) with their private keys. Select both in Keychain Access, export them together as one `.p12` file, then `base64 -i certificates.p12 \| gh secret set APP_STORE_CERTIFICATES_P12_BASE64` |
 | `APP_STORE_CERTIFICATES_PASSWORD` | The password you chose when exporting the `.p12` file |
-| `APP_STORE_PROVISIONING_PROFILE_BASE64` | A **Mac App Store Connect** distribution profile for `tanin.tip`, made under **Certificates, Identifiers & Profiles > Profiles** with the Mac App Distribution certificate. `base64 -i Tip_App_Store.provisionprofile \| gh secret set APP_STORE_PROVISIONING_PROFILE_BASE64`. Profiles expire after a year; make a new one and set the secret again |
 
 ### Direct download
 
@@ -160,8 +163,8 @@ gh release create v4.0.0 --title v4.0.0 --generate-notes
 
 The **Release** workflow (`.github/workflows/release.yml`) then runs `release/release-direct.sh` once for Apple silicon (`arm64`) and once for Intel (`x64`). Each run archives the `release-direct` scheme for that architecture, signs it with Developer ID, notarizes it, and attaches two files to the release:
 
-* `ProgrammableTooltip-<version>-<arch>.zip`: the app
-* `appcast-<arch>.xml`: the feed that tells installed copies of that architecture about the new version, with the zip's EdDSA signature
+* `ProgrammableTooltip-<version>-<arch>.dmg`: a disk image with the app and a link to /Applications. Both the app and the disk image are notarized and stapled
+* `appcast-<arch>.xml`: the feed that tells installed copies of that architecture about the new version, with the disk image's EdDSA signature
 
 The workflow fails if the tag isn't `v` followed by the app's version. If a run fails, fix the cause and re-run it from the Actions tab; it replaces the files it already attached.
 
