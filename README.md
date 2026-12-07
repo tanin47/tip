@@ -17,7 +17,7 @@ It's like PopClip, but you decide exactly what shows up, with no code or with a 
 
 Requires macOS 15 or later · Also available as a [direct download](https://github.com/tanin47/tip/releases) · Formerly *Universal Tip* · As featured on [Hacker News](https://news.ycombinator.com/item?id=22919843), [ifun.de](https://www.ifun.de/nerd-spielzeug-universal-tip-programmierbarer-tooltip-fuer-macos-152982/), and [AAPL Ch.](https://applech2.com/archives/post-90727.html?amp=1)
 
-[Why Tip](#why-tip) · [Examples](#examples) · [Installation](#installation) · [Usage](#usage) · [Make your own tips](#make-your-own-tips) · [Privacy](#privacy) · [FAQ](#faq)
+[Why Tip](#why-tip) · [Examples](#examples) · [Installation](#installation) · [Set up your shortcut](#set-up-your-shortcut) · [Usage](#usage) · [Make your own tips](#make-your-own-tips) · [Privacy](#privacy) · [FAQ](#faq)
 
 
 Why Tip
@@ -77,21 +77,42 @@ Installation
 
 That's it. Select `1577733633` and press your shortcut to try it.
 
-<details>
-<summary>Set up the shortcut by hand</summary>
+
+Set up your shortcut
+---------------------
+
+Tip opens with a keyboard shortcut, `Cmd + 7` by default. To set it up or change it by hand:
 
 1. Open **System Settings > Keyboard > Keyboard Shortcuts > Services**.
 2. Expand the **Text** section and turn on **Programmable Tooltip: Open the tooltip**.
-3. Optionally, double-click the shortcut to change it (the default is `Cmd + 7`).
+3. Optionally, double-click the shortcut to change it.
 
-</details>
+Keep the Command key in your shortcut: [shortcuts without the Command key](https://apple.stackexchange.com/questions/260683/keyboard-shortcut-for-service-only-works-after-i-manually-run-the-service) may only work after you activate Tip once from the menu (**application menu > Services > Programmable Tooltip: Open the tooltip**). Pick a combination no other app uses. I use `Cmd + F3`.
+
+### Recommended: open Tip with a mouse button or a 3-finger touch
+
+Tip is most useful when opening it takes no effort at all. I recommend mapping your shortcut to:
+
+* **a 3-finger touch on the trackpad**, and
+* **a designated extra button on your mouse**.
+
+Then you select text with the mouse or trackpad and open Tip right away, without reaching for the keyboard.
+
+[Noo](https://github.com/tanin47/noo), another free and open-source app of mine, does exactly this. It maps mouse buttons and multi-touch gestures to any key combination.
+
+1. Install Noo from the [Mac App Store](https://apps.apple.com/us/app/noo-mouse/id1514904040).
+2. Grant Noo access in **System Settings > Privacy & Security > Accessibility**.
+3. In Noo, map a 3-finger touch to your Tip shortcut (for example, `Cmd + F3`).
+4. Map an extra mouse button to the same shortcut.
+
+If a 3-finger gesture in **System Settings > Trackpad** (such as **Look up & data detectors**) gets in the way, turn it off or switch it to a different gesture.
 
 
 Usage
 ------
 
 1. Select some text in any app.
-2. Press your shortcut. You can also right-click and choose **Services > Programmable Tooltip: Open the tooltip**.
+2. Press your [shortcut](#set-up-your-shortcut). You can also right-click and choose **Services > Programmable Tooltip: Open the tooltip**.
 3. The tooltip appears next to your mouse pointer.
 4. Use the arrow keys to choose an item and press Enter, or click an item.
 
@@ -100,15 +121,6 @@ An item can do one of three things:
 * **Text**: copy the text to the clipboard
 * **URL**: open the URL
 * **Execute**: run a command, which can show more items
-
-<details>
-<summary>Tips for choosing a shortcut</summary>
-
-The default shortcut is `Cmd + 7`. If you change it, keep the Command key in it: [shortcuts without the Command key](https://apple.stackexchange.com/questions/260683/keyboard-shortcut-for-service-only-works-after-i-manually-run-the-service) may only work after you activate Tip once from the menu (**application menu > Services > Programmable Tooltip: Open the tooltip**).
-
-I use `Cmd + F3`, because I haven't found an app that uses it. An extra mouse button and a 4-finger trackpad touch both send `Cmd + F3`, which I set up with [Noo.app](https://github.com/tanin47/noo).
-
-</details>
 
 
 Make your own tips
