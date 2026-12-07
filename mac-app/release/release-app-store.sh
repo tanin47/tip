@@ -7,7 +7,8 @@
 # Usage: release/release-app-store.sh
 #
 # Environment variables:
-#   PROVISIONING_PROFILE  Path to the Mac App Store provisioning profile for tanin.tip (required).
+#   PROVISIONING_PROFILE  Path to the Mac App Store provisioning profile for tanin.tip
+#                         (default: release/AppStore.provisionprofile).
 #   BUILD_NUMBER          CFBundleVersion to build with (default: the one in Tip/Info.plist). App Store Connect
 #                         rejects a build number it has already received for this version.
 #   RELEASE_TAG           Tag being released (default: v<app version>). It must be v<app version>.
@@ -28,8 +29,9 @@ export_dir="$build_dir/export"
 app="$archive/Products/Applications/ProgrammableTooltip.app"
 pkg="$export_dir/ProgrammableTooltip.pkg"
 
-if [ -z "${PROVISIONING_PROFILE:-}" ] || [ ! -f "$PROVISIONING_PROFILE" ]; then
-  echo "error: Set PROVISIONING_PROFILE to the Mac App Store provisioning profile for $bundle_id." >&2
+profile="${PROVISIONING_PROFILE:-release/AppStore.provisionprofile}"
+if [ ! -f "$profile" ]; then
+  echo "error: $profile doesn't exist. See \"Mac App Store\" in DEVELOP.md for how to get the profile." >&2
   exit 1
 fi
 
@@ -46,7 +48,7 @@ fi
 
 echo "==> Installing the provisioning profile"
 profile_plist="$build_dir/profile.plist"
-security cms -D -i "$PROVISIONING_PROFILE" > "$profile_plist"
+security cms -D -i "$profile" > "$profile_plist"
 profile_uuid=$(plutil -extract UUID raw "$profile_plist")
 profile_app_id=$(plutil -extract Entitlements.com\\.apple\\.application-identifier raw "$profile_plist" 2> /dev/null || true)
 if [ "$profile_app_id" != "$team_id.$bundle_id" ]; then
@@ -59,7 +61,7 @@ if plutil -extract ProvisionedDevices raw "$profile_plist" > /dev/null 2>&1; the
 fi
 profiles_dir="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
 mkdir -p "$profiles_dir"
-cp "$PROVISIONING_PROFILE" "$profiles_dir/$profile_uuid.provisionprofile"
+cp "$profile" "$profiles_dir/$profile_uuid.provisionprofile"
 
 # The build number goes into a copy of Info.plist, so building doesn't change the checked-in one.
 info_plist="$PWD/$build_dir/Info.plist"
