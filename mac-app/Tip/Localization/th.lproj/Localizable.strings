@@ -58,6 +58,7 @@
 "Settings.configuration.detail.description" = "Description";
 "Settings.configuration.detail.match" = "Match Rule";
 "Settings.configuration.detail.command.explanation" = "Configure how Tip is executed, **{input}** represents the hightlighted text...";
+"Settings.configuration.detail.command.warning.execute" = "Tip จะใส่ข้อความที่เลือกลงในคำสั่งตามที่เป็นอยู่ แล้วให้ bash รันผลลัพธ์ ถ้าข้อความที่เลือกมีไวยากรณ์ของเชลล์ เช่น `; rm -rf ~` bash ก็จะรันส่วนนั้นด้วย การใส่เครื่องหมายคำพูดรอบ {input} ป้องกันไม่ได้ ให้เลือก Tip นี้กับข้อความที่คุณไว้ใจเท่านั้น";
 "Settings.configuration.detail.label" = "Shown Label";
 "Settings.configuration.detail.label.explanation" = "Configure how Tip is shown, **{input}** represents the hightlighted text, **{output}** is the result of execution...";
 "Settings.configuration.detail.openFolder" = "Open script folder";

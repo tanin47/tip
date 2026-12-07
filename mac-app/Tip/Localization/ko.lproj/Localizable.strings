@@ -72,6 +72,7 @@
 "Settings.configuration.detail.description" = "설명";
 "Settings.configuration.detail.match" = "일치 규칙";
 "Settings.configuration.detail.command.explanation" = "Tip이 실행되는 방식을 구성합니다. **{input}** 는 강조 표시된 텍스트를 나타냅니다...";
+"Settings.configuration.detail.command.warning.execute" = "Tip은 선택한 텍스트를 그대로 명령에 넣고 bash가 그 결과를 실행합니다. 선택 영역에 `; rm -rf ~` 같은 셸 구문이 들어 있으면 그것도 실행됩니다. {input}을 따옴표로 감싸도 막을 수 없습니다. 신뢰할 수 있는 텍스트에서만 이 Tip을 선택하세요.";
 "Settings.configuration.detail.label" = "표시라벨";
 "Settings.configuration.detail.label.explanation" = "Tip이 표시되는 방식을 구성합니다. **{input}** 는 강조 표시된 텍스트를 나타내고, **{output}**는 실행 결과입니다...";
 "Settings.configuration.detail.openFolder" = "스크립트 폴더 열기";

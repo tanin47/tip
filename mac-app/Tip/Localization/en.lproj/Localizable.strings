@@ -72,6 +72,7 @@
 "Settings.configuration.detail.description" = "Description";
 "Settings.configuration.detail.match" = "Match Rule";
 "Settings.configuration.detail.command.explanation" = "Use **{input}** to represent the selected text.";
+"Settings.configuration.detail.command.warning.execute" = "Tip puts the selected text into the command exactly as it is, and bash runs the result. If the selection contains shell syntax, such as `; rm -rf ~`, bash runs that too. Quotes around {input} don't prevent it. Only pick this tip for text you trust.";
 "Settings.configuration.detail.label" = "Shown Label";
 "Settings.configuration.detail.label.explanation" = "Configure how Tip is shown, **{input}** represents the hightlighted text, **{output}** is the result of execution...";
 "Settings.configuration.detail.openFolder" = "Open script folder";

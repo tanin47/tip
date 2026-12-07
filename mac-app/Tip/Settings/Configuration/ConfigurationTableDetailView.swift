@@ -117,6 +117,18 @@ struct ConfigurationTableDetailView: View {
                         Text(LocalizedStringKey(R.string.localizable.settingsConfigurationDetailCommandExplanation()))
                             .font(.footnote)
                             .padding([.vertical], 4)
+
+                        if let commandWarning = presenter.configuration.commandWarning {
+                            Label {
+                                Text(LocalizedStringKey(commandWarning))
+                                    .fixedSize(horizontal: false, vertical: true)
+                            } icon: {
+                                Image(systemName: "exclamationmark.triangle.fill")
+                            }
+                            .font(.footnote)
+                            .foregroundColor(.orange)
+                            .padding([.bottom], 4)
+                        }
                     }
 
                     if presenter.shouldAskForScriptDirPermission {

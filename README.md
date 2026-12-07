@@ -136,6 +136,9 @@ Go to **Settings > Built-in Tips** to add tips without writing a script:
 
 Each tip has a match rule (every text, starts with, or contains), so it only shows up when it's relevant.
 
+> [!WARNING]
+> **Execute bash** puts the selected text into the command exactly as it is, and bash runs the result. If the selection contains shell syntax, for example `; rm -rf ~`, bash runs that too. Putting quotes around `{input}` doesn't prevent it, because the selection can contain quotes as well. Only pick an Execute bash tip for text you trust, and use a match rule to narrow down when it shows up. The command runs only when you pick the tip, not when the tooltip appears.
+
 ### With code: a provider script
 
 For full control, write a provider script in any language. Tip runs it with the selected text and shows the items it prints as JSON:
