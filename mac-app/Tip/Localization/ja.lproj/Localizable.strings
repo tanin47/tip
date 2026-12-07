@@ -72,6 +72,7 @@
 "Settings.configuration.detail.description" = "説明";
 "Settings.configuration.detail.match" = "マッチルール";
 "Settings.configuration.detail.command.explanation" = "Tipの実行方法の設定、**{input}** はハイライトされたテキストを表します...";
+"Settings.configuration.detail.command.warning.execute" = "Tipは選択したテキストをそのままコマンドに埋め込み、bashがそれを実行します。選択範囲に `; rm -rf ~` のようなシェル構文が含まれていると、それも実行されます。{input} を引用符で囲んでも防げません。信頼できるテキストに対してのみ、このTipを選んでください。";
 "Settings.configuration.detail.label" = "表示ラベル";
 "Settings.configuration.detail.label.explanation" = "Tipの表示方法を設定します。**{input}** はハイライトされたテキストを表し、**{output}** は実行結果です...";
 "Settings.configuration.detail.openFolder" = "スクリプトフォルダを開く";

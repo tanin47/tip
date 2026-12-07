@@ -58,6 +58,7 @@
 "Settings.configuration.detail.description" = "Description";
 "Settings.configuration.detail.match" = "Match Rule";
 "Settings.configuration.detail.command.explanation" = "Configure how Tip is executed, **{input}** represents the hightlighted text...";
+"Settings.configuration.detail.command.warning.execute" = "Tip 会把选中的文本原样放进命令，然后由 bash 执行。如果选中的文本包含 shell 语法（例如 `; rm -rf ~`），bash 也会执行它。给 {input} 加引号并不能防止这种情况。请只对你信任的文本选择此 Tip。";
 "Settings.configuration.detail.label" = "Shown Label";
 "Settings.configuration.detail.label.explanation" = "Configure how Tip is shown, **{input}** represents the hightlighted text, **{output}** is the result of execution...";
 "Settings.configuration.detail.openFolder" = "Open script folder";

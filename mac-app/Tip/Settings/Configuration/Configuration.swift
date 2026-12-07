@@ -205,6 +205,16 @@ struct Configuration: Codable, Equatable, Identifiable {
         }
     }
 
+    /// A warning shown under the command, for types where the selected text can do harm.
+    var commandWarning: String? {
+        switch type {
+        case 4:  // execute
+            return R.string.localizable.settingsConfigurationDetailCommandWarningExecute()
+        default:
+            return nil
+        }
+    }
+
     private enum CodingKeys: String, CodingKey {
         case id
         case name
