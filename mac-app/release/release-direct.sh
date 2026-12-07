@@ -1,7 +1,7 @@
 #!/bin/sh
 #
 # Builds the direct-download release for one architecture: a Developer ID-signed, notarized
-# ProgrammableTooltip.app in a zip, plus the appcast that tells installed copies of that architecture about it.
+# ProgrammableTooltip.app in a disk image (.dmg), plus the appcast that tells installed copies of that architecture about it.
 # See "Release" in DEVELOP.md. The Release workflow (.github/workflows/release.yml) runs this for each
 # architecture when a GitHub release is published.
 #
@@ -83,30 +83,61 @@ if [ "$tag" != "v$version" ]; then
   echo "error: The release tag is $tag, but the app's version is $version. The tag must be v$version." >&2
   exit 1
 fi
-zip="$dist_dir/ProgrammableTooltip-$version-$arch.zip"
+dmg="$dist_dir/ProgrammableTooltip-$version-$arch.dmg"
 
+# Submits a file to Apple's notary service and waits for the result.
+notarize() {
+  if [ -n "${NOTARY_APPLE_ID:-}" ]; then
+    xcrun notarytool submit "$1" \
+      --apple-id "$NOTARY_APPLE_ID" --team-id "$team_id" --password "$NOTARY_PASSWORD" --wait
+  else
+    xcrun notarytool submit "$1" --keychain-profile "${NOTARY_PROFILE:-tip-notary}" --wait
+  fi
+}
+
+# The app is notarized and stapled first, so the copy people drag out of the disk image carries its own ticket
+# and opens even when the Mac is offline. The disk image is then notarized and stapled too, so Gatekeeper
+# accepts opening it.
 if [ "${SKIP_NOTARIZE:-}" = 1 ]; then
   echo "==> Skipping notarization. Don't publish this build."
 else
-  echo "==> Notarizing (this takes a few minutes)"
+  echo "==> Notarizing the app (this takes a few minutes)"
   ditto -c -k --sequesterRsrc --keepParent "$app" "$build_dir/notarize.zip"
-  if [ -n "${NOTARY_APPLE_ID:-}" ]; then
-    xcrun notarytool submit "$build_dir/notarize.zip" \
-      --apple-id "$NOTARY_APPLE_ID" --team-id "$team_id" --password "$NOTARY_PASSWORD" --wait
-  else
-    xcrun notarytool submit "$build_dir/notarize.zip" --keychain-profile "${NOTARY_PROFILE:-tip-notary}" --wait
-  fi
+  notarize "$build_dir/notarize.zip"
   rm "$build_dir/notarize.zip"
   xcrun stapler staple "$app"
   spctl --assess --type execute --verbose "$app"
 fi
 
 echo "==> Packaging"
-# The zip is made after stapling, so it carries the notarization ticket.
-ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
+# The disk image holds the app and a link to /Applications to drag it onto.
+dmg_root="$build_dir/dmg"
+rm -rf "$dmg_root"
+mkdir -p "$dmg_root"
+ditto "$app" "$dmg_root/ProgrammableTooltip.app"
+ln -s /Applications "$dmg_root/Applications"
+hdiutil create \
+  -volname "Programmable Tooltip" \
+  -srcfolder "$dmg_root" \
+  -fs HFS+ \
+  -format UDZO \
+  -ov \
+  "$dmg" > "$build_dir/dmg.log" 2>&1 || { tail -40 "$build_dir/dmg.log"; exit 1; }
+rm -rf "$dmg_root"
+# Signed with the same certificate as the app.
+identity=$(codesign -dvv "$app" 2>&1 | sed -n 's/^Authority=\(Developer ID Application: .*\)$/\1/p' | head -1)
+codesign --sign "$identity" --timestamp "$dmg"
+codesign --verify --strict "$dmg"
+
+if [ "${SKIP_NOTARIZE:-}" != 1 ]; then
+  echo "==> Notarizing the disk image"
+  notarize "$dmg"
+  xcrun stapler staple "$dmg"
+  spctl --assess --type open --context context:primary-signature --verbose "$dmg"
+fi
 
 echo "==> Generating the appcast"
-# Signs the zip with the private EdDSA key. The matching public key is SPARKLE_PUBLIC_ED_KEY in the Xcode
+# Signs the disk image with the private EdDSA key. The matching public key is SPARKLE_PUBLIC_ED_KEY in the Xcode
 # project. The appcast's name must match the one in AppUpdater.swift.
 if [ -n "${SPARKLE_ED_KEY_FILE:-}" ]; then
   set -- --ed-key-file "$SPARKLE_ED_KEY_FILE"
