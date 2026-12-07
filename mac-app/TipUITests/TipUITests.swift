@@ -49,6 +49,26 @@ final class TipUITests: XCTestCase {
         assertPasteboard("Return TestInput")
     }
 
+    func testMovingSelectionWithCtrlNAndCtrlP() {
+        launch(withName: "good_provider")
+        XCTAssertEqual("Return TestInput", popovers.getLabel(rowIndex: 0))
+        app.typeKey("n", modifierFlags: .control)
+        app.typeKey("n", modifierFlags: .control)
+        app.typeKey("p", modifierFlags: .control)
+        app.typeKey(XCUIKeyboardKey.`return`, modifierFlags: XCUIElement.KeyModifierFlags.init())
+        assertPasteboard("Value TestInput")
+    }
+
+    func testMovingSelectionWithJAndK() {
+        launch(withName: "good_provider")
+        XCTAssertEqual("Return TestInput", popovers.getLabel(rowIndex: 0))
+        app.typeKey("j", modifierFlags: [])
+        app.typeKey("j", modifierFlags: [])
+        app.typeKey("k", modifierFlags: [])
+        app.typeKey(XCUIKeyboardKey.`return`, modifierFlags: XCUIElement.KeyModifierFlags.init())
+        assertPasteboard("Value TestInput")
+    }
+
     func testGoodProviderClickingOnTextWithLabel() {
         launch(withName: "good_provider")
         XCTAssertEqual("{\n  \"input\": \"TestInput\",\n  \"other\": true\n}", popovers.getLabel(rowIndex: 1))

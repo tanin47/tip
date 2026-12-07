@@ -158,36 +158,61 @@ class TipTableViewPresenter: ObservableObject {
         sizeThatFits = CGSize(width: widthThatFits, height: heightThatFits + 1)  // + 1 for border
     }
 
+    private enum Movement {
+        case up
+        case down
+    }
+
     private func keyDown(with keyEvent: NSEvent) -> Bool {
         if !isShown { return false }
         guard let tips else { return false }
 
-        var handled = false
         switch Int(keyEvent.keyCode) {
         case kVK_Return, kVK_ANSI_KeypadEnter:
             committedIndex = selectedIndex
-            handled = true
+            return true
         case kVK_Escape:
-            handled = true
             onDismissListener()
+            return true
         case kVK_UpArrow:
-            guard selectedIndex != 0 else {
-                selectedIndex = 0
-                return false
-            }
-            selectedIndex -= 1
-            handled = true
+            return moveSelection(.up, in: tips)
         case kVK_DownArrow:
-            guard selectedIndex != tips.endIndex - 1 else {
-                selectedIndex = tips.endIndex - 1
-                return false
-            }
-            selectedIndex += 1
-            handled = true
+            return moveSelection(.down, in: tips)
         default:
-            handled = false
+            break
         }
-        return handled
+
+        guard let movement = movement(for: keyEvent) else { return false }
+        return moveSelection(movement, in: tips)
+    }
+
+    /// Emacs-style (Ctrl-P / Ctrl-N) and Vim-style (K / J) keys that move the selection.
+    private func movement(for keyEvent: NSEvent) -> Movement? {
+        let modifiers = keyEvent.modifierFlags
+            .intersection(.deviceIndependentFlagsMask)
+            .subtracting([.capsLock, .numericPad, .function])
+        let key = keyEvent.charactersIgnoringModifiers?.lowercased()
+
+        switch (modifiers, key) {
+        case (.control, "p"), ([], "k"):
+            return .up
+        case (.control, "n"), ([], "j"):
+            return .down
+        default:
+            return nil
+        }
+    }
+
+    private func moveSelection(_ movement: Movement, in tips: [Tip]) -> Bool {
+        switch movement {
+        case .up:
+            guard selectedIndex > 0 else { return false }
+            selectedIndex -= 1
+        case .down:
+            guard selectedIndex < tips.endIndex - 1 else { return false }
+            selectedIndex += 1
+        }
+        return true
     }
 
     private func dispatchCommitAction(with index: Int) {

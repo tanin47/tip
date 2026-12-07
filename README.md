@@ -114,7 +114,7 @@ Usage
 1. Select some text in any app.
 2. Press your [shortcut](#set-up-your-shortcut). You can also right-click and choose **Services > Programmable Tooltip: Open the tooltip**.
 3. The tooltip appears next to your mouse pointer.
-4. Use the arrow keys to choose an item and press Enter, or click an item.
+4. Use the arrow keys, `Ctrl + N` / `Ctrl + P`, or `J` / `K` to choose an item and press Enter, or click an item.
 
 An item can do one of three things:
 
