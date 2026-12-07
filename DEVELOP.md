@@ -163,8 +163,8 @@ gh release create v4.0.0 --title v4.0.0 --generate-notes
 
 The **Release** workflow (`.github/workflows/release.yml`) then runs `release/release-direct.sh` once for Apple silicon (`arm64`) and once for Intel (`x64`). Each run archives the `release-direct` scheme for that architecture, signs it with Developer ID, notarizes it, and attaches two files to the release:
 
-* `ProgrammableTooltip-<version>-<arch>.zip`: the app
-* `appcast-<arch>.xml`: the feed that tells installed copies of that architecture about the new version, with the zip's EdDSA signature
+* `ProgrammableTooltip-<version>-<arch>.dmg`: a disk image with the app and a link to /Applications. Both the app and the disk image are notarized and stapled
+* `appcast-<arch>.xml`: the feed that tells installed copies of that architecture about the new version, with the disk image's EdDSA signature
 
 The workflow fails if the tag isn't `v` followed by the app's version. If a run fails, fix the cause and re-run it from the Actions tab; it replaces the files it already attached.
 
