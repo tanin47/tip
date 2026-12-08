@@ -148,6 +148,15 @@ class TipAppDelegate: NSObject {
         let loc = NSEvent.mouseLocation
         tipWindow.setFrameOrigin(NSPoint(x: loc.x, y: loc.y))
 
+        // On the first activation, the content view isn't loaded yet, so the popover would use its default size
+        // (320x320) to decide where to appear. A popover that tall doesn't fit below the cursor, so it's placed above
+        // the cursor and then shrinks to the real size, leaving it far above the cursor. Size the popover to its
+        // content before showing it.
+        if let contentViewController = popover.contentViewController {
+            contentViewController.view.layoutSubtreeIfNeeded()
+            popover.contentSize = contentViewController.view.fittingSize
+        }
+
         if let contentView = tipWindow.contentView {
             popover.show(
                 relativeTo: contentView.bounds,
