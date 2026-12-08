@@ -10,6 +10,9 @@ class TipAppDelegate: NSObject {
         static let popoverShouldCloseNotification = NSNotification.Name("popoverShouldCloseNotification")
         static let openSettingsNotification = NSNotification.Name("openSettingsNotification")
         static let openLogNotification = NSNotification.Name("openLogNotification")
+        /// How long to wait for the tips before showing the tooltip with the loading label. Most providers finish
+        /// sooner, so the tooltip appears once, already at the size of its tips, instead of resizing as it opens.
+        static let loadingLabelDelay: DispatchTimeInterval = .milliseconds(300)
     }
 
     private lazy var statusItem: NSStatusItem = {
@@ -70,6 +73,8 @@ class TipAppDelegate: NSObject {
     private var tipper: Tipper = CompositeTipper()
     private var tipReceiver: TipReceiver?
     private var tipPopover: NSPopover?
+    /// Shows the tooltip with the loading label if the tips take longer than `Constants.loadingLabelDelay`.
+    private var pendingPopoverShow: DispatchWorkItem?
     private var tipTableViewController: TipTableViewController?
 
     private var suppressStatusItemShowing: Int = 0
@@ -144,9 +149,6 @@ class TipAppDelegate: NSObject {
         if popover.isShown {
             popover.close()
         }
-
-        let loc = NSEvent.mouseLocation
-        tipWindow.setFrameOrigin(NSPoint(x: loc.x, y: loc.y))
 
         if let contentView = tipWindow.contentView {
             showPopoverAtCursor(popover, anchor: contentView)
@@ -379,6 +381,22 @@ extension TipAppDelegate: TipReceiverListener {
 
     func onTipProcessStarted() {
         Aptabase.shared.trackEvent("tip_process_started")
+
+        // An Execute tip runs a new activation while the tooltip is open. Keep the tooltip and its tips until the
+        // new tips arrive, and switch to the loading label only if they take a while.
+        if tipper.continuous, let popover = tipPopover, popover.isShown {
+            pendingPopoverShow?.cancel()
+            let showLoading = DispatchWorkItem { [weak self] in
+                guard let self, self.tipPopover === popover else { return }
+                self.pendingPopoverShow = nil
+                self.tipTableViewController?.setLoading()
+                self.repositionPopover()
+            }
+            pendingPopoverShow = showLoading
+            DispatchQueue.main.asyncAfter(deadline: .now() + Constants.loadingLabelDelay, execute: showLoading)
+            return
+        }
+
         let popover = NSPopover()
         popover.behavior = .transient
         popover.animates = true
@@ -388,18 +406,48 @@ extension TipAppDelegate: TipReceiverListener {
         self.tipTableViewController?.setLoading()
 
         self.tipPopover = popover
-        self.showPopover(popover)
+
+        // Anchor the tooltip where the cursor is now, even if it's shown later.
+        let loc = NSEvent.mouseLocation
+        tipWindow.setFrameOrigin(NSPoint(x: loc.x, y: loc.y))
+
+        // Wait for the tips instead of showing the loading label right away. See onTipProcessEndedWithSuccess.
+        pendingPopoverShow?.cancel()
+        let show = DispatchWorkItem { [weak self] in
+            guard let self, self.tipPopover === popover else { return }
+            self.pendingPopoverShow = nil
+            self.showPopover(popover)
+        }
+        pendingPopoverShow = show
+        DispatchQueue.main.asyncAfter(deadline: .now() + Constants.loadingLabelDelay, execute: show)
     }
 
     func onTipProcessEndedWithSuccess(from: TipReceiver, tips: [Tip]) {
         Aptabase.shared.trackEvent("tip_process_succeeded", with: ["items": tips.count])
         if tips.isEmpty && tipper.continuous {
             tipper.continuous = false
-            // TODO: Solve the flicker when using the execute tip that doesn't have futher items.
+            // If the tooltip isn't shown yet, it never appears.
+            pendingPopoverShow?.cancel()
+            pendingPopoverShow = nil
             tipPopover?.close()
         } else {
+            let wasWaitingToShow = pendingPopoverShow != nil
+            pendingPopoverShow?.cancel()
+            pendingPopoverShow = nil
             tipTableViewController!.update(with: tips)
-            repositionPopover()
+
+            guard let popover = tipPopover else { return }
+            if popover.isShown {
+                // It's showing the loading label or the previous tips, so it resizes to the new tips.
+                repositionPopover()
+            } else if wasWaitingToShow {
+                // Show it for the first time, already at the size of its tips. Let SwiftUI apply the tips before the
+                // popover measures them.
+                DispatchQueue.main.async {
+                    guard self.tipPopover === popover, !popover.isShown else { return }
+                    self.showPopover(popover)
+                }
+            }
         }
     }
 
