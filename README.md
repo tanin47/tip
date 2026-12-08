@@ -9,7 +9,7 @@
 
 **Select text in any Mac app, press a shortcut, and get instant actions for it.** Convert a timestamp, decode base64, open a JIRA ticket from its ID, or jump from a stack trace line to the file on GitHub, all without leaving the keyboard.
 
-It's like PopClip, but you decide exactly what shows up, with no code or with a script in any language. And it's **free and open source**.
+It's like PopClip, but you decide exactly what shows up, with no code or with a script in any language. It's also more private: Tip runs in Apple's App Sandbox and never asks for the Accessibility permission, so it only ever sees the text you select. And it's **free and open source**.
 
 [Demo](https://github.com/user-attachments/assets/1411cd1e-2a5b-4681-94ef-73efdbd4dae2)
 
