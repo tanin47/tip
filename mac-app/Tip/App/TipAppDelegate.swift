@@ -148,21 +148,8 @@ class TipAppDelegate: NSObject {
         let loc = NSEvent.mouseLocation
         tipWindow.setFrameOrigin(NSPoint(x: loc.x, y: loc.y))
 
-        // On the first activation, the content view isn't loaded yet, so the popover would use its default size
-        // (320x320) to decide where to appear. A popover that tall doesn't fit below the cursor, so it's placed above
-        // the cursor and then shrinks to the real size, leaving it far above the cursor. Size the popover to its
-        // content before showing it.
-        if let contentViewController = popover.contentViewController {
-            contentViewController.view.layoutSubtreeIfNeeded()
-            popover.contentSize = contentViewController.view.fittingSize
-        }
-
         if let contentView = tipWindow.contentView {
-            popover.show(
-                relativeTo: contentView.bounds,
-                of: contentView,
-                preferredEdge: .minY
-            )
+            showPopoverAtCursor(popover, anchor: contentView)
             // The below is needed. Otherwise, we would need to click 2 times to select a tip. This only happens when the tooltip is activated for the first time.
 
             let window = popover.contentViewController!.view.window!
@@ -172,6 +159,32 @@ class TipAppDelegate: NSObject {
             } else {
                 window.orderFrontRegardless()
             }
+        }
+    }
+
+    /// Sizes the popover to its current content and shows it below the anchor, or above it when it doesn't fit below.
+    /// Calling this while the popover is shown moves it.
+    private func showPopoverAtCursor(_ popover: NSPopover, anchor: NSView) {
+        // The popover picks its position from its content size, but it doesn't know the size of content that hasn't
+        // been laid out yet. On the first activation, it would use its default size (320x320), which doesn't fit below
+        // the cursor, so it would appear above the cursor and then shrink, leaving it far above the cursor.
+        if let contentViewController = popover.contentViewController {
+            contentViewController.view.layoutSubtreeIfNeeded()
+            popover.contentSize = contentViewController.view.fittingSize
+        }
+        popover.show(relativeTo: anchor.bounds, of: anchor, preferredEdge: .minY)
+    }
+
+    /// Moves the shown popover after its content changed size. Otherwise, a popover that grows (from the loading
+    /// label to the tips) keeps the position picked for the old size and can extend past the bottom of the screen,
+    /// under the Dock.
+    private func repositionPopover() {
+        // Let SwiftUI apply the new content before measuring it.
+        DispatchQueue.main.async {
+            guard let popover = self.tipPopover, popover.isShown, let anchor = self.tipWindow.contentView else {
+                return
+            }
+            self.showPopoverAtCursor(popover, anchor: anchor)
         }
     }
 
@@ -386,6 +399,7 @@ extension TipAppDelegate: TipReceiverListener {
             tipPopover?.close()
         } else {
             tipTableViewController!.update(with: tips)
+            repositionPopover()
         }
     }
 
