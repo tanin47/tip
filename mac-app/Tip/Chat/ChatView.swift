@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 struct ChatView: View {
@@ -6,6 +7,13 @@ struct ChatView: View {
     let onClose: () -> Void
 
     @State private var inputHeight: CGFloat = ChatInputView.lineHeight
+
+    /// Whether the chat is scrolled to the bottom, so it keeps following the reply as it streams. Scrolling up stops
+    /// that, e.g. to read a long message, and scrolling back to the bottom starts it again.
+    @State private var isAtBottom = true
+
+    /// How close to the bottom still counts as at the bottom.
+    private static let bottomTolerance: CGFloat = 24
 
     /// The space between the reply box's border and its text.
     private let inputPadding = EdgeInsets(top: 7, leading: 10, bottom: 7, trailing: 10)
@@ -30,7 +38,9 @@ struct ChatView: View {
 
             ScrollViewReader { reader in
                 ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 12) {
+                    // Not lazy: a lazy stack guesses the height of rows it hasn't laid out, so the scroll bar jumps
+                    // around a tall row, such as a long message that's expanded.
+                    VStack(alignment: .leading, spacing: 12) {
                         ForEach(presenter.messages) { message in
                             ChatMessageRow(
                                 message: message,
@@ -70,8 +80,23 @@ struct ChatView: View {
                     }
                     .padding(16)
                 }
-                .onChange(of: presenter.messages) {
-                    reader.scrollTo("bottom", anchor: .bottom)
+                .onScrollGeometryChange(for: ScrollPlace.self) { geometry in
+                    ScrollPlace(
+                        distanceFromBottom: geometry.contentSize.height - geometry.visibleRect.maxY,
+                        contentHeight: geometry.contentSize.height
+                    )
+                } action: { old, new in
+                    // When the content grows, e.g. with more of the reply, it isn't you scrolling away.
+                    guard new.contentHeight == old.contentHeight || !isAtBottom else { return }
+                    isAtBottom = new.distanceFromBottom <= Self.bottomTolerance
+                }
+                .onChange(of: presenter.messages) { old, new in
+                    // Sending a message always goes to the bottom, to show it and its reply.
+                    let sent = new.count > old.count && new.last?.role == .user
+                    if sent || isAtBottom {
+                        isAtBottom = true
+                        reader.scrollTo("bottom", anchor: .bottom)
+                    }
                 }
             }
 
@@ -135,6 +160,12 @@ struct ChatView: View {
     }
 }
 
+/// Where the chat is scrolled to.
+private struct ScrollPlace: Equatable {
+    let distanceFromBottom: CGFloat
+    let contentHeight: CGFloat
+}
+
 /// Shows which account and model the agent runs with.
 private struct ChatAgentBar: View {
     let agent: ChatAgent
@@ -192,8 +223,7 @@ private struct ChatMessageRow: View {
         case .user:
             HStack {
                 Spacer(minLength: 40)
-                Text(message.text)
-                    .textSelection(.enabled)
+                CollapsibleText(text: message.text)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
                     .background(
@@ -268,5 +298,68 @@ private struct ChatMessageRow: View {
             attributed[lower..<upper].link = url
         }
         return attributed
+    }
+}
+
+/// Text that shows only its first lines when it's long, with a toggle to show all of it, e.g. a long first message
+/// with the selected text in it.
+private struct CollapsibleText: View {
+    let text: String
+
+    static let collapsedLineLimit = 8
+
+    @State private var isExpanded = false
+    /// The width the text wraps at.
+    @State private var width: CGFloat = 0
+
+    /// Whether the collapsed text doesn't show all of it. Counts the lines with AppKit instead of measuring hidden
+    /// copies of the text, which some versions of macOS still show to VoiceOver.
+    private var isLong: Bool {
+        return width > 0 && Self.lineCount(of: text, width: width) > Self.collapsedLineLimit
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(text)
+                .lineLimit(isExpanded ? nil : Self.collapsedLineLimit)
+                .textSelection(.enabled)
+                .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { width = $0 }
+
+            if isLong {
+                Button(isExpanded ? R.string.localizable.chatShowLess() : R.string.localizable.chatShowMore()) {
+                    isExpanded.toggle()
+                }
+                .buttonStyle(.link)
+                .font(.footnote)
+                .accessibilityIdentifier("chat-expand")
+            }
+        }
+    }
+
+    /// How many lines `text` takes in the body font when it wraps at `width`.
+    static func lineCount(of text: String, width: CGFloat) -> Int {
+        let storage = NSTextStorage(
+            string: text,
+            attributes: [.font: NSFont.preferredFont(forTextStyle: .body)]
+        )
+        let layoutManager = NSLayoutManager()
+        // A little extra width, so a line that just fits doesn't count as two because of rounding.
+        let container = NSTextContainer(size: CGSize(width: width + 1, height: .greatestFiniteMagnitude))
+        container.lineFragmentPadding = 0
+        layoutManager.addTextContainer(container)
+        storage.addLayoutManager(layoutManager)
+
+        var lines = 0
+        let glyphs = layoutManager.glyphRange(for: container)
+        layoutManager.enumerateLineFragments(forGlyphRange: glyphs) { _, _, _, _, stop in
+            lines += 1
+            if lines > collapsedLineLimit {
+                stop.pointee = true
+            }
+        }
+        if layoutManager.extraLineFragmentTextContainer != nil {
+            lines += 1
+        }
+        return lines
     }
 }

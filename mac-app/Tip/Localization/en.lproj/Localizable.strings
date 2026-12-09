@@ -169,3 +169,5 @@
 "Chat.fastMode.off.short" = "Fast mode off";
 "Chat.fastMode.off" = "Fast mode is off for this chat (%1$@).";
 "Chat.fastMode.off.extraUsage" = "Fast mode is off for this chat because extra usage isn't turned on for your account.";
+"Chat.showMore" = "Show more";
+"Chat.showLess" = "Show less";

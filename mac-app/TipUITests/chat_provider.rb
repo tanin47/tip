@@ -45,6 +45,12 @@ def main(args)
       emit('activity', 'Reading notes.txt')
       sleep 1.5
       emit('text', 'Done reading')
+    elsif args[message_index + 1] == 'stream'
+      # A long reply that streams for a few seconds.
+      40.times do |i|
+        emit('text', "Streamed line #{i + 1}\n\n")
+        sleep 0.1
+      end
     elsif args[message_index + 1] == 'fail'
       $stderr.puts 'Something broke'
       exit 1

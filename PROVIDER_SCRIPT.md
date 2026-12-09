@@ -17,7 +17,9 @@ Quick start
     require 'json'
     require 'cgi'
 
-    input = ARGV[0].to_s.strip
+    # Tip runs the script without a locale, so Ruby reads the arguments as raw bytes. They're UTF-8.
+    args = ARGV.map { |arg| arg.dup.force_encoding(Encoding::UTF_8) }
+    input = args[0].to_s.strip
 
     items = [
       {type: 'text', value: "You selected: #{input}"},
@@ -83,6 +85,8 @@ provider.script <args...>
 
 The script isn't started from your login shell, so your shell profile isn't loaded. If the script needs a program that isn't in a standard location, call it by its full path.
 
+The script also runs without a locale (`LANG` isn't set). The arguments are UTF-8, but some languages can't tell. Ruby reads them as raw bytes, and `to_json` then fails on text such as `’` or an emoji with `Encoding::UndefinedConversionError`. Mark them as UTF-8 first: `args = ARGV.map { |arg| arg.dup.force_encoding(Encoding::UTF_8) }`. Python 3 already reads them as UTF-8.
+
 ### What the script must print
 
 The script prints one JSON array of items on stdout and exits with status 0. Tip shows the items in the order they're printed.
@@ -147,13 +151,15 @@ An `execute` item lets the script do slow or side-effecting work only when you a
 
 require 'json'
 
-if ARGV[0] == '--word-count'
+args = ARGV.map { |arg| arg.dup.force_encoding(Encoding::UTF_8) }
+
+if args[0] == '--word-count'
   # Second run: provider.script --word-count <selected-text>
-  count = ARGV[1].to_s.split.size
+  count = args[1].to_s.split.size
   puts [{type: 'text', label: "#{count} words", value: count.to_s}].to_json
 else
   # First run: provider.script <selected-text> --bundle-identifier <bundle-id>
-  input = ARGV[0].to_s
+  input = args[0].to_s
   puts [{type: 'execute', label: 'Count words', args: ['--word-count', input]}].to_json
 end
 ```
@@ -257,6 +263,7 @@ Things to watch out for
 ------------------------
 
 * **Hard links, not symbolic links.** Tip can't follow a symbolic link (`ln -s`) to a file outside its script folder. If you keep the script somewhere else, use a hard link (`ln`). Some text editors save by writing a new file and renaming it, which breaks a hard link, so check that the linked file is still updated.
+* **Text that isn't plain ASCII.** Test with a selection such as `it’s — done…` or an emoji. In Ruby, a script that doesn't mark `ARGV` as UTF-8 fails on it (see [How Tip runs it](#how-tip-runs-it)).
 * **The script isn't executable.** The tooltip shows a notice with the path and asks you to `chmod 755` it.
 * **The script doesn't exist.** Tip shows only the built-in tips, with no error.
 * **Inspect before you install.** A provider script runs with your permissions. Always read the source code of a script you didn't write before using it.

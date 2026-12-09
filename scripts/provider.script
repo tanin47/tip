@@ -105,5 +105,6 @@ def get_text_length(input)
 end
 
 if __FILE__ == $0
-  main(ARGV[0])
+  # Tip runs the script without a locale, so Ruby reads the arguments as raw bytes. They're UTF-8.
+  main(ARGV[0].to_s.dup.force_encoding(Encoding::UTF_8))
 end
