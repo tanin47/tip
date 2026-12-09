@@ -70,7 +70,13 @@ These examples come from the [example provider script](./scripts/provider.script
 Installation
 -------------
 
-1. Download `ProgrammableTooltip.app` from [the latest release](https://github.com/tanin47/tip/releases/latest) (`arm64` for a Mac with Apple silicon, `x64` for a Mac with an Intel processor) and move it to `/Applications`. It updates itself.
+1. Install with [Homebrew](https://brew.sh):
+
+   ```sh
+   brew install programmabletooltip
+   ```
+
+   Or download `ProgrammableTooltip.app` from [the latest release](https://github.com/tanin47/tip/releases/latest) (`arm64` for a Mac with Apple silicon, `x64` for a Mac with an Intel processor) and move it to `/Applications`. It updates itself.
 2. Open the app and go to **Settings > General**. It walks you through setting up the shortcut and lets you test the tooltip.
 
 That's it. Select `1577733633` and press your shortcut to try it.
