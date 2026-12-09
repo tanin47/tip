@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 struct ChatView: View {
@@ -308,12 +309,13 @@ private struct CollapsibleText: View {
     static let collapsedLineLimit = 8
 
     @State private var isExpanded = false
-    @State private var fullHeight: CGFloat = 0
-    @State private var collapsedHeight: CGFloat = 0
+    /// The width the text wraps at.
+    @State private var width: CGFloat = 0
 
-    /// Whether the collapsed text doesn't show all of it.
+    /// Whether the collapsed text doesn't show all of it. Counts the lines with AppKit instead of measuring hidden
+    /// copies of the text, which some versions of macOS still show to VoiceOver.
     private var isLong: Bool {
-        return fullHeight > collapsedHeight + 1
+        return width > 0 && Self.lineCount(of: text, width: width) > Self.collapsedLineLimit
     }
 
     var body: some View {
@@ -321,20 +323,7 @@ private struct CollapsibleText: View {
             Text(text)
                 .lineLimit(isExpanded ? nil : Self.collapsedLineLimit)
                 .textSelection(.enabled)
-                .background(alignment: .topLeading) {
-                    // Measures the text at the same width, both whole and collapsed.
-                    ZStack(alignment: .topLeading) {
-                        Text(text)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { fullHeight = $0 }
-                        Text(text)
-                            .lineLimit(Self.collapsedLineLimit)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { collapsedHeight = $0 }
-                    }
-                    .hidden()
-                    .accessibilityHidden(true)
-                }
+                .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { width = $0 }
 
             if isLong {
                 Button(isExpanded ? R.string.localizable.chatShowLess() : R.string.localizable.chatShowMore()) {
@@ -345,5 +334,32 @@ private struct CollapsibleText: View {
                 .accessibilityIdentifier("chat-expand")
             }
         }
+    }
+
+    /// How many lines `text` takes in the body font when it wraps at `width`.
+    static func lineCount(of text: String, width: CGFloat) -> Int {
+        let storage = NSTextStorage(
+            string: text,
+            attributes: [.font: NSFont.preferredFont(forTextStyle: .body)]
+        )
+        let layoutManager = NSLayoutManager()
+        // A little extra width, so a line that just fits doesn't count as two because of rounding.
+        let container = NSTextContainer(size: CGSize(width: width + 1, height: .greatestFiniteMagnitude))
+        container.lineFragmentPadding = 0
+        layoutManager.addTextContainer(container)
+        storage.addLayoutManager(layoutManager)
+
+        var lines = 0
+        let glyphs = layoutManager.glyphRange(for: container)
+        layoutManager.enumerateLineFragments(forGlyphRange: glyphs) { _, _, _, _, stop in
+            lines += 1
+            if lines > collapsedLineLimit {
+                stop.pointee = true
+            }
+        }
+        if layoutManager.extraLineFragmentTextContainer != nil {
+            lines += 1
+        }
+        return lines
     }
 }

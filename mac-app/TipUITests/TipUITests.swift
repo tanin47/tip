@@ -298,7 +298,10 @@ final class TipUITests: XCTestCase {
         let expand = window.links["chat-expand"]
         XCTAssertTrue(expand.waitForExistence(timeout: 3))
         XCTAssertEqual("Show more", expand.label)
-        let message = window.staticTexts.matching(NSPredicate(format: "value BEGINSWITH 'Line 1'")).firstMatch
+        // The message shows up once, so VoiceOver reads it once.
+        let messages = window.staticTexts.matching(NSPredicate(format: "value BEGINSWITH 'Line 1'"))
+        XCTAssertEqual(1, messages.count)
+        let message = messages.firstMatch
         let collapsedHeight = message.frame.height
 
         expand.click()
