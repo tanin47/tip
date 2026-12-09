@@ -275,6 +275,77 @@ final class TipUITests: XCTestCase {
         waitFor(window.staticTexts["Reading notes.txt"], "exists == false")
     }
 
+    func testChatCollapsesALongMessage() {
+        launch(withName: "chat_provider")
+        popovers.click(rowIndex: 0)
+
+        let window = app.windows["Revise TestInput"]
+        XCTAssertTrue(window.waitForExistence(timeout: 5))
+        let reply = window.staticTexts.matching(identifier: "chat-reply").element(boundBy: 0)
+        waitFor(reply, "value == 'Revised TestInput'", timeout: 5)
+        // The short first message isn't collapsed.
+        XCTAssertFalse(window.links["chat-expand"].exists)
+
+        let longMessage = (1...20).map { "Line \($0)" }.joined(separator: "\n")
+        pasteBoard.clearContents()
+        pasteBoard.setString(longMessage, forType: .string)
+        let input = window.textViews["chat-input"]
+        input.click()
+        input.typeKey("v", modifierFlags: .command)
+        input.typeText("\r")
+
+        // A link-style button shows up as a link.
+        let expand = window.links["chat-expand"]
+        XCTAssertTrue(expand.waitForExistence(timeout: 3))
+        XCTAssertEqual("Show more", expand.label)
+        let message = window.staticTexts.matching(NSPredicate(format: "value BEGINSWITH 'Line 1'")).firstMatch
+        let collapsedHeight = message.frame.height
+
+        expand.click()
+        waitFor(expand, "label == 'Show less'")
+        XCTAssertGreaterThan(message.frame.height, collapsedHeight * 2)
+
+        expand.click()
+        waitFor(expand, "label == 'Show more'")
+        XCTAssertEqual(collapsedHeight, message.frame.height, accuracy: 1)
+    }
+
+    func testChatStopsFollowingTheReplyAfterScrollingUp() {
+        launch(withName: "chat_provider")
+        popovers.click(rowIndex: 0)
+
+        let window = app.windows["Revise TestInput"]
+        XCTAssertTrue(window.waitForExistence(timeout: 5))
+        let reply = window.staticTexts.matching(identifier: "chat-reply").element(boundBy: 0)
+        waitFor(reply, "value == 'Revised TestInput'", timeout: 5)
+
+        let input = window.textViews["chat-input"]
+        input.click()
+        input.typeText("stream\r")
+
+        let scrollView = window.scrollViews.firstMatch
+        // Each streamed line is a paragraph of its own.
+        XCTAssertTrue(window.staticTexts["Streamed line 15"].waitForExistence(timeout: 5))
+
+        // Scroll back up to the first message while the reply still streams.
+        scrollView.scroll(byDeltaX: 0, deltaY: 5000)
+        let firstMessage = window.staticTexts["Please revise TestInput"]
+        XCTAssertTrue(scrollView.frame.contains(firstMessage.frame))
+
+        // The chat stays where you scrolled to until the reply ends.
+        XCTAssertTrue(window.staticTexts["Streamed line 40"].waitForExistence(timeout: 10))
+        XCTAssertTrue(window.buttons["chat-send"].waitForExistence(timeout: 3))
+        XCTAssertTrue(scrollView.frame.contains(firstMessage.frame))
+
+        // Sending a message goes back to the bottom.
+        input.click()
+        input.typeText("Shorter\r")
+        let lastReply = window.staticTexts["Reply to Shorter in session-1"]
+        XCTAssertTrue(lastReply.waitForExistence(timeout: 5))
+        XCTAssertTrue(scrollView.frame.contains(lastReply.frame))
+        XCTAssertFalse(scrollView.frame.contains(firstMessage.frame))
+    }
+
     func testChatShowsTheScriptError() {
         launch(withName: "chat_provider")
         popovers.click(rowIndex: 0)
