@@ -119,6 +119,44 @@ struct ConfigurationTableDetailView: View {
                             .font(.footnote)
                             .fixedSize(horizontal: false, vertical: true)
                             .padding([.bottom], 4)
+
+                        Text(R.string.localizable.settingsConfigurationDetailFolder())
+                            .font(.body)
+                            .bold()
+
+                        HStack(spacing: 8) {
+                            Text(
+                                presenter.folder.isEmpty
+                                    ? R.string.localizable.settingsConfigurationDetailFolderDefault()
+                                    : presenter.folder
+                            )
+                            .foregroundColor(presenter.folder.isEmpty ? .secondary : .primary)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                            .textSelection(.enabled)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .accessibilityIdentifier("chat-folder")
+
+                            Button(R.string.localizable.settingsConfigurationDetailFolderChoose()) {
+                                presenter.chooseFolder()
+                            }
+
+                            if !presenter.folder.isEmpty {
+                                Button(R.string.localizable.settingsConfigurationDetailFolderUseDefault()) {
+                                    presenter.useDefaultFolder()
+                                }
+                            }
+                        }
+                        .padding([.vertical], 4)
+
+                        Text(
+                            presenter.folder.isEmpty
+                                ? R.string.localizable.settingsConfigurationDetailFolderExplanationDefault()
+                                : R.string.localizable.settingsConfigurationDetailFolderExplanation()
+                        )
+                        .font(.footnote)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding([.bottom], 4)
                     }
 
                     if let commandDescription = presenter.configuration.commandDescription {

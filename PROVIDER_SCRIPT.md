@@ -111,6 +111,7 @@ Fields:
 | `value` | string | The text to copy, or the URL to open. For `ai_chat`, the first message of the chat. |
 | `args` | array of strings | The arguments for the second run of an `execute` item, or for every turn of an `ai_chat` item. |
 | `agent` | string | For `ai_chat`: `claude` (Claude Code) or `codex` (Codex). |
+| `folder` | string | For `ai_chat` with an `agent`: the folder to run the agent in, for example `~/projects/my-app`. |
 | `autoExecuteIfFirst` | boolean | If `true` and the item is the first one in the tooltip, Tip performs it right away instead of waiting for you to pick it. |
 
 Rules:
@@ -171,7 +172,17 @@ Give the item an `agent` and the first message as `value`:
 {"type": "ai_chat", "label": "Revise", "agent": "claude", "value": "Revise this text. Reply with only the revised text.\n\nme and him goes to store"}
 ```
 
-Tip runs the agent installed on your Mac, with your login, and keeps the conversation going when you reply. Claude Code runs without tools, and Codex runs in its read-only sandbox. Tip writes a helper, `tip-agent-chat.script`, into the script folder to run them, so it needs write access to that folder: give it once from **Settings > Built-in Tips** by adding an AI chat tip.
+Tip runs the agent installed on your Mac, with your login, and keeps the conversation going when you reply. Neither agent can change your files: Claude Code runs without tools, and Codex runs in its read-only sandbox.
+
+To let the agent look at a project, add its `folder`:
+
+```json
+{"type": "ai_chat", "label": "Explain this error", "agent": "claude", "folder": "~/projects/my-app", "value": "Explain this error from my app:\n\nNullPointerException at HomeController.scala:34"}
+```
+
+The agent then runs in that folder and can read the `CLAUDE.md`, `AGENTS.md`, skills and files in it. It still can't change your files. For Claude Code, Tip turns on its Read, Grep, Glob and Skill tools only. If the folder doesn't exist, the chat shows an error.
+
+Tip writes a helper, `tip-agent-chat.script`, into the script folder to run them, so it needs write access to that folder: give it once from **Settings > Built-in Tips** by adding an AI chat tip.
 
 You don't need a provider script for this: **Settings > Built-in Tips > Add: AI chat** makes the same tip without code.
 
@@ -203,6 +214,7 @@ Each run prints JSON objects on stdout, **one per line**, and flushes after each
 | `text` | More of the reply. Tip adds `value` to what it has shown so far. |
 | `session` | Tip passes `value` back as `--chat-session` on the next turn, so the script can find the conversation, for example a Claude Code session ID. Empty until the script prints one. |
 | `error` | Tip shows `value` as an error. |
+| `activity` | Tip shows `value` as what the agent is doing, for example `Reading notes.txt`, until more of the reply arrives. |
 
 Rules:
 

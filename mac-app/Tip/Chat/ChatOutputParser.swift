@@ -8,6 +8,30 @@ enum ChatEvent: Equatable {
     case session(String)
     /// The turn failed.
     case error(String)
+    /// What the agent is doing, e.g. reading a file, shown until more of the reply arrives.
+    case activity(String)
+}
+
+/// Describes a tool call for the chat's activity line, e.g. "Reading notes.txt".
+enum ChatActivity {
+    static func describe(tool: String, input: [String: Any]) -> String {
+        func string(_ key: String) -> String? {
+            return (input[key] as? String).flatMap { $0.isEmpty ? nil : $0 }
+        }
+        switch tool {
+        case "Read":
+            let file = string("file_path").map { ($0 as NSString).lastPathComponent } ?? ""
+            return R.string.localizable.chatActivityRead(file)
+        case "Grep":
+            return R.string.localizable.chatActivitySearch(string("pattern") ?? "")
+        case "Glob":
+            return R.string.localizable.chatActivityFind(string("pattern") ?? "")
+        case "Skill":
+            return R.string.localizable.chatActivitySkill(string("skill") ?? string("name") ?? "")
+        default:
+            return R.string.localizable.chatActivityTool(tool)
+        }
+    }
 }
 
 /// Turns the lines a chat script prints into chat events.
@@ -29,6 +53,7 @@ extension ChatOutputParser {
 /// {"type": "text", "value": "Part of the reply"}
 /// {"type": "session", "value": "an ID to get back on the next turn"}
 /// {"type": "error", "value": "What went wrong"}
+/// {"type": "activity", "value": "Reading notes.txt"}
 /// ```
 struct ProviderChatOutputParser: ChatOutputParser {
     mutating func parse(line: String) -> [ChatEvent] {
@@ -46,6 +71,8 @@ struct ProviderChatOutputParser: ChatOutputParser {
             return [.session(value)]
         case "error":
             return [.error(value)]
+        case "activity":
+            return [.activity(value)]
         default:
             return []
         }
@@ -100,11 +127,18 @@ struct ClaudeChatOutputParser: ChatOutputParser {
                 break
             }
         case "assistant":
-            // An older Claude Code that doesn't stream partial messages.
-            guard !hasDeltasInMessage,
-                let message = object["message"] as? [String: Any],
+            guard let message = object["message"] as? [String: Any],
                 let content = message["content"] as? [[String: Any]]
             else { break }
+            for block in content where block["type"] as? String == "tool_use" {
+                if let name = block["name"] as? String {
+                    events.append(
+                        .activity(ChatActivity.describe(tool: name, input: block["input"] as? [String: Any] ?? [:]))
+                    )
+                }
+            }
+            // An older Claude Code that doesn't stream partial messages.
+            guard !hasDeltasInMessage else { break }
             for block in content where block["type"] as? String == "text" {
                 if let text = block["text"] as? String, !text.isEmpty {
                     events.append(.text(hasText ? "\n\n" + text : text))
@@ -142,6 +176,12 @@ struct CodexChatOutputParser: ChatOutputParser {
         case "thread.started":
             if let threadID = object["thread_id"] as? String {
                 return [.session(threadID)]
+            }
+        case "item.started":
+            if let item = object["item"] as? [String: Any], item["type"] as? String == "command_execution",
+                let command = item["command"] as? String
+            {
+                return [.activity(R.string.localizable.chatActivityRun(command))]
             }
         case "item.completed":
             if let item = object["item"] as? [String: Any], item["type"] as? String == "agent_message",

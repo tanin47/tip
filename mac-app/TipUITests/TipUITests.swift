@@ -257,6 +257,24 @@ final class TipUITests: XCTestCase {
         XCTAssertFalse(window.staticTexts["# Heading"].exists)
     }
 
+    func testChatShowsTheActivityUntilTheReplyArrives() {
+        launch(withName: "chat_provider")
+        popovers.click(rowIndex: 0)
+
+        let window = app.windows["Revise TestInput"]
+        XCTAssertTrue(window.waitForExistence(timeout: 5))
+        let reply = window.staticTexts.matching(identifier: "chat-reply").element(boundBy: 0)
+        waitFor(reply, "value == 'Revised TestInput'", timeout: 5)
+
+        let input = window.textViews["chat-input"]
+        input.click()
+        input.typeText("activity\r")
+
+        XCTAssertTrue(window.staticTexts["Reading notes.txt"].waitForExistence(timeout: 3))
+        XCTAssertTrue(window.staticTexts["Done reading"].waitForExistence(timeout: 5))
+        waitFor(window.staticTexts["Reading notes.txt"], "exists == false")
+    }
+
     func testChatShowsTheScriptError() {
         launch(withName: "chat_provider")
         popovers.click(rowIndex: 0)

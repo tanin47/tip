@@ -79,7 +79,13 @@
 "Settings.configuration.detail.command.warning.execute" = "Tip puts the selected text into the command exactly as it is, and bash runs the result. If the selection contains shell syntax, such as `; rm -rf ~`, bash runs that too. Quotes around {input} don't prevent it. Only pick this tip for text you trust.";
 "Settings.configuration.detail.command.warning.chat" = "The prompt, including the selected text, goes to the agent you picked, which sends it to its online service.";
 "Settings.configuration.detail.agent" = "Agent";
-"Settings.configuration.detail.agent.explanation" = "Tip runs the agent installed on your Mac with your login. Claude Code runs without tools, and Codex runs in its read-only sandbox.";
+"Settings.configuration.detail.agent.explanation" = "Tip runs the agent installed on your Mac, with your login.";
+"Settings.configuration.detail.folder" = "Folder";
+"Settings.configuration.detail.folder.default" = "Tip's own chat folder";
+"Settings.configuration.detail.folder.choose" = "Choose…";
+"Settings.configuration.detail.folder.useDefault" = "Use Default";
+"Settings.configuration.detail.folder.explanation.default" = "The agent runs in a folder of Tip's own. Choose a folder, such as a project, to let Claude Code and Codex read the CLAUDE.md, AGENTS.md, skills and files in it.";
+"Settings.configuration.detail.folder.explanation" = "Claude Code and Codex run in this folder and can read the CLAUDE.md, AGENTS.md, skills and files in it. They can't change your files.";
 "Settings.configuration.detail.label" = "Shown Label";
 "Settings.configuration.detail.label.explanation" = "Configure how Tip is shown, **{input}** represents the hightlighted text, **{output}** is the result of execution...";
 "Settings.configuration.detail.openFolder" = "Give access to the script folder…";
@@ -141,3 +147,9 @@
 "Chat.login.started" = "Logging in to %1$@. Finish logging in in your browser.";
 "Chat.login.waiting" = "Waiting for you to log in…";
 "Chat.login.succeeded" = "Logged in to %1$@. Trying again…";
+"Chat.activity.read" = "Reading %1$@";
+"Chat.activity.search" = "Searching for %1$@";
+"Chat.activity.find" = "Finding files: %1$@";
+"Chat.activity.run" = "Running %1$@";
+"Chat.activity.skill" = "Using the %1$@ skill";
+"Chat.activity.tool" = "Using %1$@";

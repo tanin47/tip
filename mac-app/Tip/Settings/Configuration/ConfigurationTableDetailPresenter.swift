@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import OSLog
 import SwiftUI
@@ -69,6 +70,37 @@ class ConfigurationTableDetailPresenter: ObservableObject {
                 }
             }
         )
+    }
+
+    /// The folder an AI chat tip runs its agent in, or "" for Tip's own chat folder.
+    var folder: String {
+        return detail.folder ?? ""
+    }
+
+    /// Lets you pick the folder for an AI chat tip. Tip only keeps its path: the agent runs outside the sandbox.
+    func chooseFolder() {
+        let openPanel = NSOpenPanel()
+        openPanel.canChooseDirectories = true
+        openPanel.canChooseFiles = false
+        openPanel.allowsMultipleSelection = false
+        openPanel.canCreateDirectories = true
+        if !folder.isEmpty {
+            openPanel.directoryURL = URL(fileURLWithPath: folder)
+        }
+        openPanel.begin { result in
+            guard result == .OK, let url = openPanel.url else { return }
+            self.setFolder(url.path)
+        }
+    }
+
+    func useDefaultFolder() {
+        setFolder("")
+    }
+
+    private func setFolder(_ folder: String) {
+        guard folder != self.folder else { return }
+        configuration = configuration.copy(folder: folder)
+        saveNewConfiguration()
     }
 
     var agentEditing: Binding<ChatAgent> {

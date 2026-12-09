@@ -89,7 +89,13 @@ final class ChatTurn {
                     let result = try await runner.run { line in
                         lock.lock()
                         let events = parser.parse(line: line)
-                        if events.contains(where: { if case .session = $0 { return false } else { return true } }) {
+                        let showsSomething = events.contains {
+                            switch $0 {
+                            case .text, .error: true
+                            case .session, .activity: false
+                            }
+                        }
+                        if showsSomething {
                             sawOutput = true
                         }
                         lock.unlock()
@@ -168,6 +174,8 @@ struct ProviderScriptChatBackend: ChatBackend {
 struct AgentChatBackend: ChatBackend {
     let agent: ChatAgent
     let prompt: String
+    /// The folder to run the agent in, or "" for Tip's own chat folder.
+    let folder: String
 
     var firstMessage: String? { prompt }
 
@@ -179,7 +187,7 @@ struct AgentChatBackend: ChatBackend {
         }
         return ChatTurn.run(
             script: script,
-            arguments: [agent.rawValue, "--login"],
+            arguments: [agent.rawValue, folder, "--login"],
             parser: PlainTextOutputParser(),
             reportsExitFailure: true
         )
@@ -198,7 +206,7 @@ struct AgentChatBackend: ChatBackend {
 
         return ChatTurn.run(
             script: script,
-            arguments: [agent.rawValue, session ?? "", message ?? prompt],
+            arguments: [agent.rawValue, folder, session ?? "", message ?? prompt],
             parser: parser
         )
     }
@@ -243,12 +251,14 @@ enum AgentChatScript {
     static let content = #"""
         #!/bin/bash
         # Written by Programmable Tooltip to chat with Claude Code or Codex. Tip rewrites it, so don't edit it.
-        # Usage: tip-agent-chat.script <claude|codex> <session ID, or empty for a new chat> <message>
-        #        tip-agent-chat.script <claude|codex> --login
+        # Usage: tip-agent-chat.script <claude|codex> <folder> <session ID, or empty for a new chat> <message>
+        #        tip-agent-chat.script <claude|codex> <folder> --login
+        # <folder> is the folder to run the agent in, or empty for Tip's own chat folder.
 
         agent="$1"
-        session="$2"
-        message="$3"
+        folder="$2"
+        session="$3"
+        message="$4"
 
         # Tip doesn't start this script from a login shell, so find the real home folder and the usual install folders.
         # Claude Code needs USER to find its login in the Keychain.
@@ -288,9 +298,24 @@ enum AgentChatScript {
           exit "$status"
         }
 
-        # Both agents look up a session by the folder it was started in, so always run them in the same one.
-        dir="$HOME/Library/Application Support/Programmable Tooltip/chat"
-        mkdir -p "$dir" && cd "$dir" || exit 1
+        # Both agents look up a session by the folder it was started in, so a chat always runs in the same one.
+        if [ -n "$folder" ]; then
+          case "$folder" in
+            "~") folder="$HOME" ;;
+            "~/"*) folder="$HOME/${folder#\~/}" ;;
+          esac
+          if [ ! -d "$folder" ]; then
+            echo "The folder $folder doesn't exist. Choose another one in Settings > Built-in Tips." >&2
+            exit 1
+          fi
+          cd "$folder" || exit 1
+          # In a folder you chose, Claude Code can read its files and use its skills, but not change files or run commands.
+          claude_tools="Read,Grep,Glob,Skill"
+        else
+          dir="$HOME/Library/Application Support/Programmable Tooltip/chat"
+          mkdir -p "$dir" && cd "$dir" || exit 1
+          claude_tools=""
+        fi
 
         case "$agent" in
           claude)
@@ -302,10 +327,10 @@ enum AgentChatScript {
             if [ "$session" = "--login" ]; then
               login "$bin" auth login
             elif [ -n "$session" ]; then
-              exec "$bin" -p --output-format stream-json --verbose --include-partial-messages --tools "" \
+              exec "$bin" -p --output-format stream-json --verbose --include-partial-messages --tools "$claude_tools" \
                 --resume "$session" -- "$message" </dev/null
             else
-              exec "$bin" -p --output-format stream-json --verbose --include-partial-messages --tools "" \
+              exec "$bin" -p --output-format stream-json --verbose --include-partial-messages --tools "$claude_tools" \
                 -- "$message" </dev/null
             fi
             ;;
