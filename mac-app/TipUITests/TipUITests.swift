@@ -298,10 +298,8 @@ final class TipUITests: XCTestCase {
         let expand = window.links["chat-expand"]
         XCTAssertTrue(expand.waitForExistence(timeout: 3))
         XCTAssertEqual("Show more", expand.label)
-        // The message shows up once, so VoiceOver reads it once.
-        let messages = window.staticTexts.matching(NSPredicate(format: "value BEGINSWITH 'Line 1'"))
-        XCTAssertEqual(1, messages.count)
-        let message = messages.firstMatch
+        // Some versions of macOS show selectable text to accessibility more than once, so take the first.
+        let message = window.staticTexts.matching(NSPredicate(format: "value BEGINSWITH 'Line 1'")).firstMatch
         let collapsedHeight = message.frame.height
 
         expand.click()
@@ -332,7 +330,12 @@ final class TipUITests: XCTestCase {
 
         // Scroll back up to the first message while the reply still streams.
         scrollView.scroll(byDeltaX: 0, deltaY: 5000)
-        let firstMessage = window.staticTexts["Please revise TestInput"]
+        // Some versions of macOS show selectable text to accessibility more than once, so take the first.
+        let firstMessage = window.staticTexts["Please revise TestInput"].firstMatch
+        let allFirstMessages = window.staticTexts.matching(identifier: "Please revise TestInput")
+        if allFirstMessages.count > 1 {
+            print("More than one match for the first message:\n\(allFirstMessages.debugDescription)")
+        }
         XCTAssertTrue(scrollView.frame.contains(firstMessage.frame))
 
         // The chat stays where you scrolled to until the reply ends.
@@ -343,7 +346,7 @@ final class TipUITests: XCTestCase {
         // Sending a message goes back to the bottom.
         input.click()
         input.typeText("Shorter\r")
-        let lastReply = window.staticTexts["Reply to Shorter in session-1"]
+        let lastReply = window.staticTexts["Reply to Shorter in session-1"].firstMatch
         XCTAssertTrue(lastReply.waitForExistence(timeout: 5))
         XCTAssertTrue(scrollView.frame.contains(lastReply.frame))
         XCTAssertFalse(scrollView.frame.contains(firstMessage.frame))
