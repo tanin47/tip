@@ -61,9 +61,9 @@
 "Settings.configuration.detail.command.warning.execute" = "Tip จะใส่ข้อความที่เลือกลงในคำสั่งตามที่เป็นอยู่ แล้วให้ bash รันผลลัพธ์ ถ้าข้อความที่เลือกมีไวยากรณ์ของเชลล์ เช่น `; rm -rf ~` bash ก็จะรันส่วนนั้นด้วย การใส่เครื่องหมายคำพูดรอบ {input} ป้องกันไม่ได้ ให้เลือก Tip นี้กับข้อความที่คุณไว้ใจเท่านั้น";
 "Settings.configuration.detail.label" = "Shown Label";
 "Settings.configuration.detail.label.explanation" = "Configure how Tip is shown, **{input}** represents the hightlighted text, **{output}** is the result of execution...";
-"Settings.configuration.detail.openFolder" = "Open script folder";
-"Settings.configuration.detail.openFolder.explanation" = "For execute tip to work properly, you must give the write access to the application script folder from button below";
-"Settings.configuration.detail.alert.success.message" = "Try to highlight scriptable text and run tip again";
+"Settings.configuration.detail.openFolder" = "Give access to the script folder…";
+"Settings.configuration.detail.openFolder.explanation" = "Each time this tip runs, Tip writes its script into a temporary file in its script folder, and macOS only lets Tip write there after you choose that folder yourself. Click the button below. The window that opens is already in the script folder, so click Open without choosing anything else. You only need to do this once.";
+"Settings.configuration.detail.alert.success.message" = "Tip can now run Execute bash tips. Select some text and pick this tip to run its script.";
 "Settings.configuration.detail.alert.error.message" = "You must select the folder %1$@";
 "Settings.configuration.detail.match.style.every" = "Every Text";
 "Settings.configuration.detail.match.style.startWith" = "Start With";

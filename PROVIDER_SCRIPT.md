@@ -100,15 +100,17 @@ The script prints one JSON array of items on stdout and exits with status 0. Tip
 | `text` | `value` | `label` | Tip copies `value` to the clipboard. The tooltip stays open. |
 | `url` | `label`, `value` | `autoExecuteIfFirst` | Tip opens `value` and closes the tooltip. `value` can use any URL scheme that an app on your Mac handles, for example `https://` or `idea://`. |
 | `execute` | `label`, `args` | `autoExecuteIfFirst` | Tip runs `provider.script <args...>` and replaces the tooltip's items with what that run prints. If that run prints `[]`, the tooltip closes. |
+| `ai_chat` | `label`, and `agent` or `args` | `value`, `autoExecuteIfFirst` | Tip closes the tooltip and opens a chat window. See [AI chat items](#ai-chat-items-chat-with-an-ai-agent). |
 
 Fields:
 
 | Field | Type | Meaning |
 |---|---|---|
-| `type` | string | `text`, `url` or `execute`. Any other value makes the whole output invalid. |
+| `type` | string | `text`, `url`, `execute` or `ai_chat`. Any other value makes the whole output invalid. |
 | `label` | string | What the tooltip shows. For `text`, it defaults to `value`. |
-| `value` | string | The text to copy, or the URL to open. |
-| `args` | array of strings | The arguments for the second run of an `execute` item. |
+| `value` | string | The text to copy, or the URL to open. For `ai_chat`, the first message of the chat. |
+| `args` | array of strings | The arguments for the second run of an `execute` item, or for every turn of an `ai_chat` item. |
+| `agent` | string | For `ai_chat`: `claude` (Claude Code) or `codex` (Codex). |
 | `autoExecuteIfFirst` | boolean | If `true` and the item is the first one in the tooltip, Tip performs it right away instead of waiting for you to pick it. |
 
 Rules:
@@ -154,6 +156,60 @@ end
 ```
 
 Choose a first argument for the second run, like `--word-count` above, that the selected text is unlikely to be.
+
+
+AI chat items: chat with an AI agent
+-------------------------------------
+
+An `ai_chat` item opens a chat window. The window shows the reply as it's written, and you can keep chatting about it.
+
+### Let Tip run Claude Code or Codex
+
+Give the item an `agent` and the first message as `value`:
+
+```json
+{"type": "ai_chat", "label": "Revise", "agent": "claude", "value": "Revise this text. Reply with only the revised text.\n\nme and him goes to store"}
+```
+
+Tip runs the agent installed on your Mac, with your login, and keeps the conversation going when you reply. Claude Code runs without tools, and Codex runs in its read-only sandbox. Tip writes a helper, `tip-agent-chat.script`, into the script folder to run them, so it needs write access to that folder: give it once from **Settings > Built-in Tips** by adding an AI chat tip.
+
+You don't need a provider script for this: **Settings > Built-in Tips > Add: AI chat** makes the same tip without code.
+
+### Run the chat yourself
+
+Leave out `agent` and give `args`. `value`, if given, is shown as the first message.
+
+```json
+{"type": "ai_chat", "label": "Revise", "value": "Revise: me and him goes to store", "args": ["--revise", "me and him goes to store"]}
+```
+
+Tip runs the script for each turn of the chat:
+
+| Turn | Command |
+|---|---|
+| First | `provider.script <args...>` |
+| Each reply | `provider.script <args...> --chat-session <session> --chat-message <what you typed>` |
+
+Each run prints JSON objects on stdout, **one per line**, and flushes after each line so the window can show it right away:
+
+```
+{"type": "session", "value": "4f1c2a9e"}
+{"type": "text", "value": "He and I went "}
+{"type": "text", "value": "to the store."}
+```
+
+| `type` | Meaning |
+|---|---|
+| `text` | More of the reply. Tip adds `value` to what it has shown so far. |
+| `session` | Tip passes `value` back as `--chat-session` on the next turn, so the script can find the conversation, for example a Claude Code session ID. Empty until the script prints one. |
+| `error` | Tip shows `value` as an error. |
+
+Rules:
+
+* A line that isn't JSON is shown as part of the reply.
+* There's no time limit. The turn ends when the script exits. Closing the window, or pressing the stop button, closes the script's stdout, so its next write fails and it stops.
+* If the script exits without printing a `text` or `error` line, Tip shows what it printed on stderr.
+* The script isn't started from your login shell. To run `claude` or `codex`, call it by its full path, set `USER` (Claude Code needs it to find its login in the Keychain), and run it from the same folder every time, because both look up a session by the folder it was started in.
 
 
 If you're an AI agent

@@ -10,6 +10,7 @@ class TipAppDelegate: NSObject {
         static let popoverShouldCloseNotification = NSNotification.Name("popoverShouldCloseNotification")
         static let openSettingsNotification = NSNotification.Name("openSettingsNotification")
         static let openLogNotification = NSNotification.Name("openLogNotification")
+        static let openChatNotification = NSNotification.Name("openChatNotification")
         /// How long to wait for the tips before showing the tooltip with the loading label. Most providers finish
         /// sooner, so the tooltip appears once, already at the size of its tips, instead of resizing as it opens.
         static let loadingLabelDelay: DispatchTimeInterval = .milliseconds(300)
@@ -194,6 +195,38 @@ class TipAppDelegate: NSObject {
     private func hidePopover() {
         NSApp.hide(self)
     }
+
+    @objc
+    private func openChat(_ notification: NSNotification) {
+        guard let tip = notification.userInfo?["tip"] as? Tip else { return }
+        pendingPopoverShow?.cancel()
+        pendingPopoverShow = nil
+        tipPopover?.close()
+        // Show the Dock icon while a chat is open, so you can switch back to the chat like to any other app.
+        NSApp.setActivationPolicy(.regular)
+        MainActor.assumeIsolated {
+            ChatWindowController.open(for: tip)
+        }
+    }
+
+    /// Once the last chat closes, unless another of Tip's windows is open, hides the Dock icon and gives the focus back
+    /// to the app the text was selected in.
+    @objc
+    private func chatWindowDidClose() {
+        DispatchQueue.main.async {
+            let isSettingsVisible = self.settingsWindowController.window?.isVisible ?? false
+            if !ChatWindowController.hasOpenChats && !isSettingsVisible && !self.logWindow.isVisible {
+                #if DIRECT_DISTRIBUTION
+                    // Sparkle's update window is still open. hideDockIconIfNoWindows() runs when it's done.
+                    if AppUpdater.shared.isPresentingUpdate {
+                        return
+                    }
+                #endif
+                NSApp.setActivationPolicy(.accessory)
+                NSApp.hide(self)
+            }
+        }
+    }
 }
 
 extension TipAppDelegate: NSMenuDelegate {
@@ -214,7 +247,8 @@ extension TipAppDelegate: NSWindowDelegate {
 
         }
 
-        if !isSettingsVisible && !isLogVisible {
+        // A chat window keeps the Dock icon too. It hides the icon itself when it closes. See chatWindowDidClose().
+        if !isSettingsVisible && !isLogVisible && !ChatWindowController.hasOpenChats {
             #if DIRECT_DISTRIBUTION
                 // Sparkle's update window is still open. hideDockIconIfNoWindows() runs when it's done.
                 if AppUpdater.shared.isPresentingUpdate {
@@ -228,7 +262,7 @@ extension TipAppDelegate: NSWindowDelegate {
     #if DIRECT_DISTRIBUTION
         private func hideDockIconIfNoWindows() {
             let isSettingsVisible = settingsWindowController.window?.isVisible ?? false
-            if !isSettingsVisible && !logWindow.isVisible {
+            if !isSettingsVisible && !logWindow.isVisible && !ChatWindowController.hasOpenChats {
                 NSApp.setActivationPolicy(.accessory)
             }
         }
@@ -287,6 +321,18 @@ extension TipAppDelegate: NSApplicationDelegate {
             self,
             selector: #selector(openLog),
             name: TipAppDelegate.Constants.openLogNotification,
+            object: nil
+        )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(openChat),
+            name: TipAppDelegate.Constants.openChatNotification,
+            object: nil
+        )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(chatWindowDidClose),
+            name: ChatWindowController.didCloseNotification,
             object: nil
         )
     }

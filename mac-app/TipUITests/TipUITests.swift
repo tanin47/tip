@@ -179,6 +179,101 @@ final class TipUITests: XCTestCase {
         )
     }
 
+    func testChatShowsTheStreamedReplyAndContinues() {
+        launch(withName: "chat_provider")
+        XCTAssertEqual("Revise TestInput", popovers.getLabel(rowIndex: 0))
+        popovers.click(rowIndex: 0)
+
+        let window = app.windows["Revise TestInput"]
+        XCTAssertTrue(window.waitForExistence(timeout: 5))
+        XCTAssertTrue(window.staticTexts["Please revise TestInput"].waitForExistence(timeout: 3))
+
+        let reply = window.staticTexts.matching(identifier: "chat-reply").element(boundBy: 0)
+        waitFor(reply, "value == 'Revised TestInput'", timeout: 5)
+
+        window.buttons["chat-copy"].firstMatch.click()
+        assertPasteboard("Revised TestInput")
+
+        let input = window.textViews["chat-input"]
+        input.click()
+        input.typeText("Shorter\r")
+
+        XCTAssertTrue(window.staticTexts["Shorter"].waitForExistence(timeout: 3))
+        let secondReply = window.staticTexts.matching(identifier: "chat-reply").element(boundBy: 1)
+        waitFor(secondReply, "value == 'Reply to Shorter in session-1'", timeout: 5)
+    }
+
+    func testChatReturnSendsAndShiftReturnAddsALine() {
+        launch(withName: "chat_provider")
+        popovers.click(rowIndex: 0)
+
+        let window = app.windows["Revise TestInput"]
+        XCTAssertTrue(window.waitForExistence(timeout: 5))
+        let reply = window.staticTexts.matching(identifier: "chat-reply").element(boundBy: 0)
+        waitFor(reply, "value == 'Revised TestInput'", timeout: 5)
+
+        let input = window.textViews["chat-input"]
+        input.click()
+        input.typeText("First")
+        input.typeKey(.return, modifierFlags: .shift)
+        input.typeText("Second")
+        XCTAssertEqual("First\nSecond", input.value as? String)
+
+        input.typeKey(.return, modifierFlags: [])
+        XCTAssertTrue(window.staticTexts["First\nSecond"].waitForExistence(timeout: 3))
+        let secondReply = window.staticTexts.matching(identifier: "chat-reply").element(boundBy: 1)
+        waitUntil(
+            NSPredicate(format: "value == %@", "Reply to First\nSecond in session-1"),
+            secondReply,
+            timeout: 5,
+            file: #filePath,
+            line: #line
+        )
+        XCTAssertEqual("", input.value as? String)
+    }
+
+    func testChatRendersMarkdownReplies() {
+        launch(withName: "chat_provider")
+        popovers.click(rowIndex: 0)
+
+        let window = app.windows["Revise TestInput"]
+        XCTAssertTrue(window.waitForExistence(timeout: 5))
+        let reply = window.staticTexts.matching(identifier: "chat-reply").element(boundBy: 0)
+        waitFor(reply, "value == 'Revised TestInput'", timeout: 5)
+
+        let input = window.textViews["chat-input"]
+        input.click()
+        input.typeText("markdown\r")
+
+        // Each block is its own text, without the markdown syntax.
+        XCTAssertTrue(window.staticTexts["Heading"].waitForExistence(timeout: 5))
+        XCTAssertTrue(window.staticTexts["Some bold text and code.\nA second line."].exists)
+        XCTAssertTrue(window.staticTexts["First item"].exists)
+        XCTAssertTrue(window.staticTexts["•"].exists)
+        XCTAssertTrue(window.staticTexts["2."].exists)
+        XCTAssertTrue(window.staticTexts["A quote"].exists)
+        XCTAssertTrue(window.staticTexts["let x = 1"].exists)
+        XCTAssertTrue(window.staticTexts["Value"].exists)
+        XCTAssertFalse(window.staticTexts["# Heading"].exists)
+    }
+
+    func testChatShowsTheScriptError() {
+        launch(withName: "chat_provider")
+        popovers.click(rowIndex: 0)
+
+        let window = app.windows["Revise TestInput"]
+        XCTAssertTrue(window.waitForExistence(timeout: 5))
+        let reply = window.staticTexts.matching(identifier: "chat-reply").element(boundBy: 0)
+        waitFor(reply, "value == 'Revised TestInput'", timeout: 5)
+
+        let input = window.textViews["chat-input"]
+        input.click()
+        input.typeText("fail\r")
+
+        let error = window.staticTexts.matching(NSPredicate(format: "value CONTAINS 'Something broke'")).firstMatch
+        XCTAssertTrue(error.waitForExistence(timeout: 5))
+    }
+
     // Poll for the expected clipboard value instead of sleeping a fixed time, then assert it.
     private func assertPasteboard(
         _ expected: String,

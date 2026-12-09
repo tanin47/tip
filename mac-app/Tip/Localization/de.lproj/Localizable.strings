@@ -61,9 +61,9 @@
 "Settings.configuration.detail.command.warning.execute" = "Tip fügt den markierten Text unverändert in den Befehl ein, und bash führt das Ergebnis aus. Enthält die Auswahl Shell-Syntax wie `; rm -rf ~`, führt bash auch diese aus. Anführungszeichen um {input} verhindern das nicht. Wähle diesen Tipp nur für Text, dem du vertraust.";
 "Settings.configuration.detail.label" = "Shown Label";
 "Settings.configuration.detail.label.explanation" = "Configure how Tip is shown, **{input}** represents the hightlighted text, **{output}** is the result of execution...";
-"Settings.configuration.detail.openFolder" = "Open script folder";
-"Settings.configuration.detail.openFolder.explanation" = "For execute tip to work properly, you must give the write access to the application script folder from button below";
-"Settings.configuration.detail.alert.success.message" = "Try to highlight scriptable text and run tip again";
+"Settings.configuration.detail.openFolder" = "Give access to the script folder…";
+"Settings.configuration.detail.openFolder.explanation" = "Each time this tip runs, Tip writes its script into a temporary file in its script folder, and macOS only lets Tip write there after you choose that folder yourself. Click the button below. The window that opens is already in the script folder, so click Open without choosing anything else. You only need to do this once.";
+"Settings.configuration.detail.alert.success.message" = "Tip can now run Execute bash tips. Select some text and pick this tip to run its script.";
 "Settings.configuration.detail.alert.error.message" = "You must select the folder %1$@";
 "Settings.configuration.detail.match.style.every" = "Every Text";
 "Settings.configuration.detail.match.style.startWith" = "Start With";

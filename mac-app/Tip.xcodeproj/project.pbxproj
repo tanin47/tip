@@ -8,6 +8,18 @@
 
 /* Begin PBXBuildFile section */
 		B61AB0F62988F57FD22AFF22 /* ScriptFolderAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16392F6D8B0AAE98294F5CD6 /* ScriptFolderAccess.swift */; };
+		2E6DF8FBCD723858C8B15597 /* MarkdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4AE355DA6E899FD09A462C1 /* MarkdownView.swift */; };
+		59D73DE359052368812E3572 /* ChatInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5290D5E511AE7D3D636338 /* ChatInputView.swift */; };
+		BD30F30DE4C52DFCB6E80CA9 /* TipIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 694D990E5D22823C8C0126EE /* TipIcon.swift */; };
+		E82D85B3B9EF24F945D9293C /* chat_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = 91FAB4FED43EF5A13FA67052 /* chat_provider.rb */; };
+		4484F6326CDCE62FC873836C /* StreamingScriptRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = E69F13479370A6E226EF5C60 /* StreamingScriptRunner.swift */; };
+		F75A8793B066E1BA24B9B20B /* ChatOutputParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6D9EB2DD4F10C8B80595A5 /* ChatOutputParser.swift */; };
+		366C8A05E1E9DA355B8A4AA3 /* ChatBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52724AE1C2FC97E6905227B /* ChatBackend.swift */; };
+		B975E72CEC03F381E33E6BCD /* ChatPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43403FC3A762C793CC8775B /* ChatPresenter.swift */; };
+		DDAC2F425E761AC5684BF088 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE43D9BEDD2DEF35B046BD44 /* ChatView.swift */; };
+		592A067A432D134E9FB21723 /* ChatWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77C8FB7320A8055F31339577 /* ChatWindowController.swift */; };
+		9EC30F11270B87C39A983434 /* ChatTipHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC820AF0C4E832BC1EFCDCA /* ChatTipHandler.swift */; };
+		EC2A22CC862D8F6ECDABC5A7 /* ChatTipConstructor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE7166B0ABFDD9C592FDE4D /* ChatTipConstructor.swift */; };
 		95817A509367FFF00300F69B /* TooltipPopoverCornerRadius.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419B46747ECB58F069DC9E56 /* TooltipPopoverCornerRadius.swift */; };
 		D51378E62DECF74300717602 /* Aptabase in Frameworks */ = {isa = PBXBuildFile; productRef = D51378E52DECF74300717602 /* Aptabase */; };
 		F30099B323B870780000B9E3 /* RobotoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */; };
@@ -89,6 +101,18 @@
 
 /* Begin PBXFileReference section */
 		16392F6D8B0AAE98294F5CD6 /* ScriptFolderAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptFolderAccess.swift; sourceTree = "<group>"; };
+		F4AE355DA6E899FD09A462C1 /* MarkdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownView.swift; sourceTree = "<group>"; };
+		2C5290D5E511AE7D3D636338 /* ChatInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatInputView.swift; sourceTree = "<group>"; };
+		694D990E5D22823C8C0126EE /* TipIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipIcon.swift; sourceTree = "<group>"; };
+		91FAB4FED43EF5A13FA67052 /* chat_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = chat_provider.rb; sourceTree = "<group>"; };
+		E69F13479370A6E226EF5C60 /* StreamingScriptRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamingScriptRunner.swift; sourceTree = "<group>"; };
+		BB6D9EB2DD4F10C8B80595A5 /* ChatOutputParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatOutputParser.swift; sourceTree = "<group>"; };
+		E52724AE1C2FC97E6905227B /* ChatBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatBackend.swift; sourceTree = "<group>"; };
+		B43403FC3A762C793CC8775B /* ChatPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatPresenter.swift; sourceTree = "<group>"; };
+		CE43D9BEDD2DEF35B046BD44 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		77C8FB7320A8055F31339577 /* ChatWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatWindowController.swift; sourceTree = "<group>"; };
+		EEC820AF0C4E832BC1EFCDCA /* ChatTipHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTipHandler.swift; sourceTree = "<group>"; };
+		8AE7166B0ABFDD9C592FDE4D /* ChatTipConstructor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTipConstructor.swift; sourceTree = "<group>"; };
 		419B46747ECB58F069DC9E56 /* TooltipPopoverCornerRadius.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TooltipPopoverCornerRadius.swift; sourceTree = "<group>"; };
 		F300997423B8159D0000B9E3 /* ProgrammableTooltip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProgrammableTooltip.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F300997F23B8159D0000B9E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -185,6 +209,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		014563F70FBCF1464EC3B4BE /* Chat */ = {
+			isa = PBXGroup;
+			children = (
+				F4AE355DA6E899FD09A462C1 /* MarkdownView.swift */,
+				2C5290D5E511AE7D3D636338 /* ChatInputView.swift */,
+				E69F13479370A6E226EF5C60 /* StreamingScriptRunner.swift */,
+				BB6D9EB2DD4F10C8B80595A5 /* ChatOutputParser.swift */,
+				E52724AE1C2FC97E6905227B /* ChatBackend.swift */,
+				B43403FC3A762C793CC8775B /* ChatPresenter.swift */,
+				CE43D9BEDD2DEF35B046BD44 /* ChatView.swift */,
+				77C8FB7320A8055F31339577 /* ChatWindowController.swift */,
+			);
+			path = Chat;
+			sourceTree = "<group>";
+		};
 		F300996B23B8159D0000B9E3 = {
 			isa = PBXGroup;
 			children = (
@@ -210,6 +249,7 @@
 			children = (
 				F37317032C329F59001C401B /* Helpers.swift */,
 				FAEFB1812BD54F5C001EF7A1 /* App */,
+				014563F70FBCF1464EC3B4BE /* Chat */,
 				F33EDD0123DE99C600114AFB /* Assets.xcassets */,
 				FA8877DE2BDE785B004AAF38 /* Extension */,
 				F30099B023B86DBD0000B9E3 /* fonts */,
@@ -233,6 +273,7 @@
 				F3A35D3123D636EC00982791 /* empty_provider.rb */,
 				F33EDCFC23DE287200114AFB /* error_provider.rb */,
 				F318018223D415A4000E17A5 /* good_provider.rb */,
+				91FAB4FED43EF5A13FA67052 /* chat_provider.rb */,
 				F37DB94823D54CA9002D799E /* Info.plist */,
 				F3A35D2C23D6301200982791 /* malformed_json_provider.rb */,
 				FA0E180C23E6AD86006B4DD6 /* TipUITests.swift */,
@@ -283,6 +324,7 @@
 		FA1760562C0CAAC1004F526E /* Tipper */ = {
 			isa = PBXGroup;
 			children = (
+				8AE7166B0ABFDD9C592FDE4D /* ChatTipConstructor.swift */,
 				FAF4A17C2C283B220083700F /* TipConstructable.swift */,
 				FAEC47692C303D2B006CB680 /* EmptyTipConstructor.swift */,
 				F3A83AF02C35998B0051019E /* CompositeTipper.swift */,
@@ -308,6 +350,7 @@
 		FA8877DE2BDE785B004AAF38 /* Extension */ = {
 			isa = PBXGroup;
 			children = (
+				694D990E5D22823C8C0126EE /* TipIcon.swift */,
 				FA8877DC2BDE759D004AAF38 /* UIColor+ColorScheme.swift */,
 				FA09B63C2BEB51A800291988 /* Text+CustomFont.swift */,
 				FAEC47812C3437BF006CB680 /* Codable+Ignored.swift */,
@@ -320,6 +363,7 @@
 		FA936DFB2BDBE0E8006D7329 /* Tip */ = {
 			isa = PBXGroup;
 			children = (
+				EEC820AF0C4E832BC1EFCDCA /* ChatTipHandler.swift */,
 				FA1760592C0DC7A8004F526E /* Tip.swift */,
 				FA8877E72BE35391004AAF38 /* TipHandlers.swift */,
 				FA7D73EE2C10A27400D92D49 /* ExecuteTipHandler.swift */,
@@ -514,6 +558,7 @@
 				F37DB94123D428C0002D799E /* FontAwesome-Solid.otf in Resources */,
 				F3A35D3223D636ED00982791 /* empty_provider.rb in Resources */,
 				F318018423D417F7000E17A5 /* good_provider.rb in Resources */,
+				E82D85B3B9EF24F945D9293C /* chat_provider.rb in Resources */,
 				F30099B523B8707B0000B9E3 /* RobotoMono-Regular.ttf in Resources */,
 				F33EDCFD23DE287200114AFB /* error_provider.rb in Resources */,
 				F3A35D2D23D6301200982791 /* malformed_json_provider.rb in Resources */,
@@ -559,6 +604,17 @@
 			buildActionMask = 2147483647;
 			files = (
 				B61AB0F62988F57FD22AFF22 /* ScriptFolderAccess.swift in Sources */,
+				2E6DF8FBCD723858C8B15597 /* MarkdownView.swift in Sources */,
+				59D73DE359052368812E3572 /* ChatInputView.swift in Sources */,
+				BD30F30DE4C52DFCB6E80CA9 /* TipIcon.swift in Sources */,
+				4484F6326CDCE62FC873836C /* StreamingScriptRunner.swift in Sources */,
+				F75A8793B066E1BA24B9B20B /* ChatOutputParser.swift in Sources */,
+				366C8A05E1E9DA355B8A4AA3 /* ChatBackend.swift in Sources */,
+				B975E72CEC03F381E33E6BCD /* ChatPresenter.swift in Sources */,
+				DDAC2F425E761AC5684BF088 /* ChatView.swift in Sources */,
+				592A067A432D134E9FB21723 /* ChatWindowController.swift in Sources */,
+				9EC30F11270B87C39A983434 /* ChatTipHandler.swift in Sources */,
+				EC2A22CC862D8F6ECDABC5A7 /* ChatTipConstructor.swift in Sources */,
 				FA8877DD2BDE759D004AAF38 /* UIColor+ColorScheme.swift in Sources */,
 				FAEFB1892BD7A3A7001EF7A1 /* LogViewPresenter.swift in Sources */,
 				FAEC476A2C303D2B006CB680 /* EmptyTipConstructor.swift in Sources */,

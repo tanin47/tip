@@ -1,0 +1,217 @@
+import SwiftUI
+
+struct ChatView: View {
+
+    @ObservedObject var presenter: ChatPresenter
+    let onClose: () -> Void
+
+    @State private var inputHeight: CGFloat = ChatInputView.lineHeight
+
+    /// The space between the reply box's border and its text.
+    private let inputPadding = EdgeInsets(top: 7, leading: 10, bottom: 7, trailing: 10)
+
+    /// The height of the reply box with one line, so the buttons line up with its first line.
+    private var singleLineInputHeight: CGFloat {
+        return ChatInputView.lineHeight + inputPadding.top + inputPadding.bottom
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollViewReader { reader in
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 12) {
+                        ForEach(presenter.messages) { message in
+                            ChatMessageRow(
+                                message: message,
+                                isStreaming: presenter.isRunning && message.id == presenter.messages.last?.id,
+                                loginAgent: presenter.loginAgent,
+                                canLogIn: !presenter.isRunning,
+                                onCopy: { presenter.copy(message) },
+                                onLogIn: presenter.logIn
+                            )
+                        }
+
+                        if presenter.isWaitingForReply {
+                            HStack(spacing: 6) {
+                                ProgressView()
+                                    .controlSize(.small)
+                                Text(R.string.localizable.chatThinking())
+                                    .foregroundColor(.secondary)
+                            }
+                            .accessibilityIdentifier("chat-loading")
+                        }
+
+                        if presenter.isLoggingIn {
+                            HStack(spacing: 6) {
+                                ProgressView()
+                                    .controlSize(.small)
+                                Text(R.string.localizable.chatLoginWaiting())
+                                    .foregroundColor(.secondary)
+                            }
+                            .accessibilityIdentifier("chat-login-waiting")
+                        }
+
+                        Color.clear
+                            .frame(height: 1)
+                            .id("bottom")
+                    }
+                    .padding(16)
+                }
+                .onChange(of: presenter.messages) {
+                    reader.scrollTo("bottom", anchor: .bottom)
+                }
+            }
+
+            Divider()
+
+            HStack(alignment: .bottom, spacing: 8) {
+                ZStack(alignment: .topLeading) {
+                    if presenter.input.isEmpty {
+                        Text(R.string.localizable.chatInputPlaceholder())
+                            .font(Font(ChatInputView.font))
+                            .foregroundColor(Color(nsColor: .placeholderTextColor))
+                            .allowsHitTesting(false)
+                    }
+                    ChatInputView(
+                        text: $presenter.input,
+                        height: $inputHeight,
+                        onSubmit: presenter.send,
+                        onCancel: onClose
+                    )
+                    .frame(height: inputHeight)
+                }
+                .padding(inputPadding)
+                .background(
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(Color(nsColor: .textBackgroundColor))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .strokeBorder(Color(nsColor: .separatorColor))
+                )
+
+                if presenter.isRunning {
+                    Button(action: presenter.stop) {
+                        Image(systemName: "stop.circle.fill")
+                            .font(.system(size: 20))
+                    }
+                    .buttonStyle(.plain)
+                    .frame(height: singleLineInputHeight)
+                    .help(R.string.localizable.chatStop())
+                    .accessibilityIdentifier("chat-stop")
+                } else {
+                    Button(action: presenter.send) {
+                        Image(systemName: "arrow.up.circle.fill")
+                            .font(.system(size: 20))
+                    }
+                    .buttonStyle(.plain)
+                    .frame(height: singleLineInputHeight)
+                    .foregroundColor(presenter.canSend ? .accentColor : .secondary)
+                    .disabled(!presenter.canSend)
+                    .help(R.string.localizable.chatSend())
+                    .accessibilityIdentifier("chat-send")
+                }
+            }
+            .padding(12)
+        }
+        .frame(minWidth: 360, minHeight: 300)
+        .onAppear {
+            presenter.start()
+        }
+        .onExitCommand(perform: onClose)
+    }
+}
+
+private struct ChatMessageRow: View {
+    let message: ChatMessage
+    let isStreaming: Bool
+    let loginAgent: ChatAgent?
+    let canLogIn: Bool
+    let onCopy: () -> Void
+    let onLogIn: () -> Void
+
+    @State private var copied = false
+
+    var body: some View {
+        switch message.role {
+        case .user:
+            HStack {
+                Spacer(minLength: 40)
+                Text(message.text)
+                    .textSelection(.enabled)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(
+                        RoundedRectangle(cornerRadius: 10)
+                            .fill(Color.accentColor.opacity(0.15))
+                    )
+            }
+        case .assistant:
+            VStack(alignment: .leading, spacing: 6) {
+                MarkdownView(message.text)
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                if !isStreaming {
+                    Button {
+                        onCopy()
+                        copied = true
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { copied = false }
+                    } label: {
+                        Label(
+                            copied ? R.string.localizable.chatCopied() : R.string.localizable.chatCopy(),
+                            systemImage: copied ? "checkmark" : "doc.on.doc"
+                        )
+                        .font(.footnote)
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityIdentifier("chat-copy")
+                }
+            }
+        case .error:
+            VStack(alignment: .leading, spacing: 8) {
+                Label {
+                    Text(Self.linked(message.text))
+                        .textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                }
+                .foregroundColor(.orange)
+                .accessibilityIdentifier("chat-error")
+
+                if message.needsLogin, let loginAgent {
+                    Button(R.string.localizable.chatLoginButton(loginAgent.displayName), action: onLogIn)
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.small)
+                        .disabled(!canLogIn)
+                        .accessibilityIdentifier("chat-login")
+                }
+            }
+        case .status:
+            Text(Self.linked(message.text))
+                .font(.callout)
+                .foregroundColor(.secondary)
+                .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("chat-status")
+        }
+    }
+
+    /// Makes the URLs in the text clickable, e.g. the login URL to open if the browser didn't open.
+    private static func linked(_ text: String) -> AttributedString {
+        var attributed = AttributedString(text)
+        guard let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue) else {
+            return attributed
+        }
+        let nsText = text as NSString
+        for match in detector.matches(in: text, range: NSRange(location: 0, length: nsText.length)) {
+            guard let url = match.url, let range = Range(match.range, in: text),
+                let lower = AttributedString.Index(range.lowerBound, within: attributed),
+                let upper = AttributedString.Index(range.upperBound, within: attributed)
+            else { continue }
+            attributed[lower..<upper].link = url
+        }
+        return attributed
+    }
+}

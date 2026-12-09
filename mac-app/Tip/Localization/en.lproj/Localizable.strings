@@ -17,12 +17,14 @@
 /* Configuration */
 "Configuration.command.description.url" = "Destination URL";
 "Configuration.command.description.execute" = "Script";
+"Configuration.command.description.chat" = "Prompt";
 "Configuration.name.title" = "Name";
 "Configuration.explanation.title" = "Explanation";
 "Configuration.explanation.url" = "Open a specific URL based on the selected text. The matching rule and the destination URL are configurable.";
 "Configuration.explanation.unixTimestamp" = "Convert a UNIX timestamp into a human-readable date.";
 "Configuration.explanation.textLength" = "Calculate the number of characters of the selected text.";
 "Configuration.explanation.bashScript" = "Execute a selected text with the configured script in bash command.";
+"Configuration.explanation.chat" = "Open a chat with Claude Code or Codex installed on your Mac. The chat starts with the prompt below, and you can keep chatting about the reply.";
 
 /* Settings */
 "Settings.title" = "Settings";
@@ -46,8 +48,10 @@
 /* Settings - Configuration */
 "Settings.configuration.create.URL.title" = "Add: Open URL";
 "Settings.configuration.create.Execute.title" = "Add: Execute Bash";
+"Settings.configuration.create.chat.title" = "Add: AI chat";
 "Settings.configuration.new.URL.title" = "Open URL";
 "Settings.configuration.new.execute.title" = "Execute bash";
+"Settings.configuration.new.chat.title" = "Revise with AI";
 "Settings.configuration.new.description" = "New %1$@ description";
 "Settings.configuration.legend.name" = "Name";
 "Settings.configuration.legend.type" = "Type";
@@ -73,11 +77,16 @@
 "Settings.configuration.detail.match" = "Match Rule";
 "Settings.configuration.detail.command.explanation" = "Use **{input}** to represent the selected text.";
 "Settings.configuration.detail.command.warning.execute" = "Tip puts the selected text into the command exactly as it is, and bash runs the result. If the selection contains shell syntax, such as `; rm -rf ~`, bash runs that too. Quotes around {input} don't prevent it. Only pick this tip for text you trust.";
+"Settings.configuration.detail.command.warning.chat" = "The prompt, including the selected text, goes to the agent you picked, which sends it to its online service.";
+"Settings.configuration.detail.agent" = "Agent";
+"Settings.configuration.detail.agent.explanation" = "Tip runs the agent installed on your Mac with your login. Claude Code runs without tools, and Codex runs in its read-only sandbox.";
 "Settings.configuration.detail.label" = "Shown Label";
 "Settings.configuration.detail.label.explanation" = "Configure how Tip is shown, **{input}** represents the hightlighted text, **{output}** is the result of execution...";
-"Settings.configuration.detail.openFolder" = "Open script folder";
-"Settings.configuration.detail.openFolder.explanation" = "For execute Tip to work properly, you must give the write access to the application script folder from button below";
-"Settings.configuration.detail.alert.success.message" = "Try to highlight scriptable text and run Tip again";
+"Settings.configuration.detail.openFolder" = "Give access to the script folder…";
+"Settings.configuration.detail.openFolder.explanation" = "Each time this tip runs, Tip writes its script into a temporary file in its script folder, and macOS only lets Tip write there after you choose that folder yourself. Click the button below. The window that opens is already in the script folder, so click Open without choosing anything else. You only need to do this once.";
+"Settings.configuration.detail.alert.success.message" = "Tip can now run Execute bash tips. Select some text and pick this tip to run its script.";
+"Settings.configuration.detail.openFolder.explanation.chat" = "To run Claude Code or Codex, Tip writes a small script into its script folder, and macOS only lets Tip write there after you choose that folder yourself. Click the button below. The window that opens is already in the script folder, so click Open without choosing anything else. You only need to do this once.";
+"Settings.configuration.detail.alert.success.message.chat" = "Tip can now run Claude Code and Codex. Select some text and pick this tip to start a chat.";
 "Settings.configuration.detail.alert.error.message" = "You must select the script folder %1$@";
 "Settings.configuration.detail.match.style.every" = "Every Text";
 "Settings.configuration.detail.match.style.startWith" = "Start With";
@@ -118,3 +127,17 @@
 "Tipper.execution.error.debug" = "An error occurred. Open Log to debug.";
 "Tipper.execution.error.malformed" = "Malformed JSON returned from the provider script. Open Log to debug.";
 
+/* Chat */
+"Chat.thinking" = "Thinking…";
+"Chat.input.placeholder" = "Reply…";
+"Chat.send" = "Send";
+"Chat.stop" = "Stop";
+"Chat.copy" = "Copy";
+"Chat.copied" = "Copied";
+"Chat.error.noReply" = "The chat ended without a reply. Open Log to debug.";
+"Chat.error.noPermission" = "Tip can't write its chat script into %1$@. Open Settings > Built-in Tips, select the AI chat tip, and give Tip access to the script folder.";
+"Chat.error.unknownAgent" = "Tip doesn't know the agent \"%1$@\". Use \"claude\" or \"codex\".";
+"Chat.login.button" = "Log in to %1$@";
+"Chat.login.started" = "Logging in to %1$@. Finish logging in in your browser.";
+"Chat.login.waiting" = "Waiting for you to log in…";
+"Chat.login.succeeded" = "Logged in to %1$@. Trying again…";

@@ -71,6 +71,20 @@ class ConfigurationTableDetailPresenter: ObservableObject {
         )
     }
 
+    var agentEditing: Binding<ChatAgent> {
+        Binding(
+            get: {
+                self.detail.agent.flatMap(ChatAgent.init(rawValue:)) ?? .claude
+            },
+            set: { value in
+                if value.rawValue != self.detail.agent {
+                    self.configuration = self.configuration.copy(agent: value)
+                    self.saveNewConfiguration()
+                }
+            }
+        )
+    }
+
     var matchEditing: Binding<String> {
         Binding(
             get: {
@@ -106,7 +120,7 @@ class ConfigurationTableDetailPresenter: ObservableObject {
         self.onUpdateConfigurationListener = onUpdateConfigurationListener
 
         self.shouldAskForScriptDirPermission =
-            configuration.type == 4 ? !ScriptFolderAccess.hasAccess : false
+            configuration.type == 4 || configuration.type == 8 ? !ScriptFolderAccess.hasAccess : false
     }
 
     func saveNewConfiguration() {

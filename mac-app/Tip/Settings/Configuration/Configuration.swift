@@ -35,15 +35,19 @@ struct Configuration: Codable, Equatable, Identifiable {
         var id: String?
         let command: String?
         let label: String
+        /// For an AI chat tip: the `ChatAgent` to chat with.
+        let agent: String?
 
         init(
             id: String,
             command: String? = "{input}",
-            label: String
+            label: String,
+            agent: String? = nil
         ) {
             self.id = id
             self.command = command
             self.label = label
+            self.agent = agent
         }
     }
 
@@ -176,6 +180,8 @@ struct Configuration: Codable, Equatable, Identifiable {
             return "rectangle.portrait.and.arrow.forward"
         case 4:  // execute
             return "play.circle"
+        case 8:  // chat
+            return TipIcon.robot
         default:
             fatalError("Unsupported type \(type)")
         }
@@ -200,6 +206,8 @@ struct Configuration: Codable, Equatable, Identifiable {
             return R.string.localizable.configurationCommandDescriptionUrl()
         case 4:  // execute
             return R.string.localizable.configurationCommandDescriptionExecute()
+        case 8:  // chat
+            return R.string.localizable.configurationCommandDescriptionChat()
         default:
             fatalError("Unsupported type \(type)")
         }
@@ -210,6 +218,8 @@ struct Configuration: Codable, Equatable, Identifiable {
         switch type {
         case 4:  // execute
             return R.string.localizable.settingsConfigurationDetailCommandWarningExecute()
+        case 8:  // chat
+            return R.string.localizable.settingsConfigurationDetailCommandWarningChat()
         default:
             return nil
         }
@@ -266,12 +276,13 @@ struct Configuration: Codable, Equatable, Identifiable {
         return newConfiguration
     }
 
-    func copy(command: String? = nil, label: String? = nil) -> Configuration {
+    func copy(command: String? = nil, label: String? = nil, agent: ChatAgent? = nil) -> Configuration {
         let detail = details
         let newDetail = Configuration.Detail(
             id: self.id,
             command: command ?? detail.command,
-            label: label ?? detail.label
+            label: label ?? detail.label,
+            agent: agent?.rawValue ?? detail.agent
         )
         return copy(detail: newDetail)
     }
@@ -315,7 +326,8 @@ extension Configuration {
         let detail = Detail(
             id: _id,
             command: Configuration.defaultCommand(for: configurationSelectedType),
-            label: name
+            label: name,
+            agent: configurationSelectedType == .chat ? ChatAgent.claude.rawValue : nil
         )
         detailsInJson = String(data: try! JSONEncoder().encode(detail), encoding: .utf8) ?? ""
     }
@@ -325,6 +337,8 @@ extension Configuration {
             "https://www.google.com/search?q={input}"
         } else if configurationSelectedType == .execute {
             "curl -v {input}"
+        } else if configurationSelectedType == .chat {
+            "Revise the text below so it's clear, concise and grammatically correct. Keep its meaning and tone. Reply with only the revised text.\n\n{input}"
         } else {
             "{input}"
         }
@@ -342,6 +356,8 @@ extension Configuration {
             R.string.localizable.configurationExplanationTextLength()
         } else if self.id == Configuration.Constants.default4 {
             R.string.localizable.configurationExplanationBashScript()
+        } else if self.type == 8 {
+            R.string.localizable.configurationExplanationChat()
         } else {
             nil
         }

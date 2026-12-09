@@ -39,6 +39,8 @@ extension ConfigurationSelectedType {
             R.string.localizable.settingsConfigurationCreateURLTitle()
         case .execute:
             R.string.localizable.settingsConfigurationCreateExecuteTitle()
+        case .chat:
+            R.string.localizable.settingsConfigurationCreateChatTitle()
         default:
             fatalError("Do not support this configuration selected type")
         }
