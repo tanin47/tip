@@ -37,17 +37,21 @@ struct Configuration: Codable, Equatable, Identifiable {
         let label: String
         /// For an AI chat tip: the `ChatAgent` to chat with.
         let agent: String?
+        /// For an AI chat tip: the folder to run the agent in. Nil or empty for Tip's own chat folder.
+        let folder: String?
 
         init(
             id: String,
             command: String? = "{input}",
             label: String,
-            agent: String? = nil
+            agent: String? = nil,
+            folder: String? = nil
         ) {
             self.id = id
             self.command = command
             self.label = label
             self.agent = agent
+            self.folder = folder
         }
     }
 
@@ -276,13 +280,20 @@ struct Configuration: Codable, Equatable, Identifiable {
         return newConfiguration
     }
 
-    func copy(command: String? = nil, label: String? = nil, agent: ChatAgent? = nil) -> Configuration {
+    /// `folder` is the new folder for an AI chat tip, where "" means Tip's own chat folder.
+    func copy(
+        command: String? = nil,
+        label: String? = nil,
+        agent: ChatAgent? = nil,
+        folder: String? = nil
+    ) -> Configuration {
         let detail = details
         let newDetail = Configuration.Detail(
             id: self.id,
             command: command ?? detail.command,
             label: label ?? detail.label,
-            agent: agent?.rawValue ?? detail.agent
+            agent: agent?.rawValue ?? detail.agent,
+            folder: folder ?? detail.folder
         )
         return copy(detail: newDetail)
     }

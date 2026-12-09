@@ -41,6 +41,9 @@ final class ChatPresenter: ObservableObject {
         self.backend = backend
     }
 
+    /// What the agent is doing right now, e.g. "Reading notes.txt", while a turn runs.
+    @Published private(set) var activity: String?
+
     /// Whether the reply to the last message hasn't started yet.
     var isWaitingForReply: Bool {
         return isRunning && !isLoggingIn && messages.last?.role == .user
@@ -96,7 +99,7 @@ final class ChatPresenter: ObservableObject {
                 case .error(let error):
                     failed = true
                     self.messages.append(ChatMessage(role: .error, text: error, needsLogin: true))
-                case .session:
+                case .session, .activity:
                     break
                 }
             }
@@ -153,6 +156,7 @@ final class ChatPresenter: ObservableObject {
             }
             guard let self else { return }
             self.isRunning = false
+            self.activity = nil
             self.turn = nil
             self.turnTask = nil
         }
@@ -160,11 +164,14 @@ final class ChatPresenter: ObservableObject {
 
     private func apply(_ event: ChatEvent) {
         switch event {
+        case .activity(let activity):
+            self.activity = activity
         case .session(let session):
             if !session.isEmpty {
                 self.session = session
             }
         case .text(let text):
+            activity = nil
             if let last = messages.indices.last, messages[last].role == .assistant {
                 messages[last].text += text
             } else if !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {

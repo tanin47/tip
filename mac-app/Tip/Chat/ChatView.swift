@@ -31,11 +31,13 @@ struct ChatView: View {
                             )
                         }
 
-                        if presenter.isWaitingForReply {
+                        if presenter.isWaitingForReply || presenter.activity != nil {
                             HStack(spacing: 6) {
                                 ProgressView()
                                     .controlSize(.small)
-                                Text(R.string.localizable.chatThinking())
+                                Text(presenter.activity ?? R.string.localizable.chatThinking())
+                                    .lineLimit(1)
+                                    .truncationMode(.middle)
                                     .foregroundColor(.secondary)
                             }
                             .accessibilityIdentifier("chat-loading")

@@ -41,6 +41,10 @@ def main(args)
         |------|-------|
         | a    | 1     |
       MARKDOWN
+    elsif args[message_index + 1] == 'activity'
+      emit('activity', 'Reading notes.txt')
+      sleep 1.5
+      emit('text', 'Done reading')
     elsif args[message_index + 1] == 'fail'
       $stderr.puts 'Something broke'
       exit 1

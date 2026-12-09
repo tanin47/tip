@@ -16,7 +16,8 @@ struct ChatTipConstructor: TipConstructable {
                 type: .aiChat,
                 label: label,
                 value: prompt,
-                agent: details.agent ?? ChatAgent.claude.rawValue
+                agent: details.agent ?? ChatAgent.claude.rawValue,
+                folder: details.folder
             )
         ]
     }
