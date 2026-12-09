@@ -42,10 +42,20 @@ protocol ChatBackend {
 
     /// Runs the agent's login, which opens the browser, and streams what it prints as text.
     func runLogin() -> ChatTurn
+
+    /// The model the chat asks for, or "" for the agent's default.
+    var model: String { get }
+
+    /// Whether the chat asks for the agent's fast mode.
+    var fast: Bool { get }
 }
 
 extension ChatBackend {
     var loginAgent: ChatAgent? { nil }
+
+    var model: String { "" }
+
+    var fast: Bool { false }
 
     func runLogin() -> ChatTurn {
         return ChatTurn.failed(R.string.localizable.chatErrorNoReply())
@@ -92,7 +102,7 @@ final class ChatTurn {
                         let showsSomething = events.contains {
                             switch $0 {
                             case .text, .error: true
-                            case .session, .activity: false
+                            case .session, .activity, .model, .fastModeOff: false
                             }
                         }
                         if showsSomething {
@@ -176,6 +186,10 @@ struct AgentChatBackend: ChatBackend {
     let prompt: String
     /// The folder to run the agent in, or "" for Tip's own chat folder.
     let folder: String
+    /// The model to use, or "" for the agent's default.
+    let model: String
+    /// Whether to ask for the agent's fast mode.
+    let fast: Bool
 
     var firstMessage: String? { prompt }
 
@@ -187,7 +201,7 @@ struct AgentChatBackend: ChatBackend {
         }
         return ChatTurn.run(
             script: script,
-            arguments: [agent.rawValue, folder, "--login"],
+            arguments: [agent.rawValue, "--login"],
             parser: PlainTextOutputParser(),
             reportsExitFailure: true
         )
@@ -206,9 +220,41 @@ struct AgentChatBackend: ChatBackend {
 
         return ChatTurn.run(
             script: script,
-            arguments: [agent.rawValue, folder, session ?? "", message ?? prompt],
+            arguments: Self.arguments(
+                agent: agent,
+                folder: folder,
+                model: model,
+                fast: fast,
+                session: session,
+                message: message ?? prompt
+            ),
             parser: parser
         )
+    }
+
+    static func arguments(
+        agent: ChatAgent,
+        folder: String,
+        model: String,
+        fast: Bool,
+        session: String?,
+        message: String
+    ) -> [String] {
+        var arguments = [agent.rawValue]
+        if !folder.isEmpty {
+            arguments += ["--folder", folder]
+        }
+        if !model.isEmpty {
+            arguments += ["--model", model]
+        }
+        if fast {
+            arguments.append("--fast")
+        }
+        if let session, !session.isEmpty {
+            arguments += ["--session", session]
+        }
+        arguments += ["--", message]
+        return arguments
     }
 }
 
@@ -247,18 +293,37 @@ enum AgentChatScript {
         return url
     }
 
-    /// Arguments: `<claude|codex> <session ID, or empty for a new chat> <message>`.
     static let content = #"""
         #!/bin/bash
         # Written by Programmable Tooltip to chat with Claude Code or Codex. Tip rewrites it, so don't edit it.
-        # Usage: tip-agent-chat.script <claude|codex> <folder> <session ID, or empty for a new chat> <message>
-        #        tip-agent-chat.script <claude|codex> <folder> --login
-        # <folder> is the folder to run the agent in, or empty for Tip's own chat folder.
+        # Usage:
+        #   tip-agent-chat.script <claude|codex> [--folder <folder>] [--model <model>] [--fast] [--session <ID>] -- <message>
+        #   tip-agent-chat.script <claude|codex> --login     Logs in through the browser.
+        #   tip-agent-chat.script <claude|codex> --account   Prints the account the agent is logged in with.
+        #   tip-agent-chat.script codex --models             Prints Codex's cache of the models you can use.
+        # Without --folder, the agent runs in Tip's own chat folder. Without --session, a new chat starts.
 
         agent="$1"
-        folder="$2"
-        session="$3"
-        message="$4"
+        shift
+        mode="chat"
+        folder=""
+        model=""
+        fast=""
+        session=""
+        message=""
+        while [ $# -gt 0 ]; do
+          case "$1" in
+            --folder) folder="$2"; shift 2 ;;
+            --model) model="$2"; shift 2 ;;
+            --fast) fast=1; shift ;;
+            --session) session="$2"; shift 2 ;;
+            --login) mode="login"; shift ;;
+            --account) mode="account"; shift ;;
+            --models) mode="models"; shift ;;
+            --) message="$2"; break ;;
+            *) echo "Unknown option: $1" >&2; exit 1 ;;
+          esac
+        done
 
         # Tip doesn't start this script from a login shell, so find the real home folder and the usual install folders.
         # Claude Code needs USER to find its login in the Keychain.
@@ -298,6 +363,49 @@ enum AgentChatScript {
           exit "$status"
         }
 
+        case "$agent" in
+          claude)
+            bin="$(find_agent claude)"
+            if [ -z "$bin" ]; then
+              echo "Claude Code isn't installed, or Tip can't find it. Install it from https://claude.com/claude-code" >&2
+              exit 1
+            fi
+            ;;
+          codex)
+            bin="$(find_agent codex)"
+            if [ -z "$bin" ]; then
+              echo "Codex isn't installed, or Tip can't find it. Install it from https://developers.openai.com/codex" >&2
+              exit 1
+            fi
+            codex_home="${CODEX_HOME:-$HOME/.codex}"
+            ;;
+          *)
+            echo "Unknown agent: $agent" >&2
+            exit 1
+            ;;
+        esac
+
+        case "$mode" in
+          login)
+            if [ "$agent" = claude ]; then login "$bin" auth login; else login "$bin" login; fi
+            ;;
+          account)
+            if [ "$agent" = claude ]; then
+              exec "$bin" auth status --json </dev/null
+            fi
+            "$bin" login status </dev/null 2>&1
+            # Only the claims of the ID token, which hold the email and the plan. Never the tokens themselves.
+            payload="$(sed -n 's/.*"id_token"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$codex_home/auth.json" 2>/dev/null \
+              | head -n 1 | cut -d . -f 2)"
+            [ -n "$payload" ] && echo "id_token_payload: $payload"
+            exit 0
+            ;;
+          models)
+            [ "$agent" = codex ] && cat "$codex_home/models_cache.json" 2>/dev/null
+            exit 0
+            ;;
+        esac
+
         # Both agents look up a session by the folder it was started in, so a chat always runs in the same one.
         if [ -n "$folder" ]; then
           case "$folder" in
@@ -317,42 +425,20 @@ enum AgentChatScript {
           claude_tools=""
         fi
 
-        case "$agent" in
-          claude)
-            bin="$(find_agent claude)"
-            if [ -z "$bin" ]; then
-              echo "Claude Code isn't installed, or Tip can't find it. Install it from https://claude.com/claude-code" >&2
-              exit 1
-            fi
-            if [ "$session" = "--login" ]; then
-              login "$bin" auth login
-            elif [ -n "$session" ]; then
-              exec "$bin" -p --output-format stream-json --verbose --include-partial-messages --tools "$claude_tools" \
-                --resume "$session" -- "$message" </dev/null
-            else
-              exec "$bin" -p --output-format stream-json --verbose --include-partial-messages --tools "$claude_tools" \
-                -- "$message" </dev/null
-            fi
-            ;;
-          codex)
-            bin="$(find_agent codex)"
-            if [ -z "$bin" ]; then
-              echo "Codex isn't installed, or Tip can't find it. Install it from https://developers.openai.com/codex" >&2
-              exit 1
-            fi
-            if [ "$session" = "--login" ]; then
-              login "$bin" login
-            elif [ -n "$session" ]; then
-              exec "$bin" exec resume --json --skip-git-repo-check -c 'sandbox_mode="read-only"' \
-                -- "$session" "$message" </dev/null
-            else
-              exec "$bin" exec --json --skip-git-repo-check --sandbox read-only -- "$message" </dev/null
-            fi
-            ;;
-          *)
-            echo "Unknown agent: $agent" >&2
-            exit 1
-            ;;
-        esac
+        if [ "$agent" = claude ]; then
+          args=(-p --output-format stream-json --verbose --include-partial-messages --tools "$claude_tools")
+          [ -n "$model" ] && args+=(--model "$model")
+          [ -n "$fast" ] && args+=(--settings '{"fastMode":true}')
+          [ -n "$session" ] && args+=(--resume "$session")
+          exec "$bin" "${args[@]}" -- "$message" </dev/null
+        fi
+
+        args=(--json --skip-git-repo-check)
+        [ -n "$model" ] && args+=(--model "$model")
+        [ -n "$fast" ] && args+=(-c 'service_tier="fast"')
+        if [ -n "$session" ]; then
+          exec "$bin" exec resume "${args[@]}" -c 'sandbox_mode="read-only"' -- "$session" "$message" </dev/null
+        fi
+        exec "$bin" exec "${args[@]}" --sandbox read-only -- "$message" </dev/null
         """#
 }

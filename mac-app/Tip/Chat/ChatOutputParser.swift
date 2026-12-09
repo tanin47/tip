@@ -10,6 +10,10 @@ enum ChatEvent: Equatable {
     case error(String)
     /// What the agent is doing, e.g. reading a file, shown until more of the reply arrives.
     case activity(String)
+    /// The model the agent runs, e.g. "claude-opus-5-5".
+    case model(String)
+    /// The agent didn't use fast mode. The reason is the agent's own, e.g. "extra_usage_disabled".
+    case fastModeOff(reason: String)
 }
 
 /// Describes a tool call for the chat's activity line, e.g. "Reading notes.txt".
@@ -97,10 +101,13 @@ struct ClaudeChatOutputParser: ChatOutputParser {
         guard let object = json(line) else { return [] }
         var events: [ChatEvent] = []
 
-        if let sessionID = object["session_id"] as? String, object["type"] as? String == "system",
-            object["subtype"] as? String == "init"
-        {
-            events.append(.session(sessionID))
+        if object["type"] as? String == "system", object["subtype"] as? String == "init" {
+            if let sessionID = object["session_id"] as? String {
+                events.append(.session(sessionID))
+            }
+            if let model = object["model"] as? String, !model.isEmpty {
+                events.append(.model(model))
+            }
         }
 
         switch object["type"] as? String {
@@ -148,6 +155,12 @@ struct ClaudeChatOutputParser: ChatOutputParser {
         case "result":
             if let sessionID = object["session_id"] as? String {
                 events.append(.session(sessionID))
+            }
+            // The init event says fast mode is on when it's asked for. Only the result says whether it was used.
+            if object["fast_mode_state"] as? String == "off",
+                let reason = object["fast_mode_disabled_reason"] as? String
+            {
+                events.append(.fastModeOff(reason: reason))
             }
             if object["is_error"] as? Bool == true {
                 let message =
