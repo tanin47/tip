@@ -39,19 +39,27 @@ struct Configuration: Codable, Equatable, Identifiable {
         let agent: String?
         /// For an AI chat tip: the folder to run the agent in. Nil or empty for Tip's own chat folder.
         let folder: String?
+        /// For an AI chat tip: the model to use. Nil or empty for the agent's default.
+        let model: String?
+        /// For an AI chat tip: whether to ask for the agent's fast mode.
+        let fast: Bool?
 
         init(
             id: String,
             command: String? = "{input}",
             label: String,
             agent: String? = nil,
-            folder: String? = nil
+            folder: String? = nil,
+            model: String? = nil,
+            fast: Bool? = nil
         ) {
             self.id = id
             self.command = command
             self.label = label
             self.agent = agent
             self.folder = folder
+            self.model = model
+            self.fast = fast
         }
     }
 
@@ -280,12 +288,15 @@ struct Configuration: Codable, Equatable, Identifiable {
         return newConfiguration
     }
 
-    /// `folder` is the new folder for an AI chat tip, where "" means Tip's own chat folder.
+    /// `folder` is the new folder for an AI chat tip, where "" means Tip's own chat folder. `model` is its new model,
+    /// where "" means the agent's default.
     func copy(
         command: String? = nil,
         label: String? = nil,
         agent: ChatAgent? = nil,
-        folder: String? = nil
+        folder: String? = nil,
+        model: String? = nil,
+        fast: Bool? = nil
     ) -> Configuration {
         let detail = details
         let newDetail = Configuration.Detail(
@@ -293,7 +304,9 @@ struct Configuration: Codable, Equatable, Identifiable {
             command: command ?? detail.command,
             label: label ?? detail.label,
             agent: agent?.rawValue ?? detail.agent,
-            folder: folder ?? detail.folder
+            folder: folder ?? detail.folder,
+            model: model ?? detail.model,
+            fast: fast ?? detail.fast
         )
         return copy(detail: newDetail)
     }

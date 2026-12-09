@@ -17,6 +17,17 @@ struct ChatView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            if let agent = presenter.agent {
+                ChatAgentBar(
+                    agent: agent,
+                    account: presenter.account,
+                    modelName: presenter.modelName,
+                    asksForFastMode: presenter.asksForFastMode,
+                    isFastModeOff: presenter.isFastModeOff
+                )
+                Divider()
+            }
+
             ScrollViewReader { reader in
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 12) {
@@ -121,6 +132,48 @@ struct ChatView: View {
             presenter.start()
         }
         .onExitCommand(perform: onClose)
+    }
+}
+
+/// Shows which account and model the agent runs with.
+private struct ChatAgentBar: View {
+    let agent: ChatAgent
+    let account: ChatAccountStatus?
+    let modelName: String
+    let asksForFastMode: Bool
+    let isFastModeOff: Bool
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "person.crop.circle")
+                .accessibilityHidden(true)
+            Text("\(agent.displayName): \(account?.summary ?? R.string.localizable.chatAccountChecking())")
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .help(account?.summary ?? "")
+                .accessibilityIdentifier("chat-account")
+
+            Spacer(minLength: 12)
+
+            Text(modelName)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .accessibilityIdentifier("chat-model")
+
+            if asksForFastMode {
+                Label(
+                    isFastModeOff
+                        ? R.string.localizable.chatFastModeOffShort() : R.string.localizable.chatFastMode(),
+                    systemImage: isFastModeOff ? "bolt.slash" : "bolt.fill"
+                )
+                .lineLimit(1)
+                .accessibilityIdentifier("chat-fast-mode")
+            }
+        }
+        .font(.caption)
+        .foregroundColor(.secondary)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
     }
 }
 

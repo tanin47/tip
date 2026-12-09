@@ -10,6 +10,7 @@
 		B61AB0F62988F57FD22AFF22 /* ScriptFolderAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16392F6D8B0AAE98294F5CD6 /* ScriptFolderAccess.swift */; };
 		2E6DF8FBCD723858C8B15597 /* MarkdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4AE355DA6E899FD09A462C1 /* MarkdownView.swift */; };
 		59D73DE359052368812E3572 /* ChatInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5290D5E511AE7D3D636338 /* ChatInputView.swift */; };
+		37A853102EDB2765C886D1CB /* ChatAgentInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFCFC075947F1F89EBCCF510 /* ChatAgentInfo.swift */; };
 		BD30F30DE4C52DFCB6E80CA9 /* TipIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 694D990E5D22823C8C0126EE /* TipIcon.swift */; };
 		E82D85B3B9EF24F945D9293C /* chat_provider.rb in Resources */ = {isa = PBXBuildFile; fileRef = 91FAB4FED43EF5A13FA67052 /* chat_provider.rb */; };
 		4484F6326CDCE62FC873836C /* StreamingScriptRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = E69F13479370A6E226EF5C60 /* StreamingScriptRunner.swift */; };
@@ -103,6 +104,7 @@
 		16392F6D8B0AAE98294F5CD6 /* ScriptFolderAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptFolderAccess.swift; sourceTree = "<group>"; };
 		F4AE355DA6E899FD09A462C1 /* MarkdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownView.swift; sourceTree = "<group>"; };
 		2C5290D5E511AE7D3D636338 /* ChatInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatInputView.swift; sourceTree = "<group>"; };
+		BFCFC075947F1F89EBCCF510 /* ChatAgentInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatAgentInfo.swift; sourceTree = "<group>"; };
 		694D990E5D22823C8C0126EE /* TipIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipIcon.swift; sourceTree = "<group>"; };
 		91FAB4FED43EF5A13FA67052 /* chat_provider.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = chat_provider.rb; sourceTree = "<group>"; };
 		E69F13479370A6E226EF5C60 /* StreamingScriptRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamingScriptRunner.swift; sourceTree = "<group>"; };
@@ -213,6 +215,7 @@
 			isa = PBXGroup;
 			children = (
 				F4AE355DA6E899FD09A462C1 /* MarkdownView.swift */,
+				BFCFC075947F1F89EBCCF510 /* ChatAgentInfo.swift */,
 				2C5290D5E511AE7D3D636338 /* ChatInputView.swift */,
 				E69F13479370A6E226EF5C60 /* StreamingScriptRunner.swift */,
 				BB6D9EB2DD4F10C8B80595A5 /* ChatOutputParser.swift */,
@@ -605,6 +608,7 @@
 			files = (
 				B61AB0F62988F57FD22AFF22 /* ScriptFolderAccess.swift in Sources */,
 				2E6DF8FBCD723858C8B15597 /* MarkdownView.swift in Sources */,
+				37A853102EDB2765C886D1CB /* ChatAgentInfo.swift in Sources */,
 				59D73DE359052368812E3572 /* ChatInputView.swift in Sources */,
 				BD30F30DE4C52DFCB6E80CA9 /* TipIcon.swift in Sources */,
 				4484F6326CDCE62FC873836C /* StreamingScriptRunner.swift in Sources */,

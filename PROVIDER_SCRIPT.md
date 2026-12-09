@@ -112,6 +112,8 @@ Fields:
 | `args` | array of strings | The arguments for the second run of an `execute` item, or for every turn of an `ai_chat` item. |
 | `agent` | string | For `ai_chat`: `claude` (Claude Code) or `codex` (Codex). |
 | `folder` | string | For `ai_chat` with an `agent`: the folder to run the agent in, for example `~/projects/my-app`. |
+| `model` | string | For `ai_chat` with an `agent`: the model to use, for example `opus` for Claude Code or `gpt-6.2-astra` for Codex. Without it, the agent's default model. |
+| `fast` | boolean | For `ai_chat` with an `agent`: `true` to ask for the agent's fast mode. If the agent doesn't use it, for example because your plan doesn't include it, the chat says so. |
 | `autoExecuteIfFirst` | boolean | If `true` and the item is the first one in the tooltip, Tip performs it right away instead of waiting for you to pick it. |
 
 Rules:
@@ -181,6 +183,14 @@ To let the agent look at a project, add its `folder`:
 ```
 
 The agent then runs in that folder and can read the `CLAUDE.md`, `AGENTS.md`, skills and files in it. It still can't change your files. For Claude Code, Tip turns on its Read, Grep, Glob and Skill tools only. If the folder doesn't exist, the chat shows an error.
+
+To pick the model and fast mode, add `model` and `fast`:
+
+```json
+{"type": "ai_chat", "label": "Revise", "agent": "claude", "model": "opus", "fast": true, "value": "Revise this text:\n\nme and him goes to store"}
+```
+
+The chat window shows which account the agent is logged in with and which model it runs.
 
 Tip writes a helper, `tip-agent-chat.script`, into the script folder to run them, so it needs write access to that folder: give it once from **Settings > Built-in Tips** by adding an AI chat tip.
 

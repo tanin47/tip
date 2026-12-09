@@ -34,6 +34,10 @@ struct Tip: Codable, Hashable {
     /// For an `ai_chat` item with an `agent`: the folder to run the agent in. Claude Code can then read the files in
     /// it. Without it, the agent runs in Tip's own chat folder without tools.
     let folder: String?
+    /// For an `ai_chat` item with an `agent`: the model to use, e.g. `opus`. Without it, the agent's default.
+    let model: String?
+    /// For an `ai_chat` item with an `agent`: `true` to ask for the agent's fast mode.
+    let fast: Bool?
     var specialNoticeCta: SpecialNoticeCta = .none
 
     private enum CodingKeys: String, CodingKey {
@@ -44,6 +48,8 @@ struct Tip: Codable, Hashable {
         case autoExecuteIfFirst
         case agent
         case folder
+        case model
+        case fast
     }
 
     init(
@@ -54,6 +60,8 @@ struct Tip: Codable, Hashable {
         autoExecuteIfFirst: Bool? = false,
         agent: String? = nil,
         folder: String? = nil,
+        model: String? = nil,
+        fast: Bool? = nil,
         specialNoticeCta: SpecialNoticeCta = .none
     ) {
         self.type = type
@@ -63,6 +71,8 @@ struct Tip: Codable, Hashable {
         self.autoExecuteIfFirst = autoExecuteIfFirst
         self.agent = agent
         self.folder = folder
+        self.model = model
+        self.fast = fast
         self.specialNoticeCta = specialNoticeCta
     }
 }

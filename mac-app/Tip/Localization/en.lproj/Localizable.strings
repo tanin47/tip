@@ -79,6 +79,11 @@
 "Settings.configuration.detail.command.warning.execute" = "Tip puts the selected text into the command exactly as it is, and bash runs the result. If the selection contains shell syntax, such as `; rm -rf ~`, bash runs that too. Quotes around {input} don't prevent it. Only pick this tip for text you trust.";
 "Settings.configuration.detail.command.warning.chat" = "The prompt, including the selected text, goes to the agent you picked, which sends it to its online service.";
 "Settings.configuration.detail.agent" = "Agent";
+"Settings.configuration.detail.account" = "Account:";
+"Settings.configuration.detail.account.refresh" = "Refresh";
+"Settings.configuration.detail.model" = "Model";
+"Settings.configuration.detail.fastMode" = "Fast mode";
+"Settings.configuration.detail.fastMode.explanation" = "Replies come faster but use more of your plan's usage. Not every model or plan supports it. The chat says when the agent didn't use it.";
 "Settings.configuration.detail.agent.explanation" = "Tip runs the agent installed on your Mac, with your login.";
 "Settings.configuration.detail.folder" = "Folder";
 "Settings.configuration.detail.folder.default" = "Tip's own chat folder";
@@ -153,3 +158,14 @@
 "Chat.activity.run" = "Running %1$@";
 "Chat.activity.skill" = "Using the %1$@ skill";
 "Chat.activity.tool" = "Using %1$@";
+"Chat.account.checking" = "Checking the account…";
+"Chat.account.loggedIn" = "Logged in";
+"Chat.account.loggedOut" = "Not logged in";
+"Chat.account.unknown" = "Can't tell which account is logged in";
+"Chat.account.noPermission" = "Open the script folder below to see the account";
+"Chat.account.apiKey" = "API key";
+"Chat.model.default" = "Default model";
+"Chat.fastMode" = "Fast";
+"Chat.fastMode.off.short" = "Fast mode off";
+"Chat.fastMode.off" = "Fast mode is off for this chat (%1$@).";
+"Chat.fastMode.off.extraUsage" = "Fast mode is off for this chat because extra usage isn't turned on for your account.";

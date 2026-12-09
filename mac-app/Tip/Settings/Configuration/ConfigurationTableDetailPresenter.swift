@@ -110,7 +110,37 @@ class ConfigurationTableDetailPresenter: ObservableObject {
             },
             set: { value in
                 if value.rawValue != self.detail.agent {
-                    self.configuration = self.configuration.copy(agent: value)
+                    // The agents' models have different names, so go back to the new agent's default.
+                    self.configuration = self.configuration.copy(agent: value, model: "")
+                    self.saveNewConfiguration()
+                }
+            }
+        )
+    }
+
+    /// The model of an AI chat tip, or "" for the agent's default.
+    var modelEditing: Binding<String> {
+        Binding(
+            get: {
+                self.detail.model ?? ""
+            },
+            set: { value in
+                if value != (self.detail.model ?? "") {
+                    self.configuration = self.configuration.copy(model: value)
+                    self.saveNewConfiguration()
+                }
+            }
+        )
+    }
+
+    var fastEditing: Binding<Bool> {
+        Binding(
+            get: {
+                self.detail.fast ?? false
+            },
+            set: { value in
+                if value != (self.detail.fast ?? false) {
+                    self.configuration = self.configuration.copy(fast: value)
                     self.saveNewConfiguration()
                 }
             }

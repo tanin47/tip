@@ -17,7 +17,9 @@ struct ChatTipConstructor: TipConstructable {
                 label: label,
                 value: prompt,
                 agent: details.agent ?? ChatAgent.claude.rawValue,
-                folder: details.folder
+                folder: details.folder,
+                model: details.model,
+                fast: details.fast
             )
         ]
     }

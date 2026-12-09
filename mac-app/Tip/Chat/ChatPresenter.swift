@@ -44,6 +44,41 @@ final class ChatPresenter: ObservableObject {
     /// What the agent is doing right now, e.g. "Reading notes.txt", while a turn runs.
     @Published private(set) var activity: String?
 
+    /// The account the agent is logged in with. Nil while Tip checks it.
+    @Published private(set) var account: ChatAccountStatus?
+    /// The model the agent reported, e.g. "claude-opus-5-5". Nil until it reports one.
+    @Published private(set) var reportedModel: String?
+    /// Fast mode was asked for, but the agent didn't use it.
+    @Published private(set) var isFastModeOff = false
+
+    /// The agent this chat runs, for the bar that shows its account and model. Nil for a provider script's chat.
+    var agent: ChatAgent? {
+        return backend.loginAgent
+    }
+
+    /// The model to show: the one the agent reported, else the one the chat asks for.
+    var modelName: String {
+        if let reportedModel {
+            return reportedModel
+        }
+        return backend.model.isEmpty ? R.string.localizable.chatModelDefault() : backend.model
+    }
+
+    /// Whether the chat asks for fast mode.
+    var asksForFastMode: Bool {
+        return backend.fast
+    }
+
+    /// Checks which account the agent is logged in with.
+    func loadAccount() {
+        guard let agent = backend.loginAgent else { return }
+        account = nil
+        Task { [weak self] in
+            let account = await ChatAgentInfo.account(for: agent)
+            self?.account = account
+        }
+    }
+
     /// Whether the reply to the last message hasn't started yet.
     var isWaitingForReply: Bool {
         return isRunning && !isLoggingIn && messages.last?.role == .user
@@ -63,6 +98,7 @@ final class ChatPresenter: ObservableObject {
         if let firstMessage = backend.firstMessage, !firstMessage.isEmpty {
             messages.append(ChatMessage(role: .user, text: firstMessage))
         }
+        loadAccount()
         run(message: nil)
     }
 
@@ -99,7 +135,7 @@ final class ChatPresenter: ObservableObject {
                 case .error(let error):
                     failed = true
                     self.messages.append(ChatMessage(role: .error, text: error, needsLogin: true))
-                case .session, .activity:
+                case .session, .activity, .model, .fastModeOff:
                     break
                 }
             }
@@ -114,6 +150,7 @@ final class ChatPresenter: ObservableObject {
                 self.messages.append(
                     ChatMessage(role: .status, text: R.string.localizable.chatLoginSucceeded(agent.displayName))
                 )
+                self.loadAccount()
                 self.session = self.lastTurn.session
                 self.run(message: self.lastTurn.message)
             }
@@ -166,6 +203,16 @@ final class ChatPresenter: ObservableObject {
         switch event {
         case .activity(let activity):
             self.activity = activity
+        case .model(let model):
+            reportedModel = model
+        case .fastModeOff(let reason):
+            guard backend.fast, !isFastModeOff else { return }
+            isFastModeOff = true
+            let text =
+                reason == "extra_usage_disabled"
+                ? R.string.localizable.chatFastModeOffExtraUsage()
+                : R.string.localizable.chatFastModeOff(reason)
+            messages.append(ChatMessage(role: .status, text: text))
         case .session(let session):
             if !session.isEmpty {
                 self.session = session

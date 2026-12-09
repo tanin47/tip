@@ -21,7 +21,13 @@ final class ChatWindowController: NSWindowController, NSWindowDelegate {
         let backend: ChatBackend
         if let agentName = tip.agent {
             if let agent = ChatAgent(rawValue: agentName) {
-                backend = AgentChatBackend(agent: agent, prompt: tip.value ?? "", folder: tip.folder ?? "")
+                backend = AgentChatBackend(
+                    agent: agent,
+                    prompt: tip.value ?? "",
+                    folder: tip.folder ?? "",
+                    model: tip.model ?? "",
+                    fast: tip.fast ?? false
+                )
             } else {
                 backend = UnknownAgentChatBackend(agent: agentName)
             }

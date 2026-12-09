@@ -115,7 +115,31 @@ struct ConfigurationTableDetailView: View {
                         .pickerStyle(.menu)
                         .padding([.vertical], 4)
 
+                        ChatAccountRow(
+                            agent: presenter.agentEditing.wrappedValue,
+                            canCheck: !presenter.shouldAskForScriptDirPermission
+                        )
+
                         Text(R.string.localizable.settingsConfigurationDetailAgentExplanation())
+                            .font(.footnote)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding([.bottom], 4)
+
+                        Text(R.string.localizable.settingsConfigurationDetailModel())
+                            .font(.body)
+                            .bold()
+
+                        ChatModelPicker(
+                            agent: presenter.agentEditing.wrappedValue,
+                            canCheck: !presenter.shouldAskForScriptDirPermission,
+                            selection: presenter.modelEditing
+                        )
+                        .padding([.vertical], 4)
+
+                        Toggle(R.string.localizable.settingsConfigurationDetailFastMode(), isOn: presenter.fastEditing)
+                            .accessibilityIdentifier("chat-fast-mode-toggle")
+
+                        Text(R.string.localizable.settingsConfigurationDetailFastModeExplanation())
                             .font(.footnote)
                             .fixedSize(horizontal: false, vertical: true)
                             .padding([.bottom], 4)
@@ -339,6 +363,87 @@ extension Configuration {
             return value.value
         case .contains(let value):
             return value.value
+        }
+    }
+}
+
+/// Shows which account an AI chat tip's agent is logged in with.
+private struct ChatAccountRow: View {
+    let agent: ChatAgent
+    /// Whether Tip can run its chat script, which needs write access to the script folder.
+    let canCheck: Bool
+
+    @State private var account: ChatAccountStatus?
+    @State private var reload = 0
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Text(R.string.localizable.settingsConfigurationDetailAccount())
+                .foregroundColor(.secondary)
+
+            if !canCheck {
+                Text(R.string.localizable.chatAccountNoPermission())
+                    .foregroundColor(.secondary)
+            } else if let account {
+                Text(account.summary)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .textSelection(.enabled)
+                    .accessibilityIdentifier("chat-account")
+            } else {
+                ProgressView()
+                    .controlSize(.small)
+                Text(R.string.localizable.chatAccountChecking())
+                    .foregroundColor(.secondary)
+            }
+
+            Spacer()
+
+            if canCheck {
+                Button(R.string.localizable.settingsConfigurationDetailAccountRefresh()) {
+                    reload += 1
+                }
+                .disabled(account == nil)
+            }
+        }
+        .padding([.vertical], 4)
+        .task(id: "\(agent.rawValue) \(canCheck) \(reload)") {
+            guard canCheck else { return }
+            account = nil
+            account = await ChatAgentInfo.account(for: agent)
+        }
+    }
+}
+
+/// Picks the model of an AI chat tip from the models its agent offers.
+private struct ChatModelPicker: View {
+    let agent: ChatAgent
+    let canCheck: Bool
+    @Binding var selection: String
+
+    @State private var models: [ChatModel] = []
+
+    /// The models to pick from. Keeps the chosen one, even if the agent no longer lists it.
+    private var options: [ChatModel] {
+        var options = models.isEmpty ? [ChatModel.defaultModel] : models
+        if !options.contains(where: { $0.id == selection }) {
+            options.append(ChatModel(id: selection, name: selection))
+        }
+        return options
+    }
+
+    var body: some View {
+        Picker(selection: $selection, label: EmptyView()) {
+            ForEach(options) { model in
+                Text(model.name).tag(model.id)
+            }
+        }
+        .pickerStyle(.menu)
+        .accessibilityIdentifier("chat-model-picker")
+        .task(id: "\(agent.rawValue) \(canCheck)") {
+            models = []
+            guard canCheck || agent == .claude else { return }
+            models = await ChatAgentInfo.models(for: agent)
         }
     }
 }
