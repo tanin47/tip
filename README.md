@@ -208,9 +208,16 @@ No. The Built-in Tips tab lets you add built-in tips, URL templates, and shell c
 
 Yes. Universal Tip was renamed to Programmable Tooltip.
 
-### What does Tip mean?
+### The tooltip doesn't open in some apps. Why?
 
-Tip is a Thai word that means magical and divine. It comes from the word *divya*, which exists in both Pali and Sanskrit.
+Programmable Tooltip is a [macOS Service](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/SysServices/introduction.html), so it only works in apps that pass the selected text to Services. Some apps draw their own text and don't pass it on, for example Preview and Telegram. To check an app, select some text, right-click, and look for **Services > Programmable Tooltip: Open the tooltip**. If it isn't there, the app doesn't support Services, and only the app's developers can fix that.
+
+### The tooltip doesn't open when I press my shortcut. What should I check?
+
+* **Programmable Tooltip: Open the tooltip** is turned on in **System Settings > Keyboard > Keyboard Shortcuts > Services**, under **Text**.
+* No other app uses the same shortcut. If you're not sure, pick a different combination.
+* The shortcut includes the Command key. See [Set up your shortcut](#set-up-your-shortcut).
+* The app supports Services. See the question above.
 
 
 Press
