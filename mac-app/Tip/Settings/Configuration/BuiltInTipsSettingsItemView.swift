@@ -129,7 +129,7 @@ extension View {
         openPanel.begin { result in
             if result == .OK {
                 if openPanel.url == ExternalTipper.Constants.scriptDir {
-                    handleURLReceivedFromOpenPanel(ExternalTipper.Constants.scriptDir)
+                    ScriptFolderAccess.grant(ExternalTipper.Constants.scriptDir)
                     onResultOK(openPanel)
                 } else {
                     onError(openPanel)
@@ -138,14 +138,5 @@ extension View {
                 onCancel?(openPanel)
             }
         }
-    }
-
-    private func handleURLReceivedFromOpenPanel(_ url: URL) {
-        let _ = try? url.bookmarkData(options: .withSecurityScope, includingResourceValuesForKeys: nil, relativeTo: nil)
-        guard url.startAccessingSecurityScopedResource() else {
-            // TODO: Maybe we should not crash ....
-            fatalError("Failed starting to access security scoped resource for: \(url.path)")
-        }
-        url.stopAccessingSecurityScopedResource()
     }
 }

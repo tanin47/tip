@@ -143,7 +143,7 @@ struct ProgrammableTipsSettingsItemView: View {
                 Button(R.string.localizable.settingsConfigurationProgrammableInstall()) {
                     do {
                         let url = ExternalTipper.Constants.providerPath
-                        guard url.startAccessingSecurityScopedResource(),
+                        guard ScriptFolderAccess.hasAccess,
                             let providerURL = Bundle.main.url(
                                 forResource: "provider",
                                 withExtension: "script"
@@ -168,7 +168,7 @@ struct ProgrammableTipsSettingsItemView: View {
                 Button(R.string.localizable.settingsConfigurationProgrammableOpenFolderAndInstall()) {
                     beginOpenPanel(
                         onResultOK: { openPanel in
-                            guard let url = openPanel.url, url.startAccessingSecurityScopedResource(),
+                            guard ScriptFolderAccess.hasAccess,
                                 let providerURL = Bundle.main.url(
                                     forResource: "provider",
                                     withExtension: "script"
@@ -188,7 +188,6 @@ struct ProgrammableTipsSettingsItemView: View {
                                 print(error)
                             }
 
-                            url.stopAccessingSecurityScopedResource()
                             presenter.checkScriptingFileState()
                         },
                         onError: { openPanel in

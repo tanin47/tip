@@ -106,9 +106,7 @@ class ConfigurationTableDetailPresenter: ObservableObject {
         self.onUpdateConfigurationListener = onUpdateConfigurationListener
 
         self.shouldAskForScriptDirPermission =
-            configuration.type == 4 ? !ExternalTipper.Constants.scriptDir.startAccessingSecurityScopedResource() : false
-
-        ExternalTipper.Constants.scriptDir.stopAccessingSecurityScopedResource()
+            configuration.type == 4 ? !ScriptFolderAccess.hasAccess : false
     }
 
     func saveNewConfiguration() {
