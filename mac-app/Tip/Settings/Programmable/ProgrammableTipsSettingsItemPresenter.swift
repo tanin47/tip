@@ -54,7 +54,6 @@ class ProgrammableTipsSettingsItemPresenter: ObservableObject {
     }
 
     func checkScriptingFileState() {
-        let providerPath = ExternalTipper.Constants.providerPath
         let providerPathInString = ExternalTipper.Constants.providerPath.path
         if FileManager.default.fileExists(atPath: providerPathInString) {
             if FileManager.default.isExecutableFile(atPath: providerPathInString) {
@@ -63,9 +62,7 @@ class ProgrammableTipsSettingsItemPresenter: ObservableObject {
                 scriptingFileState = .fileExistButNotExecutable
             }
         } else {
-            let hasPermission = providerPath.startAccessingSecurityScopedResource()
-            scriptingFileState = .fileDoesntExist(hasPermission: hasPermission)
-            providerPath.stopAccessingSecurityScopedResource()
+            scriptingFileState = .fileDoesntExist(hasPermission: ScriptFolderAccess.hasAccess)
         }
     }
 }

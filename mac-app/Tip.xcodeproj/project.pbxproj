@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B61AB0F62988F57FD22AFF22 /* ScriptFolderAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16392F6D8B0AAE98294F5CD6 /* ScriptFolderAccess.swift */; };
 		95817A509367FFF00300F69B /* TooltipPopoverCornerRadius.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419B46747ECB58F069DC9E56 /* TooltipPopoverCornerRadius.swift */; };
 		D51378E62DECF74300717602 /* Aptabase in Frameworks */ = {isa = PBXBuildFile; productRef = D51378E52DECF74300717602 /* Aptabase */; };
 		F30099B323B870780000B9E3 /* RobotoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F30099B123B86DC20000B9E3 /* RobotoMono-Regular.ttf */; };
@@ -87,6 +88,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		16392F6D8B0AAE98294F5CD6 /* ScriptFolderAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptFolderAccess.swift; sourceTree = "<group>"; };
 		419B46747ECB58F069DC9E56 /* TooltipPopoverCornerRadius.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TooltipPopoverCornerRadius.swift; sourceTree = "<group>"; };
 		F300997423B8159D0000B9E3 /* ProgrammableTooltip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProgrammableTooltip.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F300997F23B8159D0000B9E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -361,6 +363,7 @@
 		FAEFB1842BD75DA8001EF7A1 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				16392F6D8B0AAE98294F5CD6 /* ScriptFolderAccess.swift */,
 				FA0A2FEE2C16A8420090447C /* Configuration */,
 				FAA602FC2C3846C500114A13 /* General */,
 				C1A7B0052EE3000100A1B2C3 /* Programmable */,
@@ -555,6 +558,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B61AB0F62988F57FD22AFF22 /* ScriptFolderAccess.swift in Sources */,
 				FA8877DD2BDE759D004AAF38 /* UIColor+ColorScheme.swift in Sources */,
 				FAEFB1892BD7A3A7001EF7A1 /* LogViewPresenter.swift in Sources */,
 				FAEC476A2C303D2B006CB680 /* EmptyTipConstructor.swift in Sources */,
