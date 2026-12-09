@@ -102,17 +102,43 @@ struct ConfigurationTableDetailView: View {
                         }
                     }
 
+                    if presenter.configuration.type == 8 {
+                        Text(R.string.localizable.settingsConfigurationDetailAgent())
+                            .font(.body)
+                            .bold()
+
+                        Picker(selection: presenter.agentEditing, label: EmptyView()) {
+                            ForEach(ChatAgent.allCases) { agent in
+                                Text(agent.displayName).tag(agent)
+                            }
+                        }
+                        .pickerStyle(.menu)
+                        .padding([.vertical], 4)
+
+                        Text(R.string.localizable.settingsConfigurationDetailAgentExplanation())
+                            .font(.footnote)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding([.bottom], 4)
+                    }
+
                     if let commandDescription = presenter.configuration.commandDescription {
                         Text(commandDescription)
                             .font(.body)
                             .bold()
 
-                        TextField(
-                            "",
-                            text: presenter.commandEditing
-                        )
-                        .lineLimit(1)
-                        .border(.gray)
+                        if presenter.configuration.type == 8 {
+                            TextEditor(text: presenter.commandEditing)
+                                .font(.body)
+                                .frame(minHeight: 80)
+                                .border(.gray)
+                        } else {
+                            TextField(
+                                "",
+                                text: presenter.commandEditing
+                            )
+                            .lineLimit(1)
+                            .border(.gray)
+                        }
 
                         Text(LocalizedStringKey(R.string.localizable.settingsConfigurationDetailCommandExplanation()))
                             .font(.footnote)
@@ -133,7 +159,7 @@ struct ConfigurationTableDetailView: View {
 
                     if presenter.shouldAskForScriptDirPermission {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(R.string.localizable.settingsConfigurationDetailOpenFolderExplanation())
+                            Text(presenter.configuration.openFolderExplanation)
                                 .foregroundColor(.orange)
                                 .multilineTextAlignment(.leading)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -162,7 +188,7 @@ struct ConfigurationTableDetailView: View {
                                 }
                             },
                             message: {
-                                Text(R.string.localizable.settingsConfigurationDetailAlertSuccessMessage())
+                                Text(presenter.configuration.openFolderSuccessMessage)
                                     .font(.body)
                             }
                         )
@@ -239,6 +265,19 @@ enum MatchStyle: String, Equatable, CaseIterable, Identifiable {
 }
 
 extension Configuration {
+    /// Why the tip needs write access to the script folder, and how to give it.
+    var openFolderExplanation: String {
+        return type == 8
+            ? R.string.localizable.settingsConfigurationDetailOpenFolderExplanationChat()
+            : R.string.localizable.settingsConfigurationDetailOpenFolderExplanation()
+    }
+
+    var openFolderSuccessMessage: String {
+        return type == 8
+            ? R.string.localizable.settingsConfigurationDetailAlertSuccessMessageChat()
+            : R.string.localizable.settingsConfigurationDetailAlertSuccessMessage()
+    }
+
     var matchStyle: MatchStyle {
         switch matches {
         case .regex:

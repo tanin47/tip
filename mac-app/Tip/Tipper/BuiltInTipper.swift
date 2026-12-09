@@ -49,6 +49,8 @@ final class BuiltInTipper: BaseTipper {
                     configuration: configuration,
                     continuous: continuous
                 )
+            case 8:
+                constructor = ChatTipConstructor(input: input, bundleID: bundleID, configuration: configuration)
             default:
                 fatalError("Doesn't support current configuration for Built-in Tipper \(configuration)")
             }

@@ -6,6 +6,7 @@ struct Tip: Codable, Hashable {
         case text
         case url
         case execute
+        case aiChat = "ai_chat"
     }
 
     enum SpecialNoticeCta: String, Codable {
@@ -27,6 +28,9 @@ struct Tip: Codable, Hashable {
     let value: String?
     let args: [String]?
     let autoExecuteIfFirst: Bool?
+    /// For an `ai_chat` item: `claude` or `codex` to chat with that agent through Tip's own chat script, with `value` as
+    /// the first message. Without it, the provider script runs every turn of the chat with `args`.
+    let agent: String?
     var specialNoticeCta: SpecialNoticeCta = .none
 
     private enum CodingKeys: String, CodingKey {
@@ -35,6 +39,7 @@ struct Tip: Codable, Hashable {
         case value
         case args
         case autoExecuteIfFirst
+        case agent
     }
 
     init(
@@ -43,6 +48,7 @@ struct Tip: Codable, Hashable {
         value: String = "",
         args: [String]? = nil,
         autoExecuteIfFirst: Bool? = false,
+        agent: String? = nil,
         specialNoticeCta: SpecialNoticeCta = .none
     ) {
         self.type = type
@@ -50,6 +56,7 @@ struct Tip: Codable, Hashable {
         self.value = value
         self.args = args
         self.autoExecuteIfFirst = autoExecuteIfFirst
+        self.agent = agent
         self.specialNoticeCta = specialNoticeCta
     }
 }

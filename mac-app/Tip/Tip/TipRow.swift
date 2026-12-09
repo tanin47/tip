@@ -27,7 +27,7 @@ struct TipRow: View {
                         .tint(.white)
                         .frame(width: TipRow.iconWidth, height: TipRow.iconHeight)
                 } else {
-                    Image(systemName: leadingImageSystemName)
+                    TipIcon(name: leadingImageSystemName)
                         .foregroundColor(focus ? .white : Color(light: .black, dark: .white))
                         .font(R.font.robotoMonoRegular(11))
                         .frame(width: TipRow.iconWidth, height: TipRow.iconHeight)
@@ -67,6 +67,8 @@ extension Tip.ItemType {
             imageName = "rectangle.portrait.and.arrow.forward"
         case .execute:
             imageName = "play.circle"
+        case .aiChat:
+            imageName = TipIcon.robot
         case .specialNotice:
             imageName = "exclamationmark.triangle"
         }

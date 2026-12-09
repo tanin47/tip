@@ -120,11 +120,12 @@ Usage
 3. The tooltip appears next to your mouse pointer.
 4. Use the arrow keys, `Ctrl + N` / `Ctrl + P`, or `J` / `K` to choose an item and press Enter, or click an item.
 
-An item can do one of three things:
+An item can do one of four things:
 
 * **Text**: copy the text to the clipboard
 * **URL**: open the URL
 * **Execute**: run a command, which can show more items
+* **AI chat**: open a chat with Claude Code or Codex about the selected text, for example to revise it
 
 
 Make your own tips
@@ -137,6 +138,7 @@ Go to **Settings > Built-in Tips** to add tips without writing a script:
 * **Built-in tips**: ready-made tips you can add with one click
 * **Open URL**: open a URL built from the selected text, for example `https://www.google.com/search?q={input}`
 * **Execute bash**: run a shell command with the selected text, for example `curl -v {input}`
+* **AI chat**: open a chat with Claude Code or Codex installed on your Mac, starting with a prompt such as "Revise the text below: {input}". The reply streams into a chat window, and you can keep chatting about it.
 
 Each tip has a match rule (every text, starts with, or contains), so it only shows up when it's relevant.
 

@@ -32,7 +32,7 @@ struct ConfigurationTableView: View {
                             .foregroundColor(.primary)
                     ) { configuration in
                         HStack(alignment: .center) {
-                            Image(systemName: configuration.icon)
+                            TipIcon(name: configuration.icon)
 
                             Text(configuration.name)
                                 .font(.body)
@@ -71,11 +71,12 @@ struct ConfigurationTableView: View {
 }
 
 enum ConfigurationSelectedType: Int, CaseIterable, Identifiable {
-    case all = 7  // 111
+    case all = 15  // 1111
 
     case text = 1  // 1 << 0
     case url = 2  // 1 << 1
     case execute = 4  // 1 << 2
+    case chat = 8  // 1 << 3
 
     var id: ConfigurationSelectedType {
         return self
@@ -91,6 +92,8 @@ enum ConfigurationSelectedType: Int, CaseIterable, Identifiable {
             return "Text"
         case .url:
             return "URL"
+        case .chat:
+            return "AI chat"
         }
     }
 
@@ -100,12 +103,14 @@ enum ConfigurationSelectedType: Int, CaseIterable, Identifiable {
             return R.string.localizable.settingsConfigurationNewExecuteTitle()
         case .url:
             return R.string.localizable.settingsConfigurationNewURLTitle()
+        case .chat:
+            return R.string.localizable.settingsConfigurationNewChatTitle()
         default:
             fatalError("Do not support creating these types yet")
         }
     }
 
     static var supportedConfiguration: [ConfigurationSelectedType] {
-        return [.url, .execute]
+        return [.url, .execute, .chat]
     }
 }

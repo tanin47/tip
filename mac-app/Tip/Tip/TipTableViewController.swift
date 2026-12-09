@@ -17,7 +17,10 @@ class TipTableViewController: NSViewController, NSPopoverDelegate {
 
     init(receiver: TipReceiver) {
         presenter = TipTableViewPresenter(
-            handlers: [URLTipHandler(), TextTipHandler(), ExecuteTipHandler(tipReceiver: receiver)],
+            handlers: [
+                URLTipHandler(), TextTipHandler(), ExecuteTipHandler(tipReceiver: receiver),
+                ChatTipHandler(),
+            ],
             onDismissListener: {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
                     NotificationCenter.default.post(
