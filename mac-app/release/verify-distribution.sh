@@ -50,7 +50,7 @@ case "$kind" in
   direct)
     [ "$links_sparkle" = yes ] || fail "The direct build doesn't link Sparkle."
     [ "$embeds_sparkle" = yes ] || fail "The direct build doesn't embed Sparkle.framework."
-    for key in SUPublicEDKey SUEnableInstallerLauncherService; do
+    for key in SUPublicEDKey SUEnableInstallerLauncherService SUEnableAutomaticChecks; do
       plutil -extract "$key" raw "$app/Contents/Info.plist" > /dev/null 2>&1 \
         || fail "The direct build's Info.plist has no $key."
     done
