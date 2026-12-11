@@ -180,7 +180,18 @@ Give the item an `agent` and the first message as `value`:
 {"type": "ai_chat", "label": "Revise", "agent": "claude", "value": "Revise this text. Reply with only the revised text.\n\nme and him goes to store"}
 ```
 
-Tip runs the agent installed on your Mac, with your login, and keeps the conversation going when you reply. Neither agent can change your files: Claude Code runs without tools, and Codex runs in its read-only sandbox.
+Tip runs the agent installed on your Mac, with your login, and keeps the conversation going when you reply.
+
+Codex runs in its read-only sandbox, so it can't change your files. Claude Code can, with your permission:
+
+* It reads files, searches and uses skills without asking. When it wants to run a command, change a file or open a web page, the chat shows what it wants to do with **Allow** and **Deny** buttons. **Allow** lets it carry on, and it may do exactly that again for the rest of the chat without asking.
+* The menu at the top of the chat switches its permission mode: **Ask first** (the default), **Accept edits**, **Plan**, **Auto** or **Bypass permissions**, which work as they do in Claude Code. A new mode applies from your next message.
+
+To start the chat in another mode, add `permissionMode`, one of `default`, `acceptEdits`, `plan`, `auto` and `bypassPermissions`:
+
+```json
+{"type": "ai_chat", "label": "Fact-check", "agent": "claude", "permissionMode": "acceptEdits", "value": "Fact-check this:\n\nThe Moon is 384,400 km away."}
+```
 
 To let the agent look at a project, add its `folder`:
 
@@ -188,7 +199,7 @@ To let the agent look at a project, add its `folder`:
 {"type": "ai_chat", "label": "Explain this error", "agent": "claude", "folder": "~/projects/my-app", "value": "Explain this error from my app:\n\nNullPointerException at HomeController.scala:34"}
 ```
 
-The agent then runs in that folder and can read the `CLAUDE.md`, `AGENTS.md`, skills and files in it. It still can't change your files. For Claude Code, Tip turns on its Read, Grep, Glob and Skill tools only. If the folder doesn't exist, the chat shows an error.
+The agent then runs in that folder and can read the `CLAUDE.md`, `AGENTS.md`, skills and files in it. If the folder doesn't exist, the chat shows an error.
 
 To pick the model and fast mode, add `model` and `fast`:
 

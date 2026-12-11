@@ -147,6 +147,21 @@ class ConfigurationTableDetailPresenter: ObservableObject {
         )
     }
 
+    /// The permission mode a Claude Code chat starts in.
+    var permissionModeEditing: Binding<ChatPermissionMode> {
+        Binding(
+            get: {
+                self.detail.permissionMode.flatMap(ChatPermissionMode.init(rawValue:)) ?? .ask
+            },
+            set: { value in
+                if value != (self.detail.permissionMode.flatMap(ChatPermissionMode.init(rawValue:)) ?? .ask) {
+                    self.configuration = self.configuration.copy(permissionMode: value)
+                    self.saveNewConfiguration()
+                }
+            }
+        )
+    }
+
     var matchEditing: Binding<String> {
         Binding(
             get: {

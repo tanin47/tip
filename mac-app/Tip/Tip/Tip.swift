@@ -31,13 +31,16 @@ struct Tip: Codable, Hashable {
     /// For an `ai_chat` item: `claude` or `codex` to chat with that agent through Tip's own chat script, with `value` as
     /// the first message. Without it, the provider script runs every turn of the chat with `args`.
     let agent: String?
-    /// For an `ai_chat` item with an `agent`: the folder to run the agent in. Claude Code can then read the files in
-    /// it. Without it, the agent runs in Tip's own chat folder without tools.
+    /// For an `ai_chat` item with an `agent`: the folder to run the agent in. Without it, the agent runs in Tip's own
+    /// chat folder.
     let folder: String?
     /// For an `ai_chat` item with an `agent`: the model to use, e.g. `opus`. Without it, the agent's default.
     let model: String?
     /// For an `ai_chat` item with an `agent`: `true` to ask for the agent's fast mode.
     let fast: Bool?
+    /// For an `ai_chat` item with the `claude` agent: the permission mode the chat starts in, e.g. `acceptEdits`.
+    /// Without it, Claude Code asks before it does anything that needs your permission.
+    let permissionMode: String?
     var specialNoticeCta: SpecialNoticeCta = .none
 
     private enum CodingKeys: String, CodingKey {
@@ -50,6 +53,7 @@ struct Tip: Codable, Hashable {
         case folder
         case model
         case fast
+        case permissionMode
     }
 
     init(
@@ -62,6 +66,7 @@ struct Tip: Codable, Hashable {
         folder: String? = nil,
         model: String? = nil,
         fast: Bool? = nil,
+        permissionMode: String? = nil,
         specialNoticeCta: SpecialNoticeCta = .none
     ) {
         self.type = type
@@ -73,6 +78,7 @@ struct Tip: Codable, Hashable {
         self.folder = folder
         self.model = model
         self.fast = fast
+        self.permissionMode = permissionMode
         self.specialNoticeCta = specialNoticeCta
     }
 }

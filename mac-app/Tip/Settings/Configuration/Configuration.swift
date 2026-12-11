@@ -43,6 +43,8 @@ struct Configuration: Codable, Equatable, Identifiable {
         let model: String?
         /// For an AI chat tip: whether to ask for the agent's fast mode.
         let fast: Bool?
+        /// For an AI chat tip with Claude Code: the `ChatPermissionMode` the chat starts in. Nil for "Ask first".
+        let permissionMode: String?
 
         init(
             id: String,
@@ -51,7 +53,8 @@ struct Configuration: Codable, Equatable, Identifiable {
             agent: String? = nil,
             folder: String? = nil,
             model: String? = nil,
-            fast: Bool? = nil
+            fast: Bool? = nil,
+            permissionMode: String? = nil
         ) {
             self.id = id
             self.command = command
@@ -60,6 +63,7 @@ struct Configuration: Codable, Equatable, Identifiable {
             self.folder = folder
             self.model = model
             self.fast = fast
+            self.permissionMode = permissionMode
         }
     }
 
@@ -296,7 +300,8 @@ struct Configuration: Codable, Equatable, Identifiable {
         agent: ChatAgent? = nil,
         folder: String? = nil,
         model: String? = nil,
-        fast: Bool? = nil
+        fast: Bool? = nil,
+        permissionMode: ChatPermissionMode? = nil
     ) -> Configuration {
         let detail = details
         let newDetail = Configuration.Detail(
@@ -306,7 +311,8 @@ struct Configuration: Codable, Equatable, Identifiable {
             agent: agent?.rawValue ?? detail.agent,
             folder: folder ?? detail.folder,
             model: model ?? detail.model,
-            fast: fast ?? detail.fast
+            fast: fast ?? detail.fast,
+            permissionMode: permissionMode?.rawValue ?? detail.permissionMode
         )
         return copy(detail: newDetail)
     }

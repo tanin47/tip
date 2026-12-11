@@ -28,14 +28,69 @@ enum ChatAgent: String, CaseIterable, Identifiable, Codable {
     }
 }
 
+/// Claude Code's permission modes, which decide what it may do without asking you.
+enum ChatPermissionMode: String, CaseIterable, Identifiable {
+    case ask = "default"
+    case acceptEdits
+    case plan
+    case auto
+    case bypassPermissions
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .ask: return R.string.localizable.chatPermissionModeAsk()
+        case .acceptEdits: return R.string.localizable.chatPermissionModeAcceptEdits()
+        case .plan: return R.string.localizable.chatPermissionModePlan()
+        case .auto: return R.string.localizable.chatPermissionModeAuto()
+        case .bypassPermissions: return R.string.localizable.chatPermissionModeBypass()
+        }
+    }
+
+    var explanation: String {
+        switch self {
+        case .ask: return R.string.localizable.chatPermissionModeAskExplanation()
+        case .acceptEdits: return R.string.localizable.chatPermissionModeAcceptEditsExplanation()
+        case .plan: return R.string.localizable.chatPermissionModePlanExplanation()
+        case .auto: return R.string.localizable.chatPermissionModeAutoExplanation()
+        case .bypassPermissions: return R.string.localizable.chatPermissionModeBypassExplanation()
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .ask: return "hand.raised"
+        case .acceptEdits: return "pencil"
+        case .plan: return "list.bullet.clipboard"
+        case .auto: return "wand.and.stars"
+        case .bypassPermissions: return "exclamationmark.shield"
+        }
+    }
+}
+
+/// What the agent may do in a turn.
+struct ChatPermissions: Equatable {
+    var mode: ChatPermissionMode = .ask
+    /// Claude Code permission rules you allowed in this chat, e.g. `Bash(git status)`.
+    var allowedRules: [String] = []
+}
+
 /// Runs the turns of one chat.
 protocol ChatBackend {
     /// The message shown as the first one in the chat, before its reply.
     var firstMessage: String? { get }
 
     /// Runs one turn and streams what happens. `message` is nil for the first turn. `session` is the last `session`
-    /// event of the previous turns.
-    func runTurn(message: String?, session: String?) -> ChatTurn
+    /// event of the previous turns. `permissions` only matter when `supportsPermissions` is true.
+    func runTurn(message: String?, session: String?, permissions: ChatPermissions) -> ChatTurn
+
+    /// Whether the agent can use tools that need your permission, so the chat offers permission modes and asks you to
+    /// allow what the agent was refused.
+    var supportsPermissions: Bool { get }
+
+    /// The permission mode the chat starts in.
+    var permissionMode: ChatPermissionMode { get }
 
     /// The agent to log in to when a turn fails because you aren't logged in. Nil when Tip can't log in for this chat.
     var loginAgent: ChatAgent? { get }
@@ -52,6 +107,10 @@ protocol ChatBackend {
 
 extension ChatBackend {
     var loginAgent: ChatAgent? { nil }
+
+    var supportsPermissions: Bool { false }
+
+    var permissionMode: ChatPermissionMode { .ask }
 
     var model: String { "" }
 
@@ -101,8 +160,8 @@ final class ChatTurn {
                         let events = parser.parse(line: line)
                         let showsSomething = events.contains {
                             switch $0 {
-                            case .text, .error: true
-                            case .session, .activity, .model, .fastModeOff: false
+                            case .text, .error, .permissionRequests: true
+                            case .session, .activity, .model, .fastModeOff, .toolCall, .toolResult: false
                             }
                         }
                         if showsSomething {
@@ -167,7 +226,7 @@ struct ProviderScriptChatBackend: ChatBackend {
     let args: [String]
     let firstMessage: String?
 
-    func runTurn(message: String?, session: String?) -> ChatTurn {
+    func runTurn(message: String?, session: String?, permissions: ChatPermissions) -> ChatTurn {
         var arguments = args
         if let message {
             arguments += ["--chat-session", session ?? "", "--chat-message", message]
@@ -190,10 +249,17 @@ struct AgentChatBackend: ChatBackend {
     let model: String
     /// Whether to ask for the agent's fast mode.
     let fast: Bool
+    /// The permission mode the chat starts in, for Claude Code.
+    let permissionMode: ChatPermissionMode
 
     var firstMessage: String? { prompt }
 
     var loginAgent: ChatAgent? { agent }
+
+    /// Only Claude Code can use tools that need your permission. Codex runs in its read-only sandbox.
+    var supportsPermissions: Bool {
+        return agent == .claude
+    }
 
     func runLogin() -> ChatTurn {
         guard let script = AgentChatScript.install() else {
@@ -207,7 +273,7 @@ struct AgentChatBackend: ChatBackend {
         )
     }
 
-    func runTurn(message: String?, session: String?) -> ChatTurn {
+    func runTurn(message: String?, session: String?, permissions: ChatPermissions) -> ChatTurn {
         guard let script = AgentChatScript.install() else {
             return ChatTurn.failed(R.string.localizable.chatErrorNoPermission(ExternalTipper.Constants.scriptDir.path))
         }
@@ -225,6 +291,7 @@ struct AgentChatBackend: ChatBackend {
                 folder: folder,
                 model: model,
                 fast: fast,
+                permissions: supportsPermissions ? permissions : nil,
                 session: session,
                 message: message ?? prompt
             ),
@@ -237,6 +304,7 @@ struct AgentChatBackend: ChatBackend {
         folder: String,
         model: String,
         fast: Bool,
+        permissions: ChatPermissions?,
         session: String?,
         message: String
     ) -> [String] {
@@ -249,6 +317,12 @@ struct AgentChatBackend: ChatBackend {
         }
         if fast {
             arguments.append("--fast")
+        }
+        if let permissions {
+            arguments += ["--permission-mode", permissions.mode.rawValue]
+            for rule in permissions.allowedRules {
+                arguments += ["--allow", rule]
+            }
         }
         if let session, !session.isEmpty {
             arguments += ["--session", session]
@@ -297,11 +371,14 @@ enum AgentChatScript {
         #!/bin/bash
         # Written by Programmable Tooltip to chat with Claude Code or Codex. Tip rewrites it, so don't edit it.
         # Usage:
-        #   tip-agent-chat.script <claude|codex> [--folder <folder>] [--model <model>] [--fast] [--session <ID>] -- <message>
+        #   tip-agent-chat.script <claude|codex> [--folder <folder>] [--model <model>] [--fast] [--session <ID>]
+        #     [--permission-mode <mode>] [--allow <rule>]... -- <message>
         #   tip-agent-chat.script <claude|codex> --login     Logs in through the browser.
         #   tip-agent-chat.script <claude|codex> --account   Prints the account the agent is logged in with.
         #   tip-agent-chat.script codex --models             Prints Codex's cache of the models you can use.
         # Without --folder, the agent runs in Tip's own chat folder. Without --session, a new chat starts.
+        # --permission-mode and --allow are for Claude Code: its permission mode, and permission rules to allow, e.g.
+        # "Bash(git status)".
 
         agent="$1"
         shift
@@ -310,6 +387,8 @@ enum AgentChatScript {
         model=""
         fast=""
         session=""
+        permission_mode=""
+        allow=()
         message=""
         while [ $# -gt 0 ]; do
           case "$1" in
@@ -317,6 +396,8 @@ enum AgentChatScript {
             --model) model="$2"; shift 2 ;;
             --fast) fast=1; shift ;;
             --session) session="$2"; shift 2 ;;
+            --permission-mode) permission_mode="$2"; shift 2 ;;
+            --allow) allow+=("$2"); shift 2 ;;
             --login) mode="login"; shift ;;
             --account) mode="account"; shift ;;
             --models) mode="models"; shift ;;
@@ -417,19 +498,23 @@ enum AgentChatScript {
             exit 1
           fi
           cd "$folder" || exit 1
-          # In a folder you chose, Claude Code can read its files and use its skills, but not change files or run commands.
-          claude_tools="Read,Grep,Glob,Skill"
         else
           dir="$HOME/Library/Application Support/Programmable Tooltip/chat"
           mkdir -p "$dir" && cd "$dir" || exit 1
-          claude_tools=""
         fi
 
         if [ "$agent" = claude ]; then
-          args=(-p --output-format stream-json --verbose --include-partial-messages --tools "$claude_tools")
+          # Claude Code reads files, searches and uses skills without asking. It needs your permission to run commands,
+          # change files and open web pages.
+          args=(-p --output-format stream-json --verbose --include-partial-messages)
+          args+=(--tools "Read,Grep,Glob,Skill,Bash,Edit,Write,WebFetch,WebSearch")
           [ -n "$model" ] && args+=(--model "$model")
           [ -n "$fast" ] && args+=(--settings '{"fastMode":true}')
           [ -n "$session" ] && args+=(--resume "$session")
+          # Nobody can answer a permission prompt here, so Claude Code refuses what needs one and lists it in its result.
+          # Tip asks you, and runs the next turn with what you allowed. Plan mode saves its plan in ~/.claude/plans.
+          args+=(--permission-mode "${permission_mode:-default}")
+          args+=(--allowedTools "Read,Grep,Glob,Skill" "Edit(~/.claude/plans/**)" "${allow[@]}")
           exec "$bin" "${args[@]}" -- "$message" </dev/null
         fi
 

@@ -8,6 +8,15 @@ struct ChatMessage: Identifiable, Equatable {
         case error
         /// What Tip itself reports, e.g. the progress of a login.
         case status
+        /// What the agent was refused because it needs your permission, with buttons to allow or deny it.
+        case permission
+        /// A tool call the agent made, e.g. running a command.
+        case tool
+    }
+
+    enum PermissionAnswer {
+        case allowed
+        case denied
     }
 
     let id = UUID()
@@ -15,6 +24,12 @@ struct ChatMessage: Identifiable, Equatable {
     var text: String
     /// For an error: it means you need to log in, so the chat offers a login button.
     var needsLogin = false
+    /// For a permission request: what the agent wants to do.
+    var permissionRequests: [ChatPermissionRequest] = []
+    /// For a permission request: your answer, or nil while it waits for one.
+    var permissionAnswer: PermissionAnswer?
+    /// For a tool call: what the agent called and what it returned.
+    var toolCall: ChatToolCall?
 }
 
 @MainActor
@@ -39,6 +54,7 @@ final class ChatPresenter: ObservableObject {
     init(title: String, backend: ChatBackend) {
         self.title = title
         self.backend = backend
+        self.permissionMode = backend.permissionMode
     }
 
     /// What the agent is doing right now, e.g. "Reading notes.txt", while a turn runs.
@@ -50,6 +66,19 @@ final class ChatPresenter: ObservableObject {
     @Published private(set) var reportedModel: String?
     /// Fast mode was asked for, but the agent didn't use it.
     @Published private(set) var isFastModeOff = false
+    /// What the agent may do without asking. It applies from the next turn.
+    @Published var permissionMode: ChatPermissionMode = .ask
+
+    /// The permission rules you allowed in this chat. Each turn runs with all of them.
+    private var allowedRules: [String] = []
+
+    /// What Tip tells the agent after you allow what it asked for.
+    static let allowedMessage = "I've allowed it. Go ahead."
+
+    /// Whether the chat offers permission modes and asks you to allow what the agent was refused.
+    var supportsPermissions: Bool {
+        return backend.supportsPermissions
+    }
 
     /// The agent this chat runs, for the bar that shows its account and model. Nil for a provider script's chat.
     var agent: ChatAgent? {
@@ -79,9 +108,19 @@ final class ChatPresenter: ObservableObject {
         }
     }
 
-    /// Whether the reply to the last message hasn't started yet.
-    var isWaitingForReply: Bool {
-        return isRunning && !isLoggingIn && messages.last?.role == .user
+    /// What the loading line under the messages says while a turn runs, or nil to hide it.
+    var loadingText: String? {
+        guard isRunning && !isLoggingIn else { return nil }
+        switch messages.last?.role {
+        case .assistant:
+            // The reply is streaming. A provider script may still report what it's doing.
+            return activity
+        case .tool:
+            // A running tool call shows its own progress.
+            return messages.last?.toolCall?.output == nil ? nil : R.string.localizable.chatThinking()
+        default:
+            return activity ?? R.string.localizable.chatThinking()
+        }
     }
 
     /// The agent to log in to, for the login button.
@@ -135,7 +174,7 @@ final class ChatPresenter: ObservableObject {
                 case .error(let error):
                     failed = true
                     self.messages.append(ChatMessage(role: .error, text: error, needsLogin: true))
-                case .session, .activity, .model, .fastModeOff:
+                case .session, .activity, .model, .fastModeOff, .permissionRequests, .toolCall, .toolResult:
                     break
                 }
             }
@@ -175,6 +214,26 @@ final class ChatPresenter: ObservableObject {
         turnTask?.cancel()
     }
 
+    /// Allows what the agent asked for in `message`, and lets it carry on.
+    func allow(_ message: ChatMessage) {
+        guard !isRunning, let index = messages.firstIndex(where: { $0.id == message.id }),
+            messages[index].permissionAnswer == nil
+        else { return }
+        messages[index].permissionAnswer = .allowed
+        for request in messages[index].permissionRequests where !allowedRules.contains(request.rule) {
+            allowedRules.append(request.rule)
+        }
+        run(message: Self.allowedMessage)
+    }
+
+    /// Denies what the agent asked for in `message`. You can reply to tell it what to do instead.
+    func deny(_ message: ChatMessage) {
+        guard let index = messages.firstIndex(where: { $0.id == message.id }),
+            messages[index].permissionAnswer == nil
+        else { return }
+        messages[index].permissionAnswer = .denied
+    }
+
     func copy(_ message: ChatMessage) {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(message.text, forType: .string)
@@ -183,7 +242,11 @@ final class ChatPresenter: ObservableObject {
     private func run(message: String?) {
         isRunning = true
         lastTurn = (message, session)
-        let turn = backend.runTurn(message: message, session: session)
+        let turn = backend.runTurn(
+            message: message,
+            session: session,
+            permissions: ChatPermissions(mode: permissionMode, allowedRules: allowedRules)
+        )
         self.turn = turn
 
         turnTask = Task { [weak self] in
@@ -213,6 +276,16 @@ final class ChatPresenter: ObservableObject {
                 ? R.string.localizable.chatFastModeOffExtraUsage()
                 : R.string.localizable.chatFastModeOff(reason)
             messages.append(ChatMessage(role: .status, text: text))
+        case .toolCall(let call):
+            // An agent may report the same call again.
+            guard !messages.contains(where: { $0.toolCall?.id == call.id }) else { return }
+            messages.append(ChatMessage(role: .tool, text: "", toolCall: call))
+        case .toolResult(let id, let output, let isError):
+            guard let index = messages.lastIndex(where: { $0.toolCall?.id == id }) else { return }
+            messages[index].toolCall?.output = output
+            messages[index].toolCall?.isError = isError
+        case .permissionRequests(let requests):
+            messages.append(ChatMessage(role: .permission, text: "", permissionRequests: requests))
         case .session(let session):
             if !session.isEmpty {
                 self.session = session
@@ -222,7 +295,10 @@ final class ChatPresenter: ObservableObject {
             if let last = messages.indices.last, messages[last].role == .assistant {
                 messages[last].text += text
             } else if !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                messages.append(ChatMessage(role: .assistant, text: text))
+                // After a tool call, the reply carries on in a new message, without the space that separated it from
+                // the text before the call.
+                let trimmed = String(text.drop(while: { $0.isWhitespace }))
+                messages.append(ChatMessage(role: .assistant, text: trimmed))
             }
         case .error(let error):
             // An agent can report the same failure twice, e.g. Codex's `error` and `turn.failed`.
