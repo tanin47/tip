@@ -1,7 +1,6 @@
 #if DIRECT_DISTRIBUTION
     import AppKit
     import Sparkle
-    import SwiftUI
 
     /// Checks for and installs app updates with Sparkle.
     ///
@@ -26,7 +25,10 @@
             controller.updater
         }
 
+        /// Always checks for updates automatically, once a day. People can't turn it off: it's turned back on at every
+        /// launch, even if they declined Sparkle's prompt in an earlier version or changed the setting with `defaults`.
         func start() {
+            updater.automaticallyChecksForUpdates = true
             controller.startUpdater()
         }
 
@@ -83,23 +85,6 @@
             isPresentingUpdate = false
             NSApp.dockTile.badgeLabel = ""
             onUpdateSessionFinished?()
-        }
-    }
-
-    struct AutomaticUpdatesToggle: View {
-
-        @State
-        private var isOn = AppUpdater.shared.updater.automaticallyChecksForUpdates
-
-        var body: some View {
-            Toggle(R.string.localizable.settingsGeneralUpdatesAutomatic(), isOn: $isOn)
-                .onChange(of: isOn) { _, newValue in
-                    AppUpdater.shared.updater.automaticallyChecksForUpdates = newValue
-                }
-                // The user can also change this in Sparkle's own dialogs.
-                .onReceive(AppUpdater.shared.updater.publisher(for: \.automaticallyChecksForUpdates)) { value in
-                    isOn = value
-                }
         }
     }
 #endif

@@ -45,10 +45,6 @@ struct GeneralSettingsItemView: View {
                 Spacer()
             }
 
-            #if DIRECT_DISTRIBUTION
-                AutomaticUpdatesToggle()
-            #endif
-
             VStack(alignment: .leading, spacing: 8) {
                 Text(R.string.localizable.settingsGeneralSetup())
                     .font(.title)

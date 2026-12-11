@@ -597,7 +597,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Sparkle reads its settings from Info.plist. Only the direct-download build (ReleaseDirect) defines\n# SPARKLE_PUBLIC_ED_KEY, so the App Store build's Info.plist never gets these keys.\nif [ -z \"${SPARKLE_PUBLIC_ED_KEY:-}\" ]; then\n  exit 0\nfi\n\nset -eu\nplist=\"$TARGET_BUILD_DIR/$INFOPLIST_PATH\"\nplutil -replace SUPublicEDKey -string \"$SPARKLE_PUBLIC_ED_KEY\" \"$plist\"\n# Required because the app is sandboxed: Sparkle installs the update through its XPC service.\nplutil -replace SUEnableInstallerLauncherService -bool YES \"$plist\"\n";
+			shellScript = "# Sparkle reads its settings from Info.plist. Only the direct-download build (ReleaseDirect) defines\n# SPARKLE_PUBLIC_ED_KEY, so the App Store build's Info.plist never gets these keys.\nif [ -z \"${SPARKLE_PUBLIC_ED_KEY:-}\" ]; then\n  exit 0\nfi\n\nset -eu\nplist=\"$TARGET_BUILD_DIR/$INFOPLIST_PATH\"\nplutil -replace SUPublicEDKey -string \"$SPARKLE_PUBLIC_ED_KEY\" \"$plist\"\n# Required because the app is sandboxed: Sparkle installs the update through its XPC service.\nplutil -replace SUEnableInstallerLauncherService -bool YES \"$plist\"\n# Check for updates automatically from the first launch, without Sparkle asking first. AppUpdater also turns it\n# back on at every launch, so it can't be turned off.\nplutil -replace SUEnableAutomaticChecks -bool YES \"$plist\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

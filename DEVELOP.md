@@ -56,7 +56,7 @@ The Mac App Store rejects apps that update themselves, so only `ReleaseDirect` c
 
 * **Code**: updater code goes inside `#if DIRECT_DISTRIBUTION` (see `Tip/App/AppUpdater.swift`).
 * **Framework**: `Debug` and `Release` list Sparkle in `EXCLUDED_SOURCE_FILE_NAMES`, so they neither link nor embed it. `Sparkle.xcframework` there prevents linking, and `Sparkle.framework` prevents embedding; both are needed, or the app crashes at launch.
-* **Info.plist**: the **Add Sparkle keys to Info.plist** build phase adds `SUPublicEDKey` (from the `SPARKLE_PUBLIC_ED_KEY` build setting, which only `ReleaseDirect` defines) and `SUEnableInstallerLauncherService`.
+* **Info.plist**: the **Add Sparkle keys to Info.plist** build phase adds `SUPublicEDKey` (from the `SPARKLE_PUBLIC_ED_KEY` build setting, which only `ReleaseDirect` defines), `SUEnableInstallerLauncherService`, and `SUEnableAutomaticChecks`, which turns on automatic update checks from the first launch instead of Sparkle asking on the second. `AppUpdater` also turns them back on at every launch, and Settings has no switch for them, so they can't be turned off.
 * **Entitlements**: `ReleaseDirect` uses `Tip/TipDirect.entitlements`, which lets the sandboxed app reach Sparkle's installer.
 
 If you add a build configuration, decide which kind it is and copy all four. `release/verify-distribution.sh <app> <app-store|direct>` checks a built app, and CI runs it on both release builds.

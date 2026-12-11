@@ -33,7 +33,6 @@
 "Settings.general.test.placeholder" = "Write any text...";
 "Settings.general.test.open.shortcut" = "1. Select the text in the below textbox.";
 "Settings.general.test.open.explanation" = "Alternatively, you can use right-click, choose **Services**, and choose: **Programmable Tooltip: Open the tooltip**.";
-"Settings.general.updates.automatic" = "Automatisch nach Updates suchen";
 
 /* Settings - Configuration */
 "Settings.configuration.create.title" = "Create %1$@ configuration";
