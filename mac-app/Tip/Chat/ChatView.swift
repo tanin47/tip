@@ -31,7 +31,8 @@ struct ChatView: View {
                     account: presenter.account,
                     modelName: presenter.modelName,
                     asksForFastMode: presenter.asksForFastMode,
-                    isFastModeOff: presenter.isFastModeOff
+                    isFastModeOff: presenter.isFastModeOff,
+                    permissionMode: presenter.supportsPermissions ? $presenter.permissionMode : nil
                 )
                 Divider()
             }
@@ -45,18 +46,21 @@ struct ChatView: View {
                             ChatMessageRow(
                                 message: message,
                                 isStreaming: presenter.isRunning && message.id == presenter.messages.last?.id,
+                                isRunning: presenter.isRunning,
                                 loginAgent: presenter.loginAgent,
-                                canLogIn: !presenter.isRunning,
+                                canAct: !presenter.isRunning,
                                 onCopy: { presenter.copy(message) },
-                                onLogIn: presenter.logIn
+                                onLogIn: presenter.logIn,
+                                onAllow: { presenter.allow(message) },
+                                onDeny: { presenter.deny(message) }
                             )
                         }
 
-                        if presenter.isWaitingForReply || presenter.activity != nil {
+                        if let loadingText = presenter.loadingText {
                             HStack(spacing: 6) {
                                 ProgressView()
                                     .controlSize(.small)
-                                Text(presenter.activity ?? R.string.localizable.chatThinking())
+                                Text(loadingText)
                                     .lineLimit(1)
                                     .truncationMode(.middle)
                                     .foregroundColor(.secondary)
@@ -173,6 +177,8 @@ private struct ChatAgentBar: View {
     let modelName: String
     let asksForFastMode: Bool
     let isFastModeOff: Bool
+    /// The permission mode to pick from, or nil when the agent can't use tools that need your permission.
+    let permissionMode: Binding<ChatPermissionMode>?
 
     var body: some View {
         HStack(spacing: 6) {
@@ -185,6 +191,38 @@ private struct ChatAgentBar: View {
                 .accessibilityIdentifier("chat-account")
 
             Spacer(minLength: 12)
+
+            if let permissionMode {
+                Menu {
+                    Picker(selection: permissionMode) {
+                        ForEach(ChatPermissionMode.allCases) { mode in
+                            Text(mode.displayName).tag(mode)
+                        }
+                    } label: {
+                        EmptyView()
+                    }
+                    .pickerStyle(.inline)
+                } label: {
+                    HStack(spacing: 3) {
+                        Label(
+                            permissionMode.wrappedValue.displayName,
+                            systemImage: permissionMode.wrappedValue.systemImage
+                        )
+                        Image(systemName: "chevron.down")
+                            .imageScale(.small)
+                            .accessibilityHidden(true)
+                    }
+                    .contentShape(Rectangle())
+                }
+                // A plain button draws the label as it is, in the bar's font. A borderless menu draws it as a
+                // pop-up button in the system font, which is bigger than the rest of the bar.
+                .menuStyle(.button)
+                .buttonStyle(.plain)
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .help(R.string.localizable.chatPermissionModeHelp(permissionMode.wrappedValue.explanation))
+                .accessibilityIdentifier("chat-permission-mode")
+            }
 
             Text(modelName)
                 .lineLimit(1)
@@ -211,10 +249,13 @@ private struct ChatAgentBar: View {
 private struct ChatMessageRow: View {
     let message: ChatMessage
     let isStreaming: Bool
+    let isRunning: Bool
     let loginAgent: ChatAgent?
-    let canLogIn: Bool
+    let canAct: Bool
     let onCopy: () -> Void
     let onLogIn: () -> Void
+    let onAllow: () -> Void
+    let onDeny: () -> Void
 
     @State private var copied = false
 
@@ -269,10 +310,66 @@ private struct ChatMessageRow: View {
                     Button(R.string.localizable.chatLoginButton(loginAgent.displayName), action: onLogIn)
                         .buttonStyle(.borderedProminent)
                         .controlSize(.small)
-                        .disabled(!canLogIn)
+                        .disabled(!canAct)
                         .accessibilityIdentifier("chat-login")
                 }
             }
+        case .tool:
+            if let call = message.toolCall {
+                ChatToolCallRow(call: call, isRunning: isRunning)
+            }
+        case .permission:
+            VStack(alignment: .leading, spacing: 8) {
+                Label(
+                    R.string.localizable.chatPermissionTitle(loginAgent?.displayName ?? ""),
+                    systemImage: "hand.raised.fill"
+                )
+                .font(.callout.weight(.semibold))
+
+                ForEach(message.permissionRequests) { request in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(request.summary)
+                            .font(.callout)
+                        if !request.detail.isEmpty {
+                            Text(request.detail)
+                                .font(.system(.callout, design: .monospaced))
+                                .lineLimit(8)
+                                .truncationMode(.middle)
+                                .textSelection(.enabled)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+
+                switch message.permissionAnswer {
+                case nil:
+                    HStack(spacing: 8) {
+                        Button(R.string.localizable.chatPermissionAllow(), action: onAllow)
+                            .buttonStyle(.borderedProminent)
+                            .accessibilityIdentifier("chat-permission-allow")
+                        Button(R.string.localizable.chatPermissionDeny(), action: onDeny)
+                            .accessibilityIdentifier("chat-permission-deny")
+                    }
+                    .controlSize(.small)
+                    .disabled(!canAct)
+                case .allowed:
+                    Label(R.string.localizable.chatPermissionAllowed(), systemImage: "checkmark")
+                        .font(.callout)
+                        .foregroundColor(.secondary)
+                case .denied:
+                    Label(R.string.localizable.chatPermissionDenied(), systemImage: "xmark")
+                        .font(.callout)
+                        .foregroundColor(.secondary)
+                }
+            }
+            .padding(10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(Color.secondary.opacity(0.1))
+            )
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("chat-permission")
         case .status:
             Text(Self.linked(message.text))
                 .font(.callout)
@@ -298,6 +395,88 @@ private struct ChatMessageRow: View {
             attributed[lower..<upper].link = url
         }
         return attributed
+    }
+}
+
+/// A tool call the agent made, shown low-key: one line that expands to show the tool's input and output.
+private struct ChatToolCallRow: View {
+    let call: ChatToolCall
+    /// Whether the turn is still running, so a call without output is still running too.
+    let isRunning: Bool
+
+    @State private var isExpanded = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Button {
+                isExpanded.toggle()
+            } label: {
+                HStack(spacing: 5) {
+                    Image(systemName: "chevron.right")
+                        .imageScale(.small)
+                        .rotationEffect(.degrees(isExpanded ? 90 : 0))
+                        .accessibilityHidden(true)
+                    if call.output == nil && isRunning {
+                        ProgressView()
+                            .controlSize(.mini)
+                    } else {
+                        Image(systemName: call.isError ? "exclamationmark.circle" : "wrench.and.screwdriver")
+                            .imageScale(.small)
+                            .accessibilityHidden(true)
+                    }
+                    Text(call.summary)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("chat-tool-call")
+            .accessibilityValue(isExpanded ? R.string.localizable.chatToolExpanded() : "")
+
+            if isExpanded {
+                VStack(alignment: .leading, spacing: 6) {
+                    if !call.input.isEmpty {
+                        ChatToolCallText(text: call.input)
+                    }
+                    if let output = call.output {
+                        Divider()
+                        ChatToolCallText(
+                            text: output.isEmpty ? R.string.localizable.chatToolNoOutput() : output,
+                            isError: call.isError
+                        )
+                    }
+                }
+                .padding(8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    RoundedRectangle(cornerRadius: 6)
+                        .fill(Color.secondary.opacity(0.08))
+                )
+                .padding(.leading, 16)
+            }
+        }
+        .font(.caption)
+        .foregroundColor(.secondary)
+    }
+}
+
+/// The input or output of a tool call: monospaced, selectable, and scrolling when it's tall.
+private struct ChatToolCallText: View {
+    let text: String
+    var isError = false
+
+    var body: some View {
+        ScrollView {
+            Text(text)
+                .font(.system(.caption, design: .monospaced))
+                .foregroundColor(isError ? .orange : .secondary)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxHeight: 200)
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 

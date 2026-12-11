@@ -26,7 +26,8 @@ final class ChatWindowController: NSWindowController, NSWindowDelegate {
                     prompt: tip.value ?? "",
                     folder: tip.folder ?? "",
                     model: tip.model ?? "",
-                    fast: tip.fast ?? false
+                    fast: tip.fast ?? false,
+                    permissionMode: tip.permissionMode.flatMap(ChatPermissionMode.init(rawValue:)) ?? .ask
                 )
             } else {
                 backend = UnknownAgentChatBackend(agent: agentName)
@@ -99,7 +100,7 @@ private struct UnknownAgentChatBackend: ChatBackend {
     let agent: String
     var firstMessage: String? { nil }
 
-    func runTurn(message: String?, session: String?) -> ChatTurn {
+    func runTurn(message: String?, session: String?, permissions: ChatPermissions) -> ChatTurn {
         return ChatTurn.failed(R.string.localizable.chatErrorUnknownAgent(agent))
     }
 }

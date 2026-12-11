@@ -19,7 +19,8 @@ struct ChatTipConstructor: TipConstructable {
                 agent: details.agent ?? ChatAgent.claude.rawValue,
                 folder: details.folder,
                 model: details.model,
-                fast: details.fast
+                fast: details.fast,
+                permissionMode: details.permissionMode
             )
         ]
     }

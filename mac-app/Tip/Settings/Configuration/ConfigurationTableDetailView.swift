@@ -144,6 +144,30 @@ struct ConfigurationTableDetailView: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .padding([.bottom], 4)
 
+                        if presenter.agentEditing.wrappedValue == .claude {
+                            Text(R.string.localizable.settingsConfigurationDetailPermissionMode())
+                                .font(.body)
+                                .bold()
+
+                            Picker(selection: presenter.permissionModeEditing, label: EmptyView()) {
+                                ForEach(ChatPermissionMode.allCases) { mode in
+                                    Text(mode.displayName).tag(mode)
+                                }
+                            }
+                            .pickerStyle(.menu)
+                            .padding([.vertical], 4)
+                            .accessibilityIdentifier("chat-permission-mode-picker")
+
+                            Text(
+                                R.string.localizable.settingsConfigurationDetailPermissionModeExplanation(
+                                    presenter.permissionModeEditing.wrappedValue.explanation
+                                )
+                            )
+                            .font(.footnote)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding([.bottom], 4)
+                        }
+
                         Text(R.string.localizable.settingsConfigurationDetailFolder())
                             .font(.body)
                             .bold()
